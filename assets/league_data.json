@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T12:43:25.160639+00:00",
+  "generated_at_utc": "2026-12-01T20:14:09.482833+00:00",
   "source_url": "https://ampadel.co.za/results",
   "categories_requested": [
     "Men's",
@@ -10114,7 +10114,20 @@
           "team_2_alias": "Ianthé, Warren",
           "score": "3-6 6-3 4-6",
           "balls": "Kyle Prescott / Nadine Mansour",
-          "status": "Waiting Approval"
+          "status": "Validated"
+        },
+        {
+          "category": "Mixed",
+          "division": "Ruimsig Mixed Div 2",
+          "season": "Season 3 (Current)",
+          "date": "Tuesday, 24 November 2026",
+          "team_1": "Hendriette Van der Merwe / Morne Van der Merwe",
+          "team_2": "Jerome / Comfort",
+          "team_1_alias": "Morne, Hendriette",
+          "team_2_alias": "Jerome, Comfort",
+          "score": "",
+          "balls": "",
+          "status": "Pending"
         },
         {
           "category": "Mixed",
@@ -10172,14 +10185,27 @@
           "category": "Mixed",
           "division": "Ruimsig Mixed Div 2",
           "season": "Season 3 (Current)",
-          "date": "Tuesday, 24 November 2026",
+          "date": "Tuesday, 10 November 2026",
           "team_1": "Hendriette Van der Merwe / Morne Van der Merwe",
-          "team_2": "Jerome / Comfort",
+          "team_2": "Kyle Prescott / Nadine Mansour",
           "team_1_alias": "Morne, Hendriette",
-          "team_2_alias": "Jerome, Comfort",
-          "score": "",
-          "balls": "",
-          "status": "Pending"
+          "team_2_alias": "Nadine, Kyle",
+          "score": "6-1 6-3",
+          "balls": "Kyle Prescott / Nadine Mansour",
+          "status": "Validated"
+        },
+        {
+          "category": "Mixed",
+          "division": "Ruimsig Mixed Div 2",
+          "season": "Season 3 (Current)",
+          "date": "Tuesday, 10 November 2026",
+          "team_1": "Matthew Phillips / Ashleigh Steed",
+          "team_2": "Warren Melnick/ Ianthé Honiball",
+          "team_1_alias": "Matthew, Ashleigh",
+          "team_2_alias": "Ianthé, Warren",
+          "score": "4-6 6-7",
+          "balls": "Matthew Phillips / Ashleigh Steed",
+          "status": "Validated"
         },
         {
           "category": "Mixed",
@@ -10224,32 +10250,6 @@
           "category": "Mixed",
           "division": "Ruimsig Mixed Div 2",
           "season": "Season 3 (Current)",
-          "date": "Tuesday, 10 November 2026",
-          "team_1": "Matthew Phillips / Ashleigh Steed",
-          "team_2": "Warren Melnick/ Ianthé Honiball",
-          "team_1_alias": "Matthew, Ashleigh",
-          "team_2_alias": "Ianthé, Warren",
-          "score": "4-6 6-7",
-          "balls": "Matthew Phillips / Ashleigh Steed",
-          "status": "Validated"
-        },
-        {
-          "category": "Mixed",
-          "division": "Ruimsig Mixed Div 2",
-          "season": "Season 3 (Current)",
-          "date": "Tuesday, 10 November 2026",
-          "team_1": "Hendriette Van der Merwe / Morne Van der Merwe",
-          "team_2": "Kyle Prescott / Nadine Mansour",
-          "team_1_alias": "Morne, Hendriette",
-          "team_2_alias": "Nadine, Kyle",
-          "score": "6-1 6-3",
-          "balls": "Kyle Prescott / Nadine Mansour",
-          "status": "Validated"
-        },
-        {
-          "category": "Mixed",
-          "division": "Ruimsig Mixed Div 2",
-          "season": "Season 3 (Current)",
           "date": "Tuesday, 27 October 2026",
           "team_1": "Lee-Ann Smith / Reenen Burger",
           "team_2": "Kyle Prescott / Nadine Mansour",
@@ -10277,12 +10277,12 @@
           "division": "Ruimsig Mixed Div 2",
           "season": "Season 3 (Current)",
           "date": "Tuesday, 27 October 2026",
-          "team_1": "Matthew Phillips / Ashleigh Steed",
-          "team_2": "Jenine Vermaak / Awie Van Rensburg",
-          "team_1_alias": "Matthew, Ashleigh",
-          "team_2_alias": "Jenine, Awie",
-          "score": "4-6 5-7",
-          "balls": "Matthew Phillips / Ashleigh Steed",
+          "team_1": "Hendriette Van der Merwe / Morne Van der Merwe",
+          "team_2": "Liam Du toit / Lalique Du toit",
+          "team_1_alias": "Morne, Hendriette",
+          "team_2_alias": "Liam, Lalique",
+          "score": "4-6 4-6",
+          "balls": "Hendriette Van der Merwe / Morne Van der Merwe",
           "status": "Validated"
         },
         {
@@ -10290,12 +10290,12 @@
           "division": "Ruimsig Mixed Div 2",
           "season": "Season 3 (Current)",
           "date": "Tuesday, 27 October 2026",
-          "team_1": "Hendriette Van der Merwe / Morne Van der Merwe",
-          "team_2": "Liam Du toit / Lalique Du toit",
-          "team_1_alias": "Morne, Hendriette",
-          "team_2_alias": "Liam, Lalique",
-          "score": "4-6 4-6",
-          "balls": "Hendriette Van der Merwe / Morne Van der Merwe",
+          "team_1": "Matthew Phillips / Ashleigh Steed",
+          "team_2": "Jenine Vermaak / Awie Van Rensburg",
+          "team_1_alias": "Matthew, Ashleigh",
+          "team_2_alias": "Jenine, Awie",
+          "score": "4-6 5-7",
+          "balls": "Matthew Phillips / Ashleigh Steed",
           "status": "Validated"
         },
         {
