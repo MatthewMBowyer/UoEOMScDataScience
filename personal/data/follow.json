@@ -1,14 +1,6 @@
 {
-  "_note": "WHO AND WHAT YOU FOLLOW, for the research section of the daily email. This is the one file to edit. Every entry is a thing YOU named - nothing here was inferred or invented. Edit it by hand, or double-click MANAGE_SPORTS.bat for a menu (on other systems: python3 scripts/follow_edit.py --show, then add-news / add-team / add-competition). Removing an entry removes it from the email. See docs/SPORTS_RESEARCH.md.",
+  "_note": "WHO AND WHAT YOU FOLLOW, for the research section of the daily email. This is the one file to edit. Every entry is a thing YOU named - nothing here was inferred or invented. Edit it by hand, or double-click MANAGE_SPORTS.bat for a menu (on other systems: python3 scripts/follow_edit.py --show, then add-team / add-competition). Removing an entry removes it from the email. See docs/SPORTS_RESEARCH.md.",
   "_rule": "Nothing is added here that the owner did not name. An empty list is correct and stays empty; the digest says so rather than guessing.",
-  "news": [
-    {
-      "label": "UEFA Champions League",
-      "query": "UEFA Champions League",
-      "sport": "Football",
-      "source": "Owner, 2026-10-12: 'UEFA CHAMOPIONS LEAGEU - Search' and 'whatever i am following i get news on'."
-    }
-  ],
   "sports": [
     {
       "sport": "Motorsport",
@@ -76,22 +68,6 @@
       "always": [
         "Inter Miami CF"
       ]
-    },
-    {
-      "label": "International - FIFA World Cup",
-      "league": "fifa.world",
-      "teams": [],
-      "standings": true,
-      "_teams_note": "EMPTY ON PURPOSE: show every fixture in this competition. The owner asked for league-level coverage ('mainly show top 5 there and just some general info'), not a team filter.",
-      "source": "Owner, 2026-11-05: 'give me all football. I want to follow messie league, international football big tournaments and then Series A. Mainly show top 5 there and just some general info as that can get very big.'"
-    },
-    {
-      "label": "International - UEFA Euro",
-      "league": "uefa.euro",
-      "teams": [],
-      "standings": true,
-      "_teams_note": "EMPTY ON PURPOSE: show every fixture in this competition. The owner asked for league-level coverage ('mainly show top 5 there and just some general info'), not a team filter.",
-      "source": "Owner, 2026-11-05: 'give me all football. I want to follow messie league, international football big tournaments and then Series A. Mainly show top 5 there and just some general info as that can get very big.'"
     }
   ],
   "tennis": {
@@ -106,12 +82,9 @@
     "source": "Owner, 2026-10-12."
   },
   "settings": {
-    "news_per_follow": 3,
-    "news_max_age_days": 3,
-    "weekly_news_max_age_days": 7,
     "request_timeout_seconds": 12,
     "total_budget_seconds": 90,
-    "_note": "news_max_age_days is widened automatically for the weekly run. total_budget_seconds stops the whole research step if the network is slow, so the email always goes out on time."
+    "_note": "total_budget_seconds stops the whole research step if the network is slow, so the email always goes out on time. The news age settings were removed with the news section on 2026-11-21."
   },
   "local": {
     "city": "Wilgeheuwel, Roodepoort",
@@ -121,7 +94,7 @@
     "categories": [
       {
         "key": "buffet",
-        "label": "Buffets & all-you-can-eat",
+        "label": "Restaurants & eating out",
         "enabled": true,
         "queries": [
           "all you can eat buffet Johannesburg",
@@ -152,7 +125,11 @@
             "buffet for two Johannesburg",
             "date night buffet Johannesburg"
           ]
-        }
+        },
+        "feed_categories": [
+          "Restaurants",
+          "Food & Drink"
+        ]
       },
       {
         "key": "massage",
@@ -185,7 +162,15 @@
             "spa for two Johannesburg",
             "massage for two Johannesburg"
           ]
-        }
+        },
+        "feed_categories": [
+          "Massages",
+          "Pamper Packages",
+          "Beauty & Spa",
+          "Face & Skin",
+          "Health & Wellness",
+          "Holistic"
+        ]
       },
       {
         "key": "events",
@@ -215,6 +200,12 @@
           "festival",
           "concert",
           "gig"
+        ],
+        "feed_categories": [
+          "Experiences",
+          "Lifestyle & Entertainment",
+          "Events",
+          "Family Friendly"
         ]
       }
     ],
@@ -234,9 +225,18 @@
       "joburg",
       "soweto",
       "sandton",
-      "gauteng"
+      "gauteng",
+      "online",
+      "nationwide",
+      "morningside",
+      "bryanston"
     ],
-    "_read_pages_note": "The owner rejected headline-only output ('lazy to just give news headlines'). Each item now carries the venue/place name where one can be read from the page, plus any limits or conditions found on it. Where nothing can be read the item says so rather than dressing a headline up as a recommendation."
+    "_read_pages_note": "The owner rejected headline-only output ('lazy to just give news headlines'). Each item now carries the venue/place name where one can be read from the page, plus any limits or conditions found on it. Where nothing can be read the item says so rather than dressing a headline up as a recommendation.",
+    "max_deals": 10,
+    "_priced_note": "Owner, 2026-11-21: 'This still expects me to parse the websites myself and not instead go through them all and find me actual real good deals!!! For now give me up to 10.' So each row now carries a real price read from Daddy's Deals / WikiDeals, its struck-through 'was' price, the venue and the link. The categories still decide which deals count. If both sites refuse the fetch the section falls back to headlines and says, in the section, that nothing in it has a price.",
+    "_online_note": "Added 2026-11-21: 'online' and 'nationwide', because a handful of the priced listings on these pages are buyable from Roodepoort and say so on the card ('Available online', 'Available Nationwide') - TEFL course, school pack. Dropping them left the section with three rows against a limit of ten. Every such row still shows the venue the page states, so nothing is presented as local when it is not.",
+    "_note_feed_categories": "Owner, 2026-11-21: 'go through them all and find me actual real good deals'. Daddy's Deals publishes 540 Johannesburg listings with a price, so each category is selected by the site's own category names rather than by words in a title. A category falls back to title matching only if no listing carries the feed category.",
+    "_note_rename": "'Buffets & all-you-can-eat' renamed to 'Restaurants & eating out' 2026-11-21: the site publishes one buffet in Johannesburg, so the old label promised a section it could not fill. The buffets that do exist still match, and real meal deals now fill it."
   },
   "price_watch": {
     "enabled": true,
@@ -392,57 +392,72 @@
     "enabled": true,
     "queries": [
       {
-        "key": "gta6",
-        "label": "GTA 6 (normal + best edition)",
-        "terms": [
-          "GTA 6",
-          "Grand Theft Auto VI",
-          "GTA VI collector"
-        ],
-        "note": "Owner, 2026-11-05: 'Will only buy on big special'. Only a listed discount is reported; no pre-order at full price is treated as a deal."
-      },
-      {
         "key": "shoes",
         "label": "Running / gym / takkies (men + women)",
         "terms": [
           "running shoes sale",
           "gym shoes sale",
           "sneaker sale South Africa",
-          "takkies sale"
+          "takkies sale",
+          "netball shoes sale",
+          "trail running shoes sale"
         ],
-        "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'."
+        "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'.",
+        "exclude": [
+          "bag",
+          "backpack",
+          "duffel",
+          "pouch",
+          "case",
+          "cover",
+          "socks",
+          "laces",
+          "insole",
+          "cleaner",
+          "shoe rack",
+          "shoe tree",
+          "kid",
+          "ball"
+        ],
+        "exclude_unless": {
+          "ball": [
+            "shoe",
+            "shoes",
+            "sneaker",
+            "sneakers",
+            "boot",
+            "boots",
+            "takkies",
+            "trainer",
+            "trainers"
+          ]
+        },
+        "_exclude_note": "'ball' is dropped unless the title also names footwear: the netball-shoe search returned a netball ball at R 420 as a 'running/gym/takkies' special."
       },
       {
         "key": "gymwear",
         "label": "Gym clothes",
         "terms": [
-          "gym clothing sale South Africa",
-          "activewear sale"
+          "training top",
+          "gym wear",
+          "running shorts",
+          "track pants",
+          "leggings sale",
+          "gym shirt"
         ],
-        "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'"
-      },
-      {
-        "key": "monitors",
-        "label": "Monitors",
-        "terms": [
-          "monitor special South Africa",
-          "gaming monitor sale",
-          "27 QHD monitor deal"
-        ],
-        "refs": [
-          "https://www.evetech.co.za/aoc-q27b36x-27-qhd-144hz-monitor/best-deal/25201",
-          "https://www.evetech.co.za/aoc-q27g4-d-27-inch-gaming-monitor/best-deal/24103",
-          "https://www.evetech.co.za/aoc-q27g4z-27-qhd-260hz-gaming-monitor/best-deal/25197"
-        ],
-        "note": "Owner gave three reference monitors (Good/Better/Best). Cheaper is fine - he said 'I dont need best of best at all. My gaming is stardew valley.'"
+        "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
+        "_note": "Owner, 2026-11-21: 'The same thing with running shoes etc!!! Do better' - the old terms ('gym clothing sale South Africa') returned zero priced specials on Takealot. These six each return real discounted listings; a term that returns nothing is replaced, not left in to look busy."
       }
     ],
-    "_note": "Black Friday and general sale watches. Every entry names the retailer page it came from. An item is only 'on special' if the page states a discount; otherwise it is listed as a normal price so a sale can be spotted against it later.",
-    "source": "Owner, 2026-11-05: 'i want to know black Friday specials on Gta 6 ... Shoe sales ... Anywhere doing big sales ... and Monitors'."
+    "_note": "Sale watches. Owner, 2026-11-21: 'go through them all and find me actual real good deals!!! For now give me up to 10.' Each watch searches real listings and keeps only those carrying a struck-through 'was' price, so a row is always a discount the shop itself states. Biggest rand saving first. max_per_watch caps each watch.",
+    "source": "Owner, 2026-11-05: 'i want to know black Friday specials on Gta 6 ... Shoe sales ... Anywhere doing big sales ... and Monitors'.",
+    "max_per_watch": 10,
+    "_removed_note": "Removed 2026-11-21: 'gta6' and 'monitors'. Owner: 'Rmove all on gta6 plz' and 'Remove monitors please'. Every remaining watch now reports only listings that state a discount, up to ten per watch."
   },
   "no_suggest_series": [
     "MotoGP"
   ],
   "_no_suggest_series_note": "Owner, 2026-11-05: 'Dont give me anything on motoGP in suggested.' These series stay in the digest (he still follows them) but are never offered as a suggestion.",
-  "_removed_competitions_note": "Italian Serie A was removed on the owner's instruction (2026-11-06: 'Remove Italian Serie A'). Run `python3 scripts/follow_edit.py add-competition ita.1 \"Italian Serie A\"` to put it back."
+  "_removed_competitions_note": "Removed 2026-11-21: FIFA World Cup and UEFA Euro. Owner: 'Why is international fifa world cup group A there??? How old is that? Whats the point?' Both ESPN endpoints only return the 2026 World Cup / 2024 Euro - months old - so they can never show a fixture in the window. Removed, not muted: they are not coming round inside this page's horizon. Removed now: International - FIFA World Cup, International - UEFA Euro.",
+  "_removed_note": "Removed 2026-11-21: owner said 'Just remove news'. Nothing in the digest prints a headline any more, so there is no news list to keep."
 }

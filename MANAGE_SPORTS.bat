@@ -48,15 +48,16 @@ echo   4  REMOVE one event
 echo   5  SHOW my event list
 echo.
 echo   WHAT TO RESEARCH
-echo   6  Add news to follow        (e.g. Formula 1, Springboks)
-echo   7  Remove news
-echo   8  Add a team to a competition
-echo   9  Remove a team
-echo  10  Add a competition        (see the ids first)
-echo  11  Remove a competition
-echo  12  Change the tennis top N
-echo  13  Show teams playing in a competition right now
-echo  14  Show the competition ids
+echo   6  Add a team to a competition
+echo   7  Remove a team
+echo   8  Add a competition        (see the ids first)
+echo   9  Remove a competition
+echo  10  Change the tennis top N
+echo  11  Show teams playing in a competition right now
+echo  12  Show the competition ids
+echo.
+echo   (News was removed on 2026-11-21 - the digest is fixtures and dated
+echo    events only, so there is nothing to follow for news any more.)
 echo   0  Exit
 echo ------------------------------------------------------------
 echo   What you follow right now:
@@ -71,15 +72,13 @@ if "!CHOICE!"=="2" goto remove_sport
 if "!CHOICE!"=="3" goto add_event
 if "!CHOICE!"=="4" goto remove_event
 if "!CHOICE!"=="5" goto list_events
-if "!CHOICE!"=="6" goto add_news
-if "!CHOICE!"=="7" goto remove_news
-if "!CHOICE!"=="8" goto add_team
-if "!CHOICE!"=="9" goto remove_team
-if "!CHOICE!"=="10" goto add_comp
-if "!CHOICE!"=="11" goto remove_comp
-if "!CHOICE!"=="12" goto top_n
-if "!CHOICE!"=="13" goto list_teams
-if "!CHOICE!"=="14" goto list_comps
+if "!CHOICE!"=="6" goto add_team
+if "!CHOICE!"=="7" goto remove_team
+if "!CHOICE!"=="8" goto add_comp
+if "!CHOICE!"=="9" goto remove_comp
+if "!CHOICE!"=="10" goto top_n
+if "!CHOICE!"=="11" goto list_teams
+if "!CHOICE!"=="12" goto list_comps
 if "!CHOICE!"=="0" goto done
 echo.
 echo Please type one of the numbers shown.
@@ -110,33 +109,9 @@ echo.
 %PY% scripts\follow_edit.py remove-sport "!SPORT_NAME!"
 goto pause_menu
 
-:add_news
-echo.
-set "LABEL="
-set /p "LABEL=What do you want news about? "
-if "!LABEL!"=="" goto menu
-set "SPORT="
-set /p "SPORT=Which sport is it? (optional, press Enter to skip) "
-echo.
-if "!SPORT!"=="" (
-    %PY% scripts\follow_edit.py add-news "!LABEL!"
-) else (
-    %PY% scripts\follow_edit.py add-news "!LABEL!" --sport "!SPORT!"
-)
-goto pause_menu
-
-:remove_news
-echo.
-set "LABEL="
-set /p "LABEL=Which one do you want to stop following? "
-if "!LABEL!"=="" goto menu
-echo.
-%PY% scripts\follow_edit.py remove-news "!LABEL!"
-goto pause_menu
-
 :add_team
 echo.
-echo Competition ids (full list is option 11):
+echo Competition ids (full list is option 12):
 echo    uefa.champions   eng.1   esp.1   ita.1   ger.1   fra.1   rsa.1
 echo.
 set "LEAGUE="
@@ -164,7 +139,7 @@ goto pause_menu
 :add_comp
 echo.
 set "LEAGUE="
-set /p "LEAGUE=Which competition id? (option 11 lists them) "
+set /p "LEAGUE=Which competition id? (option 12 lists them) "
 if "!LEAGUE!"=="" goto menu
 echo.
 %PY% scripts\follow_edit.py add-competition "!LEAGUE!"
@@ -195,7 +170,7 @@ goto pause_menu
 :list_teams
 echo.
 set "LEAGUE="
-set /p "LEAGUE=Which competition id? (option 11 lists them) "
+set /p "LEAGUE=Which competition id? (option 12 lists them) "
 if "!LEAGUE!"=="" goto menu
 echo.
 %PY% scripts\follow_edit.py --list-teams "!LEAGUE!"

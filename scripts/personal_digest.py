@@ -307,16 +307,16 @@ def render_html(sports: dict, hubby: dict, today: dt.date, days: int,
     follow = ""
     if research:
         blocks = FR.render_html(research, INK, MUTED, LINE, ACCENT, SURFACE, ACCENT_SOFT)
+        # Owner, 2026-11-21: "Just remove news." The news block and the separate
+        # Standings block are gone; the table now sits under its own fixtures.
         for key, title in (
+            ("fixtures", "Fixtures &mdash; last 7 days and coming up"),
             ("sports", "By sport"),
-            ("news", "What you follow"),
-            ("fixtures", "Fixtures"),
-            ("standings", "Standings"),
+            ("suggestions", "Coming up &mdash; added for you"),
             ("tennis", "Tennis"),
-            ("suggestions", "Suggested next"),
-            ("local", "Local &mdash; Wilgeheuwel &amp; Roodepoort"),
+            ("local", "Local deals &mdash; Wilgeheuwel &amp; Roodepoort"),
             ("prices", "Price watch &mdash; the parts you listed"),
-            ("deals", "Deals &amp; Black Friday"),
+            ("deals", "Specials &mdash; only real discounts"),
             ("timing", "Run time"),
         ):
             if blocks.get(key):
@@ -458,7 +458,7 @@ def subject_line(sports: dict, hubby: dict, today: dt.date, days: int) -> str:
     return f"Reminders: {n} thing{'s' if n != 1 else ''} in the next {days} days"
 
 
-def build(days: int, today: dt.date, weekly: bool, research_enabled: bool = True) -> dict:
+def build(days: int, today: dt.date, research_enabled: bool = True) -> dict:
     """ONE gather, THREE parts: text, HTML and subject from the same research.
 
     Two independent renders could disagree about a fact while a heading-parity
@@ -472,7 +472,7 @@ def build(days: int, today: dt.date, weekly: bool, research_enabled: bool = True
     if research_enabled:
         try:
             research = FR.gather(
-                FR.load_follow(), weekly=weekly, today=today,
+                FR.load_follow(), today=today,
                 sports_events=_sport_events(sports),
                 window_days=days,
                 elapsed=time.monotonic() - started,
@@ -516,15 +516,13 @@ def main() -> int:
     ap.add_argument("--html", action="store_true", help="print the HTML email body instead of text")
     ap.add_argument("--out-dir",
                     help="write digest.txt, digest.html and subject.txt from ONE gather")
-    ap.add_argument("--weekly", action="store_true",
-                    help="widen the news window to a week (used by the weekly job)")
     ap.add_argument("--no-research", action="store_true",
-                    help="skip the news/fixtures/tennis fetches (offline, fast)")
+                    help="skip the fixtures/tennis/deals fetches (offline, fast)")
     args = ap.parse_args()
 
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
 
-    parts = build(args.days, today, args.weekly, research_enabled=not args.no_research)
+    parts = build(args.days, today, research_enabled=not args.no_research)
 
     if args.out_dir:
         for path in write_parts(parts, args.out_dir):

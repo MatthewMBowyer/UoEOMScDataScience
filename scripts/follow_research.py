@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Research what the owner follows: news, fixtures, and tennis top-5 results.
+"""Research what the owner follows: fixtures, the next dated events, and tennis
+top-5 results.
 
 Owner request (2026-10-12), verbatim intent:
   * "Improve daily message ... to do more research"
@@ -15,15 +16,17 @@ or with `scripts/follow_edit.py`. Nothing is followed that the owner did not
 name; the lists are allowed to be empty and stay empty.
 
 Sources, all free and keyless:
-  * News      - Google News RSS (`news.google.com/rss/search`), one query per
-                followed item. It is an aggregator, so the headline and the
-                publisher are both carried through verbatim.
   * Fixtures  - ESPN's public site API, which publishes the same schedule the
                 ESPN site shows. Used for the football competitions and for the
                 tennis tours.
   * Rankings  - the same ESPN API. The tennis top N is read LIVE from the
                 rankings rather than hardcoded, so "top 5" means the top 5 on
                 the day the email is built, not a list frozen in 2026.
+  * Calendars - ESPN where a sport has one, MotoGP's own feed and the Premier
+                Padel site where it does not, so "coming up" carries a real date.
+
+There is no news source. Owner, 2026-11-21: "Just remove news." Nothing here
+fetches, parses or prints a headline for a followed sport.
 
 Two hard rules from the project, applied here without exception:
 
@@ -32,8 +35,8 @@ Two hard rules from the project, applied here without exception:
    not silently omit.
 2. **Never block the email.** Research is best-effort. Any failure - no network,
    a 404, a changed response shape - degrades to a printed note and the digest
-   still goes out. A reminder that arrives without the news beats one that does
-   not arrive. `total_budget_seconds` caps the whole step.
+   still goes out. A reminder that arrives with fewer sections beats one that
+   does not arrive. `total_budget_seconds` caps the whole step.
 
 Rendering is a pure function of (follow config, fetched data, today), so the
 tests pin it with a frozen clock and a fake fetcher, and no test touches the
@@ -43,6 +46,7 @@ from __future__ import annotations
 
 import datetime as dt
 import email.utils
+import html as _html
 import json
 import os
 import re
@@ -58,7 +62,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "personal", "data")
 
 UA = "Mozilla/5.0 (compatible; personal-digest/1.0)"
-NEWS_URL = "https://news.google.com/rss/search"
 ESPN = "https://site.web.api.espn.com/apis/site/v2/sports"
 # Standings live on a DIFFERENT root to the scoreboard: `/apis/v2/...`, not
 # `/apis/site/v2/...`. The site/-rooted shape 404s (measured 2026-11-03).
@@ -67,13 +70,49 @@ ESPN_V2 = "https://site.web.api.espn.com/apis/v2/sports"
 PRICE_API = "https://api.takealot.com/rest/v-1-10-0/searches/products"
 
 # How far back a competition feed may reach and still count as a fixture.
-# ESPN's scoreboard happily returns last season's finals; a finished match
-# older than this is history, not a fixture, and is dropped.
-LOOKBACK_DAYS = 10
+# Owner, 2026-11-21: "All I care about is fixtures coming up or fixtures in the
+# last 7 days". A finished match older than a week is history, not a fixture.
+LOOKBACK_DAYS = 7
+# The forward half of the same window. Long enough to cover this matchweek and
+# the next, short enough that a page never becomes a whole season.
+LOOKAHEAD_DAYS = 21
 
-# The standalone news block duplicates what BY SPORT already reports for every
-# sport, so it is off. Flip to True to bring the block back.
-SHOW_NEWS_SECTION = False
+# News is GONE (owner, 2026-11-21): "Just remove news." Headlines were printed
+# under every sport and told him nothing about what is on. Nothing in this
+# module fetches or renders a headline any more; the only Google News use left
+# is the local fallback, and that only runs when the priced deal sources did
+# not answer.
+
+# Live, key-less calendars, so "what is coming up next" carries a real date
+# instead of a shrug. Sport -> ESPN path. A sport without an entry here gets
+# its coming-up line from the owner's own event list and says so.
+CALENDARS = {
+    "F1": "racing/f1/scoreboard",
+    "Golf": "golf/pga/scoreboard",
+    "Tennis": "tennis/atp/scoreboard",
+    # Rugby and UFC answer ESPN's scoreboard but ignore a date range on most of
+    # their league ids, so they are read from the undated board (which returns
+    # what is on now and next) rather than a range that 400s.
+    "Rugby": "rugby/270557/scoreboard",
+    "MMA": "mma/ufc/scoreboard",
+    # Owner, 2026-11-21: "Suggest more to add". These three answer ESPN with
+    # real dated fixtures inside a range, so a suggestion line can carry a date
+    # instead of a bare name. Probed before being added; a league that returned
+    # only "TBC v TBC" (cricket) was left out rather than suggested dateless.
+    "Basketball": "basketball/nba/scoreboard",
+    "NFL": "football/nfl/scoreboard",
+    "LPGA Golf": "golf/lpga/scoreboard",
+    # No ESPN league exists for these two; `upcoming_events` sends them to their
+    # own publisher's calendar before it ever reads this value.
+    "Motorsport": "",
+    "Padel": "",
+}
+
+# Calendars ESPN does not publish at all. Each is a real, key-free endpoint that
+# answers a plain fetch, and each returns a date the digest can print. Measured
+# 2026-11-21.
+MOTOGP_API = "https://api.motogp.pulselive.com/motogp/v1/events?seasonYear={year}"
+PADEL_CALENDAR = "https://www.premierpadel.com/en/tournaments"
 
 # ESPN's competition ids. A followed competition names one of these, so adding a
 # competition is a data edit, not a code change.
@@ -195,76 +234,26 @@ def muted_sports(cfg: dict) -> set[str]:
             if r.get("sport") and not r.get("enabled", True)}
 
 
-def settings(cfg: dict, weekly: bool = False) -> dict:
+def settings(cfg: dict) -> dict:
     s = cfg.get("settings", {})
-    age = s.get("weekly_news_max_age_days" if weekly else "news_max_age_days", 3)
     return {
-        "news_per_follow": int(s.get("news_per_follow", 3)),
-        "news_max_age_days": int(age),
         "timeout": float(s.get("request_timeout_seconds", 12)),
         "budget": float(s.get("total_budget_seconds", 90)),
-        "briefs_per_sport": int(s.get("briefs_per_sport", 3)),
-        "brief_max_age_days": int(s.get("brief_max_age_days", 5)),
     }
 
 
 # ---------------------------------------------------------------------------
-# News
+# News - removed
 # ---------------------------------------------------------------------------
 
-def _parse_rfc822(s: str) -> dt.datetime | None:
-    for fmt in ("%a, %d %b %Y %H:%M:%S %Z", "%a, %d %b %Y %H:%M:%S %z"):
-        try:
-            parsed = dt.datetime.strptime(s.strip(), fmt)
-            return parsed if parsed.tzinfo else parsed.replace(tzinfo=dt.timezone.utc)
-        except ValueError:
-            continue
-    return None
-
-
-def news_for(query: str, f: Fetcher, max_age_days: int, limit: int) -> list[dict]:
-    """Headlines for one followed item, newest first, within the age window.
-
-    Google News puts the publisher in a `<source>` element and, when the
-    headline is a cluster, appends " - Publisher" to the title too. The
-    publisher is kept as a separate field so the digest can attribute it
-    honestly rather than leaving a suffix in the middle of a sentence.
-    """
-    url = f"{NEWS_URL}?q={urllib.parse.quote(query)}&hl=en-ZA&gl=ZA&ceid=ZA:en"
-    raw = f.get(url)
-    if raw is None:
-        return []
-    try:
-        root = ET.fromstring(raw)
-    except ET.ParseError:
-        f.failures.append("unparseable news feed")
-        return []
-
-    cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=max_age_days)
-    out = []
-    for item in root.findall(".//item"):
-        title = (item.findtext("title") or "").strip()
-        if not title:
-            continue
-        when = _parse_rfc822(item.findtext("pubDate") or "")
-        if when is None or when < cutoff:
-            continue
-        publisher = (item.findtext("source") or "").strip()
-        if not publisher and " - " in title:
-            title, _, publisher = title.rpartition(" - ")
-        # Google News appends " - Publisher" to a clustered headline AND fills
-        # <source>. Without this the publisher prints twice.
-        if publisher and title.endswith(f" - {publisher}"):
-            title = title[: -len(f" - {publisher}")]
-        out.append({
-            "title": title.strip(),
-            "publisher": publisher.strip(),
-            "when": when,
-            "link": (item.findtext("link") or "").strip(),
-        })
-        if len(out) >= limit:
-            break
-    return out
+# Owner, 2026-11-21: "Just remove news." The fetcher, the parser and the
+# per-follow query builder are gone rather than disabled, so nothing can quietly
+# start printing a headline again. `research_news` survives as a named empty for
+# any older caller; there is no code behind it.
+def research_news(cfg: dict, f, s: dict,
+                  muted: set[str] | None = None) -> dict:
+    """Retired. Always empty: no headline is fetched, parsed or printed."""
+    return {"items": []}
 
 
 def _entry_muted(entry: dict, muted: set[str]) -> bool:
@@ -283,23 +272,172 @@ def _entry_muted(entry: dict, muted: set[str]) -> bool:
     return False
 
 
-def research_news(cfg: dict, f: Fetcher, s: dict,
-                  muted: set[str] | None = None) -> dict:
-    """One entry per followed item. An item with no recent news says so."""
-    muted = muted or set()
-    items = []
-    for entry in cfg.get("news", []):
-        query = entry.get("query") or entry.get("label")
-        if not query:
+# ---------------------------------------------------------------------------
+# Live calendars: what is coming up next, with a real date
+# ---------------------------------------------------------------------------
+
+def upcoming_events(sport: str, f: Fetcher, today: dt.date,
+                    months_ahead: int = 4) -> dict:
+    """The next events of a sport from its live calendar, dated.
+
+    Owner, 2026-11-21: "Also, knowing when next tournaments/events coming up.
+    Like tennis etc ... Awesome, love it's coming up, will it be auto added? Why
+    no date?" The old suggestion line named an event with no date because it
+    only knew the name. This asks the calendar directly, so each line carries
+    the start and end dates the source publishes.
+
+    Returns {"sport", "source", "items": [...], "error"}. A sport with no
+    calendar is a named note, never an invented date.
+    """
+    path = CALENDARS.get(sport)
+    out = {"sport": sport, "source": "", "items": [], "error": ""}
+    if sport == "Motorsport":
+        # Owner, 2026-11-05: keep MotoGP and F1; F1 has its own sport key, so
+        # this branch is the MotoGP calendar. ESPN has no MotoGP league, which
+        # is why this sport showed "nothing published" while its season was
+        # actually two months away.
+        return _motogp_calendar(f, today, months_ahead)
+    if sport == "Padel":
+        return _padel_calendar(f, today, months_ahead)
+    if not path:
+        out["error"] = (f"no live calendar is published for {sport}, so its next "
+                        f"event comes from your own list")
+        return out
+    end = today + dt.timedelta(days=months_ahead * 31)
+    data = f.json(f"{ESPN}/{path}?dates={today:%Y%m%d}-{end:%Y%m%d}")
+    if data is None:
+        # Fall back to the undated scoreboard before giving up: some paths
+        # ignore the range and still answer for "on now and next".
+        data = f.json(f"{ESPN}/{path}")
+    if data is None:
+        out["error"] = "the calendar could not be reached this run"
+        return out
+    out["source"] = f"ESPN {sport} calendar"
+    for ev in (data.get("events") or []):
+        start = _iso_date(ev.get("date") or "")
+        if start is None or start < today:
             continue
-        if _entry_muted(entry, muted):
-            continue
-        items.append({
-            "label": entry.get("label", query),
-            "sport": entry.get("sport", ""),
-            "stories": news_for(query, f, s["news_max_age_days"], s["news_per_follow"]),
+        finish = _iso_date(ev.get("endDate") or "") or start
+        out["items"].append({
+            "name": ev.get("name") or "",
+            "start": start.isoformat(),
+            "end": finish.isoformat(),
+            "display": _fmt_day(start.isoformat()),
+            "display_end": (_fmt_day(finish.isoformat())
+                            if finish != start else ""),
         })
-    return {"items": items}
+    out["items"].sort(key=lambda e: e["start"])
+    if not out["items"]:
+        out["error"] = (f"the {sport} calendar lists nothing in the next "
+                        f"{months_ahead} months")
+    return out
+
+
+def _motogp_calendar(f: Fetcher, today: dt.date, months_ahead: int) -> dict:
+    """Races from MotoGP's own calendar API for this season and the next.
+
+    Test and shakedown entries are dropped: the owner follows races, and a
+    "SEPANG TEST" is not a Grand Prix. A season with no future round answers
+    nothing rather than an old date.
+    """
+    out = {"sport": "Motorsport", "source": "MotoGP calendar", "items": [],
+           "error": ""}
+    horizon = today + dt.timedelta(days=months_ahead * 31)
+    for year in (today.year, today.year + 1):
+        data = f.json(MOTOGP_API.format(year=year))
+        if not isinstance(data, list):
+            continue
+        for ev in data:
+            if (ev.get("kind") or "").upper() == "TEST":
+                continue
+            if "TEST" in (ev.get("name") or "").upper():
+                continue
+            start = _iso_date((ev.get("date_start") or "")[:10])
+            if start is None or start < today or start > horizon:
+                continue
+            finish = _iso_date((ev.get("date_end") or "")[:10]) or start
+            name = ev.get("name") or ""
+            circuit = (ev.get("circuit") or {}).get("name") or ""
+            out["items"].append({
+                "name": (f"{name} - {circuit}" if circuit else name).strip(" -"),
+                "start": start.isoformat(),
+                "end": finish.isoformat(),
+                "display": _fmt_day(start.isoformat()),
+                "display_end": (_fmt_day(finish.isoformat())
+                                if finish != start else ""),
+            })
+    out["items"].sort(key=lambda e: e["start"])
+    seen, unique = set(), []
+    for it in out["items"]:
+        k = it["name"].lower()
+        if k in seen:
+            continue
+        seen.add(k)
+        unique.append(it)
+    out["items"] = unique
+    if not out["items"]:
+        out["error"] = (f"MotoGP publishes no race inside the next {months_ahead} "
+                        f"months - its calendar for {today.year + 1} may not be out yet")
+    return out
+
+
+_PADEL_DATE = re.compile(r"(\d{1,2})\s*-\s*(\d{1,2})\s+([A-Z][a-z]{2})")
+_PADEL_EVENT = re.compile(
+    r'<div class="text-sm font-bold uppercase[^"]*">([^<]+)</div>\s*'
+    r'<a[^>]*href="(/en/tournaments-detail/[^"]+)"[^>]*>\s*'
+    r'<h2[^>]*>\s*<span>([^<]+)</span>', re.S)
+
+
+def _padel_calendar(f: Fetcher, today: dt.date, months_ahead: int) -> dict:
+    """Tournaments from Premier Padel's own calendar page.
+
+    The page carries each event as a date range plus a detail link, which is
+    enough for a real date. A month with no year on the page is resolved
+    forward from today - the calendar is published in order, so the year only
+    rolls over when the month number goes backwards.
+    """
+    out = {"sport": "Padel", "source": "Premier Padel calendar", "items": [],
+           "error": ""}
+    raw = f.get(PADEL_CALENDAR)
+    if raw is None:
+        out["error"] = "the Premier Padel calendar could not be reached this run"
+        return out
+    text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    horizon = today + dt.timedelta(days=months_ahead * 31)
+    months = {m: i + 1 for i, m in enumerate(
+        ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+         "Nov", "Dec"))}
+    last_month = today.month
+    year = today.year
+    for m in _PADEL_EVENT.finditer(text):
+        dates, _link, title = m.group(1), m.group(2), _html_text(m.group(3))
+        dm = _PADEL_DATE.search(dates)
+        if not dm or dm.group(3) not in months:
+            continue
+        month = months[dm.group(3)]
+        if month < last_month - 1:
+            year += 1
+        last_month = month
+        try:
+            start = dt.date(year, month, int(dm.group(1)))
+            finish = dt.date(year, month, int(dm.group(2)))
+        except ValueError:
+            continue
+        if finish < today or start > horizon:
+            continue
+        out["items"].append({
+            "name": title,
+            "start": start.isoformat(),
+            "end": finish.isoformat(),
+            "display": _fmt_day(start.isoformat()),
+            "display_end": (_fmt_day(finish.isoformat())
+                            if finish != start else ""),
+        })
+    out["items"].sort(key=lambda e: e["start"])
+    if not out["items"]:
+        out["error"] = (f"the Premier Padel calendar lists nothing inside the next "
+                        f"{months_ahead} months")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -331,6 +469,21 @@ def _norm(name: str) -> str:
         if n == long_form or n.startswith(long_form):
             n = n.replace(long_form, short, 1)
     return n
+
+
+def _event_key(ev: dict) -> str:
+    """Identity for a match, so the same one cannot arrive twice.
+
+    ESPN gives an `id`, but the canned payloads and some league boards do not,
+    so date plus both team names is the fallback. Nothing is invented: two
+    entries agreeing on all three ARE the same match.
+    """
+    if ev.get("id"):
+        return f"id:{ev['id']}"
+    comp = (ev.get("competitions") or [{}])[0]
+    names = sorted(c.get("team", {}).get("displayName", "")
+                   for c in (comp.get("competitors") or []))
+    return f"t:{ev.get('date', '')}|{'|'.join(names)}"
 
 
 def _fixture_rows(events: list[dict]) -> list[dict]:
@@ -392,7 +545,27 @@ def competition_fixtures(entry: dict, f: Fetcher,
         out["error"] = "could not be reached"
         return out
 
-    rows = _fixture_rows(data.get("events") or [])
+    # The undated scoreboard answers "on now and next" only. The owner asked
+    # for "fixtures coming up OR fixtures in the last 7 days", and the last
+    # seven days are never on that board, so the season board is read as well
+    # and merged. It is a year-wide list (`?dates=2026`), which is the only
+    # range form this endpoint accepts - a start-end range 400s.
+    year_data = f.json(f"{ESPN}/soccer/{league}/scoreboard"
+                       f"?dates={today.year}&limit=1000")
+    events = list(data.get("events") or [])
+    if year_data:
+        # Same match on both boards. Keyed by id where the payload has one and
+        # by date-plus-teams where it does not, so a source that omits ids
+        # cannot double every row.
+        seen = {_event_key(e) for e in events}
+        for e in (year_data.get("events") or []):
+            k = _event_key(e)
+            if k in seen:
+                continue
+            seen.add(k)
+            events.append(e)
+
+    rows = _fixture_rows(events)
     if followed:
         wanted = {_norm(t) for t in followed}
         kept = []
@@ -419,21 +592,34 @@ def competition_fixtures(entry: dict, f: Fetcher,
     # England 1" under FIXTURES in November is what the owner called
     # "months-old events" - the score is real, the relevance is not.
     cutoff = today - dt.timedelta(days=LOOKBACK_DAYS)
+    horizon = today + dt.timedelta(days=LOOKAHEAD_DAYS)
     fresh = []
     for r in rows:
         day = _iso_date(r.get("when"))
-        if day is not None and day < cutoff:
+        if day is not None and (day < cutoff or day > horizon):
             continue
         fresh.append(r)
     if len(fresh) != len(rows):
         out["dropped_stale"] = len(rows) - len(fresh)
+    # Upcoming first in date order, then the last week's results newest-first:
+    # "fixtures coming up or fixtures in the last 7 days" is the owner's own
+    # ordering, and a finished match sitting above one that has not kicked off
+    # reads as a preview of the wrong thing.
+    fresh.sort(key=lambda r: ((r.get("when") or "") < today.isoformat(),
+                              (r.get("when") or "") if (r.get("when") or "")[:10] >= today.isoformat()
+                              else _invert(r.get("when") or "")))
     out["rows"] = fresh
     if not fresh and out.get("dropped_stale"):
         # Say it rather than letting the competition disappear: the feed HAS
         # matches, they are just history. Silence would look like a broken source.
         out["note"] = (f"nothing in the last {LOOKBACK_DAYS} days or the next "
-                       f"window - the feed's most recent match is older than that")
+                       f"{LOOKAHEAD_DAYS} - the feed's most recent match is older than that")
     return out
+
+
+def _invert(iso: str) -> str:
+    """Sort key that reverses a date, so a newest-first list can be one `sort`."""
+    return "".join(chr(255 - ord(c)) if c.isdigit() else c for c in iso[:10])
 
 
 def _same_team(a: str, b: str) -> bool:
@@ -814,6 +1000,56 @@ def _qualification_bands(rows: list[dict]) -> str:
     return "; ".join(parts)
 
 
+def fixture_blocks(data: dict) -> list[dict]:
+    """Each competition's fixtures with its own table underneath.
+
+    Owner, 2026-11-21: "fixtures coming up or fixtures in last 7 days with
+    standings underneath." So the table travels WITH the fixtures rather than
+    living in a separate STANDINGS section - and it only travels when the
+    competition actually has a fixture in the window, which is what stops a
+    months-old World Cup group appearing in December.
+    """
+    out = []
+    for c in (data.get("competitions") or []):
+        if not (c["rows"] or c["error"] or c.get("note")):
+            continue
+        table = c.get("table") or None
+        if not table:
+            table_rec = None
+        elif table.get("error"):
+            table_rec = {"label": table.get("label", c["label"]), "stage": "",
+                         "bands": "", "keys": list(STANDINGS_STATS), "rows": [],
+                         "error": table["error"]}
+        else:
+            table_rec = {
+                "label": table["label"],
+                "stage": table["stage"],
+                "bands": _qualification_bands(table["rows"]),
+                "keys": list(STANDINGS_STATS),
+                "rows": [{"position": r["rank"], "team": r["team"],
+                          "stats": {k: r["stats"].get(k, "") for k in STANDINGS_STATS},
+                          "note": r["note"]} for r in table["rows"]],
+            }
+        out.append({
+            "label": c["label"],
+            "error": c["error"],
+            "note": c.get("note") or "",
+            "filtered": bool(c.get("filtered")),
+            "scope": (", ".join(c["followed"]) if c["followed"]
+                      else c.get("scope_note") or ""),
+            "rows": [{
+                "when": r.get("when", ""),
+                "display": _fmt_when(r.get("when") or ""),
+                "state": r["state"],
+                "detail": r["detail"],
+                "teams": [{"name": t["name"], "score": t["score"],
+                           "winner": bool(t.get("winner"))} for t in r["teams"]],
+            } for r in c["rows"]],
+            "table": table_rec,
+        })
+    return out
+
+
 def standings_blocks(data: dict) -> list[dict]:
     """Every followed competition's table as plain data, for any renderer.
 
@@ -854,7 +1090,11 @@ def suggestion_blocks(data: dict) -> list[dict]:
             continue
         groups.append({
             "sport": g["sport"], "source": g["source"],
-            "items": [{"name": i["name"], "why": i["why"]} for i in g["items"]],
+            "items": [{"name": i["name"],
+                       "why": i.get("why") or (
+                           "from " + (g.get("source") or "a live calendar")
+                           if i.get("auto") else "on your own event list")}
+                      for i in g["items"]],
             "total": int(g.get("total", len(g["items"]))),
         })
     return [{"groups": groups,
@@ -864,27 +1104,26 @@ def suggestion_blocks(data: dict) -> list[dict]:
 
 
 def sport_detail_blocks(data: dict) -> list[dict]:
-    """Every followed sport's own detail, so the page cannot show only two.
+    """Every followed sport's own detail, with no news in it.
 
-    The owner's complaint was that UEFA and Tennis had detail and the rest had
-    a count. A count is not research, so each ON sport contributes its next
-    event (from the owner's own list) and the news brief gathered for it. A
-    sport with neither says so in one line rather than being omitted - an
-    absent sport looks like a bug, a stated empty one does not.
+    Owner, 2026-11-21: "Just remove news." What is left is what he asked for -
+    the events in this window and the next dated event after it. A sport with
+    neither says so in one line rather than being omitted: an absent sport looks
+    like a bug, a stated empty one does not.
     """
     enabled = (data.get("sports") or {}).get("enabled") or []
-    briefs = {b["sport"]: b for b in
-              ((data.get("briefs") or {}).get("sports") or [])}
     next_up = data.get("next_up") or {}
+    ahead = {g["sport"]: g for g in
+             ((data.get("coming_up") or {}).get("groups") or [])}
     per: dict[str, list] = {}
     for e in (data.get("by_sport") or []):
         per.setdefault(e.get("sport") or "", []).append(e)
 
     out = []
     for sport in enabled:
-        brief = briefs.get(sport) or {}
         rows = per.get(sport) or []
         up = next_up.get(sport) or {}
+        upcoming = (ahead.get(sport) or {}).get("items") or []
         out.append({
             "sport": sport,
             "window_count": len(rows),
@@ -894,17 +1133,41 @@ def sport_detail_blocks(data: dict) -> list[dict]:
                 "when": up.get("when", ""),
                 "display": up.get("display") or up.get("when", ""),
             } if up.get("when") else {}),
-            "stories": [{"title": s.get("title", ""),
-                         "publisher": s.get("publisher", ""),
-                         "link": s.get("link", "")}
-                        for s in (brief.get("stories") or [])],
-            "source": brief.get("source") or "",
+            # The dated look-ahead, so a sport with nothing in this window still
+            # shows a real date instead of a shrug.
+            "upcoming": [{"name": it["name"], "start": it["start"],
+                          "display": it.get("display") or it["start"],
+                          "display_end": it.get("display_end") or "",
+                          "auto": bool(it.get("auto"))}
+                         for it in upcoming[:4]],
+            "calendar_error": (ahead.get(sport) or {}).get("error") or "",
             "events": [{"name": e.get("name", ""),
                         "when": e.get("display") or e.get("when", ""),
                         "series": e.get("series", "")}
-                       for e in rows[:4]],
+                       for e in rows[:6]],
         })
     return out
+
+
+def coming_up_blocks(data: dict) -> dict:
+    """The COMING UP section as plain records for the static page."""
+    ahead = data.get("coming_up") or {}
+    return {
+        "groups": [{
+            "sport": g.get("sport", ""),
+            "source": g.get("source", ""),
+            "auto": bool(g.get("auto")),
+            "total": int(g.get("total", 0)),
+            "error": g.get("error", ""),
+            "items": [{"name": i.get("name", ""), "start": i.get("start", ""),
+                       "end": i.get("end", ""),
+                       "display": i.get("display") or i.get("start", ""),
+                       "display_end": i.get("display_end", "")}
+                      for i in (g.get("items") or [])],
+        } for g in (ahead.get("groups") or [])],
+        "error": ahead.get("error", ""),
+        "excluded": list(ahead.get("excluded") or []),
+    }
 
 
 def timing_blocks(data: dict) -> dict:
@@ -964,6 +1227,35 @@ def price_blocks(data: dict) -> list[dict]:
     return out
 
 
+def deal_blocks(data: dict) -> list[dict]:
+    """The priced specials as plain records, for the static page.
+
+    Owner, 2026-11-21: "The same thing with running shoes etc!!! Do better."
+    These rows were only ever rendered into the email, so the live page showed
+    nothing for shoes or gym clothes while the inbox had ten of each. Same data,
+    same rule: a row exists only where the shop published two prices.
+    """
+    dd = data.get("deals") or {}
+    if not dd.get("enabled"):
+        return []
+    out = []
+    for g in dd.get("groups") or []:
+        out.append({
+            "key": g.get("key", ""),
+            "label": g.get("label", ""),
+            "note": g.get("note", ""),
+            "error": g.get("error", ""),
+            "special_count": g.get("special_count") or 0,
+            "items": [{"title": i.get("title", ""), "pretty": i.get("pretty", ""),
+                       "was": i.get("was", ""), "pct": i.get("pct") or 0,
+                       "saving": i.get("saving") or 0,
+                       "url": i.get("url", ""),
+                       "on_special": bool(i.get("on_special"))}
+                      for i in (g.get("items") or [])],
+        })
+    return out
+
+
 def local_blocks(data: dict) -> list[dict]:
     """The LOCAL - JOHANNESBURG block as plain records."""
     loc = data.get("local") or {}
@@ -971,11 +1263,18 @@ def local_blocks(data: dict) -> list[dict]:
         return []
     return [{
         "city": loc.get("city", ""),
+        "max_deals": loc.get("max_deals", 10),
+        "sources": list(loc.get("sources") or []),
         "categories": [{
             "label": c["label"],
             "months": c["months"],
-            "items": [{"date": i["date"], "title": i["title"],
-                       "publisher": i["publisher"], "link": i["link"],
+            "source": c.get("source", ""),
+            "items": [{"title": i["title"], "price": i.get("price", ""),
+                       "price_value": i.get("price_value"),
+                       "was": i.get("was", ""), "pct": i.get("pct") or 0,
+                       "venue": i.get("venue", ""), "source": i.get("source", ""),
+                       "link": i["link"],
+                       "headline_only": bool(i.get("headline_only")),
                        "two_person": bool(i.get("two_person")),
                        "two_person_label": i.get("two_person_label", "")}
                       for i in c["items"]],
@@ -1361,14 +1660,53 @@ def _player_standings(matches: list[dict], top: list[dict]) -> list[dict]:
 SPORT_SOURCES = {
     "Football": "ESPN football competitions",
     "Tennis": "ESPN tennis calendar",
-    "Motorsport": "your own event list",
+    "Motorsport": "MotoGP calendar",
     "F1": "ESPN Formula 1 calendar",
     "Rugby": "ESPN rugby fixtures",
     "Cycling": "your own event list",
     "Gymnastics": "your own event list",
     "Weightlifting": "your own event list (no live feed publishes IWF results)",
-    "Padel": "your own event list",
+    "Padel": "Premier Padel calendar",
 }
+
+# Sports the owner does NOT follow yet, each with a live calendar behind it, so
+# "Suggest more to add" can name a sport AND its next real event with a date.
+# Owner, 2026-11-21: "Suggest more to add". Nothing is added by reading this
+# list - a sport is only added when he says so - and anything he muted is
+# skipped without ever being proposed.
+CANDIDATE_SPORTS = ("Golf", "MMA", "Basketball", "NFL", "LPGA Golf")
+
+
+def suggest_more(cfg: dict, f: Fetcher, today: dt.date,
+                 months_ahead: int = 6) -> list[dict]:
+    """Sports he does not follow yet, each with its next dated real event.
+
+    Owner, 2026-11-21: "Suggest more to add". A bare name is what he already
+    rejected ("Why no date?"), so a candidate only appears if its live calendar
+    returns a real upcoming date. A muted sport is never proposed, and nothing
+    is switched on here: he adds a sport with MANAGE_SPORTS.bat.
+    """
+    on = {s.lower() for s in enabled_sports(cfg)}
+    muted = {s.lower() for s in muted_sports(cfg)}
+    out = []
+    for sport in CANDIDATE_SPORTS:
+        if sport.lower() in on or sport.lower() in muted:
+            continue
+        cal = upcoming_events(sport, f, today, months_ahead)
+        items = cal.get("items") or []
+        if not items:
+            continue
+        out.append({
+            "sport": sport,
+            "source": cal.get("source") or "",
+            "next": items[0]["name"],
+            "start": items[0]["start"],
+            "display": items[0].get("display") or items[0]["start"],
+            "display_end": items[0].get("display_end") or "",
+            "count": len(items),
+            "add_with": f"MANAGE_SPORTS.bat add {sport}",
+        })
+    return out
 
 
 def removed_series(cfg: dict) -> set[str]:
@@ -1388,247 +1726,131 @@ def is_removed_series(event: dict, removed: set[str]) -> bool:
     return any(r and (r in series or series in r) for r in removed)
 
 
-SPORT_BRIEF_QUERIES = {
-    "Weightlifting": ["weightlifting world championships results",
-                      "IWF weightlifting results"],
-    "Motorsport": ["MotoGP results standings", "motorsport championship news"],
-    "F1": ["Formula 1 results drivers championship"],
-    "Rugby": ["rugby union results standings", "United Rugby Championship news"],
-    "Padel": ["Premier Padel results tournament"],
-    "Tennis": ["tennis ATP tour news"],
-    "Football": ["football transfer news"],
-    "Cycling": ["cycling race results"],
-    "Gymnastics": ["gymnastics world championships results"],
-}
+def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
+              today: dt.date, already_shown: set[str] | None = None,
+              months_ahead: int = 6) -> dict:
+    """What is coming up next in each sport you follow - dated, and auto-added.
 
+    Owner, 2026-11-21: "All i care about is fixtures coming up ... Also, knowing
+    when next tournaments/events coming up. Like tennis etc ... will it be auto
+    added? Why no date?"
 
-# Words that name a DIFFERENT sport. A search for one sport returns headlines
-# that merely mention another ("Judo. LIVE results..." sat under Weightlifting
-# because the page carried the word), and printing that under the wrong heading
-# reads as if the digest had researched the wrong thing.
-OTHER_SPORT_WORDS = {
-    "judo", "karate", "taekwondo", "boxing", "wrestling", "fencing",
-    "swimming", "athletics", "marathon", "cricket", "rugby", "tennis",
-    "football", "soccer", "golf", "darts", "snooker", "cycling", "rowing",
-    "sailing", "triathlon", "netball", "hockey", "badminton", "squash",
-    "padel", "basketball", "baseball", "nfl", "nba", "formula 1", "motogp",
-    "weightlifting", "powerlifting", "gymnastics", "equestrian", "archery",
-}
+    So this is no longer a "suggestion" the owner has to act on. A sport he
+    follows has its next events listed with the dates the source publishes, and
+    they are added to the list WITHOUT him doing anything - that is the answer
+    to "will it be auto added?": yes. `auto` is True on every group for that
+    reason, and the renderer says so.
 
+    Two sources, both named on every line:
+      * a live calendar where one exists (F1, Golf, Tennis) - dated by the feed;
+      * the owner's own event list for everything else, which already carries
+        the date he entered.
 
-# A sport's own sub-disciplines and series are NOT other sports. Without this,
-# a MotoGP headline filed under Motorsport was dropped for naming "motogp".
-RELATED_SPORT_WORDS = {
-    "Motorsport": {"motogp", "formula 1", "f1", "nascar", "wrc", "rally",
-                   "supercars", "indycar", "le mans", "karting"},
-    "F1": {"motorsport", "formula 1"},
-    "Rugby": {"sevens", "six nations", "urc"},
-    "Tennis": {"atp", "wta", "davis cup"},
-    "Cycling": {"tour de france", "giro", "vuelta", "uci"},
-    "Gymnastics": {"artistic", "rhythmic", "trampoline"},
-    "Weightlifting": {"powerlifting", "iwf"},
-}
-
-
-def _off_sport(title: str, sport: str) -> bool:
-    """True when a headline is plainly about a different sport than `sport`."""
-    low = (title or "").lower()
-    if sport.lower() in low:
-        return False
-    if any(w in low for w in RELATED_SPORT_WORDS.get(sport, ())):
-        return False
-    words = set(re.findall(r"[a-z0-9]+", low))
-    return any(w in words or w in low for w in OTHER_SPORT_WORDS)
-
-
-def sport_briefs(cfg: dict, f: Fetcher, s: dict, muted: set[str]) -> dict:
-    """A short brief for EVERY sport that is switched on, not only topics.
-
-    BY SPORT used to print an event count and nothing else, which is why the
-    owner said it "gave me nothing on weightlifting". A count is not research.
-    Each sport gets its own targeted query, and every story keeps the query that
-    produced it so the digest never implies a source it did not use.
-
-    A sport whose sources return nothing says so. Nothing is invented to fill
-    the gap.
-    """
-    out = {"sports": [], "error": ""}
-    per = int(s.get("briefs_per_sport", 3))
-    for sport in enabled_sports(cfg):
-        if sport in muted:
-            continue
-        # A sport the owner adds himself has no entry in the map above, and a
-        # bare name is a poor search: "Trackmania" alone returned nothing while
-        # "Trackmania news" returned real stories. The generic forms are tried
-        # after the sport's own terms, never instead of them.
-        terms = SPORT_BRIEF_QUERIES.get(sport) or [
-            f"{sport} news", sport, f"{sport} results", f"{sport} championship"]
-        stories, seen = [], set()
-        for query in terms:
-            for story in news_for(query, f, s.get("brief_max_age_days", 5), per):
-                key = (story["title"] or "").lower()
-                if not key or key in seen:
-                    continue
-                if _off_sport(story["title"], sport):
-                    continue
-                seen.add(key)
-                stories.append({**story, "query": query})
-                if len(stories) >= per:
-                    break
-            if len(stories) >= per:
-                break
-        out["sports"].append({
-            "sport": sport,
-            "stories": stories,
-            "source": SPORT_SOURCES.get(sport, "news search"),
-            "queries": terms,
-        })
-    return out
-
-
-def suggest(cfg: dict, sports_events: list[dict], f: Fetcher,
-            already_shown: set[str] | None = None) -> dict:
-    """Competitions/events the owner is NOT following, derived from what he is.
-
-    Two independent exclusion sets are applied, and they are the whole point of
-    the feature - the owner was explicit that a suggestion is worthless if it
-    proposes something he removed:
-
-      1. the sport-level mute list (`sports[].enabled == false`);
-      2. the removed/not-followed competition list - anything already in
-         `competitions` is excluded because he already has it, and a competition
-         he removed is recorded in `removed` when the editor removes it.
-
-    A suggestion always names the source it came from and the follow that caused
-    it, so the owner can see why it appeared and judge whether to add it.
+    Anything already printed in this digests's window is dropped by name so the
+    same event cannot appear twice, and a sport he muted never appears at all.
     """
     muted = muted_sports(cfg)
     on = enabled_sports(cfg)
-    # Series he wants kept in the digest but never offered as a suggestion.
+    removed_ser = removed_series(cfg)
     no_suggest = {s.strip().lower() for s in (cfg.get("no_suggest_series") or []) if s}
-    # A suggestion is only useful if it is NEWS. An event already printed in
-    # this same email ("Rolex Paris Masters" appeared under TENNIS while also
-    # being offered as a suggestion) reads as padding, so anything the digest
-    # already covers is dropped by name.
     shown = {(n or "").lower() for n in (already_shown or set()) if n}
-    followed_leagues = {e.get("league") for e in cfg.get("competitions", [])}
     removed = {r.lower() for r in (cfg.get("removed") or []) if r}
 
-    # A sport he removed is listed as excluded so the digest can say so out
-    # loud. Silence would look like the sport was never considered.
-    out = {"sports": [], "error": "", "excluded": sorted(muted | removed)}
-
+    # `excluded` names everything the section is refusing to show, muted sports
+    # and individually removed names alike, so a suppressed row is visibly
+    # suppressed rather than silently absent. Owner, 2026-11-21: naming them
+    # every run ("Never suggested, because you removed them: Cycling,
+    # Gymnastics") read as a suggestion he had been denied, so the flag is kept
+    # for the data and only rendered when there is nothing else to say.
+    out = {"groups": [], "error": "",
+           "excluded": sorted(muted | removed)}
     if not on:
-        out["error"] = ("nothing new to suggest - no sports are switched on, so there "
-                        "is nothing to suggest from")
+        out["error"] = ("nothing coming up - no sports are switched on, so there is "
+                        "nothing to look ahead for")
         return out
 
-    removed_ser = removed_series(cfg)
-
     for sport in on:
-        if sport in muted:  # belt and braces: muted can never suggest
+        if sport in muted:
             continue
-        items = []
-        if sport == "Football" and cfg.get("no_team_suggestions"):
-            # The owner was explicit that suggesting individual clubs is not
-            # what he wants ("Dont suggest football teams to follow. Weird,
-            # mainly leagues"). Leagues are followed directly instead, so this
-            # sport contributes nothing to the suggestion list.
-            continue
-        if sport == "Football":
-            # There is no key-less "list every competition" endpoint (both
-            # /leagues shapes 404), so a competition is suggested from the TEAM
-            # LIST of the competition he already follows - a real source, and
-            # exactly the "teams in the Champions League you do not follow yet"
-            # idea. Clubs he already follows as teams are excluded.
-            for entry in cfg.get("competitions", []):
-                league = entry.get("league", "")
-                if league not in LEAGUES:
+        items: list[dict] = []
+        source = ""
+        error = ""
+        if sport in CALENDARS:
+            cal = upcoming_events(sport, f, today, months_ahead)
+            source = cal.get("source") or ""
+            error = cal.get("error") or ""
+            for ev in cal.get("items") or []:
+                name = ev.get("name") or ""
+                if not name or name.lower() in shown or name.lower() in removed:
                     continue
-                data = f.json(f"{ESPN}/soccer/{league}/teams")
-                if data is None:
-                    out.setdefault("errors", []).append(
-                        f"the {entry.get('label', league)} team list could not be reached")
-                    continue
-                mine = {_norm(t) for t in (entry.get("teams") or []) if t}
-                for sport_row in (data.get("sports") or []):
-                    for lg in (sport_row.get("leagues") or []):
-                        for t in (lg.get("teams") or []):
-                            team = (t.get("team") or {})
-                            name = team.get("displayName") or ""
-                            if not name or name.lower() in removed:
-                                continue
-                            if {_norm(name)} & mine:
-                                continue
-                            items.append({
-                                "name": name, "league": league,
-                                "source": f"ESPN {entry.get('label', league)} team list",
-                                "why": f"in the {entry.get('label', league)}, which you follow",
-                            })
-        elif sport == "Tennis":
-            t = cfg.get("tennis") or {}
-            for tour in t.get("tours", ["atp", "wta"]):
-                data = f.json(f"{ESPN}/tennis/{tour}/scoreboard")
-                if data is None:
-                    out.setdefault("errors", []).append(
-                        f"the ESPN {tour.upper()} calendar could not be reached")
-                    continue
-                for ev in (data.get("events") or []):
-                    name = ev.get("name") or ""
-                    if not name or name.lower() in removed:
-                        continue
-                    if name.lower() in shown:
-                        continue
-                    items.append({"name": name, "league": f"tennis:{tour}",
-                                  "source": SPORT_SOURCES["Tennis"],
-                                  "why": f"you follow Tennis and the {tour.upper()} top "
-                                         f"{int(t.get('top_n', 5))}"})
-        else:
-            # Derived from the owner's OWN event list: an event of a sport he
-            # follows that falls OUTSIDE the current digest window is a real
-            # "this is coming later, do you want it?" candidate. Nothing is
-            # fetched, so nothing can be invented.
-            for e in sports_events:
-                if e.get("sport") != sport:
-                    continue
-                if (e.get("sport") or "").lower() in removed:
-                    continue
-                # A series he asked not to be suggested is filtered here, so it
-                # stays in the digest while never appearing as a recommendation.
-                if (e.get("series") or "").strip().lower() in no_suggest:
-                    continue
-                # A series he REMOVED must not be offered either - the same
-                # predicate the digest uses, so removal means the same thing
-                # everywhere.
-                if is_removed_series(e, removed_ser):
-                    continue
-                name = e.get("name", "")
-                if not name or name.lower() in removed:
-                    continue
-                if name.lower() in shown:
-                    continue
-                items.append({"name": f"{name} ({e.get('when', 'date unknown')})",
-                              "league": "",
-                              "source": SPORT_SOURCES.get(sport, "your own event list"),
-                              "why": f"you follow {sport}, later than this digest window"})
+                items.append({
+                    "name": name,
+                    "start": ev["start"],
+                    "end": ev["end"],
+                    "display": ev.get("display") or ev["start"],
+                    "display_end": ev.get("display_end") or "",
+                    "source": source,
+                    "auto": True,
+                })
+        # The owner's own list is read for every sport, including the ones that
+        # also have a live calendar. A hand-entered round used to disappear the
+        # moment its sport gained a calendar, which contradicts "your own list
+        # decides" and silently dropped what he typed.
+        source = source or SPORT_SOURCES.get(sport, "your own event list")
+        for e in sports_events:
+            if e.get("sport") != sport:
+                continue
+            if (e.get("series") or "").strip().lower() in no_suggest:
+                continue
+            if is_removed_series(e, removed_ser):
+                continue
+            name = e.get("name") or ""
+            if not name or name.lower() in shown or name.lower() in removed:
+                continue
+            start_iso = (e.get("when") or "")[:10]
+            end_iso = (e.get("end") or e.get("when") or "")[:10]
+            items.append({
+                "name": name,
+                "start": start_iso,
+                "end": end_iso,
+                # A raw "2096-11-07" is not a date the owner reads; the same
+                # "Sat 07 Nov" form the live calendar uses is applied here.
+                "display": e.get("display") or _fmt_day(start_iso),
+                "display_end": (e.get("display_end")
+                                or (_fmt_day(end_iso)
+                                    if end_iso and end_iso != start_iso else "")),
+                "source": source,
+                # Football rows come from the live competition feed, so
+                # they are auto-added even though the sport has no calendar
+                # of its own; everything else here is the owner's own list.
+                "auto": bool(e.get("auto")),
+            })
+        if not items and not error:
+            error = (f"no dated {sport} event is published for the next "
+                     f"{months_ahead} months, and none is on your own list - "
+                     f"add one with MANAGE_SPORTS.bat")
 
-        # De-duplicate while keeping first-seen order, and never suggest the
-        # same name twice within a sport.
-        seen_names, unique = set(), []
+        seen, unique = set(), []
         for it in items:
             k = it["name"].lower()
-            if k in seen_names:
+            if k in seen:
                 continue
-            seen_names.add(k)
+            seen.add(k)
             unique.append(it)
-        # Carry the true count so a truncated list can say how many were left
-        # out, rather than looking like the complete set of suggestions.
-        out["sports"].append({"sport": sport, "items": unique[:8],
-                              "total": len(unique),
-                              "source": SPORT_SOURCES.get(sport, "your own event list")})
+        unique.sort(key=lambda i: i["start"] or "9999")
+        if unique or error:
+            out["groups"].append({
+                "sport": sport,
+                "source": source or SPORT_SOURCES.get(sport, "your own event list"),
+                "auto": any(i["auto"] for i in unique),
+                "items": unique[:6],
+                "total": len(unique),
+                "error": error,
+            })
 
-    if not any(s["items"] for s in out["sports"]) and not out.get("errors"):
-        out["error"] = "nothing new to suggest - you already follow what these sources list"
+    if not any(g["items"] for g in out["groups"]):
+        out["error"] = ("nothing dated is coming up for the sports you follow - "
+                        "each line above says why")
     return out
 
 
@@ -1679,12 +1901,15 @@ def _within_months(month: str, today: dt.date, months: int) -> bool:
 # The owner's own words: "nice massage sale i can take Chloe and i, same with
 # buffets". A headline carrying one of these markers is an offer he can take
 # someone to, and it is labelled as such rather than left to guesswork.
-TWO_PERSON_MARKERS = ("couple", "couples", "for two", "date night", "two people")
+# "for 2" is how most of the real listings word it ("Beef Burger and Chips
+# Combo for 2"), and matching only the spelled-out "two" made a section full of
+# couples offers claim it had found none.
+TWO_PERSON_PATTERN = re.compile(
+    r"\bcouples?\b|\bfor (?:two|2)\b|\btwo people\b|\bdate night\b", re.I)
 
 
 def is_two_person(headline: str) -> bool:
-    low = (headline or "").lower()
-    return any(m in low for m in TWO_PERSON_MARKERS)
+    return bool(TWO_PERSON_PATTERN.search(headline or ""))
 
 
 def is_annual_item(category: dict, headline: str, today: dt.date) -> bool:
@@ -1758,6 +1983,325 @@ def _neg_date(s: str) -> tuple:
 # ---------------------------------------------------------------------------
 # Local venue helpers (item 6)
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Local events near the owner (item 6)
+# ---------------------------------------------------------------------------
+#
+# Owner, 2026-11-21: "This still expects me to parse the websites myself and not
+# instead go through them all and find me actual real good deals!!! For now give
+# me up to 10."
+#
+# So the LOCAL section no longer prints news headlines. It reads the two South
+# African deal sites that publish a price on an ordinary page fetch, and reports
+# the listing, the price, what it was, and where it is. Google News is only a
+# fallback when both priced sources fail, and the fallback is labelled as such.
+#
+# Sites measured 2026-11-21:
+#   * daddysdeals.co.za   - WooCommerce grid, `del` (was) + `ins` (now) + a
+#                           location per card. Johannesburg section, 14 deals.
+#   * wikideals.co.za     - Magento, `finalPrice` + `oldPrice` + a % badge.
+#                           Cape Town heavy, so a Gauteng place name in the
+#                           title is required before a wikideals row is kept.
+#   * hyperli.com         - Shopify, but answers 429 to every plain fetch.
+#   * groupon.co.za       - 403.
+# A site that refuses the fetch is named in the run notes, never worked around.
+
+DEAL_SITES = {
+    "daddysdeals": {
+        "name": "Daddy's Deals",
+        "index": "https://daddysdeals.co.za/deals/johannesburg/",
+        # The Johannesburg grid is paginated and every page carries different
+        # cards - page 1 alone was the reason the section ever showed three
+        # rows. The city pages are the fuller list; the showcase pages cover
+        # spa / food / entertainment, which is where the owner's categories
+        # actually live.
+        "pages": [
+            "https://daddysdeals.co.za/city/johannesburg/page/{n}/"
+            for n in range(1, 7)
+        ] + [
+            f"https://daddysdeals.co.za/showcase/{s}/"
+            for s in ("beauty-spa", "food-drink", "lifestyle-entertainment",
+                      "accommodation")
+        ],
+        "city_field": True,
+    },
+    "wikideals": {
+        "name": "WikiDeals",
+        "categories": {
+            "spa": "https://wikideals.co.za/spa.html",
+            "beauty": "https://wikideals.co.za/beauty.html",
+            "eat-out": "https://wikideals.co.za/eat-out.html",
+            "activities": "https://wikideals.co.za/activities.html",
+        },
+    },
+}
+
+
+def _html_text(fragment: str) -> str:
+    """Strip tags and collapse whitespace. No entity left un-decoded."""
+    return re.sub(r"\s+", " ",
+                  _html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
+
+
+def _money(text: str) -> int | None:
+    """'R 1,499' -> 1499. Nothing here converts a currency or guesses a price."""
+    digits = re.sub(r"[^\d]", "", (text or "").split(".")[0])
+    return int(digits) if digits else None
+
+
+DD_STORE_API = "https://daddysdeals.co.za/wp-json/wc/store/products"
+
+
+def _dd_expiry(description: str) -> dt.date | None:
+    """The 'valid until 31 December 2025' date a listing states, or None."""
+    text = _html_text(description or "")
+    m = re.search(r"valid (?:for use )?(?:until|till)\s*:?\s*(?:\w+,?\s*)?"
+                  r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", text, re.I)
+    if not m:
+        return None
+    try:
+        return dt.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}",
+                                    "%d %B %Y").date()
+    except ValueError:
+        return None
+
+
+def _dd_store(f: Fetcher, city_terms: list[str], limit: int,
+              today: dt.date | None = None,
+              max_pages: int = 12) -> list[dict]:
+    """Every priced, unexpired Johannesburg listing from the store feed.
+
+    Owner, 2026-11-21: "this still expects me to parse the websites myself and
+    not instead go through them all and find me actual real good deals!!!"
+
+    The Johannesburg grid page carries 30 cards of which 14 are unique - eight
+    priced rows is all the old scraper could ever see, however it was tuned.
+    WooCommerce publishes the whole catalogue as JSON at `wc/store/products`,
+    and `on_sale=true` returns 1,200 listings across 12 pages, 540 of them
+    Johannesburg. That is the difference between "eight headlines" and an actual
+    shop.
+
+    A listing is kept only when the feed states both a sale price and a higher
+    regular price, and when its own description's "valid until" date has not
+    passed - the catalogue still carries 1,002 expired vouchers.
+    """
+    today = today or dt.date.today()
+    out, seen = [], set()
+    for page in range(1, max_pages + 1):
+        data = f.json(f"{DD_STORE_API}?per_page=100&page={page}&on_sale=true")
+        if not isinstance(data, list):
+            break
+        if not data:
+            break
+        for p in data:
+            link = p.get("permalink") or ""
+            if "/deals/johannesburg/" not in link:
+                continue
+            title = _html_text(p.get("name") or "")
+            if not title or title.lower() in seen:
+                continue
+            prices = p.get("prices") or {}
+            try:
+                price = int(float(prices.get("price") or 0))
+                was = int(float(prices.get("regular_price") or 0))
+            except (TypeError, ValueError):
+                continue
+            if not price or not was or was <= price:
+                continue
+            expiry = _dd_expiry(p.get("description") or "")
+            if expiry is not None and expiry < today:
+                continue
+            cats = [_html_text(c.get("name") or "")
+                    for c in (p.get("categories") or [])]
+            text = " ".join([title] + cats)
+            if city_terms and not any(t in text.lower() for t in city_terms):
+                # Johannesburg listings name the city only in the URL, so this
+                # is a last check against a Cape Town or Durban category.
+                if any(w in text.lower() for w in ("cape town", "durban",
+                                                   "umhlanga", "garden route")):
+                    continue
+            seen.add(title.lower())
+            out.append({
+                "title": title,
+                "price": f"R {price:,}",
+                "price_value": price,
+                "was": f"R {was:,}",
+                "was_value": was,
+                "pct": round((was - price) / was * 100),
+                "venue": "",
+                "expiry": expiry.isoformat() if expiry else "",
+                "categories": cats,
+                "source": DEAL_SITES["daddysdeals"]["name"],
+                "link": link,
+                "two_person": is_two_person(title),
+                "two_person_label": "",
+            })
+    return out
+
+
+def _daddysdeals(f: Fetcher, city_terms: list[str], limit: int) -> list[dict]:
+    """Priced deals from Daddy's Deals' Johannesburg grid.
+
+    Each card carries the struck-through 'was' price, the selling price and the
+    venue's own location line, so every row is a real listing rather than a
+    headline. A card with no price, or located outside the places the owner
+    cares about, is dropped.
+    """
+    out, seen = [], set()
+    pages = DEAL_SITES["daddysdeals"].get("pages") or [DEAL_SITES["daddysdeals"]["index"]]
+    for page_url in pages:
+        raw = f.get(page_url)
+        if raw is None:
+            continue
+        text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+        for card in re.findall(r'<li class="wc-block-grid__product.*?</li>', text, re.S):
+            title_m = re.search(r'<div class="wc-block-grid__product-title">(.*?)</div>',
+                                card, re.S)
+            if not title_m:
+                continue
+            title = _html_text(title_m.group(1))
+            if not title or title.lower() in seen:
+                continue
+            now_m = re.search(r'<ins>.*?R</span>&nbsp;([\d,\.]+)', card, re.S)
+            was_m = re.search(r'<del.*?R</span>&nbsp;([\d,\.]+)', card, re.S)
+            price = _money(now_m.group(1)) if now_m else None
+            was = _money(was_m.group(1)) if was_m else None
+            # Owner: "only buy on big special". A card without a struck-through
+            # price is a normal price, so it is skipped rather than dressed up.
+            if not price or not was or was <= price:
+                continue
+            loc_m = re.search(r'class="location-card"[^>]*>(.*?)</div>', card, re.S)
+            venue = _html_text(loc_m.group(1)) if loc_m else ""
+            # These pages also carry Pretoria, Cullinan, Durban and online-only
+            # cards. Keep one whose stated location is a place the owner named;
+            # a card with no location line at all is kept.
+            if venue and not any(t in venue.lower() for t in city_terms):
+                continue
+            url_m = re.search(r'href="(https://daddysdeals\.co\.za/deals/[^"]+)"', card)
+            seen.add(title.lower())
+            out.append({
+                "title": title,
+                "price": f"R {price:,}",
+                "price_value": price,
+                "was": f"R {was:,}",
+                "was_value": was,
+                "pct": round((was - price) / was * 100),
+                "venue": venue,
+                "source": DEAL_SITES["daddysdeals"]["name"],
+                "link": url_m.group(1) if url_m else "",
+                "two_person": is_two_person(title),
+                "two_person_label": "",
+            })
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def _wikideals(f: Fetcher, city_terms: list[str], limit: int,
+               categories: list[str] | None = None) -> list[dict]:
+    """Priced deals from WikiDeals' category pages, Gauteng only.
+
+    WikiDeals publishes a `finalPrice` and an `oldPrice` per listing, plus a
+    discount percentage, so a row here is a real price too. Its catalogue leans
+    Cape Town, so a listing only survives when its title names one of the
+    places the owner gave. That check is deliberate: a Cape Town spa sold to
+    someone in Roodepoort is not a local deal.
+    """
+    cats = categories or list(DEAL_SITES["wikideals"]["categories"])
+    out, seen = [], set()
+    for cat in cats:
+        url = DEAL_SITES["wikideals"]["categories"].get(cat)
+        if not url:
+            continue
+        raw = f.get(url)
+        if raw is None:
+            continue
+        text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+        blocks = re.split(r'(?=<strong class="product name product-item-name">)', text)
+        for block in blocks[1:]:
+            block = block[:6000]
+            m = re.search(r'class="product-item-link" href="([^"]+)"\s*>\s*(.*?)\s*</a>',
+                          block, re.S)
+            if not m:
+                continue
+            link, title = m.group(1), _html_text(m.group(2))
+            if not title or title.lower() in seen:
+                continue
+            if not any(t in title.lower() for t in city_terms):
+                continue
+            now_m = re.search(r'data-price-amount="([\d\.]+)"\s+data-price-type="finalPrice"',
+                              block)
+            old_m = re.search(r'data-price-amount="([\d\.]+)"\s+data-price-type="oldPrice"',
+                              block)
+            price = _money(now_m.group(1)) if now_m else None
+            was = _money(old_m.group(1)) if old_m else None
+            # Same rule as Daddy's Deals: a listing only counts as a deal when
+            # the page states a higher original price next to it.
+            if not price or not was or was <= price:
+                continue
+            seen.add(title.lower())
+            out.append({
+                "title": title,
+                "price": f"R {price:,}",
+                "price_value": price,
+                "was": f"R {was:,}" if was else "",
+                "was_value": was,
+                "pct": (round((was - price) / was * 100) if was and was > price else 0),
+                "venue": "",
+                "source": DEAL_SITES["wikideals"]["name"],
+                "link": link,
+                "two_person": is_two_person(title),
+                "two_person_label": "",
+            })
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def _local_fallback(cfg: dict, f: Fetcher, today: dt.date,
+                    cat: dict, city_terms: list[str],
+                    months: int = 6) -> list[dict]:
+    """The old headline path, used only when no priced source answered.
+
+    Kept because "the deal sites are down" must still produce something rather
+    than an empty section, and each row says plainly that it is a headline and
+    carries no price. It never pretends to be a deal.
+    """
+    items, seen = [], set()
+    subject = [t.lower() for t in (cat.get("require_any") or [])]
+    for q in cat.get("queries") or []:
+        raw = f.get(_news_url(q))
+        if raw is None:
+            continue
+        for title, link, pub, when in _rss_items(
+                raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw):
+            low = title.lower()
+            if not any(pl in low for pl in city_terms):
+                continue
+            if subject and not any(w in low for w in subject):
+                continue
+            if not _within_months(when.strftime("%Y-%m") if when else "", today,
+                                  months):
+                continue
+            if title.lower() in seen:
+                continue
+            seen.add(title.lower())
+            items.append({
+                "title": title,
+                "price": "",
+                "price_value": None,
+                "was": "",
+                "was_value": None,
+                "pct": 0,
+                "venue": _venue_from_headline(title),
+                "source": f"headline only - {pub}" if pub else "headline only",
+                "link": link,
+                "two_person": is_two_person(title),
+                "two_person_label": "",
+                "headline_only": True,
+            })
+    return items
+
 _VENUE_SPLIT = re.compile(r"\s+[|\u2013\u2014]\s+|\s+-\s+|:\s+")
 _AT_VENUE = re.compile(r"\bat\s+([A-Z][\w'&.\- ]{2,40})")
 _LIMIT_WORDS = ("limited", "limit", "only", "per person", "per table", "no sharing",
@@ -1806,29 +2350,36 @@ def _limits_from_headline(title: str) -> list[str]:
 
 
 def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
-    """Buffets, massages and good events near the owner, from headlines.
+    """Real, priced deals near the owner - up to ten of them.
 
-    The honest limit: there is no free, key-less Johannesburg event calendar
-    that answers a plain fetch, so this reports NEWS HEADLINES about local
-    events with their publisher and date, clearly labelled as such. It never
-    invents a venue, a price, a date or a booking link, and an empty category
-    says so rather than being padded.
+    Owner, 2026-11-21: "This still expects me to parse the websites myself and
+    not instead go through them all and find me actual real good deals!!! For
+    now give me up to 10."
+
+    So this reads the deal sites' own listing pages and reports, per category,
+    the listing, the price now, what it was, the discount it states, where it
+    is, and the link. A row only exists because a page published a price; the
+    digest no longer dresses a news headline up as a recommendation.
+
+    The category in `follow.json` still decides WHICH deals matter (buffet /
+    massage / events), matched against the listing title, and still decides the
+    order. The headline search survives only as a labelled fallback for the case
+    where every priced source refuses the fetch - so a dead site is visible
+    rather than silently producing an empty section.
     """
     today = today or dt.date.today()
     loc = cfg.get("local") or {}
+    limit = int(loc.get("max_deals", 10))
     out = {"city": loc.get("city", "Johannesburg"), "categories": [],
-           "error": "", "note": "", "sport_blocked": sorted(muted_sports(cfg))}
+           "error": "", "note": "", "sport_blocked": sorted(muted_sports(cfg)),
+           "max_deals": limit, "sources": []}
 
     if not loc.get("enabled", False):
-        out["error"] = "local events are switched off in personal/data/follow.json"
+        out["error"] = "local deals are switched off in personal/data/follow.json"
         return out
-
 
     months = int(loc.get("months_ahead", 3))
     annual = int(loc.get("annual_months_ahead", 12))
-    # Google News broadens a narrow query, and the result was a New Jersey vice
-    # squad story under "massage special Johannesburg". A headline has to name
-    # the town AND the thing being looked for, or it is not a lead.
     places = [t.lower() for t in (loc.get("place_terms") or
                                   ["johannesburg", "joburg", "gauteng", "sandton",
                                    "soweto", "randburg", "rosebank", "fourways",
@@ -1836,79 +2387,144 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
     muted_cats = {c["key"] for c in loc.get("categories", [])
                   if c.get("key") and not c.get("enabled", True)}
 
-    # Owner-authored preference order carried on the config (AC-195a).
+    # One fetch per site, reused by every category: the sites are slow and the
+    # same page answers all three questions.
+    pool: list[dict] = []
+    errors: list[str] = []
+    # The store feed first: it is the whole catalogue, one request per page,
+    # and it carries each listing's own expiry date. The grid scrape is the
+    # fallback for the day the JSON endpoint moves.
+    dad = _dd_store(f, places, 400, today)
+    if not dad:
+        dad = _daddysdeals(f, places, 60)
+    if dad:
+        pool.extend(dad)
+        out["sources"].append("Daddy's Deals")
+    else:
+        errors.append("Daddy's Deals did not answer")
+    wiki = _wikideals(f, places, 60)
+    if wiki:
+        pool.extend(wiki)
+        out["sources"].append("WikiDeals")
+    else:
+        errors.append("WikiDeals did not answer")
+
+    # A deal with a stated discount leads, then the biggest discount, then the
+    # cheapest - deterministic, and no score is invented anywhere.
+    pool.sort(key=lambda d: (not (d.get("was_value") and d["was_value"] > d["price_value"]),
+                             -(d.get("pct") or 0), d.get("price_value") or 0))
+
+    used: set[str] = set()
     for cat in category_order([c for c in loc.get("categories", [])]):
         key = cat.get("key") or ""
         if not key or key in muted_cats:
             continue
-        subject = [t.lower() for t in (cat.get("require_any") or [])]
-        items = []
-        two_person_queries = [q for q in ((cat.get("two_person") or {}).get("queries") or [])]
-        two_person_hits = 0
-        # The two-person search is ADDITIVE: it runs alongside the normal
-        # queries, so a couple offer the owner can use is found without ever
-        # suppressing the solo results (AC-198c).
-        for q in list(cat.get("queries") or []) + two_person_queries:
-            raw = f.get(_news_url(q))
-            if raw is None:
-                continue
-            for title, link, pub, when in _rss_items(
-                    raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw):
-                low = title.lower()
-                if not any(pl in low for pl in places):
-                    continue
-                if subject and not any(w in low for w in subject):
-                    continue
-                months_here = horizon_months(cat, title, loc, today)
-                # A story from last season is not a lead; one from the last few
-                # months about an annual event still is. The month stamp is the
-                # best date the feed carries.
-                if not _within_months(when.strftime("%Y-%m") if when else "",
-                                      today, months_here):
-                    continue
-                pair = is_two_person(title)
-                if pair and q in two_person_queries:
-                    two_person_hits += 1
-                items.append({"title": title, "link": link, "publisher": pub,
-                              "date": when.strftime("%Y-%m-%d") if when else "",
-                              "query": q,
-                              "venue": _venue_from_headline(title),
-                              "limits": _limits_from_headline(title),
-                              "two_person": pair,
-                              "two_person_label": ((cat.get("two_person") or {}).get("label")
-                                                   if pair else ""),
-                              "annual": is_annual_item(cat, title, today)})
-        # De-duplicate on the headline, then apply the deterministic order rule
-        # (AC-195) and the two-person label (AC-198).
-        seen, unique = set(), []
-        for it in items:
-            k = it["title"].lower()
-            if k in seen:
-                continue
-            seen.add(k)
-            unique.append(it)
-        unique = order_local_items(unique, cat)
+        wanted = [t.lower() for t in ((cat.get("require_any") or [])
+                                      + (cat.get("followed_terms") or []))]
+        specific = [t.lower() for t in (cat.get("followed_terms") or [])]
+        # A listing's own categories count as well as its title: the feed puts
+        # "High Tea" under Food & Drink while the word never appears in the
+        # name, and matching on title alone lost most of the food section.
+        def _hit(d: dict, words: list[str]) -> bool:
+            hay = (d["title"] + " " + " ".join(d.get("categories") or [])).lower()
+            # Word boundaries, not substrings: "showers" is not a "show", and
+            # "restaurant" in a category was pulling a burger combo into
+            # Buffets. A false positive in this section sends him to the wrong
+            # kind of place, so a near-miss is dropped rather than shown.
+            return any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", hay)
+                       for w in words)
+
+        # The site files its own listings under real categories ("Massages",
+        # "Restaurants", "Experiences"). Where the config names those, they are
+        # the filter: guessing from the title alone is what left one row in a
+        # section the site has hundreds of listings for.
+        feed = [c.lower() for c in (cat.get("feed_categories") or [])]
+        if feed:
+            picked = [d for d in pool
+                      if any(f in (c or "").lower()
+                             for c in (d.get("categories") or []) for f in feed)]
+            if not picked:
+                picked = [d for d in pool if not wanted or _hit(d, wanted)]
+        elif specific and any(_hit(d, specific) for d in pool):
+            picked = [d for d in pool if _hit(d, specific)]
+        else:
+            picked = [d for d in pool if not wanted or _hit(d, wanted)]
+        used.update(d["title"].lower() for d in picked)
+        # The two-person label the owner asked for ("nice massage sale i can
+        # take Chloe and i") is applied from the listing title, not guessed.
+        label = (cat.get("two_person") or {}).get("label", "")
+        for d in picked:
+            if d.get("two_person"):
+                d["two_person_label"] = label
         row = {
             "key": key,
             "label": cat.get("label") or key,
-            "items": unique[:6],
-            # The horizon actually applied to this category, so the empty-state
-            # message names the window that was really searched.
+            "items": picked[:limit],
             "months": annual if cat.get("annual") else months,
-            "source": "Google News RSS, Johannesburg",
+            "source": " + ".join(out["sources"]),
             "priority": cat.get("priority"),
             "annual": bool(cat.get("annual")),
         }
-        if two_person_queries:
-            row["two_person_label"] = (cat.get("two_person") or {}).get("label", "")
-            row["two_person_found"] = two_person_hits
+        if label:
+            row["two_person_label"] = label
+            row["two_person_found"] = sum(1 for d in picked if d.get("two_person"))
         out["categories"].append(row)
 
+    # Owner: "give me up to 10". The three categories are a filter he asked for,
+    # but a filter that returns one line is the same complaint in a new costume,
+    # so every other priced listing in his own places is carried too - labelled
+    # as what it is rather than forced into a category it does not belong to.
+    spare = [d for d in pool if d["title"].lower() not in used]
+    if spare:
+        out["categories"].append({
+            "key": "nearby",
+            "label": "Other priced deals in your area",
+            "items": spare[:limit],
+            "months": months,
+            "source": " + ".join(out["sources"]),
+            "priority": 99,
+            "annual": False,
+        })
+
+    # Nothing priced at all: fall back to the headline path, clearly labelled,
+    # so an outage reads as an outage instead of "there are no deals in joburg".
+    if not pool:
+        for row in out["categories"]:
+            cat = next((c for c in loc.get("categories", [])
+                        if c.get("key") == row["key"]), {})
+            # The category's own horizon governs the fallback too: an annual
+            # category that reaches back twelve months must not be cut to six
+            # on the way out, or the same item is in or out at random.
+            items = _local_fallback(cfg, f, today, cat, places,
+                                    months=row.get("months") or months)
+            label = row.get("two_person_label") or ""
+            for it in items:
+                if it.get("two_person") and label:
+                    it["two_person_label"] = label
+            row["items"] = items[:limit]
+            if label:
+                row["two_person_found"] = sum(1 for i in items if i.get("two_person"))
+            row["source"] = "headlines only - every priced deal site refused the fetch"
+            if items:
+                row.pop("error", None)
+            else:
+                row["error"] = (f"nothing found in this window ({row.get('months')} "
+                                f"months), and the headline search found nothing either")
+        out["error"] = ("; ".join(errors) +
+                        " - so this is headlines only, nothing found in this window, "
+                        "and no price was readable")
+        out["note"] = ("Nothing here carries a price: the deal sites did not answer. "
+                       "Treat each line as a lead to check, not an offer.")
+        return out
+
     if not any(c["items"] for c in out["categories"]):
-        out["error"] = (f"nothing found for {out['city']} in the last {annual} months")
-    out["note"] = ("These are headlines about local things to do, published in the last "
-                   f"{annual} months - not a verified event calendar. Check the venue and "
-                   "the current price before booking, and some may already be over.")
+        out["error"] = (f"no deal matching these categories is on "
+                        f"{' or '.join(out['sources'])} right now")
+    out["note"] = (
+        f"{len(pool)} priced listings were read from "
+        f"{' and '.join(out['sources'])}. A price is what the page states; "
+        "'was' is the struck-through price on the same page, so a discount is "
+        "the site's own claim and not a comparison I made.")
     return out
 
 
@@ -2018,9 +2634,11 @@ def _unit_label(spec: dict) -> str:
                         (("ryzen", "core i", "processor", "cpu"), "CPU"),
                         (("power supply", "psu", "80+"), "unit"),
                         (("nvme", "ssd", "hard drive", "hdd"), "drive"),
-                        (("cooler", "heatsink", "aio"), "cooler"),
                         (("motherboard", "mainboard"), "board"),
-                        (("case", "chassis"), "case")):
+                        (("case", "chassis"), "case"),
+                        # "cpu cooler"/"heatsink"/"aio" only: a bare "cooler"
+                        # matches the Cooler Master brand and mislabels a case.
+                        (("cpu cooler", "heatsink", "aio"), "cooler")):
         if any(w in label for w in words):
             return unit
     return ""
@@ -2164,10 +2782,14 @@ def local_prices(cfg: dict, f: Fetcher) -> dict:
         below = []
         for kind in {o["kind"] for o in offers}:
             same = sorted(o["price"] for o in offers if o["kind"] == kind)
-            top = same[-1]
+            # No "save R x" here: that figure was the gap to the dearest
+            # same-KIND listing, which is often a different model (B850M-K
+            # against B850M-F reported "save R 4,733"). A saving is only ever
+            # a struck-through price the shop itself published, so these rows
+            # carry none and the compared-count line explains the ordering.
             for o in offers:
                 if o["kind"] == kind:
-                    o["saving"] = (top - o["price"]) if len(same) > 1 else 0
+                    o["saving"] = 0
             if len(same) < 3:
                 continue
             mid = same[len(same) // 2] if len(same) % 2 else (
@@ -2208,68 +2830,113 @@ def local_prices(cfg: dict, f: Fetcher) -> dict:
 # ---------------------------------------------------------------------------
 # Deals / Black Friday (item 6b)
 # ---------------------------------------------------------------------------
-def deals(cfg: dict, f: Fetcher) -> dict:
-    """Black Friday / sale watches for the things the owner named.
+def _takealot_discounts(term: str, f: Fetcher, limit: int = 10) -> list[dict]:
+    """Real Takealot listings that state a discount, cheapest saving first.
 
-    A deal is only reported AS a deal when the page or headline states a
-    discount. A normal price is listed as a normal price so a later sale can be
-    measured against it - presenting full price as a special would be an
-    invention, and the owner said he will "only buy on big special".
+    The search API publishes `prices[0]` (what you pay) and `listing_price`
+    (what it was), so a discount is the retailer's own pair of numbers rather
+    than a comparison this code invented. A listing with no second price is
+    skipped entirely: it is a normal price, and the owner only buys on a special.
+    """
+    data = f.json(f"{PRICE_API}?qsearch={_q(term)}&size=60")
+    if data is None:
+        return []
+    results = (((data.get("sections") or {}).get("products") or {})
+               .get("results") or [])
+    out = []
+    for r in results:
+        views = r.get("product_views") or {}
+        core = views.get("core") or {}
+        buy = views.get("buybox_summary") or {}
+        title = core.get("title") or ""
+        prices = [p for p in (buy.get("prices") or []) if isinstance(p, int)]
+        was = buy.get("listing_price")
+        if not title or not prices:
+            continue
+        price = prices[0]
+        if not isinstance(was, int) or was <= price:
+            continue
+        slug = core.get("slug") or ""
+        out.append({
+            "title": title,
+            "headline": title,
+            "price": f"R {price:,}",
+            "pretty": f"R {price:,}",
+            "price_value": price,
+            "was": f"R {was:,}",
+            "was_value": was,
+            "pct": round((was - price) / was * 100),
+            "saving": was - price,
+            "on_special": True,
+            "offline": "",
+            "retailer": "Takealot",
+            "brand": core.get("brand") or "",
+            "url": (f"https://www.takealot.com/{slug}" if slug else ""),
+        })
+        if len(out) >= limit * 3:
+            break
+    out.sort(key=lambda d: -d["saving"])
+    return out
+
+
+def deals(cfg: dict, f: Fetcher) -> dict:
+    """Real, priced specials for the things the owner named - up to ten each.
+
+    Owner, 2026-11-21: "This still expects me to parse the websites myself and
+    not instead go through them all and find me actual real good deals!!! For
+    now give me up to 10." and "The same thing with running shoes etc!!! Do
+    better" and "Remove all on gta6 plz" and "Remove monitors please".
+
+    So this now reads listings that carry two prices and reports only those
+    where the second is higher. A full price is not printed here at all: he
+    said he will "only buy on big special", so a row with no discount would be
+    noise. Nothing is ranked by a score - the biggest rand saving leads.
     """
     d = cfg.get("deals") or {}
-    out = {"enabled": bool(d.get("enabled")), "groups": [], "error": ""}
+    limit = int(d.get("max_per_watch", 10))
+    out = {"enabled": bool(d.get("enabled")), "groups": [], "error": "",
+           "max_per_watch": limit}
     if not out["enabled"]:
         out["error"] = "deals watch is switched off in personal/data/follow.json"
         return out
 
     for spec in d.get("queries") or []:
+        if not spec.get("enabled", True):
+            continue
         group = {"key": spec.get("key", ""), "label": spec.get("label", ""),
                  "note": spec.get("note", ""), "items": [], "error": ""}
         seen = set()
-        # Reference pages he supplied are read directly, so his own known
-        # product always appears with a real price to compare a sale against.
-        for url in spec.get("refs") or []:
-            px = _ref_page_price(url, f)
-            if not px:
-                continue
-            key = (px["title"] or url).lower()
-            if key in seen:
-                continue
-            seen.add(key)
-            group["items"].append({**px, "headline": px["title"],
-                                   "on_special": False, "when": ""})
+        # Words the owner is not shopping for. Without this the shoe watch
+        # filled up with "gym bag with shoe compartment" listings, which match
+        # the search but are not what he asked for.
+        drop = [w.lower() for w in (spec.get("exclude") or []) if w]
+        # A word that only excludes when the title names no footwear: the
+        # netball-shoe search returned a netball ball as a shoe special.
+        unless = {w.lower(): [t.lower() for t in terms]
+                  for w, terms in (spec.get("exclude_unless") or {}).items()}
         for term in spec.get("terms") or []:
-            for story in news_for(term, f, 10, 4):
-                key = (story["title"] or "").lower()
-                if not key or key in seen:
+            for item in _takealot_discounts(term, f, limit):
+                key = item["title"].lower()
+                if key in seen:
+                    continue
+                if any(w in key for w in drop):
+                    continue
+                if any(w in key and not any(t in key for t in terms)
+                       for w, terms in unless.items()):
                     continue
                 seen.add(key)
-                low = story["title"].lower()
-                # Only a stated discount counts. These are the words a retailer
-                # uses when there IS a discount, so their presence is evidence.
-                on_special = any(w in low for w in
-                                 ("sale", "deal", "off", "discount",
-                                  "black friday", "special", "clearance", "%"))
-                group["items"].append({
-                    "title": story["title"], "headline": story["title"],
-                    "publisher": story.get("publisher", ""),
-                    "url": story.get("link", ""),
-                    "when": (story["when"].strftime("%Y-%m-%d")
-                             if story.get("when") else ""),
-                    "price": None, "pretty": "", "kind": "single",
-                    "stock": "", "list_price": None, "on_special": on_special,
-                    "retailer": story.get("publisher", ""),
-                })
+                group["items"].append(item)
+        # Biggest rand saving first, then percentage - both stated by the shop.
+        group["items"].sort(key=lambda i: (-i.get("saving", 0), -i.get("pct", 0)))
+        group["items"] = group["items"][:limit]
+        group["special_count"] = len(group["items"])
         if not group["items"]:
-            group["error"] = ("nothing found for this watch in the last 10 days - "
-                              "that is no story, not proof of no sale")
-        # A stated discount leads, because that is what he asked for.
-        group["items"].sort(key=lambda i: not i.get("on_special"))
-        group["special_count"] = sum(1 for i in group["items"] if i.get("on_special"))
+            group["error"] = ("no listing on Takealot states a discount for this "
+                              "watch right now - that is no special, not a failed search")
         out["groups"].append(group)
+    if not any(g["items"] for g in out["groups"]):
+        out["error"] = "nothing you watch states a discount right now"
     return out
-
-
 
 
 # ---------------------------------------------------------------------------
@@ -2434,9 +3101,14 @@ def _q(text: str) -> str:
     return quote_plus(text)
 
 
+# Used ONLY by the local-deals fallback, for the case where every priced deal
+# site refuses the fetch. It is not a news source for the sports sections.
+HEADLINE_SEARCH_URL = "https://news.google.com/rss/search"
+
+
 def _news_url(query: str, months_ahead: int = 3) -> str:
     """Google News RSS, Johannesburg edition, restricted to a recent window."""
-    return (f"{NEWS_URL}?q={_q(query)}&hl=en-ZA&gl=ZA&ceid=ZA:en")
+    return (f"{HEADLINE_SEARCH_URL}?q={_q(query)}&hl=en-ZA&gl=ZA&ceid=ZA:en")
 
 
 def _rss_items(xml_text: str) -> list[tuple[str, str, str, dt.datetime | None]]:
@@ -2475,21 +3147,20 @@ def _rss_items(xml_text: str) -> list[tuple[str, str, str, dt.datetime | None]]:
 # One call that does everything
 # ---------------------------------------------------------------------------
 
-def gather(cfg: dict, fetcher: Fetcher | None = None, weekly: bool = False,
+def gather(cfg: dict, fetcher: Fetcher | None = None,
            today: dt.date | None = None, sports_events: list[dict] | None = None,
            window_days: int = 10, elapsed: float = 0.0, repo: str = "",
            token: str = "") -> dict:
     started = time.monotonic()
-    s = settings(cfg, weekly=weekly)
+    s = settings(cfg)
     f = fetcher or Fetcher(timeout=s["timeout"], budget=s["budget"])
 
-    # Muted sports must vanish everywhere - news, fixtures, standings and
-    # tennis alike - so the mute set is computed FIRST and gates each source.
+    # Muted sports must vanish everywhere - fixtures, standings and tennis
+    # alike - so the mute set is computed FIRST and gates each source.
     # Filtering only the owner's own event list left a removed sport's live
     # data (a full matchweek, the table) still on the page.
     muted = muted_sports(cfg)
 
-    news = research_news(cfg, f, s, muted)
     today = today or dt.date.today()
     # Standings first: a `top_n` competition (MLS) filters its fixtures against
     # the table, so the table has to exist before the fixtures are cut.
@@ -2537,6 +3208,7 @@ def gather(cfg: dict, fetcher: Fetcher | None = None, weekly: bool = False,
                 "sport": "Football",
                 "name": teams,
                 "series": c["label"],
+                "auto": True,
                 # ISO for sorting; the renderers format it for display.
                 "when": (r.get("when") or "")[:10],
                 "end": "",
@@ -2549,15 +3221,50 @@ def gather(cfg: dict, fetcher: Fetcher | None = None, weekly: bool = False,
             e.setdefault("display_end", _fmt_day(e["end"]))
 
     # Names already on the page: this window's events plus every tournament
-    # the tennis section is about, so the suggestion list cannot repeat them.
+    # the tennis section is about, so the look-ahead cannot repeat them.
     covered = {e.get("name") or "" for e in events}
     for tour in (tennis.get("tours") or []):
         for ev in (tour.get("events") or []):
             covered.add(ev.get("tournament") or "")
-    suggestions = suggest(cfg, later, f, already_shown=covered)
+    # Football's own fixtures are part of what is coming up for that sport,
+    # otherwise the section answered "nothing published for Football" while
+    # FIXTURES listed a full matchweek right above it.
+    # Every live fixture from today on, not just those after the window: the
+    # question the section answers is "when is the next one", and the next one
+    # is usually inside the window.
+    ahead_pool = later + [e for e in live_sport_events
+                          if (e.get("when") or "") >= today.isoformat()]
+    # `months_ahead`, not days: this used to receive `window_days + 170`, so
+    # every "nothing published" line read "the next 180 months" - a sentence
+    # the owner rightly called nonsense.
+    ahead = coming_up(cfg, ahead_pool, f, today, already_shown=covered,
+                      months_ahead=6)
+    # "Suggest more to add": sports he does not follow yet, dated from the same
+    # live calendars. Separate from `ahead` because these are NOT added - the
+    # section only ever names a sport and its next real date.
+    more = suggest_more(cfg, f, today, months_ahead=6)
+
+    # Each competition's table is carried WITH its fixtures, so the renderers
+    # can print the table underneath the matches the owner asked for. A table
+    # is only attached when the competition actually has something in the
+    # window: ESPN still serves last summer's World Cup group, and printing it
+    # in December is the "how old is that?" the owner objected to.
+    for c in comps:
+        table = by_league.get(c.get("league", ""))
+        if not (table and c["rows"]):
+            c["table"] = None
+        elif table.get("rows"):
+            c["table"] = table
+        else:
+            # Matches but no table: keep the failure with the fixtures it
+            # belongs to, so a broken table is named under its own block
+            # instead of vanishing.
+            c["table"] = {"label": table.get("label", c["label"]),
+                          "stage": "", "rows": [], "bands": "",
+                          "error": table.get("error") or "standings could not be reached"}
+
     local = local_events(cfg, f, today)
     prices = local_prices(cfg, f)
-    briefs = sport_briefs(cfg, f, s, muted)
     deal_list = deals(cfg, f)
     # The caller cannot know this: the fetches happen inside gather(), so the
     # only honest elapsed figure is the one measured here.
@@ -2574,15 +3281,18 @@ def gather(cfg: dict, fetcher: Fetcher | None = None, weekly: bool = False,
     # A source that failed is named. Silence would read as "nothing happened".
     notes = sorted(set(f.failures))
     return {
-        "news": news,
         "competitions": comps,
         "standings": standings,
         "tennis": tennis,
         "sports": {"enabled": enabled_sports(cfg), "muted": sorted(muted)},
         "by_sport": by_sport,
         "next_up": next_up,
-        "briefs": briefs,
-        "suggestions": suggestions,
+        "coming_up": ahead,
+        "suggest_more": more,
+        # Kept as an alias so an older caller reading "suggestions" gets the
+        # same dated look-ahead rather than nothing.
+        "suggestions": {"sports": ahead["groups"], "error": ahead["error"],
+                        "excluded": ahead["excluded"]},
         "local": local,
         "prices": prices,
         "deals": deal_list,
@@ -2681,95 +3391,55 @@ def _score_line(row: dict) -> str:
     return sep.join(_player_label(p) for p in players)
 
 
+def _standing_lines(st: dict, indent: str = "      ") -> list[str]:
+    """One competition's table as plain text, columns taken from its own data.
+
+    A stat the source did not publish is dropped from the header AND every row,
+    so a competition with no goals does not print two blank columns.
+    """
+    if st.get("error"):
+        return [f"{indent}{st['label']}: {st['error']}"]
+    out = []
+    stage = (" - " + st["stage"]
+             if st["stage"] and not _stage_repeats_label(st["stage"], st["label"])
+             else "")
+    out.append(f"{indent}{st['label']}{stage}")
+    shown = [k for k in STANDINGS_STATS
+             if any(str(r["stats"].get(k, "")) != "" for r in st["rows"])]
+    out.append(indent + "  " + f"{'#':>3} {'Team':<24}" + "".join(
+        f"{STANDINGS_HEAD.get(k, k):>{_col_width(k)}}" for k in shown))
+    for r in st["rows"]:
+        stt = r["stats"]
+        rank = r["rank"] if r["rank"] is not None else ""
+        # The note ESPN attaches to a row ("Advances to round of 16") is part
+        # of the table, so the plain-text copy carries it too; without it the
+        # email and the page disagreed about what the same table said.
+        qual = f"  {{{r['note']}}}" if r.get("note") else ""
+        out.append(indent + "  " + f"{rank:>3} {r['team'][:24]:<24}" + "".join(
+            f"{stt.get(k, ''):>{_col_width(k)}}" for k in shown) + qual)
+    band = _qualification_bands(st["rows"])
+    if band:
+        out.append(f"{indent}  In brief: {band}")
+    return out
+
+
 def render_text(data: dict, today: dt.date | None = None) -> str:
-    """The research block for the plain-text digest. Empty string if nothing."""
+    """The research block for the plain-text digest. Empty string if nothing.
+
+    Owner, 2026-11-21, in full: "All i care about is fixtures coming up or
+    fixtures in last 7 days with standings underneath. Also, knowing when next
+    tournaments/events coming up. Like tennis etc ... Just remove news."
+
+    So there is no news section, no per-sport headline brief, and no standalone
+    STANDINGS block. FIXTURES carries each competition's matches and its table
+    directly underneath. Nothing here prints a headline.
+    """
     out: list[str] = []
-
-    items = [i for i in data["news"]["items"] if i["stories"]]
-    if items and not SHOW_NEWS_SECTION:
-        # Owner, 2026-11-06: "Remove news - keep only the 'by sport' section at
-        # top." The by-sport briefs below carry the same stories per sport, so
-        # this block only duplicated them under a second heading.
-        items = []
-    if items:
-        out.append("WHAT YOU FOLLOW")
-        for item in items:
-            head = item["label"] + (f"  ({item['sport']})" if item["sport"] else "")
-            out.append(f"  {head}")
-            for story in item["stories"]:
-                who = f" - {story['publisher']}" if story["publisher"] else ""
-                out.append(f"    * {story['title']}{who}")
-                if story["link"]:
-                    out.append(f"      {story['link']}")
-        out.append("")
-
-    sp = data.get("sports") or {}
-    if sp.get("enabled"):
-        out.append("BY SPORT")
-        per = {}
-        for e in (data.get("by_sport") or []):
-            per.setdefault(e["sport"], []).append(e)
-        briefs = {b["sport"]: b for b in
-                  ((data.get("briefs") or {}).get("sports") or [])}
-        next_up = data.get("next_up") or {}
-        for sport in sp["enabled"]:
-            rows = per.get(sport, [])
-            brief = briefs.get(sport) or {}
-            stories = brief.get("stories") or []
-            # The count is about the owner's OWN event list, while the stories
-            # below it are the news brief. A bare "nothing in the window" reads
-            # as if nothing was found at all, which is the complaint that "all
-            # sports do not show"; the note names what the count covers.
-            if rows:
-                out.append(f"  {sport}: {len(rows)} in the window")
-            else:
-                out.append(f"  {sport}: nothing in the window")
-            if stories and not rows:
-                out.append("    (that is your own event list - the brief below "
-                           "is what the news has on it this week)")
-            up = next_up.get(sport) or {}
-            if not rows and up.get("when"):
-                span = up.get("display") or up["when"]
-                series = f" ({up['series']})" if up.get("series") else ""
-                # `display` already contains the date when the source supplied
-                # one, so appending the raw ISO date printed it twice.
-                tail = "" if up["when"] in span else f" ({up['when']})"
-                out.append(f"    Next up: {up.get('name', '')}{series} - {span}{tail}")
-            if stories:
-                for story in stories:
-                    who = f" - {story['publisher']}" if story.get("publisher") else ""
-                    out.append(f"    * {story['title']}{who}")
-                    if story.get("link"):
-                        out.append(f"      {story['link']}")
-            else:
-                out.append(f"    No recent {sport} story was found in the news "
-                           f"window, so there is no brief to give.")
-            if not rows:
-                continue
-            for e in rows[:4]:
-                when = e.get("display") or e.get("when") or ""
-                span = (f"{when} to {e['display_end']}"
-                        if e.get("display_end") else when)
-                if e.get("when") and e["when"] not in span:
-                    span = f"{span} ({e['when']})"
-                series = f" ({e['series']})" if e.get("series") else ""
-                out.append(f"    * {e['name']}{series} - {span}")
-                if e.get("description"):
-                    out.append(f"      {e['description']}")
-                where = e.get("channel") or e.get("broadcaster") or ""
-                if where:
-                    out.append(f"      Watch: {where}" +
-                               (f" - {e['official']}" if e.get("official") else ""))
-            if len(rows) > 4:
-                out.append(f"    ... and {len(rows) - 4} more in the window")
-        if sp.get("muted"):
-            out.append(f"  Muted (removed): {', '.join(sp['muted'])}")
-        out.append("")
 
     comps = [c for c in data["competitions"]
              if c["rows"] or c["error"] or c.get("note")]
     if comps:
-        out.append("FIXTURES")
+        out.append("FIXTURES (last 7 days and coming up)")
         for c in comps:
             if c["error"]:
                 out.append(f"  {c['label']}: {c['error']}")
@@ -2784,44 +3454,48 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                 out.append(f"    {_fmt_when(r['when']):<18} {teams}{state}")
             if c.get("note"):
                 out.append(f"    ({c['note']})")
+            if c.get("table") and c["table"].get("error"):
+                # "Standings: standings could not be reached" says it twice.
+                why = re.sub(r"^standings\s+", "", c["table"]["error"])
+                out.append(f"    Standings: {why}")
+            elif c.get("table"):
+                out.append("    Standings:")
+                out.extend(_standing_lines(c["table"], indent="      "))
         out.append("")
 
-    standings = [s for s in (data.get("standings") or []) if s["rows"] or s["error"]]
-    if standings:
-        out.append("STANDINGS")
-        for s in standings:
-            if s["error"]:
-                out.append(f"  {s['label']}: {s['error']}")
+    ahead = data.get("coming_up") or {}
+    if ahead:
+        out.append("COMING UP (added to your list automatically)")
+        for g in ahead.get("groups") or []:
+            if not g["items"]:
+                if g.get("error"):
+                    out.append(f"  {g['sport']}: {g['error']}")
                 continue
-            stage = (" - " + s["stage"]
-                     if s["stage"] and not _stage_repeats_label(s["stage"], s["label"])
-                     else "")
-            out.append(f"  {s['label']}{stage}")
-            # A stat the source did not publish is dropped from the header AND
-            # from every row. Keeping a fixed column list printed two blank
-            # columns for competitions that publish no goals, which made the
-            # table look broken rather than sparse.
-            shown = [k for k in STANDINGS_STATS
-                     if any(str(r["stats"].get(k, "")) != "" for r in s["rows"])]
-            head = "    " + f"{'#':>3} {'Team':<24}" + "".join(
-                f"{STANDINGS_HEAD.get(k, k):>{_col_width(k)}}" for k in shown)
-            out.append(head)
-            for r in s["rows"]:
-                st = r["stats"]
-                rank = r["rank"] if r["rank"] is not None else ""
-                out.append(f"    {rank:>3} {r['team'][:24]:<24}" + "".join(
-                    f"{st.get(k, ''):>{_col_width(k)}}" for k in shown))
-            noted = [r for r in s["rows"] if r["note"]]
-            if noted:
-                out.append("    Where that leaves them:")
-                for r in noted:
-                    out.append(f"      {r['rank']}. {r['team']} - {r['note']}")
-            # Where the money places sit, in one line. The bands are the notes
-            # ESPN itself attaches, so this is a reading of their data and not
-            # an invented cut-off.
-            band = _qualification_bands(s["rows"])
-            if band:
-                out.append(f"    In brief: {band}")
+            tag = "auto-added from the live calendar" if g.get("auto") \
+                else "from your own list"
+            extra = (f" (+{g['total'] - len(g['items'])} more not shown)"
+                     if g.get("total", 0) > len(g["items"]) else "")
+            out.append(f"  {g['sport']} - {tag}{extra}")
+            for it in g["items"]:
+                span = (f"{it['display']} to {it['display_end']}"
+                        if it.get("display_end") else it.get("display") or it["start"])
+                out.append(f"    {span:<28} {it['name']}")
+            if g.get("error"):
+                out.append(f"    ({g['error']})")
+        if ahead.get("error"):
+            out.append(f"  {ahead['error']}")
+        if ahead.get("excluded") and not any(g["items"] for g in ahead.get("groups") or []):
+            out.append(f"  Never suggested (you removed): {', '.join(ahead['excluded'])}")
+        out.append("")
+
+    more = data.get("suggest_more") or []
+    if more:
+        out.append("SUGGEST MORE TO ADD (not on your list until you say so)")
+        for m in more:
+            span = (f"{m['display']} to {m['display_end']}"
+                    if m.get("display_end") else m.get("display") or m["start"])
+            out.append(f"  {span:<28} {m['sport']}: {m['next']}")
+            out.append(f"    from {m['source']} - add with {m['add_with']}")
         out.append("")
 
     tennis = data["tennis"]
@@ -2833,8 +3507,6 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
             out.append(f"TENNIS - {tour['tour']} TOP {tennis['top_n']}")
             for b in blocks:
                 if b["kind"] == "ranking":
-                    # The owner asked to "show final rankings". This is the
-                    # rendered outcome, with ESPN's own positions verbatim.
                     out.append(f"  RANKING - {b['label']}: {b['line']}")
                 elif b["kind"] == "summary":
                     out.append(f"  {b['label']}: {b['line']}")
@@ -2857,62 +3529,33 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                     out.append(f"  {b['label']}:")
                     for m in b["rows"]:
                         tag = "  [in progress]" if m["live"] else ""
-                        # Same fold as the standings block: one email was
-                        # showing "group stage" on one line and "[Group Stage]"
-                        # on the next.
                         rnd = (f" [{_lower_round(m['round'])}]"
                                if m.get("round") else "")
                         out.append(f"    {m['when']:<18} {m['line']}{rnd}{tag}")
             out.append("")
 
-    sug = data.get("suggestions") or {}
-    if sug:
-        out.append("SUGGESTED (from what you follow)")
-        for s in sug.get("sports") or []:
-            if not s["items"]:
-                continue
-            extra = (f"  (+{s['total'] - len(s['items'])} more not shown)"
-                     if s.get("total", 0) > len(s["items"]) else "")
-            out.append(f"  {s['sport']} - from {s['source']}{extra}")
-            for it in s["items"]:
-                out.append(f"    + {it['name']}  ({it['why']})")
-        for err in (sug.get("errors") or []):
-            out.append(f"  {err}")
-        if sug.get("error"):
-            out.append(f"  {sug['error']}")
-        if sug.get("excluded"):
-            out.append(f"  Never suggested (you removed): {', '.join(sug['excluded'])}")
-        out.append("")
-
     loc = data.get("local") or {}
     if loc:
-        out.append(f"LOCAL - {loc.get('city', '').upper()}")
+        out.append(f"LOCAL DEALS - {loc.get('city', '').upper()}")
         for cat in loc.get("categories") or []:
             if cat["items"]:
                 out.append(f"  {cat['label']}:")
                 for it in cat["items"]:
-                    who = f" - {it['publisher']}" if it["publisher"] else ""
                     pair = (f"  [{it['two_person_label']}]"
                             if it.get("two_person") and it.get("two_person_label") else "")
-                    place = f"  {it['venue']}" if it.get("venue") else ""
-                    # The date is when the story was PUBLISHED, not when the
-                    # thing is on. Printed bare it reads as an event date, and
-                    # an August publish stamp looked like an August booking.
-                    stamp = f"published {it['date']}" if it["date"] else "undated"
-                    out.append(f"    * {stamp}  {it['title']}{place}{who}{pair}")
-                    if it.get("limits"):
-                        out.append(f"      Conditions found: {', '.join(it['limits'])}")
-                    if not it.get("venue"):
-                        out.append("      No venue named in the source, so treat this "
-                                   "as a lead to check, not a booking.")
-                    if it["link"]:
-                        out.append(f"      {it['link']}")
+                    where = f"  {it['venue']}" if it.get("venue") else ""
+                    was = (f"  was {it['was']}" if it.get("was") else "")
+                    price = it.get("price") or "no price"
+                    out.append(f"    {price:<10} {it['title'][:96]}{was}{where}{pair}")
+                    if it.get("source"):
+                        out.append(f"      {it['source']} - {it['link']}")
             else:
                 out.append(f"  {cat['label']}: nothing found in this window "
                            f"({cat['months']} months)")
-            # A two-person search that found nothing is stated, not hidden: the
-            # category still renders its solo results above (AC-198c).
-            if "two_person_found" in cat and not cat["two_person_found"]:
+            # Only worth saying when there WERE deals in the category. On an
+            # empty category it read as a second failure and told the owner
+            # nothing: "Massages: nothing found" already said it.
+            if cat["items"] and "two_person_found" in cat and not cat["two_person_found"]:
                 out.append(f"    {cat.get('two_person_label') or 'Two-person'}: "
                            "no two-person offers found in this window")
         if loc.get("error"):
@@ -2923,8 +3566,6 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
 
     prices = data.get("prices") or {}
     if prices.get("enabled"):
-        # The featured watch comes first under its own heading: the owner is
-        # actively shopping for it, so it is not one row in a list of eight.
         feats = [i for i in (prices.get("items") or []) if i.get("featured")]
         rest = [i for i in (prices.get("items") or []) if not i.get("featured")]
         for item in feats:
@@ -2934,8 +3575,7 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
             for o in (item.get("offers") or [])[:prices.get("top_n") or 3]:
                 cond = "USED" if o.get("condition") == "used" else "new"
                 stock = f" [{o['stock']}]" if o.get("stock") else ""
-                beat = (f"  (save R {o['saving']:,})"
-                        if o.get("saving") else "")
+                beat = (f"  (save R {o['saving']:,})" if o.get("saving") else "")
                 out.append(f"    {o['pretty']:>10}  {o['retailer']} - {cond}, "
                            f"{_kind_word(item, o)}{stock}{beat}")
                 out.append(f"                {o['title']}")
@@ -2944,9 +3584,6 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                 out.append(f"    ({item['all_count']} listings with a price were "
                            f"compared, cheapest first)")
             out.append("")
-        # Only the featured watch above is memory. This heading used to read
-        # "RAM PRICE WATCH" while the rows under it were a GPU, a CPU, a PSU,
-        # an SSD, a cooler and a case, so it named a thing that was not there.
         if rest:
             out.append("OTHER PARTS YOU WATCH")
         for item in rest:
@@ -2958,17 +3595,11 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                 kind = _kind_word(item, o)
                 cond = "USED" if o.get("condition") == "used" else "new"
                 stock = f" [{o['stock']}]" if o.get("stock") else ""
-                beat = (f"  (save R {o['saving']:,})"
-                        if o.get("saving") else "")
+                beat = (f"  (save R {o['saving']:,})" if o.get("saving") else "")
                 out.append(f"    {o['pretty']:>10}  {o['retailer']} - {cond}, "
                            f"{kind}{stock}{beat}")
                 out.append(f"                {o['title']}")
                 out.append(f"                {o['url']}")
-            if item.get("below_market") and not item.get("error"):
-                out.append("    Below market:")
-                for b in item["below_market"]:
-                    out.append(f"      {b['pretty']}  {b['pct']}% under the median "
-                               f"- {b['retailer']} - {b['title']}")
             if item.get("all_count"):
                 out.append(f"    ({item['all_count']} listings with a price were "
                            f"compared)")
@@ -2976,20 +3607,18 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
 
     dd = data.get("deals") or {}
     if dd.get("enabled"):
-        out.append("DEALS & BLACK FRIDAY")
+        out.append("DEALS - REAL PRICES FOUND FOR YOU")
         for g in dd.get("groups") or []:
             if g.get("error"):
                 out.append(f"  {g['label']}: {g['error']}")
                 continue
             head = f"  {g['label']}"
             if g.get("special_count"):
-                head += f" - {g['special_count']} on special"
+                head += f" - {g['special_count']} with a stated discount"
             out.append(head)
-            for it in g["items"][:5]:
-                mark = "SPECIAL" if it.get("on_special") else "price"
-                when = f"  {it['when']}" if it.get("when") else ""
-                price = f"  {it['pretty']}" if it.get("pretty") else ""
-                out.append(f"    [{mark:>7}] {it['headline']}{price}{when}")
+            for it in g["items"]:
+                was = f"  (was {it['was']})" if it.get("was") else ""
+                out.append(f"    {it['pretty']:<10} {it['offline']} {it['headline'][:88]}{was}")
                 if it.get("url"):
                     out.append(f"              {it['url']}")
             if g.get("note"):
@@ -3029,19 +3658,70 @@ def esc(s: str) -> str:
             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def _standing_table_html(st: dict, ink: str, muted: str) -> str:
+    """One competition's table as an email-safe HTML table.
+
+    Columns come from the competition's own data, so a table that publishes no
+    goals does not print two blank cells.
+    """
+    if st.get("error"):
+        return (f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
+                f'{esc(st["label"])}: {esc(st["error"])}</div>')
+    stage = (" &middot; " + esc(st["stage"])
+             if st["stage"] and not _stage_repeats_label(st["stage"], st["label"])
+             else "")
+    shown = [k for k in STANDINGS_STATS
+             if any(str(r["stats"].get(k, "")) != "" for r in st["rows"])]
+    head = ("<tr>"
+            f'<td style="font-size:11px;color:{muted};padding:0 6px 2px 0"></td>'
+            f'<td style="font-size:11px;color:{muted};padding:0 8px 2px 0">Team</td>'
+            + "".join(f'<td style="font-size:11px;color:{muted};padding:0 6px 2px;'
+                      f'text-align:right">{esc(STANDINGS_HEAD.get(k, k))}</td>'
+                      for k in shown)
+            + "</tr>")
+    body = []
+    for r in st["rows"]:
+        q = r["stats"]
+        tag = r["note"] or ""
+        dot = ("background:#15803d" if "round of 16" in tag
+               else "background:#b45309" if "playoff" in tag
+               else "background:#b91c1c" if "Eliminated" in tag
+               else "background:#94a3b8")
+        body.append(
+            "<tr>"
+            f'<td style="font-size:12px;color:{muted};padding:1px 6px 1px 0">'
+            f'{esc(str(r["rank"] or ""))}</td>'
+            f'<td style="font-size:12px;color:{ink};padding:1px 8px 1px 0">'
+            f'<span style="display:inline-block;width:6px;height:6px;border-radius:3px;'
+            f'{dot};margin-right:6px"></span>{esc(r["team"])}'
+            + (f'<span style="font-size:11px;color:{muted}"> &middot; {esc(tag)}</span>'
+               if tag else "")
+            + "</td>"
+            + "".join(f'<td style="font-size:12px;color:{muted};padding:1px 6px;'
+                      f'text-align:right">{esc(str(q.get(k, "")))}</td>'
+                      for k in shown)
+            + "</tr>")
+    band = (f'<div style="font-size:11px;color:{muted};margin:0 0 10px">'
+            f'In brief: {esc(st["bands"])}</div>' if st.get("bands") else "")
+    return (f'<div style="font-size:12px;font-weight:700;color:{ink};margin:8px 0 4px">'
+            f'{esc(st["label"])}{stage}</div>'
+            f'<table role="presentation" cellpadding="0" cellspacing="0" '
+            f'style="border-collapse:collapse;margin:0 0 10px">{head}'
+            f'{"".join(body)}</table>{band}')
+
+
 def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                 surface: str, soft: str) -> dict:
-    """The research block as email-safe HTML, split into its three sections.
+    """The research block as email-safe HTML, split into its sections.
 
-    Returns {"news": rows, "fixtures": rows, "tennis": rows} so the digest can
-    wrap each in its own titled section, exactly as the text version does.
-    Colours are passed in so this module stays independent of the digest's
-    palette rather than duplicating it.
+    Owner, 2026-11-21: "All i care about is fixtures coming up or fixtures in
+    last 7 days with standings underneath ... Just remove news." So there is no
+    news block and no standalone standings block; each competition's fixtures
+    carry their table underneath. Colours are passed in so this module stays
+    independent of the digest's palette.
     """
-    news_rows: list[str] = []
     sport_rows: list[str] = []
     fixture_rows: list[str] = []
-    standing_rows: list[str] = []
     tennis_rows: list[str] = []
     suggest_rows: list[str] = []
     local_rows: list[str] = []
@@ -3050,9 +3730,6 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
     note_rows: list[str] = []
 
     def head(label: str) -> str:
-        # `label` arrives as MARKUP, not text: callers embed &middot; and already
-        # escape the dynamic parts themselves. Escaping it whole printed literal
-        # "&amp;middot;" in the email.
         return (f'<div style="font-size:13px;font-weight:700;color:{ink};'
                 f'margin:0 0 4px">{label}</div>')
 
@@ -3060,76 +3737,30 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
         return (f'<div style="font-size:13px;color:{ink};margin:0 0 6px;'
                 f'padding-left:10px;border-left:2px solid {line}">{body}</div>')
 
-    items = [i for i in data["news"]["items"] if i["stories"]]
-    if not SHOW_NEWS_SECTION:
-        # Owner, 2026-11-06: "Remove news - keep only the 'by sport' section."
-        items = []
-    for item in items:
-        news_rows.append(f'<div style="font-size:13px;font-weight:700;color:{ink};'
-                         f'margin:0 0 4px">{esc(item["label"])}</div>')
-        for story in item["stories"]:
-            who = (f'<span style="color:{muted};font-size:12px"> &mdash; '
-                   f'{esc(story["publisher"])}</span>') if story["publisher"] else ""
-            link = (f'<a href="{esc(story["link"])}" style="color:{ink};'
-                    f'text-decoration:none">{esc(story["title"])}</a>'
-                    if story["link"] else esc(story["title"]))
-            news_rows.append(f'<div style="font-size:13px;color:{ink};margin:0 0 6px;'
-                             f'padding-left:10px;border-left:2px solid {line}">{link}{who}</div>')
-
     sp = data.get("sports") or {}
     if sp.get("enabled"):
         per: dict[str, list[dict]] = {}
         for e in (data.get("by_sport") or []):
             per.setdefault(e.get("sport", ""), []).append(e)
-        brief_map = {b["sport"]: b for b in
-                     ((data.get("briefs") or {}).get("sports") or [])}
         next_up = data.get("next_up") or {}
         for sport in sp["enabled"]:
             found = per.get(sport, [])
-            brief = brief_map.get(sport) or {}
-            stories = brief.get("stories") or []
-            brief_html = []
-            for story in stories:
-                who = (f'<span style="color:{muted};font-size:12px"> &mdash; '
-                       f'{esc(story["publisher"])}</span>') if story.get("publisher") else ""
-                link = (f'<a href="{esc(story["link"])}" style="color:{ink};'
-                        f'text-decoration:none">{esc(story["title"])}</a>'
-                        if story.get("link") else esc(story["title"]))
-                brief_html.append(
-                    f'<div style="font-size:13px;margin:2px 0 0;padding-left:10px;'
-                    f'border-left:2px solid {line}">{link}{who}</div>')
-            if not stories:
-                brief_html.append(
-                    f'<div style="font-size:12px;color:{muted};margin:2px 0 0">'
-                    f'No recent {esc(sport)} story was found in the news window, '
-                    f'so there is no brief to give.</div>')
             if not found:
-                # Same words as the text digest: the count line, then - only
-                # when a brief exists - a note saying what the count covers.
-                # Without the note "nothing in the window" reads as "no
-                # information about this sport", which is the owner's complaint.
-                note = ('<div style="font-size:12px;color:{m};margin:2px 0 0">'
-                        'that is your own event list - the brief above is what '
-                        'the news has on it this week</div>'.format(m=muted)
-                        if stories else "")
                 up = next_up.get(sport) or {}
                 up_html = ""
                 if up.get("when"):
                     _span = up.get("display") or up["when"]
                     _series = (f' &middot; {esc(up["series"])}'
                                if up.get("series") else "")
-                    # `display` already carries the date when the source gave
-                    # one, so appending the raw ISO date printed it twice.
                     _tail = "" if up["when"] in _span else f' ({esc(up["when"])})'
                     up_html = (
                         f'<div style="font-size:12px;color:{muted};margin:2px 0 0">'
                         f'Next up: <strong style="color:{ink}">{esc(up.get("name", ""))}'
-                        f'</strong>{_series} &mdash; {esc(_span)}{_tail}'
-                        f'</div>')
+                        f'</strong>{_series} &mdash; {esc(_span)}{_tail}</div>')
                 sport_rows.append(row(
-                    f'<strong>{esc(sport)}</strong>{"".join(brief_html)}'
+                    f'<strong>{esc(sport)}</strong>'
                     f'<div style="font-size:12px;color:{muted};margin:2px 0 0">'
-                    f'{esc(sport)}: nothing in the window.</div>{note}{up_html}'))
+                    f'Nothing of yours in this window.{up_html}</div>'))
                 continue
             events_html = []
             for e in found[:4]:
@@ -3148,12 +3779,12 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                     f'<span style="color:{muted};font-size:12px">{span}</span> &nbsp;'
                     f'<strong>{esc(e["name"])}</strong>{series}{desc}{watch}</div>')
             more = (f'<div style="font-size:12px;color:{muted};margin:3px 0 0">'
-                    f'and {len(found) - 4} more in the window</div>'
+                    f'and {len(found) - 4} more in this window</div>'
                     if len(found) > 4 else "")
             sport_rows.append(row(
                 f'<strong>{esc(sport)}</strong>'
                 f'<span style="color:{muted};font-size:12px"> &middot; '
-                f'{len(found)} in the window</span>{"".join(brief_html)}'
+                f'{len(found)} in this window</span>'
                 f'{"".join(events_html)}{more}'))
         if sp.get("muted"):
             sport_rows.append(f'<div style="font-size:12px;color:{muted};margin:6px 0 0">'
@@ -3166,7 +3797,6 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
             fixture_rows.append(f'<div style="font-size:13px;color:{muted};margin:0 0 6px">'
                                 f'{esc(c["label"])}: {esc(c["error"])}</div>')
             continue
-        # `scope` is escaped below, so it must be plain text - no entities here.
         scope = (", ".join(c["followed"]) if c["followed"]
                  else c.get("scope_note")
                  or "every team - no team filter set")
@@ -3188,59 +3818,45 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
         if c.get("note"):
             fixture_rows.append(f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                                 f'{esc(c["note"])}</div>')
+        if c.get("table"):
+            fixture_rows.append(_standing_table_html(c["table"], ink, muted))
 
-    for st in [x for x in (data.get("standings") or []) if x["rows"] or x["error"]]:
-        if st["error"]:
-            standing_rows.append(f'<div style="font-size:13px;color:{muted};margin:0 0 6px">'
-                                 f'{esc(st["label"])}: {esc(st["error"])}</div>')
-            continue
-        stage = (f' &middot; {esc(st["stage"])}'
-                 if st["stage"] and not _stage_repeats_label(st["stage"], st["label"])
-                 else "")
-        standing_rows.append(head(f'{st["label"]}{stage}'))
-        cells = []
-        for r in st["rows"]:
-            q = r["stats"]
-            tag = r["note"] or ""
-            dot = ("background:#15803d" if "round of 16" in tag
-                   else "background:#b45309" if "playoff" in tag
-                   else "background:#b91c1c" if "Eliminated" in tag else "background:#94a3b8")
-            cells.append(
-                f'<tr>'
-                f'<td style="font-size:12px;color:{muted};padding:1px 6px 1px 0">'
-                f'{esc(str(r["rank"] or ""))}</td>'
-                f'<td style="font-size:12px;color:{ink};padding:1px 8px 1px 0">'
-                f'<span style="display:inline-block;width:6px;height:6px;border-radius:3px;'
-                f'{dot};margin-right:6px"></span>{esc(r["team"])}'
-                + (f'<span style="font-size:11px;color:{muted}"> &middot; '
-                   f'{esc(tag)}</span>' if tag else "")
-                + '</td>'
-                # GP/W/D were emitted here as well as through the loop below,
-                # which duplicated the first three stat cells on every row.
-                + "".join(
-                    f'<td style="font-size:12px;color:{muted};padding:1px 6px;'
-                    f'text-align:right">{esc(str(q.get(k, "")))}</td>'
-                    for k in FR_HTML_STANDING_COLS)
-                + f'<td style="font-size:12px;color:{ink};font-weight:700;'
-                  f'padding:1px 0 1px 6px;text-align:right">'
-                  f'{esc(str(q.get("P", "")))}</td></tr>')
-        standing_rows.append(
-            f'<table role="presentation" cellpadding="0" cellspacing="0" '
-            f'style="border-collapse:collapse;margin:0 0 10px">'
-            f'<tr><td></td>'
-            f'<td style="font-size:11px;color:{muted};padding:0 8px 2px 0">Team</td>'
-            # The first three stat columns used to be hard-coded here AND come
-            # round again through FR_HTML_STANDING_COLS below, so every table
-            # printed "P W D P W D L ..." with the cells misaligned.
-            + "".join(
-                f'<td style="font-size:11px;color:{muted};padding:0 6px 2px;'
-                f'text-align:right">'
-                f'{STANDINGS_HEAD.get(k, k)}</td>' for k in FR_HTML_STANDING_COLS)
-            + f'<td style="font-size:11px;color:{muted};padding:0 0 2px 6px;'
-              f'text-align:right">Pts</td>'
-            f'</tr>{"".join(cells)}</table>'
-            + (f'<div style="font-size:11px;color:{muted};margin:0 0 10px">'
-               f'In brief: {esc(st["bands"])}</div>' if st.get("bands") else ""))
+    ahead = data.get("coming_up") or {}
+    if ahead:
+        for g in ahead.get("groups") or []:
+            if not g["items"]:
+                if g.get("error"):
+                    suggest_rows.append(
+                        f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
+                        f'<strong style="color:{ink}">{esc(g["sport"])}</strong>: '
+                        f'{esc(g["error"])}</div>')
+                continue
+            tag = ("auto-added from the live calendar" if g.get("auto")
+                   else "from your own list")
+            more = (f' &middot; +{g["total"] - len(g["items"])} more'
+                    if g.get("total", 0) > len(g["items"]) else "")
+            suggest_rows.append(
+                f'<div style="font-size:12px;font-weight:700;color:{ink};margin:8px 0 3px">'
+                f'{esc(g["sport"])}'
+                f'<span style="font-weight:400;color:{muted}"> &middot; {esc(tag)}'
+                f'{more}</span></div>')
+            for it in g["items"]:
+                span = (f'{esc(it["display"])} to {esc(it["display_end"])}'
+                        if it.get("display_end") else esc(it.get("display") or it["start"]))
+                suggest_rows.append(row(f'<strong>{esc(it["name"])}</strong>'
+                                        f'<span style="color:{muted};font-size:12px">'
+                                        f' &middot; {span}</span>'))
+        for err in (ahead.get("errors") or []):
+            suggest_rows.append(f'<div style="font-size:12px;color:{muted};margin:4px 0 0">'
+                                f'{esc(err)}</div>')
+        if ahead.get("error"):
+            suggest_rows.append(f'<div style="font-size:12px;color:{muted};margin:4px 0 0">'
+                                f'{esc(ahead["error"])}</div>')
+        if ahead.get("excluded") and not any(g["items"] for g in ahead.get("groups") or []):
+            suggest_rows.append(
+                f'<div style="font-size:12px;color:{muted};margin:6px 0 0">'
+                f'Never suggested, because you removed them: '
+                f'{esc(", ".join(ahead["excluded"]))}</div>')
 
     tennis = data["tennis"]
     if tennis.get("enabled"):
@@ -3311,8 +3927,6 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                                  f'{esc(m["score"])}</span>' if m["score"] else "")
                         live = ('<span style="color:{muted};font-size:11px"> '
                                 '[in progress]</span>') if m["live"] else ""
-                        # The text version prints the round; the HTML dropped it,
-                        # so the two renderings disagreed.
                         rnd = (f' <span style="color:{muted};font-size:11px">'
                                f'[{esc(_lower_round(m["round"]))}]</span>'
                                if m.get("round") else "")
@@ -3323,57 +3937,34 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                             f'{"".join(parts)}{score}{rnd}{live}</div>')
             tennis_rows.append('<div style="height:6px"></div>')
 
-    sug = data.get("suggestions") or {}
-    if sug:
-        for sgroup in sug.get("sports") or []:
-            if not sgroup["items"]:
-                continue
-            suggest_rows.append(
-                f'<div style="font-size:12px;font-weight:700;color:{ink};margin:6px 0 3px">'
-                f'{esc(sgroup["sport"])}'
-                f'<span style="font-weight:400;color:{muted}"> &middot; from '
-                f'{esc(sgroup["source"])}'
-                f'{" &middot; +" + str(sgroup["total"] - len(sgroup["items"])) + " more" if sgroup.get("total", 0) > len(sgroup["items"]) else ""}'
-                f'</span></div>')
-            for it in sgroup["items"]:
-                suggest_rows.append(row(f'<strong>{esc(it["name"])}</strong>'
-                                        f'<span style="color:{muted};font-size:12px">'
-                                        f' &middot; {esc(it["why"])}</span>'))
-        for err in (sug.get("errors") or []):
-            suggest_rows.append(f'<div style="font-size:12px;color:{muted};margin:4px 0 0">'
-                                f'{esc(err)}</div>')
-        if sug.get("error"):
-            suggest_rows.append(f'<div style="font-size:12px;color:{muted};margin:4px 0 0">'
-                                f'{esc(sug["error"])}</div>')
-        if sug.get("excluded"):
-            suggest_rows.append(
-                f'<div style="font-size:12px;color:{muted};margin:6px 0 0">'
-                f'Never suggested, because you removed them: '
-                f'{esc(", ".join(sug["excluded"]))}</div>')
-
     loc = data.get("local") or {}
     if loc:
         for cat in loc.get("categories") or []:
             if cat["items"]:
                 local_rows.append(head(cat["label"]))
                 for it in cat["items"]:
-                    who = (f'<span style="color:{muted};font-size:12px"> &mdash; '
-                           f'{esc(it["publisher"])}</span>') if it["publisher"] else ""
-                    link = (f'<a href="{esc(it["link"])}" style="color:{ink};'
-                            f'text-decoration:none">{esc(it["title"])}</a>'
-                            if it["link"] else esc(it["title"]))
                     pair = (f' &nbsp;<span style="font-size:11px;color:{accent};'
                             f'background:{soft};padding:1px 6px;border-radius:9px">'
                             f'{esc(it["two_person_label"])}</span>'
                             if it.get("two_person") and it.get("two_person_label") else "")
-                    local_rows.append(row(f'<span style="color:{muted};font-size:12px">'
-                                          f'{esc(it["date"])}</span> &nbsp;{link}{who}{pair}'))
+                    link = (f'<a href="{esc(it["link"])}" style="color:{ink};'
+                            f'text-decoration:none">{esc(it["title"])}</a>'
+                            if it["link"] else esc(it["title"]))
+                    was = (f'<span style="color:{muted};font-size:11px"> '
+                           f'was {esc(it["was"])}</span>' if it.get("was") else "")
+                    where = (f'<span style="color:{muted};font-size:12px"> &middot; '
+                             f'{esc(it["venue"])}</span>' if it.get("venue") else "")
+                    src = (f'<div style="font-size:11px;color:{muted};margin:1px 0 0">'
+                           f'{esc(it["source"])}</div>' if it.get("source") else "")
+                    local_rows.append(row(
+                        f'<strong>{esc(it["price"])}</strong> {link}'
+                        f'{was}{where}{pair}{src}'))
             else:
                 local_rows.append(
                     f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                     f'{esc(cat["label"])}: nothing found in this window '
                     f'({cat["months"]} months)</div>')
-            if "two_person_found" in cat and not cat["two_person_found"]:
+            if cat["items"] and "two_person_found" in cat and not cat["two_person_found"]:
                 local_rows.append(
                     f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                     f'{esc(cat.get("two_person_label") or "Two-person")}: '
@@ -3387,9 +3978,23 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
 
     prices = data.get("prices") or {}
     if prices.get("enabled"):
-        # The featured watch gets its own named block above the general one.
         feats = [i for i in (prices.get("items") or []) if i.get("featured")]
         rest = [i for i in (prices.get("items") or []) if not i.get("featured")]
+
+        def price_row(item: dict, o: dict) -> str:
+            kind = _kind_word(item, o)
+            cond = "used" if o.get("condition") == "used" else "new"
+            beat = (f'<span style="color:#15803d;font-size:11px"> save '
+                    f'R {o["saving"]:,}</span>' if o.get("saving") else "")
+            stock = (f'<span style="color:{muted};font-size:11px"> '
+                     f'[{esc(o["stock"])}]</span>' if o.get("stock") else "")
+            return row(
+                f'<strong>{esc(o["pretty"])}</strong>'
+                f'<span style="color:{muted};font-size:12px"> &middot; '
+                f'{esc(o["retailer"])} &middot; {cond}, {kind}</span>{stock}{beat}<br>'
+                f'<a href="{esc(o["url"])}" style="color:{ink};font-size:12px;'
+                f'text-decoration:none">{esc(o["title"])}</a>')
+
         for item in feats:
             n = prices.get("top_n") or 3
             price_rows.append(head(f'<strong>{esc(item["label"].upper())}</strong>'
@@ -3398,18 +4003,7 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                 price_rows.append(f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                                   f'{esc(item["error"])}</div>')
             for o in (item.get("offers") or [])[:n]:
-                kind = _kind_word(item, o)
-                cond = "used" if o.get("condition") == "used" else "new"
-                beat = (f'<span style="color:#15803d;font-size:11px"> save '
-                        f'R {o["saving"]:,}</span>' if o.get("saving") else "")
-                stock = (f'<span style="color:{muted};font-size:11px"> '
-                         f'[{esc(o["stock"])}]</span>' if o.get("stock") else "")
-                price_rows.append(row(
-                    f'<strong>{esc(o["pretty"])}</strong>'
-                    f'<span style="color:{muted};font-size:12px"> &middot; '
-                    f'{esc(o["retailer"])} &middot; {cond}, {kind}</span>{stock}{beat}<br>'
-                    f'<a href="{esc(o["url"])}" style="color:{ink};font-size:12px;'
-                    f'text-decoration:none">{esc(o["title"])}</a>'))
+                price_rows.append(price_row(item, o))
             if item.get("all_count"):
                 price_rows.append(
                     f'<div style="font-size:11px;color:{muted};margin:2px 0 8px">'
@@ -3422,18 +4016,7 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                 price_rows.append(f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                                   f'{esc(item["error"])}</div>')
             for o in (item.get("offers") or [])[:n]:
-                kind = _kind_word(item, o)
-                cond = "used" if o.get("condition") == "used" else "new"
-                beat = (f'<span style="color:#15803d;font-size:11px"> save '
-                        f'R {o["saving"]:,}</span>' if o.get("saving") else "")
-                stock = (f'<span style="color:{muted};font-size:11px"> '
-                         f'[{esc(o["stock"])}]</span>' if o.get("stock") else "")
-                price_rows.append(row(
-                    f'<strong>{esc(o["pretty"])}</strong>'
-                    f'<span style="color:{muted};font-size:12px"> &middot; '
-                    f'{esc(o["retailer"])} &middot; {cond}, {kind}</span>{stock}{beat}<br>'
-                    f'<a href="{esc(o["url"])}" style="color:{ink};font-size:12px;'
-                    f'text-decoration:none">{esc(o["title"])}</a>'))
+                price_rows.append(price_row(item, o))
             if item.get("all_count"):
                 price_rows.append(
                     f'<div style="font-size:11px;color:{muted};margin:2px 0 8px">'
@@ -3447,22 +4030,23 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                 deal_rows.append(f'<div style="font-size:12px;color:{muted};margin:0 0 8px">'
                                  f'{esc(g["label"])}: {esc(g["error"])}</div>')
                 continue
-            label = g["label"] + (f' &middot; {g["special_count"]} on special'
+            label = g["label"] + (f' &middot; {g["special_count"]} with a stated discount'
                                   if g.get("special_count") else "")
             deal_rows.append(head(label))
-            for it in g["items"][:5]:
+            for it in g["items"]:
                 badge = (f'<span style="font-size:11px;color:#15803d;background:#e7f6ec;'
                          f'padding:1px 6px;border-radius:9px">SPECIAL</span>'
                          if it.get("on_special") else
                          f'<span style="font-size:11px;color:{muted}">price</span>')
-                price = (f'<strong> {esc(it["pretty"])}</strong>'
-                         if it.get("pretty") else "")
-                when = (f'<span style="color:{muted};font-size:12px"> '
-                        f'&middot; {esc(it["when"])}</span>' if it.get("when") else "")
+                was = (f'<span style="color:{muted};font-size:11px"> '
+                       f'was {esc(it["was"])}</span>' if it.get("was") else "")
+                where = (f'<span style="color:{muted};font-size:12px"> &middot; '
+                         f'{esc(it["offline"])}</span>' if it.get("offline") else "")
                 link = (f'<a href="{esc(it["url"])}" style="color:{ink};'
                         f'text-decoration:none">{esc(it["headline"])}</a>'
                         if it.get("url") else esc(it["headline"]))
-                deal_rows.append(row(f'{badge} {link}{price}{when}'))
+                deal_rows.append(row(f'{badge} <strong>{esc(it["pretty"])}</strong> '
+                                     f'{link}{where}{was}'))
             if g.get("note"):
                 deal_rows.append(f'<div style="font-size:11px;color:{muted};margin:0 0 8px">'
                                  f'{esc(g["note"])}</div>')
@@ -3490,10 +4074,9 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                          f'{esc("; ".join(data["failures"]))}</div>')
 
     return {
-        "news": "".join(news_rows),
         "sports": "".join(sport_rows),
         "fixtures": "".join(fixture_rows),
-        "standings": "".join(standing_rows),
+        "standings": "",
         "tennis": "".join(tennis_rows),
         "suggestions": "".join(suggest_rows),
         "local": "".join(local_rows),
@@ -3507,12 +4090,11 @@ def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Research what the owner follows.")
     ap.add_argument("--html", action="store_true", help="print the HTML block")
-    ap.add_argument("--weekly", action="store_true", help="widen the news window")
     ap.add_argument("--today", help="accepted for symmetry; research uses the live clock")
     args = ap.parse_args()
 
     cfg = load_follow()
-    data = gather(cfg, weekly=args.weekly)
+    data = gather(cfg)
     if args.html:
         print(render_html(data, "#10161d", "#556274", "#e2e7ed", "#13567f", "#ffffff", "#e8f1f8"))
     else:

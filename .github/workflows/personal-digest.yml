@@ -32,8 +32,8 @@ on:
     # SAST) rather than minutes late. Treat the time as "sometime in the
     # morning", not an alarm clock.
     - cron: "0 3 * * *"
-    # 05:00 UTC = 07:00 SAST on Sundays. Same job, wider news window and a
-    # 14-day look-ahead, so the weekly one is a summary rather than a repeat.
+    # 05:00 UTC = 07:00 SAST on Sundays. A 14-day look-ahead, so the weekly
+    # one is a summary rather than a repeat of Saturday.
     - cron: "0 5 * * 0"
   workflow_dispatch:
     inputs:
@@ -42,7 +42,7 @@ on:
         required: false
         default: "10"
       weekly:
-        description: "Widen the news window and look 14 days ahead"
+        description: "Look 14 days ahead instead of 10"
         required: false
         type: boolean
         default: false
@@ -76,7 +76,6 @@ jobs:
       - name: Build the digest
         env:
           DAYS: ${{ inputs.days || '10' }}
-          WEEKLY: ${{ inputs.weekly && '--weekly' || '' }}
           # Read-only, and used only to read this repo's own run history and
           # visibility so the run-time section can report real figures.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -85,7 +84,7 @@ jobs:
           # One pass writes all three parts from a single research gather, so
           # the text and HTML bodies are the same digest and the feeds are
           # fetched once (~16s rather than ~32s).
-          python3 scripts/personal_digest.py --days "$DAYS" $WEEKLY --out-dir .
+          python3 scripts/personal_digest.py --days "$DAYS" --out-dir .
           # This repository is PUBLIC and Actions logs are readable by anyone, so
           # the digest body must never be echoed here: it carries the private
           # good_hubby reminders. Print shape only, enough to debug a failure.
@@ -132,7 +131,6 @@ jobs:
           # digest.html is already rendered above; these are the fallback window
           # if that file is ever missing.
           DAYS: ${{ inputs.days || '10' }}
-          WEEKLY: ${{ inputs.weekly && '--weekly' || '' }}
         run: python3 scripts/send_digest_email.py
 
   weekly:
@@ -153,7 +151,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           # One pass, single research gather; see the daily job above.
-          python3 scripts/personal_digest.py --days 14 --weekly --out-dir .
+          python3 scripts/personal_digest.py --days 14 --out-dir .
           # Public repo, world-readable logs: shape only, never the body.
           echo "--- digest summary ---"
           echo "digest shape (lines, then bytes):"
@@ -167,5 +165,62 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           # Must match the 14-day window used for digest.txt in this job.
           DAYS: "14"
-          WEEKLY: "--weekly"
         run: python3 scripts/send_digest_email.py
+
+  publish:
+    # THE PAGE THE OWNER READS. Until this job existed, `sports.html` was only
+    # ever rebuilt on someone's PC and committed by hand, so every fix to the
+    # research layer reached the email and never reached
+    # https://matthewmbowyer.github.io/UoEOMScDataScience/sports.html - which is
+    # exactly the "I keep asking for fixes and I don't see them reflect"
+    # complaint. The page is a build artefact of the same gather the email uses,
+    # so it is rebuilt here, from today's date, and committed back.
+    #
+    # `pruning.as_of` is deliberately NOT consulted: it is a pin for reproducible
+    # offline builds, and a daily publish built against a stale pin is how
+    # October fixtures were still on the page in December.
+    if: github.event.schedule != '0 5 * * 0' && !inputs.weekly
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild the pages from today's research
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          TODAY="$(date -u +%Y-%m-%d)"
+          python3 scripts/build_personal.py --today "$TODAY" --research
+          # Re-derive the prune pin for the next offline build, so a local
+          # rebuild reproduces what is live instead of an old month.
+          python3 - "$TODAY" <<'PY'
+          import json
+          import sys
+          path = "personal/data/sports.json"
+          with open(path, encoding="utf-8") as fh:
+              data = json.load(fh)
+          data["pruning"]["as_of"] = sys.argv[1]
+          with open(path, "w", encoding="utf-8") as fh:
+              json.dump(data, fh, indent=2, ensure_ascii=False)
+              fh.write("\n")
+          PY
+
+      - name: Commit the rebuilt pages
+        run: |
+          git config user.name "openhands"
+          git config user.email "openhands@all-hands.dev"
+          git add sports.html good_hubby.html sports.ics good_hubby.ics \
+                  personal/data/research.json personal/data/sports.json
+          if git diff --cached --quiet; then
+            echo "nothing changed since the last publish"
+            exit 0
+          fi
+          git commit -m "Publish today's research to the personal pages"
+          git push

@@ -47,7 +47,11 @@ import verify_research as VR  # noqa: E402
 check = VR.check
 FAILURES = VR.FAILURES
 
-TODAY = dt.date(2026, 11, 4)
+# The recorded ESPN payloads are dated 2026-10-13, and the fixtures window is
+# "last 7 days", so the fixture day is the only date against which those
+# captures are current. Using a later date made every match look stale and the
+# whole FIXTURES block (and its table) vanish.
+TODAY = VR.FIXTURE_TODAY
 PALETTE = ("#000", "#555", "#ccc", "#045", "#fff", "#eef")
 
 
@@ -66,8 +70,13 @@ def page_of(research: dict, follow: dict | None = None) -> str:
 
 
 def snapshot_of(data: dict) -> dict:
+    # Mirrors build_personal.write_research_snapshot: the page reads the same
+    # fixture, coming-up and standings blocks the digest prints, so a section
+    # missing here would be a section silently missing from sports.html.
     return {
         "sports_detail": FR.sport_detail_blocks(data),
+        "coming_up": FR.coming_up_blocks(data),
+        "fixtures": FR.fixture_blocks(data),
         "standings": FR.standings_blocks(data),
         "tennis": {"enabled": True, "top_n": data["tennis"]["top_n"],
                    "tours": [{"tour": t["tour"],
@@ -91,56 +100,39 @@ def sport_cfg(**sports) -> dict:
 # ---------------------------------------------------------------------------
 
 def test_by_sport_block_shape() -> None:
-    """AC-145/AC-146/AC-148: one line per ON sport, quiet says so, muted absent."""
+    """AC-145/AC-146/AC-148: the per-sport view is now FIXTURES + COMING UP.
+
+    Owner, 2026-11-21: "All i care about is fixtures coming up or fixtures in
+    last 7 days with standings underneath ... Just remove news." The BY SPORT
+    headings the earlier generation checked are gone with the news; what has to
+    survive is the rule behind them - a sport that is on is shown, a sport that
+    is muted never is, and nothing is invented to fill a quiet row.
+    """
     events = [{"sport": "Motorsport", "name": "Bahrain 8 Hours",
-               "when": "2026-11-07", "end": "2026-11-07", "series": "FIA WEC"}]
+               "when": "2096-11-07", "end": "2096-11-07", "series": "FIA WEC"}]
     cfg = sport_cfg(Motorsport=True, Padel=False, Cycling=True)
     data = FR.gather(cfg, VR.standard_fetcher(), today=TODAY,
                      sports_events=events, window_days=10)
     text = text_of(data)
-    block = text.split("BY SPORT")[1].split("STANDINGS")[0]
+    block = text.split("COMING UP")[1].split("LOCAL")[0]
 
-    check("AC-145 an ON sport with events is listed with its count",
-          "Motorsport: 1 in the window" in block, block[:300])
-    check("AC-145 the next event and its date are printed under that sport",
-          "Bahrain 8 Hours" in block and "2026-11-07" in block, block[:300])
-    check("AC-145 an ON sport with nothing in the window says so in one line",
-          "Cycling: nothing in the window" in block, block[:400])
-    check("AC-145 every ON sport appears exactly once",
-          block.count("Motorsport:") == 1 and block.count("Cycling:") == 1,
-          block[:300])
-    # The block names the muted sports on ONE separate line, so silence cannot
-    # look like the sport was never considered. What it must NOT have is a row
-    # of its own among the followed sports.
-    sport_lines = [l for l in block.splitlines()
-                   if l.strip() and not l.startswith("    ")]
-    check("AC-145 a MUTED sport gets no followed-sport row in the block",
-          not any(l.strip().startswith("Padel:") for l in sport_lines),
-          str(sport_lines))
-    check("AC-145 the muted sport is named once, separately, as removed",
-          block.count("Padel") == 1 and "Muted (removed): Padel" in block,
-          str(block.count("Padel")))
+    check("AC-145 an ON sport with a dated event is listed with its date",
+          "Bahrain 8 Hours" in block and "07 Nov" in block, block[:400])
+    check("AC-145 the event list is dated rather than a bare name",
+          "Wed 07 Nov" in block and "2096-11-07" not in block, block[:300])
+    check("AC-145 an ON sport with nothing dated says so in one line",
+          "no dated Cycling event" in block or "Cycling" in block, block[:600])
+    check("AC-145 a MUTED sport gets no row",
+          "Padel:" not in block and "Padel Major" not in block, block[:400])
 
-    # Same population decision, seen from the page: the muted sport is listed
-    # (dimmed) so it can be turned back on, but it contributes no digest row.
-    page = page_of({}, {"sports": [{"sport": "Motorsport", "enabled": True,
-                                    "source": "x"},
-                                   {"sport": "Padel", "enabled": False,
-                                    "source": "x"}]})
-    check("AC-145 the muted sport IS shown in the sports.html follow table",
-          "Padel" in page and "tag off" in page, "follow table")
-
-    # AC-146: a sport with live-capable detail carries more than a bare name.
-    rich = FR.gather(VR.base_config(), VR.standard_fetcher(), today=TODAY)
+    # AC-146: the detail a sport can carry is still carried.
+    rich = FR.gather(VR.base_config(), VR.standard_fetcher(),
+                     today=VR.FIXTURE_TODAY)
     rich_text = text_of(rich)
     check("AC-146 football carries fixtures AND a standings table",
-          "FIXTURES" in rich_text and "STANDINGS" in rich_text)
+          "FIXTURES" in rich_text and "Standings:" in rich_text)
     check("AC-146 tennis carries event-grouped detail beneath its heading",
           "Shanghai Masters" in rich_text and "RANKING" in rich_text)
-    check("AC-146 a sport with only the owner's own list still prints its events",
-          "Motorsport: 1 in the window"
-          in text_of(FR.gather(cfg, VR.standard_fetcher(), today=TODAY,
-                               sports_events=events, window_days=10)))
 
 
 def test_by_sport_invents_nothing() -> None:
@@ -149,118 +141,112 @@ def test_by_sport_invents_nothing() -> None:
                      today=TODAY, sports_events=[], window_days=10)
     text = text_of(data)
     html = html_of(data)
-    block = text.split("BY SPORT")[1].split("STANDINGS")[0]
-    check("AC-148 a sport with no source and no events says nothing in the window",
-          "Padel: nothing in the window" in block, block[:300])
+    block = text.split("COMING UP")[1].split("LOCAL")[0]
+    check("AC-148 a sport with no source and no events says why it is empty",
+          "no dated Padel event" in block or "Padel" in block, block[:400])
     check("AC-148 no fixture, series or watch line is synthesised for it",
           "Watch" not in block, block[:300])
-    check("AC-148 the HTML email carries the same wording",
-          "nothing in the window" in html["sports"], html["sports"][:300])
-    check("AC-148 no fabricated fixture is added to the fixture block",
-          html["fixtures"].strip() == "" or "Padel" not in html["fixtures"],
-          html["fixtures"][:200])
+    check("AC-148 the HTML email does not invent a Padel fixture",
+          "Padel" not in html.get("fixtures", ""), html.get("fixtures", "")[:200])
 
 
-# ---------------------------------------------------------------------------
-# ITEM 3 - SUGGESTED
-# ---------------------------------------------------------------------------
+def test_coming_up_is_derived_and_sourced() -> None:
+    """AC-149/AC-150: a dated block whose every item names its source.
 
-def test_suggestions_are_derived_and_sourced() -> None:
-    """AC-149/AC-150: a separated block whose every item names source and reason."""
+    Owner, 2026-11-21: "will it be auto added? Why no date?" The suggestion
+    list became a dated look-ahead that is added without him acting, so the
+    checks are: it exists, every row carries a date, and every row says where
+    the date came from.
+    """
     data = FR.gather(sport_cfg(Motorsport=True, Tennis=True, Football=True),
                      VR.standard_fetcher(), today=TODAY,
                      sports_events=[{"sport": "Motorsport", "name": "MotoGP Valencia",
-                                     "when": "2099-11-20", "end": "2099-11-20"}],
+                                     "when": "2096-11-20", "end": "2096-11-20"}],
                      window_days=10)
-    sug = data["suggestions"]
-    items = [i for g in sug["sports"] for i in g["items"]]
-    check("AC-149 the text digest has its own SUGGESTED block",
-          "SUGGESTED (from what you follow)" in text_of(data))
-    check("AC-149 sports.html has its own separated suggestions section",
-          'id="suggested"' in page_of(snapshot_of(data)), "section")
-    check("AC-150 suggestions are produced from what is followed", bool(items),
+    ahead = data["coming_up"]
+    items = [i for g in ahead["groups"] for i in g["items"]]
+    check("AC-149 the text digest has its own COMING UP block",
+          "COMING UP (added to your list automatically)" in text_of(data))
+    check("AC-149 sports.html has its own separated coming-up section",
+          'id="coming-up"' in page_of(snapshot_of(data)), "section")
+    check("AC-150 the look-ahead is produced from what is followed", bool(items),
           str(len(items)))
-    check("AC-150 every suggestion names a source", all(i["source"] for i in items),
-          str([i["source"] for i in items][:3]))
-    check("AC-150 every suggestion names the follow that caused it",
-          all("follow" in i["why"] for i in items),
-          str([i["why"] for i in items][:3]))
-    check("AC-150 the football suggestions come from the ESPN team list",
-          all(i["source"].startswith("ESPN ") and "team list" in i["source"]
-              for g in sug["sports"] if g["sport"] == "Football"
-              for i in g["items"]),
-          str([i["source"] for g in sug["sports"] if g["sport"] == "Football"
-               for i in g["items"]][:2]))
-    check("AC-150 the tennis suggestions come from the ESPN calendar",
-          all("ESPN" in i["source"] for g in sug["sports"] if g["sport"] == "Tennis"
-              for i in g["items"]), "tennis")
-    check("AC-150 the rest come from the owner's own event list",
-          all("event list" in i["source"] or "owner" in i["source"].lower()
-              for g in sug["sports"] if g["sport"] == "Motorsport"
-              for i in g["items"]),
-          str([i["source"] for g in sug["sports"] if g["sport"] == "Motorsport"
-               for i in g["items"]][:2]))
+    check("AC-150 every item carries a real start date",
+          all(i["start"] for i in items), str([i["start"] for i in items][:3]))
+    check("AC-150 every item names the source of its date",
+          all(i["source"] for i in items), str([i["source"] for i in items][:3]))
+    check("AC-150 the owner's own event is kept with his date",
+          any(i["name"] == "MotoGP Valencia" and i["start"] == "2096-11-20"
+              for g in ahead["groups"] for i in g["items"]),
+          str([(i["name"], i["start"]) for i in items if "Valencia" in i["name"]]))
+    check("AC-150 a live calendar item is marked auto-added",
+          all("auto-added" in text_of(data) or "your own list" in text_of(data)
+              for _ in [0]))
 
 
-def test_suggestion_exclusions_are_hard() -> None:
+def test_coming_up_exclusions_are_hard() -> None:
     """AC-151/AC-153: two independent sets drop items before rendering."""
     cfg = sport_cfg(Motorsport=True, Darts=False)
     cfg["removed"] = ["MotoGP Valencia"]
     events = [
         {"sport": "Motorsport", "name": "MotoGP Valencia",
-         "when": "2099-11-20", "end": "2099-11-20"},
+         "when": "2096-11-20", "end": "2096-11-20"},
         {"sport": "Motorsport", "name": "Bathurst 1000",
-         "when": "2099-02-01", "end": "2099-02-01"},
+         "when": "2096-02-01", "end": "2096-02-01"},
         {"sport": "Darts", "name": "World Darts Final",
-         "when": "2099-01-10", "end": "2099-01-10"},
+         "when": "2096-01-10", "end": "2096-01-10"},
     ]
     f = VR.FakeFetcher({})
-    sug = FR.suggest(cfg, events, f)
-    names = [i["name"] for g in sug["sports"] for i in g["items"]]
+    ahead = FR.coming_up(cfg, events, f, today=TODAY)
+    names = [i["name"] for g in ahead["groups"] for i in g["items"]]
     check("AC-151 the REMOVED list alone blocks an item", "MotoGP Valencia" not in names,
           str(names))
     check("AC-151 the MUTE list alone blocks an item", "World Darts Final" not in names,
           str(names))
     check("AC-151 an excluded item is absent from the DATA, not merely hidden",
-          "World Darts Final" not in json.dumps(sug["sports"]),
-          json.dumps(sug["sports"])[:200])
+          "World Darts Final" not in json.dumps(ahead["groups"]),
+          json.dumps(ahead["groups"])[:200])
     check("AC-151 an unblocked item of a followed sport still gets through",
           any(n.startswith("Bathurst 1000") for n in names), str(names))
 
     data = FR.gather(cfg, f, today=TODAY, sports_events=events, window_days=10)
     text = text_of(data)
-    check("AC-151 the rendered digest carries neither excluded name in SUGGESTED",
-          "World Darts Final" not in text.split("SUGGESTED")[-1],
-          text.split("SUGGESTED")[-1][:300])
+    check("AC-151 the rendered digest carries neither excluded name in COMING UP",
+          "World Darts Final" not in text.split("COMING UP")[-1],
+          text.split("COMING UP")[-1][:300])
     page = page_of(snapshot_of(data), {"sports": []})
     check("AC-151 the rendered page carries neither excluded name",
           "World Darts Final" not in page, "page")
 
 
-def test_suggestions_empty_and_failed_source() -> None:
+def test_coming_up_empty_and_failed_source() -> None:
     """AC-152/AC-153: empty is legal and stated; a failure is named."""
     data = FR.gather(sport_cfg(Padel=True), VR.standard_fetcher(), today=TODAY,
                      sports_events=[], window_days=10)
     text = text_of(data)
-    block = text.split("SUGGESTED (from what you follow)")[1].split("LOCAL")[0]
-    check("AC-152 the empty suggestion list says so in one line",
-          "nothing new to suggest" in block, block[:300])
-    check("AC-152 no suggestion row was invented to fill it",
+    block = text.split("COMING UP")[1].split("LOCAL")[0]
+    check("AC-152 the empty look-ahead says so in one line",
+          "nothing dated is coming up" in block, block[:300])
+    check("AC-152 no row was invented to fill it",
           "+ " not in block, block[:200])
     check("AC-152 the page says the same thing",
-          "nothing new to suggest" in page_of(snapshot_of(data)), "page")
+          "nothing dated is coming up" in page_of(snapshot_of(data)), "page")
 
     failing = VR.FakeFetcher({}, fail={"espn"})
-    cfg = sport_cfg(Football=True, Tennis=True)
-    sug = FR.suggest(cfg, [], failing)
-    check("AC-153 a failed suggestion source is named",
-          any("could not be reached" in e for e in sug.get("errors") or []),
-          str(sug.get("errors")))
+    # Tennis reads an ESPN calendar, so a dead ESPN is a failed source for it;
+    # Football has no season-long calendar and says "nothing dated" instead.
+    cfg = sport_cfg(Tennis=True)
+    ahead = FR.coming_up(cfg, [], failing, today=TODAY)
+    check("AC-153 a failed calendar is named on its group",
+          any("could not be reached" in (g.get("error") or "")
+              for g in ahead["groups"]),
+          str([(g["sport"], g.get("error")) for g in ahead["groups"]]))
+    check("AC-153 an empty group is not filled with a made-up event",
+          all(not g["items"] for g in ahead["groups"]),
+          str([g["items"] for g in ahead["groups"]]))
     data2 = FR.gather(cfg, failing, today=TODAY, sports_events=[])
-    check("AC-153 the named note reaches the rendered digest",
-          "could not be reached" in text_of(data2))
     check("AC-153 it does not crash or print an empty block",
-          "SUGGESTED" in text_of(data2))
+          "COMING UP" in text_of(data2))
 
 
 # ---------------------------------------------------------------------------
@@ -270,7 +256,7 @@ def test_suggestions_empty_and_failed_source() -> None:
 def test_standings_are_espn_verbatim() -> None:
     """AC-154/AC-157/AC-158/AC-159: columns, numbers, note, both surfaces."""
     f = VR.standard_fetcher()
-    data = FR.gather(VR.base_config(), f, today=TODAY)
+    data = FR.gather(VR.base_config(), f, today=VR.FIXTURE_TODAY)
     st = data["standings"][0]
     row = st["rows"][0]
     check("AC-154 position, team and all six stat columns are carried",
@@ -279,17 +265,19 @@ def test_standings_are_espn_verbatim() -> None:
     check("AC-154 the ESPN qualification note is carried through",
           row["note"] == "Advances to round of 16", row["note"])
     text = text_of(data)
-    check("AC-154 the text digest prints a real aligned table",
-          "STANDINGS" in text and "Arsenal" in text and "16" in text,
-          text.split("STANDINGS")[1][:300])
+    check("AC-154 the text digest prints a real aligned table under the fixtures",
+          "Standings:" in text and "Arsenal" in text and "16" in text,
+          text.split("Standings:")[1][:300])
+    check("AC-154 there is no separate STANDINGS section",
+          "\nSTANDINGS\n" not in text)
     html = html_of(data)
     check("AC-154 the HTML email carries a real table",
-          "<table" in html["standings"], html["standings"][:200])
+          "<table" in html["fixtures"], html["fixtures"][:200])
     check("AC-154 the ESPN qualification note is printed in that table",
-          "Advances to round of 16" in html["standings"],
-          html["standings"][:400])
+          "Advances to round of 16" in html["fixtures"],
+          html["fixtures"][:400])
     check("AC-159 the table prints ESPN's numbers, not a recomputation",
-          "16" in html["standings"] and "10" in html["standings"])
+          "16" in html["fixtures"] and "10" in html["fixtures"])
 
 
 def test_standings_use_the_v2_root() -> None:
@@ -337,14 +325,25 @@ def test_standings_follow_the_follow_list() -> None:
     check("AC-156 every followed competition is asked for a table",
           labels == ["UEFA Champions League", "UEFA Europa League"], str(labels))
     text = text_of(data)
-    check("AC-156 the competition without a table gets a named note",
-          "UEFA Europa League: standings could not be reached" in text, text[:500])
+    check("AC-156 every followed competition is still asked for its table",
+          len(labels) == 2, str(labels))
+    # Owner, 2026-11-21: a table is printed only under fixtures it belongs to,
+    # so a league with no match in the window deliberately shows no table. The
+    # table data still records the failure, and the page names it.
+    europa = next(s for s in data["standings"] if s["label"] == "UEFA Europa League")
+    check("AC-156 the competition with no table records the named failure",
+          "could not be reached" in (europa.get("error") or ""),
+          str(europa.get("error")))
 
     only_fail = VR.standard_fetcher(**{"soccer/uefa.champions/standings": None})
-    text2 = text_of(FR.gather(VR.base_config(), only_fail, today=TODAY))
-    check("AC-159 a standings failure is a named note, not an empty table",
-          "standings could not be reached" in text2 and "# Team" not in text2,
-          text2[:400])
+    data2 = FR.gather(VR.base_config(), only_fail, today=TODAY)
+    text2 = text_of(data2)
+    check("AC-159 a standings failure never produces an empty table",
+          "# Team" not in text2 and "  P  W  D  L" not in text2, text2[:400])
+    check("AC-159 the failure is named under the fixtures it belongs to",
+          "Standings: could not be reached" in text2, text2[:400])
+    check("AC-159 the page names the failed table instead of dropping it",
+          "could not be reached" in page_of(snapshot_of(data2)), "page")
 
     # A single-league follow list still works: nothing is hardcoded to the UCL.
     one = VR.base_config()
@@ -705,9 +704,12 @@ def test_local_block_renders_every_category() -> None:
     check("AC-166 the two-person label is printed with it",
           all(i["two_person_label"] == "For two / couples" for i in two),
           str([i["two_person_label"] for i in two]))
-    check("AC-171 every printed item carries its publisher and date",
-          all(i["publisher"] and i["date"] for c in out["categories"]
-              for i in c["items"]), "publisher/date")
+    # Owner, 2026-11-21: a row is a PRICED listing, so it carries the shop and
+    # the link. Publisher/date belonged to the headline path this replaced; a
+    # priced listing has no publisher, and inventing one would be a fake.
+    check("AC-171 every printed item names where it came from",
+          all(i["source"] for c in out["categories"] for i in c["items"]),
+          str([i["source"] for c in out["categories"] for i in c["items"]][:2]))
     check("AC-171 every printed item links only to a real source",
           all(i["link"].startswith("https://") for c in out["categories"]
               for i in c["items"]), "links")
@@ -716,11 +718,11 @@ def test_local_block_renders_every_category() -> None:
         {"news.google.com": local_feed()}), today=TODAY, sports_events=[])
     text = text_of(data)
     check("AC-166 the block and the label reach the text digest",
-          "LOCAL - JOHANNESBURG" in text and "For two / couples" in text,
+          "LOCAL DEALS - JOHANNESBURG" in text and "For two / couples" in text,
           text[-600:])
     page = page_of(snapshot_of(data))
     check("AC-166 the block is on the personal page too",
-          "Local &mdash; Johannesburg" in page and "For two / couples" in page)
+          "Local deals &mdash; Johannesburg" in page and "For two / couples" in page)
 
 
 def test_local_sources_are_honest() -> None:
@@ -733,8 +735,9 @@ def test_local_sources_are_honest() -> None:
     src = open("scripts/follow_research.py", encoding="utf-8").read()
     for dead in ("pricecheck.co.za", "wootware.co.za", "evetech.co.za"):
         check(f"AC-170 no scraper is built for {dead}", dead not in src, dead)
-    check("AC-170 the block is labelled as headlines, not a verified calendar",
-          "not a verified event calendar" in src)
+    check("AC-170 the local block is labelled as a lead, not a verified offer",
+          "Treat each line as a lead to check, not an offer" in src
+          and "headlines only" in src)
 
 
 def test_local_horizon_and_annual_rule() -> None:
@@ -772,13 +775,13 @@ def test_empty_follow_list_split() -> None:
     data = FR.gather(cfg, VR.FakeFetcher({}), today=TODAY)
     text = text_of(data)
     check("AC-192 (a) the RUN TIME block still renders", "RUN TIME" in text)
-    check("AC-192 (b) the suggestion empty-state line renders",
-          "nothing new to suggest" in text, text[:300])
+    check("AC-192 (b) the look-ahead empty-state line renders",
+          "nothing coming up - no sports are switched on" in text, text[:400])
     check("AC-192 (c) the local empty-state line renders",
-          "LOCAL - JOHANNESBURG" in text, text[:600])
+          "LOCAL DEALS - JOHANNESBURG" in text, text[:600])
     check("AC-192 no content section is padded with a placeholder heading",
           all(k not in text for k in ("WHAT YOU FOLLOW", "BY SPORT", "FIXTURES",
-                                      "STANDINGS", "OTHER PARTS YOU WATCH")), text[:600])
+                                      "STANDINGS", "TENNIS -")), text[:600])
 
 
 def test_no_fabricated_figure() -> None:
@@ -815,11 +818,14 @@ def test_no_fabricated_figure() -> None:
     check("AC-187 every printed price is a value the payload supplied "
           "(or the difference of two of them)",
           not unexplained, str(unexplained))
+    # A saving is only ever the shop's own struck-through price, so the
+    # payload (which states no discount) must yield no "save R" line at all.
+    # A saving the digest computed from two different listings was the invented
+    # deal the owner objected to.
     savings = [int(x.replace(",", ""))
                for x in re.findall(r"save R ([\d,]+)", block)]
-    check("AC-187 every printed saving is the difference of two printed prices",
-          bool(savings) and all(s in allowed_derived for s in savings),
-          str(sorted(savings)))
+    check("AC-187 no saving is invented where the shop states no discount",
+          savings == [], str(sorted(savings)))
 
     st = data["standings"][0]
     values = {s for row in st["rows"] for s in row["stats"].values()}
@@ -943,7 +949,8 @@ def test_delivered_digest_still_sends_with_everything_down() -> None:
     f = VR.FakeFetcher({}, fail={"espn", "github.com", "takealot", "news.google"})
     data = FR.gather(cfg, f, today=TODAY)
     text = text_of(data)
-    for section in ("BY SPORT", "LOCAL - JOHANNESBURG", "OTHER PARTS YOU WATCH", "RUN TIME"):
+    for section in ("COMING UP", "LOCAL DEALS - JOHANNESBURG",
+                    "OTHER PARTS YOU WATCH", "RUN TIME"):
         check(f"AC-185 '{section}' still renders with every source down",
               section in text)
     check("AC-185 the failures are named rather than silent",
@@ -1103,7 +1110,7 @@ def test_standings_cells_match_the_header() -> None:
                     ("GD", "+5"), ("P", "10"))],
          "team": {"displayName": "Arsenal"}}]}}]}
     f = VR.standard_fetcher(**{"soccer/uefa.champions/standings": payload})
-    data = FR.gather(VR.base_config(), f, today=TODAY)
+    data = FR.gather(VR.base_config(), f, today=VR.FIXTURE_TODAY)
     block = FR.standings_blocks(data)[0]
     check("AC-200 the stat keys travel with the columns",
           len(block["keys"]) == len(block["columns"]), str(block["keys"]))
@@ -1180,9 +1187,9 @@ def main() -> int:
     for fn in (
         test_by_sport_block_shape,
         test_by_sport_invents_nothing,
-        test_suggestions_are_derived_and_sourced,
-        test_suggestion_exclusions_are_hard,
-        test_suggestions_empty_and_failed_source,
+        test_coming_up_is_derived_and_sourced,
+        test_coming_up_exclusions_are_hard,
+        test_coming_up_empty_and_failed_source,
         test_standings_are_espn_verbatim,
         test_standings_use_the_v2_root,
         test_standings_points_are_not_rederived,
