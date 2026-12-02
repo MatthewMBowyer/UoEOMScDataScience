@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T13:21:50+00:00",
+ "generated_at": "2026-12-02T14:31:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -267,7 +267,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 939.58,
+   "running_hours": 940.75,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -704,7 +704,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1617.92,
+   "running_hours": 1619.09,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
