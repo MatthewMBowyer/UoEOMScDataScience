@@ -51,6 +51,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+# The column headings are the research layer's own, so the page and the email
+# cannot label the same number two different ways.
+from follow_research import STANDINGS_HEAD  # noqa: E402
 
 DATA = "personal/data"
 OUT = "."
@@ -446,6 +451,9 @@ def write_research_snapshot(data: dict, path: str | None = None) -> str:
         # tennis. The briefs and the next-up row are what make the other sports
         # show anything at all on this page.
         "sports_detail": FR.sport_detail_blocks(data),
+        "coming_up": FR.coming_up_blocks(data),
+        "suggest_more": list(data.get("suggest_more") or []),
+        "fixtures": FR.fixture_blocks(data),
         "standings": FR.standings_blocks(data),
         "tennis": ({"enabled": data["tennis"]["enabled"],
                     "top_n": data["tennis"].get("top_n", 5),
@@ -455,6 +463,7 @@ def write_research_snapshot(data: dict, path: str | None = None) -> str:
                               for t in data["tennis"].get("tours", [])]}
                    if data.get("tennis") else {"enabled": False, "tours": []}),
         "prices": FR.price_blocks(data),
+        "deals": FR.deal_blocks(data),
         "timing": FR.timing_blocks(data),
         "suggestions": (FR.suggestion_blocks(data) or [{}])[0],
         "local": (FR.local_blocks(data) or [{}])[0],
@@ -471,47 +480,43 @@ def _esc(v) -> str:
 
 
 def _sport_detail_html(blocks: list[dict]) -> str:
-    """One row per followed sport: next event, headline brief, window count."""
+    """One row per followed sport: what is on, and the dated look-ahead.
+
+    No news: owner, 2026-11-21 - "Just remove news." What replaces it is the
+    thing he actually asked for, a dated answer to "when is the next one?".
+    """
     if not blocks:
         return ""
     parts = []
     for b in blocks:
-        up = b.get("next_up") or {}
         bits = []
-        if up.get("when"):
-            series = f' ({_esc(up["series"])})' if up.get("series") else ""
-            bits.append(f'<p class="small">Next up: <strong>{_esc(up["name"])}</strong>'
-                        f'{series} &middot; {_esc(up["display"])}</p>')
-        elif not b.get("stories"):
-            bits.append('<p class="small muted">Nothing on your own list and no '
-                        'recent story in the news window.</p>')
-        else:
-            bits.append('<p class="small muted">Nothing on your own event list in '
-                        'this window.</p>')
+        count = (f' &middot; {b["window_count"]} on your list in this window'
+                 if b.get("window_count") else "")
+        del bits
+        parts.append(f'<h4>{_esc(b["sport"])}<span class="small muted">{count}</span></h4>')
         if b.get("events"):
             items = "".join(
                 f'<li>{_esc(ev["name"])}'
                 f'{" (" + _esc(ev["series"]) + ")" if ev.get("series") else ""}'
                 f' &middot; {_esc(ev["when"])}</li>'
                 for ev in b["events"])
-            bits.append(f'<ul>{items}</ul>')
-        if b.get("stories"):
+            parts.append(f'<ul>{items}</ul>')
+        if b.get("upcoming"):
             items = []
-            for s in b["stories"]:
-                who = (f' <span class="small muted">&mdash; {_esc(s["publisher"])}</span>'
-                       if s.get("publisher") else "")
-                title = (f'<a href="{_esc(s["link"])}" target="_blank" '
-                         f'rel="noopener noreferrer">{_esc(s["title"])}</a>'
-                         if s.get("link") else _esc(s["title"]))
-                items.append(f'<li>{title}{who}</li>')
-            source = (f' <span class="small muted">&middot; {_esc(b["source"])}</span>'
-                      if b.get("source") else "")
-            bits.append(f'<p class="small"><strong>In the news</strong>{source}</p>'
-                        f'<ul>{"".join(items)}</ul>')
-        count = (f' &middot; {b["window_count"]} on your list in the window'
-                 if b.get("window_count") else "")
-        parts.append(f'<h4>{_esc(b["sport"])}<span class="small muted">{count}</span>'
-                     f'</h4>{"".join(bits)}')
+            for ev in b["upcoming"]:
+                span = (f'{_esc(ev["display"])} to {_esc(ev["display_end"])}'
+                        if ev.get("display_end") else _esc(ev["display"]))
+                auto = (' <span class="chip">auto</span>' if ev.get("auto") else
+                        ' <span class="chip quiet">your list</span>')
+                items.append(f'<li><span class="when">{span}</span> '
+                             f'{_esc(ev["name"])}{auto}</li>')
+            parts.append('<p class="small muted">Next up, with dates:</p>'
+                         f'<ul>{"".join(items)}</ul>')
+        elif b.get("calendar_error"):
+            parts.append(f'<p class="note">{_esc(b["calendar_error"])}</p>')
+        if not b.get("events") and not b.get("upcoming"):
+            parts.append('<p class="small muted">Nothing of yours in this window, and '
+                         'nothing dated ahead.</p>')
     return "".join(parts)
 
 
@@ -611,33 +616,129 @@ def _tennis_html(tennis: dict) -> str:
     return '<div class="res">' + "".join(parts) + "</div>"
 
 
-def _suggestions_html(sug: dict) -> str:
-    """The SUGGESTED section: its own heading and its own container."""
-    groups = sug.get("groups") or []
+def _coming_up_html(cu: dict, more: list[dict] | None = None) -> str:
+    """COMING UP: every followed sport's next dated events, auto-added.
+
+    Owner, 2026-11-21: "love its coming up, will it be auto added? Why no date?"
+    Every line carries the dates the source publishes, and the heading states
+    that the owner does not have to add them.
+    """
+    groups = cu.get("groups") or []
     body = []
     for g in groups:
-        items = "".join(
-            f'<li><strong>{_esc(i["name"])}</strong> '
-            f'<span class="src">&middot; {_esc(i["why"])}</span></li>'
-            for i in g["items"])
+        if not g["items"]:
+            if g.get("error"):
+                body.append(f'<p class="note"><strong>{_esc(g["sport"])}</strong>: '
+                            f'{_esc(g["error"])}</p>')
+            continue
+        tag = ("auto-added from the live calendar" if g.get("auto")
+               else "from your own event list")
+        extra = (f' &middot; +{g["total"] - len(g["items"])} more'
+                 if g.get("total", 0) > len(g["items"]) else "")
+        items = []
+        for it in g["items"]:
+            span = (f'{_esc(it["display"])} to {_esc(it["display_end"])}'
+                    if it.get("display_end") else _esc(it["display"]))
+            items.append(f'<li><span class="when">{span}</span> {_esc(it["name"])}</li>')
         body.append(f'<p><strong>{_esc(g["sport"])}</strong> '
-                    f'<span class="src">&middot; from {_esc(g["source"])}</span></p>'
-                    f'<ul>{items}</ul>')
-    for err in sug.get("errors") or []:
+                    f'<span class="src">&middot; {_esc(tag)}{extra}</span></p>'
+                    f'<ul>{"".join(items)}</ul>')
+    for err in cu.get("errors") or []:
         body.append(f'<p class="note">{_esc(err)}</p>')
-    if sug.get("error"):
-        body.append(f'<p class="note">{_esc(sug["error"])}</p>')
-    if sug.get("excluded"):
-        body.append('<p class="note">Never suggested, because you removed them: '
-                    f'{_esc(", ".join(sug["excluded"]))}</p>')
+    if cu.get("error"):
+        body.append(f'<p class="note">{_esc(cu["error"])}</p>')
+    # Owner, 2026-11-21: naming the muted sports every run ("Never suggested,
+    # because you removed them: Cycling, Gymnastics") read as a suggestion he
+    # had been denied. It is only worth a line when there was nothing else.
+    if cu.get("excluded") and not any(g["items"] for g in groups):
+        body.append('<p class="note">Never shown, because you removed them: '
+                    f'{_esc(", ".join(cu["excluded"]))}</p>')
     if not body:
-        body.append('<p class="note">nothing new to suggest - you already follow '
-                    'what these sources list</p>')
-    return ('<section class="card suggested" id="suggested">'
-            '<h2>Suggested next (not followed yet)</h2>'
-            '<p class="small muted">Derived from what you follow, and never something you '
-            'removed. Each line names the source it came from and the follow that caused it.</p>'
+        body.append('<p class="note">Nothing dated is coming up for the sports you '
+                    'follow.</p>')
+    if more:
+        items = []
+        for m in more:
+            span = (f'{_esc(m["display"])} to {_esc(m["display_end"])}'
+                    if m.get("display_end") else _esc(m["display"]))
+            items.append(f'<li><span class="when">{span}</span> '
+                         f'{_esc(m["sport"])} &middot; {_esc(m["next"])} '
+                         f'<span class="src">&middot; {_esc(m["source"])}'
+                         f' &middot; add with <code>{_esc(m["add_with"])}</code></span></li>')
+        body.append('<p style="margin-top:14px"><strong>Suggest more to add</strong> '
+                    '<span class="src">&middot; sports you do not follow yet, each with '
+                    'its next real date</span></p>'
+                    f'<ul>{"".join(items)}</ul>')
+    return ('<section class="card suggested" id="coming-up">'
+            '<h2>Coming up &mdash; added to your list for you</h2>'
+            '<p class="small muted">The next events in each sport you follow, with the '
+            'dates the source publishes. You do not have to add these: a live calendar '
+            'is read on every run, and anything from your own event list already carries '
+            'the date you gave it. Nothing here is a guess. The lines under '
+            '<b>Suggest more to add</b> are the opposite: they are not on your list '
+            'until you say so.</p>'
             + "".join(body) + "</section>")
+
+
+def _fixtures_html(blocks: list[dict]) -> str:
+    """FIXTURES: matches in the window, each competition's table underneath."""
+    if not blocks:
+        return ('<section class="card" id="fixtures"><h2>Fixtures</h2>'
+                '<p class="note">No competition you follow has a fixture in the last '
+                'seven days or the next few weeks.</p></section>')
+    cards = []
+    for b in blocks:
+        head = (f'<h4>{_esc(b["label"])}'
+                + (f'<span class="small muted"> &middot; {_esc(b["scope"])}</span>'
+                   if b.get("scope") else "") + '</h4>')
+        if b["error"]:
+            cards.append(f'<div class="res">{head}<p class="note">{_esc(b["error"])}</p></div>')
+            continue
+        rows = []
+        for r in b["rows"]:
+            teams = " vs ".join(
+                (f'<strong>{_esc(t["name"])}</strong> {_esc(t["score"])}'
+                 if r["state"] != "pre" and t["score"] not in (None, "")
+                 else _esc(t["name"]))
+                for t in r["teams"])
+            badge = ("" if r["state"] == "pre"
+                     else f' <span class="small muted">[{_esc(r["detail"])}]</span>')
+            rows.append(f'<li><span class="when">{_esc(r["display"])}</span> '
+                        f'{teams}{badge}</li>')
+        table = ""
+        if b.get("table") and b["table"].get("error"):
+            table = (f'<p class="note">{_esc(b["table"]["label"])}: '
+                     f'{_esc(b["table"]["error"])}</p>')
+        elif b.get("table"):
+            t = b["table"]
+            shown = [k for k in t["keys"]
+                     if any(str(r["stats"].get(k, "")) != "" for r in t["rows"])]
+            head_cells = "".join(f'<th>{_esc(STANDINGS_HEAD.get(k, k))}</th>' for k in shown)
+            body_rows = []
+            for r in t["rows"]:
+                cells = "".join(f'<td class="num">{_esc(str(r["stats"].get(k, "")))}</td>'
+                                for k in shown)
+                tag = (f' <span class="qual">{_esc(r["note"])}</span>'
+                       if r.get("note") else "")
+                body_rows.append(f'<tr><td class="num">{_esc(str(r["position"] or ""))}</td>'
+                                 f'<td>{_esc(r["team"])}{tag}</td>{cells}</tr>')
+            bands = (f'<p class="small muted">{_esc(t["bands"])}</p>'
+                     if t.get("bands") else "")
+            table = (f'<p class="small muted" style="margin:10px 0 4px">'
+                     f'<strong>{_esc(t["label"])}</strong>'
+                     + (f' &middot; {_esc(t["stage"])}' if t.get("stage") else "")
+                     + '</p><table class="standings"><tr><th>#</th><th>Team</th>'
+                     + head_cells + '</tr>' + "".join(body_rows) + '</table>' + bands)
+        note = f'<p class="note">{_esc(b["note"])}</p>' if b.get("note") else ""
+        cards.append(f'<div class="res">{head}<ul>{"".join(rows)}</ul>{note}{table}</div>')
+    return ('<section class="card" id="fixtures">'
+            '<h2>Fixtures &mdash; last 7 days and coming up</h2>'
+            '<p class="small muted">Every match of a competition you follow that has '
+            'been played in the last seven days or is still to come, with that '
+            'competition&rsquo;s table directly underneath. A table only appears when '
+            'the competition has something in this window, so an old tournament cannot '
+            'resurface. The numbers are ESPN&rsquo;s own; nothing is recalculated.</p>'
+            + "".join(cards) + "</section>")
 
 
 def _prices_html(blocks: list[dict]) -> str:
@@ -685,6 +786,42 @@ def _prices_html(blocks: list[dict]) -> str:
             'were actually published.</p>' + "".join(cards) + "</section>")
 
 
+def _deals_html(groups: list[dict]) -> str:
+    """The priced specials the owner asked for: running shoes, gym clothes.
+
+    Owner, 2026-11-21: "The same thing with running shoes etc!!! Do better" and
+    "this still expects me to parse the websites myself". Every row carries the
+    shop's own two prices; nothing is a headline.
+    """
+    if not groups:
+        return ""
+    cards = []
+    for g in groups:
+        if g.get("error") and not g.get("items"):
+            cards.append(f'<div class="price res"><h4>{_esc(g["label"])}</h4>'
+                         f'<p class="note">{_esc(g["error"])}</p></div>')
+            continue
+        rows = []
+        for it in g["items"]:
+            rows.append(
+                f'<li><strong>{_esc(it["pretty"])}</strong> '
+                + (f'<span class="muted small">was {_esc(it["was"])}</span> ' if it.get("was") else "")
+                + f'<span class="good">{_esc(str(it["pct"]))}% off</span> '
+                + (f'<a href="{_esc(it["url"])}" target="_blank" rel="noopener noreferrer">'
+                   f'{_esc(it["title"])}</a>' if it.get("url") else _esc(it["title"]))
+                + "</li>")
+        cards.append(
+            f'<div class="price res"><h4>{_esc(g["label"])}'
+            f' <span class="small muted">&middot; {len(g["items"])} with a stated discount</span>'
+            f"</h4><ul>{''.join(rows)}</ul></div>")
+    return ('<section class="card" id="specials">'
+            '<h2>Specials &mdash; only real discounts</h2>'
+            '<p class="small muted">Priced listings where the shop itself publishes a '
+            'reduced price and the price it replaces. A full price is not shown here at '
+            'all, because you said you only buy on a special.</p>'
+            + "".join(cards) + "</section>")
+
+
 def _timing_html(t: dict) -> str:
     """Item 8: run time, the monthly projection, and the git headroom."""
     if not t:
@@ -710,38 +847,57 @@ def _timing_html(t: dict) -> str:
 
 
 def _local_html(loc: dict) -> str:
-    """The LOCAL - JOHANNESBURG block, with the two-person label."""
+    """LOCAL DEALS: a real price per row, up to ten, with what it was.
+
+    Owner, 2026-11-21: "find me actual real good deals!!! For now give me up to
+    10." A row shows the price the site states, its struck-through 'was', the
+    discount, the venue and the link. A row with no price is only possible on the
+    labelled headline fallback, and says so.
+    """
     if not loc:
         return ""
     body = []
+    priced = any(i.get("price") for c in (loc.get("categories") or [])
+                 for i in c["items"])
     for c in loc.get("categories") or []:
         if c["items"]:
-            body.append(f'<h4>{_esc(c["label"])}</h4><ul>')
+            body.append(f'<h4>{_esc(c["label"])}'
+                        + (f'<span class="small muted"> &middot; '
+                           f'{_esc(c.get("source") or "")}</span>'
+                           if c.get("source") else "") + '</h4><ul>')
             for i in c["items"]:
                 pair = (f' <span class="chip">{_esc(i["two_person_label"])}</span>'
                         if i.get("two_person") and i.get("two_person_label") else "")
                 title = (f'<a href="{_esc(i["link"])}" target="_blank" '
                          f'rel="noopener noreferrer">{_esc(i["title"])}</a>'
                          if i["link"] else _esc(i["title"]))
-                who = f' <span class="small muted">&mdash; {_esc(i["publisher"])}</span>' if i["publisher"] else ""
-                # Publish stamp, said out loud: the feed dates a story by when it
-                # was written, not when the event is on.
-                stamp = (f'published {_esc(i["date"])}' if i["date"] else "undated")
-                body.append(f'<li><span class="when">{stamp}</span> '
-                            f'{title}{who}{pair}</li>')
+                price = (f'<strong>{_esc(i["price"])}</strong> ' if i.get("price")
+                         else '<span class="small muted">no price</span> ')
+                was = (f' <span class="small muted"><s>{_esc(i["was"])}</s>'
+                       f'{f" &middot; {i['pct']}% off" if i.get("pct") else ""}</span>'
+                       if i.get("was") else "")
+                where = (f' <span class="small muted">&middot; {_esc(i["venue"])}</span>'
+                         if i.get("venue") else "")
+                src = (f' <span class="small muted">&middot; {_esc(i["source"])}</span>'
+                       if i.get("source") and priced else "")
+                body.append(f'<li>{price}{title}{was}{where}{pair}{src}</li>')
             body.append("</ul>")
         else:
-            body.append(f'<p class="note">{_esc(c["label"])}: nothing found in this '
-                        f'window ({_esc(c["months"])} months)</p>')
+            body.append(f'<p class="note">{_esc(c["label"])}: '
+                        f'{_esc(c.get("error") or "nothing found in this window")}</p>')
         if "two_person_found" in c and not c["two_person_found"]:
             body.append(f'<p class="note">{_esc(c.get("two_person_label") or "Two-person")}: '
-                        'no two-person offers found in this window</p>')
+                        'no two-person offer was on the pages read this run</p>')
     if loc.get("error"):
         body.append(f'<p class="note">{_esc(loc["error"])}</p>')
     if loc.get("note"):
         body.append(f'<p class="note">{_esc(loc["note"])}</p>')
     return ('<section class="card" id="local">'
-            f'<h2>Local &mdash; {_esc(loc.get("city") or "Johannesburg")}</h2>'
+            f'<h2>Local deals &mdash; {_esc(loc.get("city") or "Johannesburg")}</h2>'
+            f'<p class="small muted">Real listings, up to {_esc(loc.get("max_deals") or 10)} '
+            'per category, biggest discount first. The price is the one the site '
+            'publishes; the struck-through price is the same page&rsquo;s &ldquo;was&rdquo;, '
+            'so the discount is the shop&rsquo;s own claim. Nothing here is estimated.</p>'
             '<div class="res">' + "".join(body) + "</div></section>")
 
 
@@ -880,11 +1036,13 @@ def build_sports(data: dict, today: dt.date | None = None,
 
     research = research if research is not None else load_research_snapshot()
     sports_detail_html = _sport_detail_html(research.get("sports_detail") or [])
-    standings_html = _standings_html(research.get("standings") or [])
+    fixtures_html = _fixtures_html(research.get("fixtures") or [])
+    coming_up_html = _coming_up_html(research.get("coming_up") or {},
+                                     research.get("suggest_more") or [])
     tennis_html = _tennis_html(research.get("tennis") or {})
-    suggestions_html = _suggestions_html(research.get("suggestions") or {})
     local_html = _local_html(research.get("local") or {})
     prices_html = _prices_html(research.get("prices") or [])
+    deals_html = _deals_html(research.get("deals") or [])
     timing_html = _timing_html(research.get("timing") or {})
 
     body = f"""
@@ -921,21 +1079,17 @@ def build_sports(data: dict, today: dt.date | None = None,
   </table>
 </section>
 
+{fixtures_html}
+
 <section class="card" id="by-sport">
   <h2>Every sport you follow</h2>
-  <p class="muted small">Each sport switched on in your follow list, with its next event and the news
-  brief gathered for it. Uefa and tennis get their own deeper sections below; the rest are here so no
-  sport is silently missing.</p>
+  <p class="muted small">Each sport switched on in your follow list, with what is on in your window and
+  the next few events with their real dates. There is no news anywhere on this page: every line is a
+  fixture, a result or a dated event.</p>
   {sports_detail_html or '<p class="muted small">No sports are switched on.</p>'}
 </section>
 
-<section class="card" id="standings">
-  <h2>Standings</h2>
-  <p class="muted small">Your followed competition's table, exactly as ESPN publishes it - position,
-  played, won, drawn, lost, goal difference, points, and the qualification note for each row. Nothing
-  here is recalculated.</p>
-  {standings_html or '<p class="muted small">No standings were available for the competitions you follow.</p>'}
-</section>
+{coming_up_html}
 
 <section class="card" id="tennis">
   <h2>Tennis &mdash; top 5 by event</h2>
@@ -945,8 +1099,8 @@ def build_sports(data: dict, today: dt.date | None = None,
   {tennis_html or '<p class="muted small">Tennis is switched off, or the tours could not be read.</p>'}
 </section>
 
-{suggestions_html}
 {local_html}
+{deals_html}
 {prices_html}
 {timing_html}
 
@@ -1247,8 +1401,12 @@ def ics(events: list[dict], calname: str) -> str:
     # on every run and make `--check` permanently stale. Derive it from the
     # newest event instead: deterministic, still a valid timestamp, and the
     # file only changes when the content does.
-    newest = max(d(e["end"]) for e in events)
-    stamp = newest.strftime("%Y%m%dT000000Z")
+    # An empty calendar is valid and must not crash the build: every event in
+    # the owner's list can have passed, which is how a live rebuild failed.
+    if events:
+        stamp = max(d(e["end"]) for e in events).strftime("%Y%m%dT000000Z")
+    else:
+        stamp = "19700101T000000Z"
     for e in events:
         lines += [
             "BEGIN:VEVENT",

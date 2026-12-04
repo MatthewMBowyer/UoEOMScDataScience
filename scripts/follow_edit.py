@@ -18,8 +18,6 @@ list leaves it empty rather than filling it with a default.
 
 Usage:
     python3 scripts/follow_edit.py --show
-    python3 scripts/follow_edit.py add-news "Formula 1" --sport Motorsport
-    python3 scripts/follow_edit.py remove-news "Formula 1"
     python3 scripts/follow_edit.py add-team uefa.champions Arsenal
     python3 scripts/follow_edit.py remove-team uefa.champions Arsenal
     python3 scripts/follow_edit.py add-competition uefa.champions
@@ -55,7 +53,7 @@ EVENTS_PATH = os.path.join(ROOT, "personal", "data", "sports.json")
 
 def read() -> dict:
     if not os.path.exists(PATH):
-        return {"news": [], "sports": [], "competitions": [],
+        return {"sports": [], "competitions": [],
                 "tennis": {"enabled": False}, "settings": {}}
     with open(PATH, encoding="utf-8") as fh:
         return json.load(fh)
@@ -223,27 +221,6 @@ def ensure_competition(cfg: dict, league: str) -> dict:
 # Actions
 # ---------------------------------------------------------------------------
 
-def add_news(cfg: dict, label: str, sport: str) -> str:
-    cfg.setdefault("news", [])
-    for entry in cfg["news"]:
-        if entry.get("label", "").lower() == label.lower():
-            return f"Already following '{entry['label']}'."
-    entry = {"label": label, "query": label}
-    if sport:
-        entry["sport"] = sport
-    cfg["news"].append(entry)
-    return f"Following '{label}'" + (f" ({sport})" if sport else "") + "."
-
-
-def remove_news(cfg: dict, label: str) -> str:
-    before = len(cfg.get("news", []))
-    cfg["news"] = [e for e in cfg.get("news", [])
-                   if e.get("label", "").lower() != label.lower()]
-    if len(cfg["news"]) == before:
-        return f"'{label}' was not in the news list."
-    return f"Stopped following '{label}'."
-
-
 def add_team(cfg: dict, league: str, team: str) -> str:
     if league not in FR.LEAGUES:
         return (f"Unknown competition '{league}'. "
@@ -301,14 +278,6 @@ def show(cfg: dict) -> None:
         print(f"  [{'on ' if r.get('enabled', True) else 'OFF'}] {r.get('sport')}")
     if not rows:
         print("  (none listed - add one with --add-sport \"Tennis\")")
-    print()
-
-    news = cfg.get("news", [])
-    print(f"News ({len(news)})")
-    for e in news:
-        print(f"  - {e.get('label')}" + (f"  [{e['sport']}]" if e.get("sport") else ""))
-    if not news:
-        print("  (nothing - the digest will not search for news)")
     print()
 
     comps = cfg.get("competitions", [])
@@ -379,8 +348,6 @@ def main() -> int:
                     help="set a tennis option, e.g. --tennis top_n 10")
     sub = ap.add_subparsers(dest="cmd")
 
-    p = sub.add_parser("add-news"); p.add_argument("label"); p.add_argument("--sport", default="")
-    p = sub.add_parser("remove-news"); p.add_argument("label")
     p = sub.add_parser("add-team"); p.add_argument("league"); p.add_argument("team")
     p = sub.add_parser("remove-team"); p.add_argument("league"); p.add_argument("team")
     p = sub.add_parser("add-event")
@@ -434,8 +401,6 @@ def main() -> int:
         return 0
 
     message = {
-        "add-news": lambda: add_news(cfg, args.label, args.sport),
-        "remove-news": lambda: remove_news(cfg, args.label),
         "add-team": lambda: add_team(cfg, args.league, args.team),
         "remove-team": lambda: remove_team(cfg, args.league, args.team),
         "add-competition": lambda: add_competition(cfg, args.league),

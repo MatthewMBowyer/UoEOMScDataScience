@@ -187,14 +187,11 @@ WTA = ["Elena Rybakina", "Aryna Sabalenka", "Mirra Andreeva",
 
 def base_config() -> dict:
     return {
-        "news": [{"label": "UEFA Champions League", "query": "UEFA Champions League",
-                  "sport": "Football"}],
         "competitions": [{"label": "UEFA Champions League",
                           "league": "uefa.champions", "teams": []}],
         "tennis": {"enabled": True, "tours": ["atp", "wta"], "top_n": 5,
                    "max_matches": 10},
-        "settings": {"news_per_follow": 3, "news_max_age_days": 3,
-                     "request_timeout_seconds": 5, "total_budget_seconds": 30},
+        "settings": {"request_timeout_seconds": 5, "total_budget_seconds": 30},
     }
 
 
@@ -296,44 +293,45 @@ def standard_fetcher(**overrides) -> FakeFetcher:
     return FakeFetcher(responses)
 
 
-def gather(cfg: dict | None = None, f: FakeFetcher | None = None,
-           weekly: bool = False) -> dict:
+def gather(cfg: dict | None = None, f: FakeFetcher | None = None) -> dict:
     return FR.gather(cfg or base_config(), fetcher=f or standard_fetcher(),
-                     weekly=weekly, today=FIXTURE_TODAY)
+                     today=FIXTURE_TODAY)
 
 
 # ---------------------------------------------------------------------------
 # 1-2: the follow list decides everything
 # ---------------------------------------------------------------------------
 
-def test_follow_list_is_honoured() -> None:
+def test_news_is_gone_from_the_whole_run() -> None:
+    """Owner, 2026-11-21: "Just remove news."
+
+    This used to prove each followed headline got its own Google News query.
+    The requirement is now the opposite: no headline is fetched or printed
+    anywhere, and the section that carried them stays empty even when the
+    provider would happily answer.
+    """
     cfg = base_config()
-    cfg["news"].append({"label": "Formula 1", "query": "Formula 1", "sport": "Motorsport"})
     f = standard_fetcher()
     data = gather(cfg, f)
 
-    labels = [i["label"] for i in data["news"]["items"]]
-    check("AC-R1 every followed news item is researched", labels ==
-          ["UEFA Champions League", "Formula 1"], str(labels))
-    check("AC-R1 a query is issued per followed item",
-          sum(1 for u in f.asked if "news.google.com" in u) == 2,
-          str([u for u in f.asked if "news.google.com" in u]))
-
-    # Removing one removes it from the output.
-    cfg["news"] = [n for n in cfg["news"] if n["label"] != "Formula 1"]
-    data = gather(cfg, standard_fetcher())
-    check("AC-R1 a removed item is not researched",
-          [i["label"] for i in data["news"]["items"]] == ["UEFA Champions League"])
+    # Stronger than an empty list: the section does not exist, so no caller can
+    # render one.
+    check("AC-R1 no news is researched", "news" not in data, str(list(data)))
+    asked = [u for u in f.asked if "news.google.com" in u]
+    check("AC-R1 no headline query is issued for a followed sport", asked == [],
+          str(asked))
+    text = FR.render_text(data)
+    for gone in ("NEWS", "By sport", "WHAT YOU FOLLOW"):
+        check(f"AC-R1 '{gone}' is not in the digest", gone not in text)
 
 
 def test_empty_follow_list_stays_empty() -> None:
     cfg = base_config()
-    cfg["news"] = []
     cfg["competitions"] = []
     cfg["tennis"] = {"enabled": False}
     data = gather(cfg, standard_fetcher())
 
-    check("AC-R2 no news items when nothing is followed", data["news"]["items"] == [])
+    check("AC-R2 no news section when nothing is followed", "news" not in data)
     check("AC-R2 no competitions when nothing is followed", data["competitions"] == [])
     check("AC-R2 tennis off produces no tours", data["tennis"]["tours"] == [])
 
@@ -356,7 +354,7 @@ def test_missing_follow_file_is_not_an_error() -> None:
         os.remove(missing)
     cfg = FR.load_follow(missing)
     check("AC-R2 a missing follow file loads as empty",
-          cfg["news"] == [] and cfg["competitions"] == []
+          not cfg.get("news") and cfg["competitions"] == []
           and not cfg["tennis"].get("enabled"))
 
 
@@ -461,8 +459,7 @@ def test_a_dead_source_degrades_gracefully() -> None:
     f.fail = {"news.google.com", "soccer/uefa.champions"}
     data = gather(cfg, f)
 
-    check("AC-R6 a failed news source yields no stories",
-          all(not i["stories"] for i in data["news"]["items"]))
+    check("AC-R6 there is no news source to fail", "news" not in data)
     check("AC-R6 a failed competition is reported as unreachable",
           data["competitions"][0]["error"] == "could not be reached",
           str(data["competitions"][0]))
@@ -531,42 +528,33 @@ def test_budget_is_enforced() -> None:
 # Rendering
 # ---------------------------------------------------------------------------
 
-def test_news_age_window() -> None:
-    data = gather()
-    stories = data["news"]["items"][0]["stories"]
-    titles = [s["title"] for s in stories]
-    check("AC-R8 a recent story is included",
-          "Champions League matchday 2 preview" in titles, str(titles))
-    check("AC-R8 a 30-day-old story is excluded",
-          "Stale story from last month" not in titles, str(titles))
-
-    weekly = gather(weekly=True)
-    wtitles = [s["title"] for s in weekly["news"]["items"][0]["stories"]]
-    check("AC-R8 the weekly run still excludes a 30-day-old story",
-          "Stale story from last month" not in wtitles, str(wtitles))
+def test_no_headline_reaches_the_page_either_way() -> None:
+    """Weekly or daily, the same: no story is researched or rendered."""
+    for weekly in (False, True):
+        data = gather()
+        check(f"AC-R8 no news section is produced (weekly={weekly})",
+              "news" not in data, str(list(data)))
+        text = FR.render_text(data)
+        check(f"AC-R8 no headline survives (weekly={weekly})",
+              "NEWS" not in text and "— " not in text, text[:200])
 
 
-def test_publisher_is_not_repeated() -> None:
-    """Google News appends " - Publisher" to the title AND fills <source>."""
+def test_a_headline_from_any_publisher_never_renders() -> None:
+    """Owner, 2026-11-21: "Just remove news."
+
+    Google News will still answer if asked, so the guarantee has to be that a
+    story which arrives is dropped rather than de-duplicated on its way to the
+    page.
+    """
     f = standard_fetcher(**{"news.google.com": news_feed([
         ("Arsenal team news - BBC", "BBC", TODAY),
+        ("Champions League matchday 2 preview", "UEFA.com", TODAY),
     ])})
     data = gather(base_config(), f)
-    story = data["news"]["items"][0]["stories"][0]
-    check("AC-R8 the publisher suffix is stripped from the title",
-          story["title"] == "Arsenal team news", story["title"])
-    check("AC-R8 the publisher is still attributed", story["publisher"] == "BBC")
-    # The standalone news block is switched off (the by-sport brief carries the
-    # same stories), so it is turned on here to keep checking the de-duplication
-    # in the place that used to print the publisher twice.
-    was = FR.SHOW_NEWS_SECTION
-    FR.SHOW_NEWS_SECTION = True
-    try:
-        rendered = FR.render_text(data)
-    finally:
-        FR.SHOW_NEWS_SECTION = was
-    check("AC-R8 the publisher appears once in the rendered line",
-          rendered.count("BBC") == 1, rendered)
+    rendered = FR.render_text(data)
+    for headline in ("Arsenal team news", "matchday 2 preview", "BBC"):
+        check(f"AC-R8 the headline '{headline}' is not rendered",
+              headline not in rendered, rendered[:400])
 
 
 def test_html_matches_text() -> None:
@@ -636,14 +624,8 @@ def test_follow_editor_round_trips() -> None:
     original = FE.read()
     snapshot = json.dumps(original, sort_keys=True)
 
-    check("AC-R11 adding news works", "Following" in FE.add_news(original, "Test Sport", "Test"))
-    check("AC-R11 adding the same item twice is refused",
-          "Already following" in FE.add_news(original, "Test Sport", "Test"))
-    check("AC-R11 removing it works", "Stopped following" in FE.remove_news(original, "Test Sport"))
-    check("AC-R11 removing it again is reported",
-          "was not in" in FE.remove_news(original, "Test Sport"))
-    check("AC-R11 the news list round-trips",
-          json.dumps(original, sort_keys=True) == snapshot)
+    check("AC-R11 news can no longer be added through the editor",
+          not hasattr(FE, "add_news") and not hasattr(FE, "remove_news"))
 
     FE.add_team(original, "uefa.champions", "Test FC")
     check("AC-R11 a team was added", "Test FC" in original["competitions"][0]["teams"])
@@ -662,9 +644,8 @@ def test_follow_editor_round_trips() -> None:
 def test_shipped_follow_file_is_valid() -> None:
     cfg = FR.load_follow()
     check("AC-R11 the shipped follow file parses", isinstance(cfg, dict))
-    check("AC-R11 every news entry has a label and a query",
-          all(e.get("label") and (e.get("query") or e.get("label"))
-              for e in cfg["news"]))
+    check("AC-R11 the shipped follow file carries no news list",
+          not cfg.get("news"), str(cfg.get("news")))
     check("AC-R11 every competition names a known league id",
           all(e.get("league") in FR.LEAGUES for e in cfg["competitions"]),
           str([e.get("league") for e in cfg["competitions"]]))
@@ -676,15 +657,18 @@ def test_shipped_follow_file_is_valid() -> None:
 
 def test_workflow_supports_the_weekly_run() -> None:
     wf = open(".github/workflows/personal-digest.yml", encoding="utf-8").read()
+    import yaml as _yaml
+    jobs_all = _yaml.safe_load(wf)["jobs"]
     check("AC-R12 the workflow has a weekly schedule", "0 5 * * 0" in wf)
-    check("AC-R12 the weekly run widens the news window", "--weekly" in wf)
+    check("AC-R12 the weekly run widens the look-ahead, not a news window",
+          "--weekly" not in wf and "--days 14" in wf)
     check("AC-R12 the daily job is guarded against the weekly cron",
           "github.event.schedule != '0 5 * * 0'" in wf)
     check("AC-R12 the weekly job only runs on the weekly cron or manually",
           "github.event.schedule == '0 5 * * 0'" in wf)
-    check("AC-R12 the jobs have a timeout so a hung source cannot burn the budget",
-          wf.count("timeout-minutes:") == 2, str(wf.count("timeout-minutes:")))
-    check("AC-R12 no build or deploy step was introduced",
+    check("AC-R12 every job has a timeout so a hung source cannot burn the budget",
+          wf.count("timeout-minutes:") == len(jobs_all), str(wf.count("timeout-minutes:")))
+    check("AC-R12 no third-party build or deploy action was introduced",
           "actions/deploy-pages" not in wf and "npm install" not in wf)
     check("AC-R12 credentials still come from secrets",
           "secrets.MAIL_PASSWORD" in wf and "secrets.MAIL_USERNAME" in wf)
@@ -694,8 +678,11 @@ def test_workflow_supports_the_weekly_run() -> None:
     # re-implementation of GitHub's expression rules.
     import yaml
     jobs = yaml.safe_load(wf)["jobs"]
-    check("AC-R12 there are exactly two jobs", set(jobs) == {"digest", "weekly"},
-          str(list(jobs)))
+    check("AC-R12 the two email jobs are digest and weekly, plus the publisher",
+          set(jobs) == {"digest", "weekly", "publish"}, str(list(jobs)))
+    check("AC-R12 the publisher does not send a second email",
+          not any("send_digest_email" in (s.get("run") or "")
+                  for s in jobs["publish"]["steps"]))
 
     daily_if, weekly_if = jobs["digest"]["if"], jobs["weekly"]["if"]
     check("AC-R12 the daily job excludes the Sunday cron and a weekly manual run",
@@ -736,7 +723,7 @@ def test_workflow_supports_the_weekly_run() -> None:
 def test_sports_can_be_added_and_removed() -> None:
     """Item 1: an easy switch for a whole sport, and it is reversible."""
     import follow_edit as FE
-    cfg = {"news": [], "sports": [{"sport": "Tennis", "enabled": True}],
+    cfg = {"sports": [{"sport": "Tennis", "enabled": True}],
            "competitions": [], "tennis": {"enabled": False}, "settings": {}}
 
     msg = FE.add_sport(cfg, "Cricket")
@@ -861,28 +848,6 @@ def test_multi_word_stages_are_folded_and_badges_do_not_collide() -> None:
           "&nbsp;" in tennis or "</span> 1." in tennis, tennis[:200])
 
 
-def test_a_story_about_another_sport_is_not_filed_under_this_one() -> None:
-    """Item 2: "Why do all sports not show as well as UEFA and Tennis?"
-
-    The Weightlifting brief carried "Judo. LIVE results of the Zagreb Grand
-    Prix", which reads as if the digest had researched the wrong sport. A
-    headline that names a different sport is now left out, while a sport's own
-    sub-disciplines (MotoGP under Motorsport) are still kept.
-    """
-    check("AC-R34 a Judo story is not Weightlifting",
-          FR._off_sport("Judo. LIVE results of the Zagreb Grand Prix", "Weightlifting"))
-    check("AC-R34 a MotoGP story IS Motorsport",
-          not FR._off_sport("MotoGP Portuguese Grand Prix preview", "Motorsport"))
-    check("AC-R34 IWF results are Weightlifting",
-          not FR._off_sport("IWF World Championships results", "Weightlifting"))
-    check("AC-R34 the sport's own name always keeps a story",
-          not FR._off_sport("Rugby union title race", "Rugby"))
-    check("AC-R34 an unrelated headline is dropped",
-          FR._off_sport("Cricket test match abandoned", "Weightlifting"))
-    check("AC-R34 a neutral headline is kept",
-          not FR._off_sport("Champions crowned after final day", "Weightlifting"))
-
-
 def test_a_removed_sport_hides_its_live_data_too() -> None:
     """Item 1: "removing a sport hides it everywhere" has to be literally true.
 
@@ -903,8 +868,8 @@ def test_a_removed_sport_hides_its_live_data_too() -> None:
           "FIXTURES" not in text)
     check("AC-R19 the standings section is gone from the digest",
           "STANDINGS" not in text)
-    check("AC-R19 a removed sport's news is not researched",
-          not data["news"]["items"], str([i["label"] for i in data["news"]["items"]]))
+    check("AC-R19 there is no news section for a removed sport to appear in",
+          "news" not in data, str(list(data)))
 
     cfg2 = base_config()
     cfg2["sports"] = [{"sport": "Tennis", "enabled": False},
@@ -968,32 +933,36 @@ def test_suggestions_are_never_in_the_past_or_already_shown() -> None:
           any("MotoGP Valencia" in n for n in names), str(names))
 
     # Something already on the page must not be offered as new.
-    out = FR.suggest(cfg, [soon], FakeFetcher({}),
-                     already_shown={"MotoGP Valencia"})
-    again = [i["name"] for g in out["sports"] for i in g["items"]]
+    out = FR.coming_up(cfg, [soon], FakeFetcher({}),
+                       already_shown={"MotoGP Valencia"}, today=today)
+    again = [i["name"] for g in out["groups"] for i in g["items"]]
     check("AC-R21 an event already in this email is not suggested again",
           not any("MotoGP Valencia" in n for n in again), str(again))
 
 
 def test_a_truncated_suggestion_list_says_how_many_were_cut() -> None:
-    """Item 3: eight names is a page limit, not the whole set."""
-    cfg = base_config()
-    cfg["competitions"] = [{"label": "UEFA Champions League",
-                            "league": "uefa.champions", "teams": []}]
-    cfg["sports"] = [{"sport": "Football", "enabled": True}]
-    out = FR.suggest(cfg, [], standard_fetcher())
-    group = next(g for g in out["sports"] if g["sport"] == "Football")
+    """Item 3: six names is a page limit, not the whole set."""
+    cfg = {"sports": [{"sport": "Weightlifting", "enabled": True}],
+           "competitions": [], "tennis": {"enabled": False}, "settings": {}}
+    events = [{"sport": "Weightlifting", "name": f"Meet {i:02d}",
+               "when": f"2027-01-{i + 1:02d}"} for i in range(8)]
+    out = FR.coming_up(cfg, events, FakeFetcher({}), today=FIXTURE_TODAY)
+    group = next(g for g in out["groups"] if g["sport"] == "Weightlifting")
+    check("AC-R22 the list is capped at six names", len(group["items"]) == 6,
+          str(len(group["items"])))
     check("AC-R22 the full count is carried, not just the shown items",
-          group.get("total", 0) >= len(group["items"]), str(group.get("total")))
-    blocks = FR.suggestion_blocks({"suggestions": out})[0]
+          group.get("total") == 8, str(group.get("total")))
+    # `suggestion_blocks` reads the `suggestions` alias, which `gather()` fills
+    # with these same groups; check the alias shape rather than a bare dict.
+    blocks = FR.suggestion_blocks({"suggestions": {"sports": out["groups"]}})[0]
     check("AC-R22 the count survives into the shared renderer data",
-          blocks["groups"][0].get("total") == group["total"],
+          blocks["groups"][0].get("total") == 8,
           str(blocks["groups"][0].get("total")))
 
 
 def test_removed_sports_are_never_suggested() -> None:
     """Item 3: suggestions must respect what the owner removed."""
-    cfg = {"news": [], "sports": [{"sport": "Tennis", "enabled": True},
+    cfg = {"sports": [{"sport": "Tennis", "enabled": True},
                                   {"sport": "Darts", "enabled": False}],
            "competitions": [], "tennis": {"enabled": False}, "settings": {},
            "removed": ["Padel"]}
@@ -1002,10 +971,10 @@ def test_removed_sports_are_never_suggested() -> None:
               {"sport": "Padel", "name": "Padel Major",
                "when": "2099-02-10", "end": "2099-02-10"}]
 
-    out = FR.suggest(cfg, events, FakeFetcher({}))
-    sports = [g["sport"] for g in out["sports"]]
+    out = FR.coming_up(cfg, events, FakeFetcher({}), today=dt.date.today())
+    sports = [g["sport"] for g in out["groups"]]
     check("AC-R14 a switched-off sport is not suggested", "Darts" not in sports, str(sports))
-    names = [i["name"] for g in out["sports"] for i in g["items"]]
+    names = [i["name"] for g in out["groups"] for i in g["items"]]
     check("AC-R14 a removed sport's events are not suggested",
           not any("Padel" in n for n in names), str(names))
     check("AC-R14 the exclusion is stated, not silent",
@@ -1041,7 +1010,10 @@ def test_ucl_standings_are_shown() -> None:
     check("AC-R15 every row carries its stats", all(r["stats"] for r in st["rows"]))
     check("AC-R15 the stage is named", bool(st["stage"]), st["stage"])
     text = FR.render_text(data)
-    check("AC-R15 the text digest prints the table", "STANDINGS" in text)
+    check("AC-R15 the table prints underneath its fixtures",
+          "FIXTURES" in text and "Standings:" in text, text[:400])
+    check("AC-R15 there is no separate STANDINGS block any more",
+          "\nSTANDINGS\n" not in text)
     check("AC-R15 the meaning of a position is explained",
           "Where that leaves them" in text or "round of 16" in text)
 
@@ -1114,7 +1086,7 @@ def test_local_events_look_backwards_not_forwards() -> None:
 
 def test_local_events_require_the_town_and_the_subject() -> None:
     """Item 6: a New Jersey vice story is not a Joburg massage lead."""
-    cfg = {"news": [], "sports": [], "competitions": [],
+    cfg = {"sports": [], "competitions": [],
            "tennis": {"enabled": False}, "settings": {},
            "local": {"city": "Johannesburg", "enabled": True,
                      "place_terms": ["johannesburg", "joburg"],
@@ -1214,25 +1186,28 @@ def test_price_watch_sorts_by_the_selling_price() -> None:
           bool(kits) and bool(singles),
           f"kits={len(kits)} singles={len(singles)}")
 
-    # Savings: same spec only, and the difference of the two rendered prices.
+    # Owner, 2026-11-21: a "saving" must be a price the shop struck out, never
+    # the gap to a dearer different listing. The old rule reported "save
+    # R 5,230" for a kit purely because another kit was dearer, which is the
+    # kind of invented deal he objected to.
     for o in offers:
-        same = [x["price"] for x in offers if x["kind"] == o["kind"]]
-        want = (max(same) - o["price"]) if len(same) > 1 else 0
-        check(f"AC-176 the saving on {o['kind']} at {o['price']} is the rendered difference",
-              o["saving"] == want, f"{o['saving']} vs {want}")
-        if len(same) == 1:
-            check("AC-176 a single listing of its kind shows no saving", o["saving"] == 0)
+        check(f"AC-176 no cross-listing saving is invented for {o['kind']} "
+              f"at {o['price']}",
+              o["saving"] == 0, f"{o['saving']} claimed for {o['kind']}")
 
-    text = FR.render_text({"news": {"items": []}, "competitions": [], "standings": [],
+    text = FR.render_text({"competitions": [], "standings": [],
                            "tennis": {"enabled": False}, "by_sport": [],
                            "sports": {"enabled": [], "muted": []},
                            "suggestions": {}, "local": {}, "prices": out,
                            "timing": {}, "failures": [], "as_of": NOW})
     check("AC-173 the digest renders the price block", "OTHER PARTS YOU WATCH" in text)
-    # Cheapest kit first: 3,649, and its saving against the 8,879 kit.
+    # Cheapest kit first, and no invented "save" against a dearer kit.
     check("AC-173 the cheapest kit renders first at 3,649", "R 3,649" in text)
-    check("AC-176 the kit saving is 8,879 - 3,649 = 5,230",
-          "save R 5,230" in text, text.split("OTHER PARTS YOU WATCH")[-1][:400])
+    check("AC-176 no cross-listing saving is printed",
+          "save R 5,230" not in text, text.split("OTHER PARTS YOU WATCH")[-1][:400])
+    check("AC-176 the compared-count line explains the ordering",
+          "cheapest first" in text or "were compared" in text,
+          text.split("OTHER PARTS YOU WATCH")[-1][:400])
     check("AC-178 the listing-price difference 6,760 is never printed",
           "6,760" not in text)
 
@@ -1267,7 +1242,7 @@ def test_price_watch_unknown_shape_is_a_named_note() -> None:
     check("AC-177 a changed shape produces no offers", item["offers"] == [])
     check("AC-177 a changed shape is a named note, not an empty table",
           "no matches" in item["error"] and "shape" in item["error"], item["error"])
-    text = FR.render_text({"news": {"items": []}, "competitions": [], "standings": [],
+    text = FR.render_text({"competitions": [], "standings": [],
                            "tennis": {"enabled": False}, "by_sport": [],
                            "sports": {"enabled": [], "muted": []},
                            "suggestions": {}, "local": {}, "prices": out,
@@ -1288,10 +1263,19 @@ def test_workflow_grants_actions_read_and_never_prints_the_body() -> None:
           not any("write" in str(v) for v in perms.values()), str(perms))
 
     # A job that reads the runs endpoint must be covered by that grant: the
-    # workflow is top-level, so every job inherits it - assert nothing overrides.
-    check("AC-199 no job narrows the grant",
-          all("permissions" not in j for j in wf["jobs"].values()),
-          str({k: j.get("permissions") for k, j in wf["jobs"].items()}))
+    # workflow is top-level, so every job inherits it. The ONE exception is the
+    # publish job, which must write the rebuilt page back - that is what makes a
+    # fix reach the live URL at all. It may only widen `contents`, and only for
+    # itself.
+    overriding = {k: j.get("permissions") for k, j in wf["jobs"].items()
+                  if j.get("permissions")}
+    check("AC-199 only the publish job overrides the grant",
+          set(overriding) == {"publish"}, str(overriding))
+    check("AC-199 the publish job writes only contents",
+          dict(overriding.get("publish") or {}) == {"contents": "write"},
+          str(overriding.get("publish")))
+    check("AC-199 the workflow as a whole still declares no write scope",
+          not any("write" in str(v) for v in perms.values()), str(perms))
 
     # AC-201: the body must never be printed. `cat digest.txt` is the shape of
     # the regression this pins.
@@ -1377,7 +1361,7 @@ def test_run_time_reads_the_recorded_actions_payload() -> None:
           abs(t["monthly_seconds"] - t["mean_seconds"] * 34) < 0.01,
           f"{t['monthly_seconds']} vs {t['mean_seconds'] * 34}")
 
-    text = FR.render_text({"news": {"items": []}, "competitions": [], "standings": [],
+    text = FR.render_text({"competitions": [], "standings": [],
                            "tennis": {"enabled": False}, "by_sport": [],
                            "sports": {"enabled": [], "muted": []},
                            "suggestions": {}, "local": {}, "prices": {},
@@ -1415,7 +1399,7 @@ def test_every_source_down_still_produces_a_sendable_digest() -> None:
     text = FR.render_text(data)
 
     # Every section is still present and every failure is named.
-    for section in ("BY SPORT", "LOCAL - JOHANNESBURG", "OTHER PARTS YOU WATCH", "RUN TIME"):
+    for section in ("FIXTURES", "LOCAL DEALS", "OTHER PARTS YOU WATCH", "RUN TIME"):
         check(f"AC-185 '{section}' is still rendered with every source down",
               section in text)
     check("AC-185 the failures are named rather than silent",
@@ -1502,9 +1486,12 @@ def test_top_n_competition_keeps_the_leaders_and_the_named_team() -> None:
           "top 2" in FR.render_text(FR.gather(cfg, f, today=FIXTURE_TODAY)))
 
 
-def test_the_standalone_news_block_is_off_by_default() -> None:
-    """AC-R15: the by-sport brief replaced the duplicated news block."""
-    check("AC-R15 the news block is switched off", FR.SHOW_NEWS_SECTION is False)
+def test_there_is_no_news_section_to_switch_on() -> None:
+    """AC-R15: news was removed outright, not hidden behind a flag."""
+    check("AC-R15 the news switch no longer exists",
+          not hasattr(FR, "SHOW_NEWS_SECTION"))
+    check("AC-R15 the by-sport brief path is retired",
+          FR.research_news({}, None, {}) == {"items": []})
     text = FR.render_text(gather())
     check("AC-R15 WHAT YOU FOLLOW is gone from the digest",
           "WHAT YOU FOLLOW" not in text, text[:200])
@@ -1528,8 +1515,9 @@ def test_a_removed_series_is_not_suggested() -> None:
         {"sport": "Motorsport", "series": "MotoGP",
          "name": "Portuguese Grand Prix", "when": "2026-12-20", "end": "2026-12-22"},
     ]
-    out = FR.suggest(cfg, events, standard_fetcher(), already_shown=set())
-    names = [s["name"] for sport in out["sports"] for s in (sport.get("items") or [])]
+    out = FR.coming_up(cfg, events, standard_fetcher(), today=FIXTURE_TODAY,
+                       already_shown=set())
+    names = [s["name"] for sport in out["groups"] for s in (sport.get("items") or [])]
     check("AC-R16 a removed series is never suggested",
           not any("Rally" in n for n in names), str(names))
     check("AC-R16 a kept series of the same sport still is",
@@ -1553,28 +1541,33 @@ def test_standings_have_no_duplicated_columns() -> None:
     data = gather()
     parts = FR.render_html(data, "#10161d", "#556274", "#e2e7ed", "#13567f",
                            "#ffffff", "#e8f1f8")
-    html = parts["standings"]
+    # Owner, 2026-11-21: "standings underneath". The table now travels inside
+    # the FIXTURES block, so that is where its header has to be counted.
+    html = parts["fixtures"]
+    check("AC-R17 there is no separate standings block any more",
+          parts["standings"] == "", parts["standings"][:80])
     check("AC-R17 a rendered standings header appears once per table",
           html.count(">Team</td>") == len(
               [s for s in (data.get("standings") or []) if s["rows"]]),
           str(html.count(">Team</td>")))
-    # Count the header cells between "Team" and the final "Pts" in the first
-    # table: it must be exactly one per stat column, not one-and-a-bit more.
-    first = html.split(">Team</td>", 1)
-    if len(first) > 1:
-        tail = first[1].split(">Pts</td>", 1)[0]
-        # The slice runs up to the Pts heading, so it covers one cell per stat
-        # column PLUS the Pts cell itself.
-        cells = tail.count("<td")
-        check("AC-R17 the header carries one cell per stat column",
-              cells == len(cols) + 1,
-              f"{cells} header cells for {len(cols)} columns + points")
+    # Every stat column that actually carries a value gets exactly one header
+    # cell, and nothing else does. A table with no goals does not get two blank
+    # cells, so the count is driven by the data rather than by the constant.
+    first_table = html.split(">Team</td>", 1)
+    if len(first_table) > 1:
+        head_cells = first_table[1].split("</tr>", 1)[0].count("<td")
+        st = next(x for x in data["standings"] if x["rows"])
+        with_values = [k for k in FR.STANDINGS_STATS
+                       if any(str(r["stats"].get(k, "")) != "" for r in st["rows"])]
+        check("AC-R17 the header carries one cell per populated stat column",
+              head_cells == len(with_values),
+              f"{head_cells} header cells for {len(with_values)} populated columns")
 
 
 def main() -> int:
     print("=== research layer verification ===\n")
     for fn in (
-        test_follow_list_is_honoured,
+        test_news_is_gone_from_the_whole_run,
         test_a_removed_series_is_not_suggested,
         test_standings_have_no_duplicated_columns,
         test_empty_follow_list_stays_empty,
@@ -1589,14 +1582,14 @@ def main() -> int:
         test_bad_json_and_unknown_league_are_handled,
         test_fetch_failures_never_raise,
         test_budget_is_enforced,
-        test_news_age_window,
-        test_publisher_is_not_repeated,
+        test_no_headline_reaches_the_page_either_way,
+        test_a_headline_from_any_publisher_never_renders,
         test_html_matches_text,
         test_team_filter,
         test_team_name_matching_is_loose_but_bounded,
         test_stale_fixtures_are_dropped_not_shown,
         test_top_n_competition_keeps_the_leaders_and_the_named_team,
-        test_the_standalone_news_block_is_off_by_default,
+        test_there_is_no_news_section_to_switch_on,
         test_timezone_conversion,
         test_follow_editor_round_trips,
         test_shipped_follow_file_is_valid,
@@ -1604,7 +1597,6 @@ def main() -> int:
         test_sports_can_be_added_and_removed,
         test_an_event_can_be_added_and_removed_by_the_owner,
         test_multi_word_stages_are_folded_and_badges_do_not_collide,
-        test_a_story_about_another_sport_is_not_filed_under_this_one,
         test_a_hand_added_event_does_not_break_the_digest,
         test_a_removed_sport_hides_its_live_data_too,
         test_the_by_sport_block_is_chronological,

@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-11-19T19:02:12Z",
+ "recorded_at": "2026-12-02T20:59:35Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -18,115 +18,142 @@
  "sports_detail": [
   {
    "sport": "Motorsport",
-   "window_count": 1,
-   "next_up": {
-    "name": "MotoGP Australian Grand Prix",
-    "series": "MotoGP",
-    "when": "2026-10-25",
-    "display": "2026-10-25"
-   },
-   "stories": [
+   "window_count": 0,
+   "next_up": {},
+   "upcoming": [
     {
-     "title": "Aurora Motorsport set for racing debut in GB3 Championship",
-     "publisher": "GB3",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWXBBMldhQzJaMEt5NzgzY2NTS2hjMl91SE5sUkRwSC1URG94NEVyRlFubHZfaHA4bFhuQ050ZmV5QUpReHU4UFRMU2lDTFljUV9Dcm9rc3NQNkh1ZkRfdVBjZkhhcl95bURQc1VneDY2TWJUQlV3alhjNm4zMk1PYkM0UW9pMjlLTl95bktSQjJjSHJaOV9kZHJ4b2s?oc=5"
+     "name": "GRAND PRIX OF THAILAND  - Chang International Circuit",
+     "start": "2027-03-05",
+     "display": "Fri 05 Mar",
+     "display_end": "Sun 07 Mar",
+     "auto": true
     },
     {
-     "title": "PTV. . #PTVNewsTonight | Axel Nocom claims runner-up finish at COTFA 2026",
-     "publisher": "Facebook",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY2VSM042R25OQkowY3R3NU1IVm1hM2pVZXhzaGx0WkNuUkt0SnFCM0pLUjNyV01mRS1ZZWV5cHRqOUZhczZfelZERC1pM0NRazg0RXBRQkltQ2REZ2FaaWxyam13MFZHdlc4SnFrRWdMZmh4NjlyZzBiRDNWZ2FGUFBHTkIyc25ZLXY5SEF3RjJPcDFLZ1lOTDhNa3RFSE5OSE4xOTdPMk9hb0RzNGNodUNjX0o4X0VEX0hR?oc=5"
+     "name": "GRAND PRIX OF QATAR  - Lusail International Circuit",
+     "start": "2027-03-12",
+     "display": "Fri 12 Mar",
+     "display_end": "Sun 14 Mar",
+     "auto": true
     },
     {
-     "title": "Mallala set for largest state championship round in a decade",
-     "publisher": "Speedcafe.com",
-     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObGFqQy1WMGJ5RXJQWkFTT0Q2RXdyWFdBdUw1Z1ZiM1hZQTF0X0JvR0lkcFBhbVhWT3VoWEJVOW94cm5abTBFZzBldTA1akI1R2NRekVmSlFKUFg5QkNVYlhxeEY5T1dWVXBQTG5CUHNTS0ZtOEFHOHV3RXVvdU51UWh0bnJKaXhrRjdFMnpjdUg4eFhmR1hwY3RzZTN6bHZYNFFaeEIwNVdHMzBpXzBR?oc=5"
+     "name": "GRAND PRIX OF BRAZIL  - Aut\u00f3dromo Internacional de Goi\u00e2nia \u2013 Ayrton Senna",
+     "start": "2027-04-02",
+     "display": "Fri 02 Apr",
+     "display_end": "Sun 04 Apr",
+     "auto": true
+    },
+    {
+     "name": "GRAND PRIX OF ARGENTINA - Aut\u00f3dromo Oscar y Juan G\u00e1lvez",
+     "start": "2027-04-09",
+     "display": "Fri 09 Apr",
+     "display_end": "Sun 11 Apr",
+     "auto": true
     }
    ],
-   "source": "your own event list",
-   "events": [
-    {
-     "name": "Bathurst 1000",
-     "when": "Sun 11 Oct",
-     "series": "Supercars Championship"
-    }
-   ]
+   "calendar_error": "",
+   "events": []
   },
   {
    "sport": "Tennis",
-   "window_count": 1,
-   "next_up": {
-    "name": "Paris Masters",
-    "series": "ATP Masters 1000",
-    "when": "2026-11-02",
-    "display": "2026-11-02"
-   },
-   "stories": [
+   "window_count": 0,
+   "next_up": {},
+   "upcoming": [
     {
-     "title": "James Bond style: ATP Tour stars dressed to impress | ATP Tour | Tennis",
-     "publisher": "ATP Tour",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1uZGR4WVo5Nnd4bkdKNVJuUjJoSkxndGFZbF9aWmNMOWEwTE9obmtzVWxrWWVWdU9tRWpPVGxjS0prZ2JuSHlFWGphS1ZoUFFPYU5wbks2NmFSVWo3elFUN2hXWjcyRjJpSzBua1ZZMmNsQURrY1RKMXFBZw?oc=5"
+     "name": "Next Gen ATP Finals presented by PIF",
+     "start": "2026-12-08",
+     "display": "Tue 08 Dec",
+     "display_end": "Mon 14 Dec",
+     "auto": true
     },
     {
-     "title": "What were the Nitto ATP Finals results?",
-     "publisher": "ATP Tour",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9pMnRNaHdpX1o4b3BFNGJvTDJHT2ExLWsyaV9GRWpKbWpxQWVtQmZIb0VKYzdBU3A4Wm5UVElhemswSXRiOFVlYUJ4S2NRZlNFU0p2cTlBOHpRM0E4M0k4bkF3MUExazg3QXBfbFFB?oc=5"
+     "name": "Brisbane International presented by ANZ",
+     "start": "2027-01-02",
+     "display": "Sat 02 Jan",
+     "display_end": "Mon 11 Jan",
+     "auto": true
     },
     {
-     "title": "Why Arthur Fils\u2019 ideal plans for 2027 should concern the ATP Tour",
-     "publisher": "Yahoo Sports",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQX1N5Mzc1VzNkZG5xZXBwVm96RmRzRGpWbEpHa1g5TGllVFlqeFYtNjVjSXVvZWVTWFpMMHR2VHBib2Q2VmVaZzNDVjU0NUNHRHUwTFdIT0dCcWQtQjZUdkZjTmszRnhJTk01QzkwWl9sM1F5aG85Sm1YNXE2OEM0OEZn?oc=5"
+     "name": "Bank of China Hong Kong Tennis Open",
+     "start": "2027-01-02",
+     "display": "Sat 02 Jan",
+     "display_end": "Mon 11 Jan",
+     "auto": true
+    },
+    {
+     "name": "Adelaide International",
+     "start": "2027-01-09",
+     "display": "Sat 09 Jan",
+     "display_end": "Sun 17 Jan",
+     "auto": true
     }
    ],
-   "source": "ESPN tennis calendar",
-   "events": [
-    {
-     "name": "Shanghai Masters",
-     "when": "Wed 07 Oct",
-     "series": "ATP Masters 1000"
-    }
-   ]
+   "calendar_error": "",
+   "events": []
   },
   {
    "sport": "Football",
-   "window_count": 9,
+   "window_count": 33,
    "next_up": {},
-   "stories": [
+   "upcoming": [
     {
-     "title": "Man Utd still paying the price for Ten Hag's transfer failure: \u20ac140m evaporates",
-     "publisher": "FootballTransfers.com",
-     "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObkZiNFRkMWdOOVdtbERqQ29xejNWMzQxZnZTSzdFeUVrLWhFOU1wSjg3NXBCNDY3U2IzMXVqTDFGMjFIS29fVHE4N2diaUhwT1pmUmdHaVg0NXJzVlcwLXVLdnN1LXZGVTRBWldXaVhGODBveThKMjdCUlZURTJDZGhQOGFITFktU2VleUxoSVdDNEptWUdNeExYTzhPMmtuZUVlNDk0ekNvZkFYckRLd1EyNEx3V05XdXNIV3Vhc3NBakQwV2VmTHZiV09HM0E?oc=5"
+     "name": "New England Revolution vs Philadelphia Union",
+     "start": "2026-12-03",
+     "display": "Thu 03 Dec 02:00",
+     "display_end": "",
+     "auto": true
     },
     {
-     "title": "Transfer news: Your Premier League club's unfinished business ahead of January window",
-     "publisher": "Sky Sports",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUzQ0WmRXTHdQWkZQVm5QX3ZOdWU3b1VLRXp4Wl9lR2xrY2hkR21xQkdTX1FqVVExVEpSUWRPVUR0TmZBR2NnN3B0cE13SkVHLWRGWEJlOVFYRy01UmNYa2ZDQlNXaDVHMXYySWQ0b2FqdEZsdG5sTnZXcFVSbG9NcF9BX3Bhb2NNMVhQa2FiYVVjelh2dmhDUV9GT2MwLXpBR05yeUFTaU1jcE1ObUxhWXk1VHFMVHQ4aHI5c1JhYVBzS1E0ZWFjMnZrd2Y?oc=5"
+     "name": "Charlotte FC vs FC Cincinnati",
+     "start": "2026-12-06",
+     "display": "Sun 06 Dec 19:00",
+     "display_end": "",
+     "auto": true
     },
     {
-     "title": "Transfer news LIVE: Arsenal in Vinicius talks; Man Utd deal confirmed",
-     "publisher": "London Evening Standard",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcUJRODIwSlpsbmNLdXlXYng4X1ZFTjQwM3FzSHpiX002Z19QdHNKaEJxdjBpY2tvZHk1c0ZpWUI4bU5Ob0MwRWpSMHQ3WWVVRXJFczBPY0h3WlNjUHdyYVQtUmNNN3pMaHpydWtaeVYyMnRWNm5Pam9XMFQ0TGVMaUZ0bmFkMlZGMU5jVzNWUEItQTJDcE05alZRa0ZOMzdQOWNZa3RLME1FRDZPOXVDQXFENVd3WlM0NUowdkJTTUstZ1k0TnJ3LXZqY2NXLWU1?oc=5"
+     "name": "Viking FK vs Feyenoord Rotterdam",
+     "start": "2026-12-08",
+     "display": "Tue 08 Dec 19:45",
+     "display_end": "",
+     "auto": true
+    },
+    {
+     "name": "Villarreal vs Sabah FK",
+     "start": "2026-12-08",
+     "display": "Tue 08 Dec 19:45",
+     "display_end": "",
+     "auto": true
     }
    ],
-   "source": "ESPN football competitions",
+   "calendar_error": "",
    "events": [
     {
-     "name": "Bodo/Glimt vs LASK Linz",
-     "when": "Tue 24 Nov 19:45",
+     "name": "Sabah FK 1 vs Barcelona 4",
+     "when": "Wed 25 Nov 19:45",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Galatasaray vs Aston Villa",
-     "when": "Tue 24 Nov 19:45",
+     "name": "Slavia Prague 0 vs Villarreal 1",
+     "when": "Wed 25 Nov 19:45",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Arsenal vs Borussia Dortmund",
-     "when": "Tue 24 Nov 22:00",
+     "name": "Atl\u00e9tico Madrid 2 vs Viking FK 0",
+     "when": "Wed 25 Nov 22:00",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Como vs AEK Athens",
-     "when": "Tue 24 Nov 22:00",
+     "name": "Club Brugge 0 vs Liverpool 3",
+     "when": "Wed 25 Nov 22:00",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "Internazionale 2 vs VfB Stuttgart 0",
+     "when": "Wed 25 Nov 22:00",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "Lille 2 vs Bayern Munich 1",
+     "when": "Wed 25 Nov 22:00",
      "series": "UEFA Champions League"
     }
    ]
@@ -134,82 +161,1755 @@
   {
    "sport": "Weightlifting",
    "window_count": 0,
-   "next_up": {
-    "name": "Weightlifting World Championships",
-    "series": "IWF",
-    "when": "2026-10-27",
-    "display": "2026-10-27"
-   },
-   "stories": [],
-   "source": "your own event list (no live feed publishes IWF results)",
+   "next_up": {},
+   "upcoming": [],
+   "calendar_error": "no dated Weightlifting event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
    "events": []
   },
   {
    "sport": "Padel",
    "window_count": 0,
-   "next_up": {
-    "name": "Mexico Padel Major",
-    "series": "Premier Padel",
-    "when": "2026-11-23",
-    "display": "2026-11-23"
-   },
-   "stories": [
+   "next_up": {},
+   "upcoming": [
     {
-     "title": "Best moments and winners from a high-stakes Premier Padel event in Dubai",
-     "publisher": "Red Bull",
-     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtc09vdy1PWEtyNERwZlNHRi1yaXAwQmlDQmdXajhrSE5zcncyRy1rYm1OR09Pc25jSkJocGdPdnRSRHo4UllvM0dhR05ZRm1udmM4WjBpY2dxRWQ5ZVVmSlVoVGVUdzN1TXFtbWhDcUFyOWFhLXduMm5B?oc=5"
+     "name": "PREMIER PADEL FINALS",
+     "start": "2026-12-10",
+     "display": "Thu 10 Dec",
+     "display_end": "Sun 13 Dec",
+     "auto": true
     }
    ],
-   "source": "your own event list",
+   "calendar_error": "",
    "events": []
   },
   {
    "sport": "Rugby",
    "window_count": 0,
    "next_up": {},
-   "stories": [
+   "upcoming": [
     {
-     "title": "Women's and Men's Rankings",
-     "publisher": "World Rugby",
-     "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5QSU5pX1A4NjNKQnZRVGp0bjdCYVhOS2xtcnVJSjBDZFVUa2xDTzFWdWQ0QTVqbml2aklJTG1KU2RUYzZZV2Fv?oc=5"
+     "name": "Ospreys vs Leinster",
+     "start": "2026-12-04",
+     "display": "Fri 04 Dec",
+     "display_end": "",
+     "auto": true
     },
     {
-     "title": "2027 Rugby World Cup Rankings: France Rugby Climbs To No. 3",
-     "publisher": "FloRugby",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNampGNVRJUnE5MVpNTlk0RHFVeHIwZTR3U09FMkNrUDlGNDRKM2psV0VzLXV1X0tERkVoMzNWczh1Z2VVbkd3SlB3UmtFODZMT09DZGpqUE9ORnVIdGRFV3lZUmZQVl9PRmZGX210aThBTzBRc0RnNGVHV29OcUtKQzJXSmVHZXRPMThzOS01MDNfRndpZGt1MlRCdnROSElmTXc?oc=5"
-    },
-    {
-     "title": "South Africa coach Rassie Erasmus plans online watchalong vs. Ireland after six-match ban",
-     "publisher": "The New York Times",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWDV4d3hWS2gwVE9MaTVqMDhWMmppamZ4TUUzOGFJVXVpTGFXandlRk40RU5DYWp0Ujc1X05zZDhGcWFhX2NBMHJpWW5BQzdMQURvMEhDWTFKWTBldTB4bmcxX0dKUDdubzNFZjhQSXZZU3Q1NmhYMXhYVDdtR1dBOXlid3diSDMzWllOZ3dmVEtGbzUxTDU2dk5Tb0tGQ0ZH?oc=5"
+     "name": "Edinburgh vs Dragons",
+     "start": "2026-12-04",
+     "display": "Fri 04 Dec",
+     "display_end": "",
+     "auto": true
     }
    ],
-   "source": "ESPN rugby fixtures",
+   "calendar_error": "",
    "events": []
   },
   {
    "sport": "F1",
    "window_count": 0,
    "next_up": {},
-   "stories": [
+   "upcoming": [
     {
-     "title": "When is the earliest Antonelli could win the title?",
-     "publisher": "Formula 1",
-     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPclFMR1QwQXN2S044SDZUWkExN3h0ZkVWYXZ3YjhKeWxNUmNkLVFHc2RhY1NkQTdmaTJrNURLX0hPN0tUYlBGajNkY25uSURhal8wZHBjanVDQ3AtZ3Noa3c2cFNKR0tORXJvWDZZV0p6MFBSaUxxejk2UkJUdVZPQ0JfUk1jS055V3ViYzB4VkdFeWdvWW9JOHRxQjNzTVBBQk5pb2tpSDhjQllaWGJvMkU3dHpJWjkxYVZrQmlQVTJWNF9ORjVpUGR1WURYelF0Q0xyd1YyaHpFNWlhbHlTSFhFYw?oc=5"
-    },
-    {
-     "title": "Lewis Hamilton: Ferrari driver says there are no trust issues between himself and team",
-     "publisher": "BBC",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qTHRwRFl1bHNTVkFkRVVKVUktX3kyTEgtNGJXWFh0WWhaV2kwRWl3VE1xRFNSM2ZsUzhOeXh0SmplWXVoMUQxVEZvRTE1cFFVTGkteU95THVtX1B5al9DUTlrcjlYWm5T?oc=5"
-    },
-    {
-     "title": "Expensive fiasco in Las Vegas results in worst F1 track - Throwback",
-     "publisher": "RacingNews365",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcndMcy1KWmFpekVlamV4ZXljcC1jTWhzRkhibm5nXzk2LVNYaXY0a3FFTnRvYldTZUVUc2lWcXJodHZCUEIxeHlkaU1QSFdlOGRTY0RwYmNzcFhXTWQteGpWRXNHcVdEUElwZ2E1Wm9uM3l4aS1CSEp1UVF1dmUxcHlReDVKYlhmZDFtdjFPSEVPdVM4SWZSNw?oc=5"
+     "name": "Etihad Airways Abu Dhabi Grand Prix",
+     "start": "2026-12-04",
+     "display": "Fri 04 Dec",
+     "display_end": "Sun 06 Dec",
+     "auto": true
     }
    ],
-   "source": "ESPN Formula 1 calendar",
+   "calendar_error": "",
    "events": []
+  }
+ ],
+ "coming_up": {
+  "groups": [
+   {
+    "sport": "Motorsport",
+    "source": "MotoGP calendar",
+    "auto": true,
+    "total": 8,
+    "error": "",
+    "items": [
+     {
+      "name": "GRAND PRIX OF THAILAND  - Chang International Circuit",
+      "start": "2027-03-05",
+      "end": "2027-03-07",
+      "display": "Fri 05 Mar",
+      "display_end": "Sun 07 Mar"
+     },
+     {
+      "name": "GRAND PRIX OF QATAR  - Lusail International Circuit",
+      "start": "2027-03-12",
+      "end": "2027-03-14",
+      "display": "Fri 12 Mar",
+      "display_end": "Sun 14 Mar"
+     },
+     {
+      "name": "GRAND PRIX OF BRAZIL  - Aut\u00f3dromo Internacional de Goi\u00e2nia \u2013 Ayrton Senna",
+      "start": "2027-04-02",
+      "end": "2027-04-04",
+      "display": "Fri 02 Apr",
+      "display_end": "Sun 04 Apr"
+     },
+     {
+      "name": "GRAND PRIX OF ARGENTINA - Aut\u00f3dromo Oscar y Juan G\u00e1lvez",
+      "start": "2027-04-09",
+      "end": "2027-04-11",
+      "display": "Fri 09 Apr",
+      "display_end": "Sun 11 Apr"
+     },
+     {
+      "name": "GRAND PRIX OF THE UNITED STATES  - Circuit Of The Americas",
+      "start": "2027-04-23",
+      "end": "2027-04-25",
+      "display": "Fri 23 Apr",
+      "display_end": "Sun 25 Apr"
+     },
+     {
+      "name": "GRAND PRIX OF SPAIN  - Circuito de Jerez - \u00c1ngel Nieto",
+      "start": "2027-05-07",
+      "end": "2027-05-09",
+      "display": "Fri 07 May",
+      "display_end": "Sun 09 May"
+     }
+    ]
+   },
+   {
+    "sport": "Tennis",
+    "source": "ESPN Tennis calendar",
+    "auto": true,
+    "total": 31,
+    "error": "",
+    "items": [
+     {
+      "name": "Next Gen ATP Finals presented by PIF",
+      "start": "2026-12-08",
+      "end": "2026-12-14",
+      "display": "Tue 08 Dec",
+      "display_end": "Mon 14 Dec"
+     },
+     {
+      "name": "Brisbane International presented by ANZ",
+      "start": "2027-01-02",
+      "end": "2027-01-11",
+      "display": "Sat 02 Jan",
+      "display_end": "Mon 11 Jan"
+     },
+     {
+      "name": "Bank of China Hong Kong Tennis Open",
+      "start": "2027-01-02",
+      "end": "2027-01-11",
+      "display": "Sat 02 Jan",
+      "display_end": "Mon 11 Jan"
+     },
+     {
+      "name": "Adelaide International",
+      "start": "2027-01-09",
+      "end": "2027-01-17",
+      "display": "Sat 09 Jan",
+      "display_end": "Sun 17 Jan"
+     },
+     {
+      "name": "ASB Classic",
+      "start": "2027-01-09",
+      "end": "2027-01-17",
+      "display": "Sat 09 Jan",
+      "display_end": "Sun 17 Jan"
+     },
+     {
+      "name": "Australian Open",
+      "start": "2027-01-10",
+      "end": "2027-02-01",
+      "display": "Sun 10 Jan",
+      "display_end": "Mon 01 Feb"
+     }
+    ]
+   },
+   {
+    "sport": "Football",
+    "source": "ESPN football competitions",
+    "auto": true,
+    "total": 20,
+    "error": "",
+    "items": [
+     {
+      "name": "New England Revolution vs Philadelphia Union",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "display": "Thu 03 Dec 02:00",
+      "display_end": ""
+     },
+     {
+      "name": "Charlotte FC vs FC Cincinnati",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "display": "Sun 06 Dec 19:00",
+      "display_end": ""
+     },
+     {
+      "name": "Viking FK vs Feyenoord Rotterdam",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "display": "Tue 08 Dec 19:45",
+      "display_end": ""
+     },
+     {
+      "name": "Villarreal vs Sabah FK",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "display": "Tue 08 Dec 19:45",
+      "display_end": ""
+     },
+     {
+      "name": "AEK Athens vs Galatasaray",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "display": "Tue 08 Dec 22:00",
+      "display_end": ""
+     },
+     {
+      "name": "AS Roma vs Sporting CP",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "display": "Tue 08 Dec 22:00",
+      "display_end": ""
+     }
+    ]
+   },
+   {
+    "sport": "Weightlifting",
+    "source": "your own event list (no live feed publishes IWF results)",
+    "auto": false,
+    "total": 0,
+    "error": "no dated Weightlifting event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
+    "items": []
+   },
+   {
+    "sport": "Padel",
+    "source": "Premier Padel calendar",
+    "auto": true,
+    "total": 1,
+    "error": "",
+    "items": [
+     {
+      "name": "PREMIER PADEL FINALS",
+      "start": "2026-12-10",
+      "end": "2026-12-13",
+      "display": "Thu 10 Dec",
+      "display_end": "Sun 13 Dec"
+     }
+    ]
+   },
+   {
+    "sport": "Rugby",
+    "source": "ESPN Rugby calendar",
+    "auto": true,
+    "total": 2,
+    "error": "",
+    "items": [
+     {
+      "name": "Ospreys vs Leinster",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "display": "Fri 04 Dec",
+      "display_end": ""
+     },
+     {
+      "name": "Edinburgh vs Dragons",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "display": "Fri 04 Dec",
+      "display_end": ""
+     }
+    ]
+   },
+   {
+    "sport": "F1",
+    "source": "ESPN F1 calendar",
+    "auto": true,
+    "total": 1,
+    "error": "",
+    "items": [
+     {
+      "name": "Etihad Airways Abu Dhabi Grand Prix",
+      "start": "2026-12-04",
+      "end": "2026-12-06",
+      "display": "Fri 04 Dec",
+      "display_end": "Sun 06 Dec"
+     }
+    ]
+   }
+  ],
+  "error": "",
+  "excluded": [
+   "Cycling",
+   "Gymnastics"
+  ]
+ },
+ "suggest_more": [
+  {
+   "sport": "Golf",
+   "source": "ESPN Golf calendar",
+   "next": "Hero World Challenge",
+   "start": "2026-12-03",
+   "display": "Thu 03 Dec",
+   "display_end": "Sun 06 Dec",
+   "count": 24,
+   "add_with": "MANAGE_SPORTS.bat add Golf"
+  },
+  {
+   "sport": "MMA",
+   "source": "ESPN MMA calendar",
+   "next": "UFC Fight Night: Adesanya vs Magomedov",
+   "start": "2026-12-05",
+   "display": "Sat 05 Dec",
+   "display_end": "",
+   "count": 8,
+   "add_with": "MANAGE_SPORTS.bat add MMA"
+  },
+  {
+   "sport": "Basketball",
+   "source": "ESPN Basketball calendar",
+   "next": "Memphis Grizzlies at Detroit Pistons",
+   "start": "2026-12-03",
+   "display": "Thu 03 Dec",
+   "display_end": "",
+   "count": 11,
+   "add_with": "MANAGE_SPORTS.bat add Basketball"
+  },
+  {
+   "sport": "NFL",
+   "source": "ESPN NFL calendar",
+   "next": "Kansas City Chiefs at Los Angeles Rams",
+   "start": "2026-12-04",
+   "display": "Fri 04 Dec",
+   "display_end": "",
+   "count": 14,
+   "add_with": "MANAGE_SPORTS.bat add NFL"
+  },
+  {
+   "sport": "LPGA Golf",
+   "source": "ESPN LPGA Golf calendar",
+   "next": "Hilton Grand Vacations Tournament of Champions",
+   "start": "2027-02-04",
+   "display": "Thu 04 Feb",
+   "display_end": "Sun 07 Feb",
+   "count": 14,
+   "add_with": "MANAGE_SPORTS.bat add LPGA Golf"
+  }
+ ],
+ "fixtures": [
+  {
+   "label": "UEFA Champions League",
+   "error": "",
+   "note": "",
+   "filtered": false,
+   "scope": "",
+   "rows": [
+    {
+     "when": "2026-12-08T17:45Z",
+     "display": "Tue 08 Dec 19:45",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Viking FK",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Feyenoord Rotterdam",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T17:45Z",
+     "display": "Tue 08 Dec 19:45",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Villarreal",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Sabah FK",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "AEK Athens",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Galatasaray",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "AS Roma",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Sporting CP",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Aston Villa",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Paris Saint-Germain",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Barcelona",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Manchester City",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Bayern Munich",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Slavia Prague",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Manchester United",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "RB Leipzig",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Napoli",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Club Brugge",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T17:45Z",
+     "display": "Wed 09 Dec 19:45",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Real Betis",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Como",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T17:45Z",
+     "display": "Wed 09 Dec 19:45",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Slovan Bratislava",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Shakhtar Donetsk",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Arsenal",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Real Madrid",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Borussia Dortmund",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Internazionale",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "LASK Linz",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Fenerbahce",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Lens",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Bodo/Glimt",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Liverpool",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "FC Porto",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "PSV Eindhoven",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Atl\u00e9tico Madrid",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-09T20:00Z",
+     "display": "Wed 09 Dec 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "VfB Stuttgart",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Lille",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T17:45Z",
+     "display": "Wed 25 Nov 19:45",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Sabah FK",
+       "score": "1",
+       "winner": false
+      },
+      {
+       "name": "Barcelona",
+       "score": "4",
+       "winner": true
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T17:45Z",
+     "display": "Wed 25 Nov 19:45",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Slavia Prague",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Villarreal",
+       "score": "1",
+       "winner": true
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Atl\u00e9tico Madrid",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "Viking FK",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Club Brugge",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Liverpool",
+       "score": "3",
+       "winner": true
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Internazionale",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "VfB Stuttgart",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Lille",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "Bayern Munich",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Paris Saint-Germain",
+       "score": "2",
+       "winner": false
+      },
+      {
+       "name": "AS Roma",
+       "score": "2",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Shakhtar Donetsk",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Fenerbahce",
+       "score": "1",
+       "winner": true
+      }
+     ]
+    },
+    {
+     "when": "2026-11-25T20:00Z",
+     "display": "Wed 25 Nov 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Sporting CP",
+       "score": "2",
+       "winner": false
+      },
+      {
+       "name": "Manchester United",
+       "score": "2",
+       "winner": false
+      }
+     ]
+    }
+   ],
+   "table": {
+    "label": "UEFA Champions League",
+    "stage": "League Phase",
+    "bands": "1-8 qualifies for round of 16; 9-16 knockout phase playoffs - seeded; 17-24 knockout phase playoffs - unseeded; 25-36 eliminated",
+    "keys": [
+     "GP",
+     "W",
+     "D",
+     "L",
+     "F",
+     "A",
+     "GD",
+     "P"
+    ],
+    "rows": [
+     {
+      "position": 1,
+      "team": "Real Madrid",
+      "stats": {
+       "GP": "5",
+       "W": "5",
+       "D": "0",
+       "L": "0",
+       "F": "18",
+       "A": "8",
+       "GD": "+10",
+       "P": "15"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 2,
+      "team": "Paris Saint-Germain",
+      "stats": {
+       "GP": "5",
+       "W": "4",
+       "D": "1",
+       "L": "0",
+       "F": "22",
+       "A": "7",
+       "GD": "+15",
+       "P": "13"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 3,
+      "team": "Como",
+      "stats": {
+       "GP": "5",
+       "W": "4",
+       "D": "0",
+       "L": "1",
+       "F": "20",
+       "A": "6",
+       "GD": "+14",
+       "P": "12"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 4,
+      "team": "Barcelona",
+      "stats": {
+       "GP": "5",
+       "W": "4",
+       "D": "0",
+       "L": "1",
+       "F": "18",
+       "A": "7",
+       "GD": "+11",
+       "P": "12"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 5,
+      "team": "Liverpool",
+      "stats": {
+       "GP": "5",
+       "W": "4",
+       "D": "0",
+       "L": "1",
+       "F": "17",
+       "A": "10",
+       "GD": "+7",
+       "P": "12"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 6,
+      "team": "Real Betis",
+      "stats": {
+       "GP": "5",
+       "W": "4",
+       "D": "0",
+       "L": "1",
+       "F": "10",
+       "A": "6",
+       "GD": "+4",
+       "P": "12"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 7,
+      "team": "Arsenal",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "2",
+       "L": "0",
+       "F": "9",
+       "A": "4",
+       "GD": "+5",
+       "P": "11"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 8,
+      "team": "Manchester City",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "1",
+       "L": "1",
+       "F": "14",
+       "A": "9",
+       "GD": "+5",
+       "P": "10"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 9,
+      "team": "Sporting CP",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "1",
+       "L": "1",
+       "F": "10",
+       "A": "6",
+       "GD": "+4",
+       "P": "10"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 10,
+      "team": "Borussia Dortmund",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "1",
+       "L": "1",
+       "F": "8",
+       "A": "6",
+       "GD": "+2",
+       "P": "10"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 11,
+      "team": "Aston Villa",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "0",
+       "L": "2",
+       "F": "12",
+       "A": "7",
+       "GD": "+5",
+       "P": "9"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 12,
+      "team": "Internazionale",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "0",
+       "L": "2",
+       "F": "10",
+       "A": "6",
+       "GD": "+4",
+       "P": "9"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 13,
+      "team": "Club Brugge",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "0",
+       "L": "2",
+       "F": "11",
+       "A": "10",
+       "GD": "+1",
+       "P": "9"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 14,
+      "team": "Galatasaray",
+      "stats": {
+       "GP": "5",
+       "W": "3",
+       "D": "0",
+       "L": "2",
+       "F": "9",
+       "A": "9",
+       "GD": "0",
+       "P": "9"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 15,
+      "team": "Bayern Munich",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "2",
+       "L": "1",
+       "F": "13",
+       "A": "7",
+       "GD": "+6",
+       "P": "8"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 16,
+      "team": "Fenerbahce",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "2",
+       "L": "1",
+       "F": "7",
+       "A": "11",
+       "GD": "-4",
+       "P": "8"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 17,
+      "team": "VfB Stuttgart",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "1",
+       "L": "2",
+       "F": "7",
+       "A": "6",
+       "GD": "+1",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 18,
+      "team": "Atl\u00e9tico Madrid",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "1",
+       "L": "2",
+       "F": "6",
+       "A": "5",
+       "GD": "+1",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 19,
+      "team": "Manchester United",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "1",
+       "L": "2",
+       "F": "10",
+       "A": "10",
+       "GD": "0",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 20,
+      "team": "Bodo/Glimt",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "1",
+       "L": "2",
+       "F": "5",
+       "A": "9",
+       "GD": "-4",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 21,
+      "team": "LASK Linz",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "0",
+       "L": "3",
+       "F": "10",
+       "A": "10",
+       "GD": "0",
+       "P": "6"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 22,
+      "team": "FC Porto",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "0",
+       "L": "3",
+       "F": "7",
+       "A": "7",
+       "GD": "0",
+       "P": "6"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 23,
+      "team": "RB Leipzig",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "0",
+       "L": "3",
+       "F": "8",
+       "A": "12",
+       "GD": "-4",
+       "P": "6"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 24,
+      "team": "Villarreal",
+      "stats": {
+       "GP": "5",
+       "W": "2",
+       "D": "0",
+       "L": "3",
+       "F": "9",
+       "A": "14",
+       "GD": "-5",
+       "P": "6"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 25,
+      "team": "AS Roma",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "2",
+       "L": "2",
+       "F": "12",
+       "A": "10",
+       "GD": "+2",
+       "P": "5"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 26,
+      "team": "Shakhtar Donetsk",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "1",
+       "L": "3",
+       "F": "4",
+       "A": "5",
+       "GD": "-1",
+       "P": "4"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 27,
+      "team": "Viking FK",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "1",
+       "L": "3",
+       "F": "9",
+       "A": "12",
+       "GD": "-3",
+       "P": "4"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 28,
+      "team": "Napoli",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "1",
+       "L": "3",
+       "F": "8",
+       "A": "13",
+       "GD": "-5",
+       "P": "4"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 29,
+      "team": "Lille",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "1",
+       "L": "3",
+       "F": "6",
+       "A": "11",
+       "GD": "-5",
+       "P": "4"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 30,
+      "team": "PSV Eindhoven",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "1",
+       "L": "3",
+       "F": "4",
+       "A": "9",
+       "GD": "-5",
+       "P": "4"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 31,
+      "team": "AEK Athens",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "0",
+       "L": "4",
+       "F": "5",
+       "A": "12",
+       "GD": "-7",
+       "P": "3"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 32,
+      "team": "Feyenoord Rotterdam",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "0",
+       "L": "4",
+       "F": "4",
+       "A": "12",
+       "GD": "-8",
+       "P": "3"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 33,
+      "team": "Sabah FK",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "0",
+       "L": "4",
+       "F": "5",
+       "A": "14",
+       "GD": "-9",
+       "P": "3"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 34,
+      "team": "Lens",
+      "stats": {
+       "GP": "5",
+       "W": "1",
+       "D": "0",
+       "L": "4",
+       "F": "5",
+       "A": "19",
+       "GD": "-14",
+       "P": "3"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 35,
+      "team": "Slavia Prague",
+      "stats": {
+       "GP": "5",
+       "W": "0",
+       "D": "1",
+       "L": "4",
+       "F": "5",
+       "A": "10",
+       "GD": "-5",
+       "P": "1"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 36,
+      "team": "Slovan Bratislava",
+      "stats": {
+       "GP": "5",
+       "W": "0",
+       "D": "0",
+       "L": "5",
+       "F": "1",
+       "A": "19",
+       "GD": "-18",
+       "P": "0"
+      },
+      "note": "Eliminated"
+     }
+    ]
+   }
+  },
+  {
+   "label": "MLS (Messi)",
+   "error": "",
+   "note": "",
+   "filtered": true,
+   "scope": "top 5 in the table plus Inter Miami CF",
+   "rows": [
+    {
+     "when": "2026-12-03T00:00Z",
+     "display": "Thu 03 Dec 02:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "New England Revolution",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Philadelphia Union",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-06T17:00Z",
+     "display": "Sun 06 Dec 19:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Charlotte FC",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "FC Cincinnati",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-28T01:00Z",
+     "display": "Sat 28 Nov 03:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Columbus Crew",
+       "score": "1",
+       "winner": true
+      },
+      {
+       "name": "Inter Miami CF",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-28T17:30Z",
+     "display": "Sat 28 Nov 19:30",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Charlotte FC",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "Chicago Fire FC",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-28T21:30Z",
+     "display": "Sat 28 Nov 23:30",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Philadelphia Union",
+       "score": "1",
+       "winner": true
+      },
+      {
+       "name": "New England Revolution",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-11-28T23:30Z",
+     "display": "Sun 29 Nov 01:30",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "FC Cincinnati",
+       "score": "1",
+       "winner": true
+      },
+      {
+       "name": "Nashville SC",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    }
+   ],
+   "table": {
+    "label": "MLS (Messi)",
+    "stage": "Eastern Conference",
+    "bands": "1-7 qualifies for MLS Cup Playoffs - Round One Best-of-3 series; 8-9 qualifies for MLS Cup Playoffs - Wild Card Matches",
+    "keys": [
+     "GP",
+     "W",
+     "D",
+     "L",
+     "F",
+     "A",
+     "GD",
+     "P"
+    ],
+    "rows": [
+     {
+      "position": 1,
+      "team": "Nashville SC",
+      "stats": {
+       "GP": "34",
+       "W": "23",
+       "D": "8",
+       "L": "3",
+       "F": "71",
+       "A": "25",
+       "GD": "+46",
+       "P": "77"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 2,
+      "team": "Inter Miami CF",
+      "stats": {
+       "GP": "34",
+       "W": "16",
+       "D": "12",
+       "L": "6",
+       "F": "80",
+       "A": "59",
+       "GD": "+21",
+       "P": "60"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 3,
+      "team": "New England Revolution",
+      "stats": {
+       "GP": "34",
+       "W": "18",
+       "D": "4",
+       "L": "12",
+       "F": "55",
+       "A": "47",
+       "GD": "+8",
+       "P": "58"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 4,
+      "team": "Chicago Fire FC",
+      "stats": {
+       "GP": "34",
+       "W": "16",
+       "D": "7",
+       "L": "11",
+       "F": "64",
+       "A": "54",
+       "GD": "+10",
+       "P": "55"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 5,
+      "team": "Charlotte FC",
+      "stats": {
+       "GP": "34",
+       "W": "15",
+       "D": "9",
+       "L": "10",
+       "F": "66",
+       "A": "51",
+       "GD": "+15",
+       "P": "54"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 6,
+      "team": "Philadelphia Union",
+      "stats": {
+       "GP": "34",
+       "W": "14",
+       "D": "8",
+       "L": "12",
+       "F": "66",
+       "A": "52",
+       "GD": "+14",
+       "P": "50"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 7,
+      "team": "Columbus Crew",
+      "stats": {
+       "GP": "34",
+       "W": "14",
+       "D": "5",
+       "L": "15",
+       "F": "59",
+       "A": "52",
+       "GD": "+7",
+       "P": "47"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+     },
+     {
+      "position": 8,
+      "team": "Orlando City SC",
+      "stats": {
+       "GP": "34",
+       "W": "13",
+       "D": "7",
+       "L": "14",
+       "F": "63",
+       "A": "78",
+       "GD": "-15",
+       "P": "46"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+     },
+     {
+      "position": 9,
+      "team": "FC Cincinnati",
+      "stats": {
+       "GP": "34",
+       "W": "12",
+       "D": "10",
+       "L": "12",
+       "F": "67",
+       "A": "75",
+       "GD": "-8",
+       "P": "46"
+      },
+      "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+     },
+     {
+      "position": null,
+      "team": "Red Bull New York",
+      "stats": {
+       "GP": "34",
+       "W": "12",
+       "D": "6",
+       "L": "16",
+       "F": "48",
+       "A": "62",
+       "GD": "-14",
+       "P": "42"
+      },
+      "note": ""
+     },
+     {
+      "position": null,
+      "team": "D.C. United",
+      "stats": {
+       "GP": "34",
+       "W": "7",
+       "D": "12",
+       "L": "15",
+       "F": "39",
+       "A": "61",
+       "GD": "-22",
+       "P": "33"
+      },
+      "note": ""
+     },
+     {
+      "position": null,
+      "team": "Toronto FC",
+      "stats": {
+       "GP": "34",
+       "W": "9",
+       "D": "12",
+       "L": "13",
+       "F": "52",
+       "A": "67",
+       "GD": "-15",
+       "P": "39"
+      },
+      "note": ""
+     },
+     {
+      "position": null,
+      "team": "CF Montr\u00e9al",
+      "stats": {
+       "GP": "34",
+       "W": "6",
+       "D": "8",
+       "L": "20",
+       "F": "37",
+       "A": "69",
+       "GD": "-32",
+       "P": "26"
+      },
+      "note": ""
+     },
+     {
+      "position": null,
+      "team": "New York City FC",
+      "stats": {
+       "GP": "34",
+       "W": "10",
+       "D": "12",
+       "L": "12",
+       "F": "49",
+       "A": "45",
+       "GD": "+4",
+       "P": "42"
+      },
+      "note": ""
+     },
+     {
+      "position": null,
+      "team": "Atlanta United FC",
+      "stats": {
+       "GP": "34",
+       "W": "9",
+       "D": "6",
+       "L": "19",
+       "F": "43",
+       "A": "60",
+       "GD": "-17",
+       "P": "33"
+      },
+      "note": ""
+     }
+    ]
+   }
   }
  ],
  "standings": [
@@ -245,372 +1945,447 @@
    "rows": [
     {
      "position": 1,
-     "team": "Paris Saint-Germain",
+     "team": "Real Madrid",
      "stats": {
-      "GP": "4",
-      "W": "4",
+      "GP": "5",
+      "W": "5",
       "D": "0",
       "L": "0",
-      "F": "20",
-      "A": "5",
-      "GD": "+15",
-      "P": "12"
+      "F": "18",
+      "A": "8",
+      "GD": "+10",
+      "P": "15"
      },
      "note": "Qualifies for round of 16"
     },
     {
      "position": 2,
-     "team": "Real Madrid",
+     "team": "Paris Saint-Germain",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "4",
-      "D": "0",
+      "D": "1",
       "L": "0",
-      "F": "13",
+      "F": "22",
       "A": "7",
-      "GD": "+6",
-      "P": "12"
+      "GD": "+15",
+      "P": "13"
      },
      "note": "Qualifies for round of 16"
     },
     {
      "position": 3,
+     "team": "Como",
+     "stats": {
+      "GP": "5",
+      "W": "4",
+      "D": "0",
+      "L": "1",
+      "F": "20",
+      "A": "6",
+      "GD": "+14",
+      "P": "12"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 4,
+     "team": "Barcelona",
+     "stats": {
+      "GP": "5",
+      "W": "4",
+      "D": "0",
+      "L": "1",
+      "F": "18",
+      "A": "7",
+      "GD": "+11",
+      "P": "12"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 5,
+     "team": "Liverpool",
+     "stats": {
+      "GP": "5",
+      "W": "4",
+      "D": "0",
+      "L": "1",
+      "F": "17",
+      "A": "10",
+      "GD": "+7",
+      "P": "12"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 6,
+     "team": "Real Betis",
+     "stats": {
+      "GP": "5",
+      "W": "4",
+      "D": "0",
+      "L": "1",
+      "F": "10",
+      "A": "6",
+      "GD": "+4",
+      "P": "12"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 7,
      "team": "Arsenal",
      "stats": {
-      "GP": "4",
+      "GP": "5",
+      "W": "3",
+      "D": "2",
+      "L": "0",
+      "F": "9",
+      "A": "4",
+      "GD": "+5",
+      "P": "11"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 8,
+     "team": "Manchester City",
+     "stats": {
+      "GP": "5",
       "W": "3",
       "D": "1",
-      "L": "0",
-      "F": "8",
-      "A": "3",
+      "L": "1",
+      "F": "14",
+      "A": "9",
       "GD": "+5",
       "P": "10"
      },
      "note": "Qualifies for round of 16"
     },
     {
-     "position": 4,
-     "team": "Como",
-     "stats": {
-      "GP": "4",
-      "W": "3",
-      "D": "0",
-      "L": "1",
-      "F": "19",
-      "A": "6",
-      "GD": "+13",
-      "P": "9"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 5,
-     "team": "Barcelona",
-     "stats": {
-      "GP": "4",
-      "W": "3",
-      "D": "0",
-      "L": "1",
-      "F": "14",
-      "A": "6",
-      "GD": "+8",
-      "P": "9"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 6,
-     "team": "Aston Villa",
-     "stats": {
-      "GP": "4",
-      "W": "3",
-      "D": "0",
-      "L": "1",
-      "F": "12",
-      "A": "6",
-      "GD": "+6",
-      "P": "9"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 7,
-     "team": "Manchester City",
-     "stats": {
-      "GP": "4",
-      "W": "3",
-      "D": "0",
-      "L": "1",
-      "F": "12",
-      "A": "7",
-      "GD": "+5",
-      "P": "9"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 8,
-     "team": "Liverpool",
-     "stats": {
-      "GP": "4",
-      "W": "3",
-      "D": "0",
-      "L": "1",
-      "F": "14",
-      "A": "10",
-      "GD": "+4",
-      "P": "9"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
      "position": 9,
-     "team": "Club Brugge",
+     "team": "Sporting CP",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "3",
-      "D": "0",
+      "D": "1",
       "L": "1",
-      "F": "11",
-      "A": "7",
+      "F": "10",
+      "A": "6",
       "GD": "+4",
-      "P": "9"
+      "P": "10"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 10,
-     "team": "Sporting CP",
+     "team": "Borussia Dortmund",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "3",
-      "D": "0",
+      "D": "1",
       "L": "1",
       "F": "8",
-      "A": "4",
-      "GD": "+4",
-      "P": "9"
+      "A": "6",
+      "GD": "+2",
+      "P": "10"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 11,
-     "team": "Real Betis",
+     "team": "Aston Villa",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "3",
       "D": "0",
-      "L": "1",
-      "F": "8",
-      "A": "6",
-      "GD": "+2",
+      "L": "2",
+      "F": "12",
+      "A": "7",
+      "GD": "+5",
       "P": "9"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 12,
-     "team": "Borussia Dortmund",
+     "team": "Internazionale",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "3",
       "D": "0",
-      "L": "1",
-      "F": "7",
-      "A": "5",
-      "GD": "+2",
+      "L": "2",
+      "F": "10",
+      "A": "6",
+      "GD": "+4",
       "P": "9"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 13,
-     "team": "Bayern Munich",
+     "team": "Club Brugge",
      "stats": {
-      "GP": "4",
-      "W": "2",
-      "D": "2",
-      "L": "0",
-      "F": "12",
-      "A": "5",
-      "GD": "+7",
-      "P": "8"
+      "GP": "5",
+      "W": "3",
+      "D": "0",
+      "L": "2",
+      "F": "11",
+      "A": "10",
+      "GD": "+1",
+      "P": "9"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 14,
-     "team": "VfB Stuttgart",
+     "team": "Galatasaray",
      "stats": {
-      "GP": "4",
-      "W": "2",
-      "D": "1",
-      "L": "1",
-      "F": "7",
-      "A": "4",
-      "GD": "+3",
-      "P": "7"
+      "GP": "5",
+      "W": "3",
+      "D": "0",
+      "L": "2",
+      "F": "9",
+      "A": "9",
+      "GD": "0",
+      "P": "9"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 15,
-     "team": "Internazionale",
+     "team": "Bayern Munich",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "2",
-      "D": "0",
-      "L": "2",
-      "F": "8",
-      "A": "6",
-      "GD": "+2",
-      "P": "6"
+      "D": "2",
+      "L": "1",
+      "F": "13",
+      "A": "7",
+      "GD": "+6",
+      "P": "8"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 16,
-     "team": "LASK Linz",
+     "team": "Fenerbahce",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "2",
-      "D": "0",
-      "L": "2",
-      "F": "10",
-      "A": "9",
-      "GD": "+1",
-      "P": "6"
+      "D": "2",
+      "L": "1",
+      "F": "7",
+      "A": "11",
+      "GD": "-4",
+      "P": "8"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 17,
-     "team": "Manchester United",
+     "team": "VfB Stuttgart",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "2",
-      "D": "0",
+      "D": "1",
       "L": "2",
-      "F": "8",
-      "A": "8",
-      "GD": "0",
-      "P": "6"
+      "F": "7",
+      "A": "6",
+      "GD": "+1",
+      "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 18,
-     "team": "Galatasaray",
+     "team": "Atl\u00e9tico Madrid",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "2",
-      "D": "0",
+      "D": "1",
       "L": "2",
-      "F": "8",
-      "A": "9",
-      "GD": "-1",
-      "P": "6"
+      "F": "6",
+      "A": "5",
+      "GD": "+1",
+      "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 19,
-     "team": "Fenerbahce",
+     "team": "Manchester United",
      "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "2",
-      "L": "1",
-      "F": "6",
-      "A": "11",
-      "GD": "-5",
-      "P": "5"
+      "GP": "5",
+      "W": "2",
+      "D": "1",
+      "L": "2",
+      "F": "10",
+      "A": "10",
+      "GD": "0",
+      "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 20,
-     "team": "AS Roma",
+     "team": "Bodo/Glimt",
      "stats": {
-      "GP": "4",
-      "W": "1",
+      "GP": "5",
+      "W": "2",
       "D": "1",
       "L": "2",
-      "F": "10",
-      "A": "8",
-      "GD": "+2",
-      "P": "4"
+      "F": "5",
+      "A": "9",
+      "GD": "-4",
+      "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 21,
-     "team": "Shakhtar Donetsk",
+     "team": "LASK Linz",
      "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "1",
-      "L": "2",
-      "F": "4",
-      "A": "4",
+      "GP": "5",
+      "W": "2",
+      "D": "0",
+      "L": "3",
+      "F": "10",
+      "A": "10",
       "GD": "0",
-      "P": "4"
+      "P": "6"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 22,
-     "team": "Viking FK",
+     "team": "FC Porto",
      "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "1",
-      "L": "2",
-      "F": "9",
-      "A": "10",
-      "GD": "-1",
-      "P": "4"
+      "GP": "5",
+      "W": "2",
+      "D": "0",
+      "L": "3",
+      "F": "7",
+      "A": "7",
+      "GD": "0",
+      "P": "6"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 23,
-     "team": "Atl\u00e9tico Madrid",
+     "team": "RB Leipzig",
      "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "1",
-      "L": "2",
-      "F": "4",
-      "A": "5",
-      "GD": "-1",
-      "P": "4"
+      "GP": "5",
+      "W": "2",
+      "D": "0",
+      "L": "3",
+      "F": "8",
+      "A": "12",
+      "GD": "-4",
+      "P": "6"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 24,
-     "team": "PSV Eindhoven",
+     "team": "Villarreal",
      "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "1",
-      "L": "2",
-      "F": "3",
-      "A": "4",
-      "GD": "-1",
-      "P": "4"
+      "GP": "5",
+      "W": "2",
+      "D": "0",
+      "L": "3",
+      "F": "9",
+      "A": "14",
+      "GD": "-5",
+      "P": "6"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
      "position": 25,
-     "team": "Bodo/Glimt",
+     "team": "AS Roma",
      "stats": {
-      "GP": "4",
+      "GP": "5",
+      "W": "1",
+      "D": "2",
+      "L": "2",
+      "F": "12",
+      "A": "10",
+      "GD": "+2",
+      "P": "5"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 26,
+     "team": "Shakhtar Donetsk",
+     "stats": {
+      "GP": "5",
       "W": "1",
       "D": "1",
-      "L": "2",
+      "L": "3",
+      "F": "4",
+      "A": "5",
+      "GD": "-1",
+      "P": "4"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 27,
+     "team": "Viking FK",
+     "stats": {
+      "GP": "5",
+      "W": "1",
+      "D": "1",
+      "L": "3",
+      "F": "9",
+      "A": "12",
+      "GD": "-3",
+      "P": "4"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 28,
+     "team": "Napoli",
+     "stats": {
+      "GP": "5",
+      "W": "1",
+      "D": "1",
+      "L": "3",
+      "F": "8",
+      "A": "13",
+      "GD": "-5",
+      "P": "4"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 29,
+     "team": "Lille",
+     "stats": {
+      "GP": "5",
+      "W": "1",
+      "D": "1",
+      "L": "3",
+      "F": "6",
+      "A": "11",
+      "GD": "-5",
+      "P": "4"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 30,
+     "team": "PSV Eindhoven",
+     "stats": {
+      "GP": "5",
+      "W": "1",
+      "D": "1",
+      "L": "3",
       "F": "4",
       "A": "9",
       "GD": "-5",
@@ -619,91 +2394,16 @@
      "note": "Eliminated"
     },
     {
-     "position": 26,
-     "team": "FC Porto",
-     "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "0",
-      "L": "3",
-      "F": "6",
-      "A": "7",
-      "GD": "-1",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 27,
-     "team": "Napoli",
-     "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "0",
-      "L": "3",
-      "F": "6",
-      "A": "11",
-      "GD": "-5",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 28,
-     "team": "Villarreal",
-     "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "0",
-      "L": "3",
-      "F": "8",
-      "A": "14",
-      "GD": "-6",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 29,
+     "position": 31,
      "team": "AEK Athens",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "1",
       "D": "0",
-      "L": "3",
+      "L": "4",
       "F": "5",
-      "A": "11",
-      "GD": "-6",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 30,
-     "team": "RB Leipzig",
-     "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "0",
-      "L": "3",
-      "F": "5",
-      "A": "11",
-      "GD": "-6",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 31,
-     "team": "Sabah FK",
-     "stats": {
-      "GP": "4",
-      "W": "1",
-      "D": "0",
-      "L": "3",
-      "F": "4",
-      "A": "10",
-      "GD": "-6",
+      "A": "12",
+      "GD": "-7",
       "P": "3"
      },
      "note": "Eliminated"
@@ -712,58 +2412,58 @@
      "position": 32,
      "team": "Feyenoord Rotterdam",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "1",
       "D": "0",
-      "L": "3",
+      "L": "4",
       "F": "4",
-      "A": "11",
-      "GD": "-7",
+      "A": "12",
+      "GD": "-8",
       "P": "3"
      },
      "note": "Eliminated"
     },
     {
      "position": 33,
-     "team": "Lens",
+     "team": "Sabah FK",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "1",
       "D": "0",
-      "L": "3",
-      "F": "4",
-      "A": "16",
-      "GD": "-12",
+      "L": "4",
+      "F": "5",
+      "A": "14",
+      "GD": "-9",
       "P": "3"
      },
      "note": "Eliminated"
     },
     {
      "position": 34,
-     "team": "Slavia Prague",
+     "team": "Lens",
      "stats": {
-      "GP": "4",
-      "W": "0",
-      "D": "1",
-      "L": "3",
+      "GP": "5",
+      "W": "1",
+      "D": "0",
+      "L": "4",
       "F": "5",
-      "A": "9",
-      "GD": "-4",
-      "P": "1"
+      "A": "19",
+      "GD": "-14",
+      "P": "3"
      },
      "note": "Eliminated"
     },
     {
      "position": 35,
-     "team": "Lille",
+     "team": "Slavia Prague",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "0",
       "D": "1",
-      "L": "3",
-      "F": "4",
+      "L": "4",
+      "F": "5",
       "A": "10",
-      "GD": "-6",
+      "GD": "-5",
       "P": "1"
      },
      "note": "Eliminated"
@@ -772,13 +2472,13 @@
      "position": 36,
      "team": "Slovan Bratislava",
      "stats": {
-      "GP": "4",
+      "GP": "5",
       "W": "0",
       "D": "0",
-      "L": "4",
+      "L": "5",
       "F": "1",
-      "A": "17",
-      "GD": "-16",
+      "A": "19",
+      "GD": "-18",
       "P": "0"
      },
      "note": "Eliminated"
@@ -1041,190 +2741,6 @@
      "note": ""
     }
    ]
-  },
-  {
-   "label": "International - FIFA World Cup",
-   "stage": "Group A",
-   "error": "",
-   "bands": "1-2 advance to Round of 32; 3 best 8 advance; 4 eliminated",
-   "columns": [
-    "#",
-    "Team",
-    "P",
-    "W",
-    "D",
-    "L",
-    "F",
-    "A",
-    "GD",
-    "Pts"
-   ],
-   "keys": [
-    "rank",
-    "team",
-    "GP",
-    "W",
-    "D",
-    "L",
-    "F",
-    "A",
-    "GD",
-    "P"
-   ],
-   "rows": [
-    {
-     "position": 1,
-     "team": "Mexico",
-     "stats": {
-      "GP": "3",
-      "W": "3",
-      "D": "0",
-      "L": "0",
-      "F": "6",
-      "A": "0",
-      "GD": "+6",
-      "P": "9"
-     },
-     "note": "Advance to Round of 32"
-    },
-    {
-     "position": 2,
-     "team": "South Africa",
-     "stats": {
-      "GP": "3",
-      "W": "1",
-      "D": "1",
-      "L": "1",
-      "F": "2",
-      "A": "3",
-      "GD": "-1",
-      "P": "4"
-     },
-     "note": "Advance to Round of 32"
-    },
-    {
-     "position": 3,
-     "team": "South Korea",
-     "stats": {
-      "GP": "3",
-      "W": "1",
-      "D": "0",
-      "L": "2",
-      "F": "2",
-      "A": "3",
-      "GD": "-1",
-      "P": "3"
-     },
-     "note": "Best 8 advance"
-    },
-    {
-     "position": 4,
-     "team": "Czechia",
-     "stats": {
-      "GP": "3",
-      "W": "0",
-      "D": "1",
-      "L": "2",
-      "F": "2",
-      "A": "6",
-      "GD": "-4",
-      "P": "1"
-     },
-     "note": "Eliminated"
-    }
-   ]
-  },
-  {
-   "label": "International - UEFA Euro",
-   "stage": "Group A",
-   "error": "",
-   "bands": "1-2 qualifies for round of 16; 3 four best 3rd placed nations qualify for round of 16",
-   "columns": [
-    "#",
-    "Team",
-    "P",
-    "W",
-    "D",
-    "L",
-    "F",
-    "A",
-    "GD",
-    "Pts"
-   ],
-   "keys": [
-    "rank",
-    "team",
-    "GP",
-    "W",
-    "D",
-    "L",
-    "F",
-    "A",
-    "GD",
-    "P"
-   ],
-   "rows": [
-    {
-     "position": 1,
-     "team": "Germany",
-     "stats": {
-      "GP": "3",
-      "W": "2",
-      "D": "1",
-      "L": "0",
-      "F": "8",
-      "A": "2",
-      "GD": "+6",
-      "P": "7"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 2,
-     "team": "Switzerland",
-     "stats": {
-      "GP": "3",
-      "W": "1",
-      "D": "2",
-      "L": "0",
-      "F": "5",
-      "A": "3",
-      "GD": "+2",
-      "P": "5"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 3,
-     "team": "Hungary",
-     "stats": {
-      "GP": "3",
-      "W": "1",
-      "D": "0",
-      "L": "2",
-      "F": "2",
-      "A": "5",
-      "GD": "-3",
-      "P": "3"
-     },
-     "note": "Four best 3rd placed nations qualify for round of 16"
-    },
-    {
-     "position": null,
-     "team": "Scotland",
-     "stats": {
-      "GP": "3",
-      "W": "0",
-      "D": "1",
-      "L": "2",
-      "F": "2",
-      "A": "7",
-      "GD": "-5",
-      "P": "1"
-     },
-     "note": ""
-    }
-   ]
   }
  ],
  "tennis": {
@@ -1264,259 +2780,7 @@
      {
       "kind": "summary",
       "label": "How the top 5 are doing",
-      "line": "Nitto ATP Finals: still in - 1. Alexander Zverev, 3. Carlos Alcaraz, 4. Ben Shelton, 5. Daniil Medvedev; out - none; not placed yet - 2. Jannik Sinner"
-     },
-     {
-      "kind": "event",
-      "tournament": "Nitto ATP Finals",
-      "stage": "Latest round played: Group Stage",
-      "champion": "",
-      "runner_up": "",
-      "final_score": "",
-      "outcome_line": "",
-      "rounds": [
-       "Group Stage",
-       "Semifinal",
-       "Final"
-      ],
-      "rows": [
-       {
-        "position": 1,
-        "name": "Alexander Zverev",
-        "state": "in",
-        "mark": "IN",
-        "detail": "still in - group stage",
-        "reached": "group stage, main draw of 3"
-       },
-       {
-        "position": 2,
-        "name": "Jannik Sinner",
-        "state": "absent",
-        "mark": "--",
-        "detail": "no match found in this event yet",
-        "reached": ""
-       },
-       {
-        "position": 3,
-        "name": "Carlos Alcaraz",
-        "state": "in",
-        "mark": "IN",
-        "detail": "still in - group stage",
-        "reached": "group stage, main draw of 3"
-       },
-       {
-        "position": 4,
-        "name": "Ben Shelton",
-        "state": "in",
-        "mark": "IN",
-        "detail": "won the group stage",
-        "reached": "group stage, main draw of 3"
-       },
-       {
-        "position": 5,
-        "name": "Daniil Medvedev",
-        "state": "in",
-        "mark": "IN",
-        "detail": "still in - group stage",
-        "reached": "group stage, main draw of 3"
-       }
-      ]
-     },
-     {
-      "kind": "matches",
-      "label": "Their matches",
-      "rows": [
-       {
-        "when": "Thu 19 Nov 15:10",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[4] Ben Shelton",
-          "winner": true
-         },
-         {
-          "label": "Rafael Jodar",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "7(10)-6(8) 7-5",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[4] Ben Shelton beat Rafael Jodar  7(10)-6(8) 7-5"
-       },
-       {
-        "when": "Wed 18 Nov 15:10",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[3] Carlos Alcaraz",
-          "winner": true
-         },
-         {
-          "label": "[5] Daniil Medvedev",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "6-2 6-4",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[3] Carlos Alcaraz beat [5] Daniil Medvedev  6-2 6-4"
-       },
-       {
-        "when": "Tue 17 Nov 21:40",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[1] Alexander Zverev",
-          "winner": true
-         },
-         {
-          "label": "[4] Ben Shelton",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "6-2 7(7)-6(4)",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[1] Alexander Zverev beat [4] Ben Shelton  6-2 7(7)-6(4)"
-       },
-       {
-        "when": "Mon 16 Nov 21:55",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[5] Daniil Medvedev",
-          "winner": true
-         },
-         {
-          "label": "Flavio Cobolli",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "7(7)-6(4) 6-3",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[5] Daniil Medvedev beat Flavio Cobolli  7(7)-6(4) 6-3"
-       },
-       {
-        "when": "Mon 16 Nov 15:10",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[3] Carlos Alcaraz",
-          "winner": true
-         },
-         {
-          "label": "Frances Tiafoe",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "6-2 6-2",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[3] Carlos Alcaraz beat Frances Tiafoe  6-2 6-2"
-       },
-       {
-        "when": "Sun 15 Nov 21:40",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[4] Ben Shelton",
-          "winner": true
-         },
-         {
-          "label": "Arthur Fils",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "6-2 3-6 6-3",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[4] Ben Shelton beat Arthur Fils  6-2 3-6 6-3"
-       },
-       {
-        "when": "Sun 15 Nov 15:25",
-        "winner_first": true,
-        "players": [
-         {
-          "label": "[1] Alexander Zverev",
-          "winner": true
-         },
-         {
-          "label": "Rafael Jodar",
-          "winner": false
-         }
-        ],
-        "sep": " beat ",
-        "score": "6-4 6-4",
-        "round": "Group Stage",
-        "live": false,
-        "line": "[1] Alexander Zverev beat Rafael Jodar  6-4 6-4"
-       },
-       {
-        "when": "Thu 19 Nov 21:30",
-        "winner_first": false,
-        "players": [
-         {
-          "label": "Arthur Fils",
-          "winner": false
-         },
-         {
-          "label": "[1] Alexander Zverev",
-          "winner": false
-         }
-        ],
-        "sep": " vs ",
-        "score": "",
-        "round": "Group Stage",
-        "live": false,
-        "line": "Arthur Fils vs [1] Alexander Zverev"
-       },
-       {
-        "when": "Fri 20 Nov 15:00",
-        "winner_first": false,
-        "players": [
-         {
-          "label": "Flavio Cobolli",
-          "winner": false
-         },
-         {
-          "label": "[3] Carlos Alcaraz",
-          "winner": false
-         }
-        ],
-        "sep": " vs ",
-        "score": "",
-        "round": "Group Stage",
-        "live": false,
-        "line": "Flavio Cobolli vs [3] Carlos Alcaraz"
-       },
-       {
-        "when": "Fri 20 Nov 21:30",
-        "winner_first": false,
-        "players": [
-         {
-          "label": "Frances Tiafoe",
-          "winner": false
-         },
-         {
-          "label": "[5] Daniil Medvedev",
-          "winner": false
-         }
-        ],
-        "sep": " vs ",
-        "score": "",
-        "round": "Group Stage",
-        "live": false,
-        "line": "Frances Tiafoe vs [5] Daniil Medvedev"
-       }
-      ]
+      "line": "no tournament carrying a top-5 player yet"
      }
     ]
    },
@@ -1557,7 +2821,7 @@
      },
      {
       "kind": "note",
-      "text": "No top-5 match for this tour in the event(s) on now (LP Open by IND). They are not entered for these, rather than missing from the feed."
+      "text": "No top-5 match for this tour in the event(s) on now (Open Angers Loire Tr\u00e9laz\u00e9, Quito Open). They are not entered for these, rather than missing from the feed."
      }
     ]
    }
@@ -1571,7 +2835,7 @@
    "offers": [
     {
      "retailer": "evetech.co.za",
-     "pretty": "R 10,999",
+     "pretty": "R 11,999",
      "title": "XFX SWIFT RX 9060 XT OC 16GB Dual Fan Graphics Card | Evetech",
      "url": "https://www.evetech.co.za/xfx-swift-rx-9060-xt-oc-16gb/best-deal/23117",
      "condition": "",
@@ -1590,7 +2854,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,202",
+     "pretty": "From R 4,174",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -1608,7 +2872,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,319",
+     "pretty": "From R 4,359",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
      "condition": "new",
@@ -1645,7 +2909,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 9,239",
+     "pretty": "R 9,409",
      "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
      "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
      "condition": "new",
@@ -1664,16 +2928,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "R 1,099",
-     "title": "MSI MAG A650BN 80PLUS Bronze 650W Non-modular Power Supply",
-     "url": "https://www.takealot.com/msi-mag-a650bn-80plus-bronze-650w-non-modular-power-supply/PLID98939157",
-     "condition": "new",
-     "note": "",
-     "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 1,149",
+     "pretty": "R 1,265",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -1682,7 +2937,7 @@
     }
    ],
    "below_market": [],
-   "count": 2,
+   "count": 1,
    "error": ""
   },
   {
@@ -1701,7 +2956,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,349",
+     "pretty": "R 3,348",
      "title": "Western Digital WD Blue SN5000 NVMe SSD 1TB",
      "url": "https://www.takealot.com/western-digital-wd-blue-sn5000-nvme-ssd-1tb/PLID97515184",
      "condition": "new",
@@ -1754,15 +3009,24 @@
      "condition": "new",
      "note": "",
      "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 8,032",
+     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
+     "condition": "new",
+     "note": "",
+     "save": ""
     }
    ],
    "below_market": [],
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
    "label": "Cooler Master TD300 Mesh Case",
-   "unit": "cooler",
+   "unit": "case",
    "featured": false,
    "offers": [
     {
@@ -1780,64 +3044,352 @@
    "error": ""
   }
  ],
+ "deals": [
+  {
+   "key": "shoes",
+   "label": "Running / gym / takkies (men + women)",
+   "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'.",
+   "error": "",
+   "special_count": 10,
+   "items": [
+    {
+     "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
+     "pretty": "R 2,399",
+     "was": "R 3,799",
+     "pct": 37,
+     "saving": 1400,
+     "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel",
+     "on_special": true
+    },
+    {
+     "title": "SKECHERS Men's Max Cushioning Endeavour Road Running Shoes - Blue",
+     "pretty": "R 899",
+     "was": "R 1,599",
+     "pct": 44,
+     "saving": 700,
+     "url": "https://www.takealot.com/skechers-men-s-max-cushioning-endeavour-road-running-shoes-blue",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Vibrant Unique Canvas Sneakers - Sabie Size 6.5",
+     "pretty": "R 554",
+     "was": "R 1,049",
+     "pct": 47,
+     "saving": 495,
+     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-sabie-size-6-5",
+     "on_special": true
+    },
+    {
+     "title": "Puma Unisex Skyrocket Lite 2 Road Running Shoes - PUMA White/Vibrant Silver",
+     "pretty": "R 829",
+     "was": "R 1,199",
+     "pct": 31,
+     "saving": 370,
+     "url": "https://www.takealot.com/puma-unisex-skyrocket-lite-2-road-running-shoes-puma-white-vibra",
+     "on_special": true
+    },
+    {
+     "title": "Mens Soviet Campsbay Low Cut Athleisure Sneaker Trainer - Olive/Off White",
+     "pretty": "R 520",
+     "was": "R 799",
+     "pct": 35,
+     "saving": 279,
+     "url": "https://www.takealot.com/mens-soviet-campsbay-low-cut-athleisure-sneaker-trainer-olive-of",
+     "on_special": true
+    },
+    {
+     "title": "New Balance Women Fuelcell Rebel V5 Neutral Road Running - Burgundy",
+     "pretty": "R 3,239",
+     "was": "R 3,499",
+     "pct": 7,
+     "saving": 260,
+     "url": "https://www.takealot.com/new-balance-women-fuelcell-rebel-v5-neutral-road-running-burgund",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Vibrant Unique Canvas Sneakers - Kirstenbosch Size 5",
+     "pretty": "R 599",
+     "was": "R 749",
+     "pct": 20,
+     "saving": 150,
+     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-kirstenbosch-size-5",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Unique Printed Canvas Sneakers- Mozambique Size 7",
+     "pretty": "R 599",
+     "was": "R 749",
+     "pct": 20,
+     "saving": 150,
+     "url": "https://www.takealot.com/ladies-unique-printed-canvas-sneakers-mozambique-size-7",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Vibrant Unique Canvas Sneakers - Marula Size 6",
+     "pretty": "R 599",
+     "was": "R 749",
+     "pct": 20,
+     "saving": 150,
+     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-marula-size-6",
+     "on_special": true
+    },
+    {
+     "title": "Swivel Lace Technology Mens Sneakers",
+     "pretty": "R 399",
+     "was": "R 499",
+     "pct": 20,
+     "saving": 100,
+     "url": "https://www.takealot.com/swivel-lace-technology-mens-sneakers",
+     "on_special": true
+    }
+   ]
+  },
+  {
+   "key": "gymwear",
+   "label": "Gym clothes",
+   "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
+   "error": "",
+   "special_count": 10,
+   "items": [
+    {
+     "title": "Ladies Buttery Soft Leggings 12 Pack - Assorted Clearance Special Offer",
+     "pretty": "R 1,539",
+     "was": "R 2,770",
+     "pct": 44,
+     "saving": 1231,
+     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-",
+     "on_special": true
+    },
+    {
+     "title": "Women Fleece Lined Leggings Dark Grey Leather Tag High Waist Stretchy M",
+     "pretty": "R 470",
+     "was": "R 1,410",
+     "pct": 67,
+     "saving": 940,
+     "url": "https://www.takealot.com/women-fleece-lined-leggings-dark-grey-leather-tag-high-waist-str",
+     "on_special": true
+    },
+    {
+     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
+     "pretty": "R 359",
+     "was": "R 1,249",
+     "pct": 71,
+     "saving": 890,
+     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom",
+     "on_special": true
+    },
+    {
+     "title": "Reebok Women's Vector Track Pants - Berry Chill/Black",
+     "pretty": "R 579",
+     "was": "R 1,299",
+     "pct": 55,
+     "saving": 720,
+     "url": "https://www.takealot.com/reebok-women-s-vector-track-pants-berry-chill-black",
+     "on_special": true
+    },
+    {
+     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
+     "pretty": "R 440",
+     "was": "R 1,143",
+     "pct": 62,
+     "saving": 703,
+     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l",
+     "on_special": true
+    },
+    {
+     "title": "adidas Women's Oversized Power Tee - White",
+     "pretty": "R 399",
+     "was": "R 849",
+     "pct": 53,
+     "saving": 450,
+     "url": "https://www.takealot.com/adidas-women-s-oversized-power-tee-white",
+     "on_special": true
+    },
+    {
+     "title": "Nike Women's Tempo Swoosh Mid-Rise Dri-Fit Shorts - Tattoo/Silver/Pink Foam",
+     "pretty": "R 399",
+     "was": "R 849",
+     "pct": 53,
+     "saving": 450,
+     "url": "https://www.takealot.com/nike-women-s-tempo-swoosh-mid-rise-dri-fit-shorts-tattoo-silver-",
+     "on_special": true
+    },
+    {
+     "title": "Nike Women's One Dri-FIT Mid-Rise 3-Inch Brief-Lined Shorts - Black/White",
+     "pretty": "R 399",
+     "was": "R 849",
+     "pct": 53,
+     "saving": 450,
+     "url": "https://www.takealot.com/nike-women-s-one-dri-fit-mid-rise-3-inch-brief-lined-shorts-blac",
+     "on_special": true
+    },
+    {
+     "title": "Men Sport Shirt Zip Pullover Tops Quick Dry Running Clothes Long Sleeves",
+     "pretty": "R 258",
+     "was": "R 699",
+     "pct": 63,
+     "saving": 441,
+     "url": "https://www.takealot.com/men-sport-shirt-zip-pullover-tops-quick-dry-running-clothes-long",
+     "on_special": true
+    },
+    {
+     "title": "Women's Seamless High Waist Workout Running Leggings Blue XL",
+     "pretty": "R 466",
+     "was": "R 869",
+     "pct": 46,
+     "saving": 403,
+     "url": "https://www.takealot.com/women-s-seamless-high-waist-workout-running-leggings-blue-xl",
+     "on_special": true
+    }
+   ]
+  }
+ ],
  "timing": {
-  "elapsed": "1m 16s",
-  "elapsed_seconds": 75.53076064400375,
+  "elapsed": "1m 25s",
+  "elapsed_seconds": 84.5556449249998,
   "recent": [
    {
-    "seconds": 31.0,
-    "at": "2026-11-19T11:04:40Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 34.0,
-    "at": "2026-11-18T11:03:39Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 32.0,
-    "at": "2026-11-17T11:26:56Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 42.0,
-    "at": "2026-11-16T10:34:57Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 33.0,
-    "at": "2026-11-15T12:33:52Z",
+    "seconds": 35.0,
+    "at": "2026-12-01T20:21:54Z",
     "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "18m 39s",
-  "basis": "average of the last 10 measured digest runs",
+  "monthly": "19m 50s",
+  "basis": "average of the last 1 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 14.1,
-  "minutes_left": 1986.0,
-  "runs_measured": 10
+  "minutes_used": 16.4,
+  "minutes_left": 1983.6,
+  "runs_measured": 1
  },
  "suggestions": {
   "groups": [
    {
-    "sport": "Weightlifting",
-    "source": "your own event list (no live feed publishes IWF results)",
+    "sport": "Motorsport",
+    "source": "MotoGP calendar",
     "items": [
      {
-      "name": "Weightlifting World Championships (2026-10-27)",
-      "why": "you follow Weightlifting, later than this digest window"
+      "name": "GRAND PRIX OF THAILAND  - Chang International Circuit",
+      "why": "from MotoGP calendar"
+     },
+     {
+      "name": "GRAND PRIX OF QATAR  - Lusail International Circuit",
+      "why": "from MotoGP calendar"
+     },
+     {
+      "name": "GRAND PRIX OF BRAZIL  - Aut\u00f3dromo Internacional de Goi\u00e2nia \u2013 Ayrton Senna",
+      "why": "from MotoGP calendar"
+     },
+     {
+      "name": "GRAND PRIX OF ARGENTINA - Aut\u00f3dromo Oscar y Juan G\u00e1lvez",
+      "why": "from MotoGP calendar"
+     },
+     {
+      "name": "GRAND PRIX OF THE UNITED STATES  - Circuit Of The Americas",
+      "why": "from MotoGP calendar"
+     },
+     {
+      "name": "GRAND PRIX OF SPAIN  - Circuito de Jerez - \u00c1ngel Nieto",
+      "why": "from MotoGP calendar"
+     }
+    ],
+    "total": 8
+   },
+   {
+    "sport": "Tennis",
+    "source": "ESPN Tennis calendar",
+    "items": [
+     {
+      "name": "Next Gen ATP Finals presented by PIF",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "Brisbane International presented by ANZ",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "Bank of China Hong Kong Tennis Open",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "Adelaide International",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "ASB Classic",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "Australian Open",
+      "why": "from ESPN Tennis calendar"
+     }
+    ],
+    "total": 31
+   },
+   {
+    "sport": "Football",
+    "source": "ESPN football competitions",
+    "items": [
+     {
+      "name": "New England Revolution vs Philadelphia Union",
+      "why": "from ESPN football competitions"
+     },
+     {
+      "name": "Charlotte FC vs FC Cincinnati",
+      "why": "from ESPN football competitions"
+     },
+     {
+      "name": "Viking FK vs Feyenoord Rotterdam",
+      "why": "from ESPN football competitions"
+     },
+     {
+      "name": "Villarreal vs Sabah FK",
+      "why": "from ESPN football competitions"
+     },
+     {
+      "name": "AEK Athens vs Galatasaray",
+      "why": "from ESPN football competitions"
+     },
+     {
+      "name": "AS Roma vs Sporting CP",
+      "why": "from ESPN football competitions"
+     }
+    ],
+    "total": 20
+   },
+   {
+    "sport": "Padel",
+    "source": "Premier Padel calendar",
+    "items": [
+     {
+      "name": "PREMIER PADEL FINALS",
+      "why": "from Premier Padel calendar"
      }
     ],
     "total": 1
    },
    {
-    "sport": "Padel",
-    "source": "your own event list",
+    "sport": "Rugby",
+    "source": "ESPN Rugby calendar",
     "items": [
      {
-      "name": "Mexico Padel Major (2026-11-23)",
-      "why": "you follow Padel, later than this digest window"
+      "name": "Ospreys vs Leinster",
+      "why": "from ESPN Rugby calendar"
+     },
+     {
+      "name": "Edinburgh vs Dragons",
+      "why": "from ESPN Rugby calendar"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "sport": "F1",
+    "source": "ESPN F1 calendar",
+    "items": [
+     {
+      "name": "Etihad Airways Abu Dhabi Grand Prix",
+      "why": "from ESPN F1 calendar"
      }
     ],
     "total": 1
@@ -1852,113 +3404,496 @@
  },
  "local": {
   "city": "Wilgeheuwel, Roodepoort",
+  "max_deals": 10,
+  "sources": [
+   "Daddy's Deals"
+  ],
   "categories": [
    {
-    "label": "Buffets & all-you-can-eat",
+    "label": "Restaurants & eating out",
     "months": 3,
+    "source": "Daddy's Deals",
     "items": [
      {
-      "date": "2026-08-31",
-      "title": "All you can eat sushi around Johannesburg for R200!",
-      "publisher": "Time Out Worldwide",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQWNMMzRmMlBJcWZUckpQMGVaY2Q3cER5RDBNQURSamZxbG5VVDlhOXl1emtjLWNBY1RMbV9pSXlEM0R1a09JYUE1UXljTVZvNElHMGFJSm1ObTZ1SWI3WUNZaWQxNk52NnBpb3FUV2dWc1VZSHUzNGt2Y1lzbUpXSWN2eXR4dTNMMnFxSkJsQy04RVVkdi0wVHM5SUZwVDVD?oc=5",
+      "title": "200g Beef Burger and Chips Combo for 2 with a Complimentary Drink",
+      "price": "R 160",
+      "price_value": 160,
+      "was": "R 300",
+      "pct": 47,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/200g-beef-burger-and-chips-combo-for-2-with-a-complimentary-drink/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "Indulge in a Delicious Pork Rib Burger Combo with Chips & Onion Rings for 1 at Hornbill Lodge",
+      "price": "R 59",
+      "price_value": 59,
+      "was": "R 110",
+      "pct": 46,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulge-in-a-delicious-pork-rib-burger-combo-with-chips-onion-rings-for-1-at-hornbill-lodge/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-08-28",
-      "title": "\"Please give me the address\u201d: Gauteng buffet plug gets Mzansi talking",
-      "publisher": "Briefly News",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMXF5al94dmdzMTBQODBXMC1QdExyd1hWOWZlb3VCejJSVUpOQnZlMi10eUYwTVR6M2JVMy1Ma2JSdVhJRHNHSWh1cmNwQUNBZG81QmVTWTdCUndUM0lKb1ZmQXhSRjN5MHhTTTRTdTBnRGJnUmFZNHRkbG1OSGJSYlFZOHl4UThE?oc=5",
+      "title": "Philly Cheese Baguette for 1 Person \u2013 with Chips, Veg & Cr\u00e8me Br\u00fbl\u00e9e Bites",
+      "price": "R 155",
+      "price_value": 155,
+      "was": "R 250",
+      "pct": 38,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/philly-cheese-baguette-for-1-person-with-chips-veg-creme-brulee-bites/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "Any 2 Gourmet Pizzas for 2 People \u2013 Weekend Dining Special",
+      "price": "R 175",
+      "price_value": 175,
+      "was": "R 280",
+      "pct": 38,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/any-2-gourmet-pizzas-for-2-people-weekend-dining-special/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "500g Flintstone Short Rib Meal with Mash, Sides & Drink for 1 Person",
+      "price": "R 155",
+      "price_value": 155,
+      "was": "R 230",
+      "pct": 33,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/500g-flintstone-short-rib-meal-with-mash-sides-drink-for-1-person/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      }
     ],
-    "two_person_found": 0,
+    "two_person_found": 2,
     "two_person_label": "For two / couples"
    },
    {
     "label": "Massages & spa specials",
     "months": 3,
+    "source": "Daddy's Deals",
     "items": [
      {
-      "date": "2026-10-19",
-      "title": "Pamper your Gogo/Ouma with spa and restaurant treatment in Johannesburg this month",
-      "publisher": "Time Out Worldwide",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5pMnlNUFBuWnJ4WDNqSXpmZjRCaEpGZVFnR1dQRmo2NWhyLW5WZTl1UnhVSFJudEpHNmJYWTNQbUNhSTBHUi1UX3R2eHNxYmZ6MTBYYjFxXy1oQnF1eTJGVk03UlZvc3A2QW5YMG9vLWN5X01hRnI0bUdtZHNTN3c?oc=5",
+      "title": "Unwind Together with a Full Body Massage and Facial for 2",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,800",
+      "pct": 82,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-full-body-massage-and-facial-for-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "Ultimate 90-Minute Total Wellness Pamper Package for 1 Person with Pool Access",
+      "price": "R 399",
+      "price_value": 399,
+      "was": "R 1,995",
+      "pct": 80,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/ultimate-90-minute-total-wellness-pamper-package-for-1-person-with-pool-access/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-10-23",
-      "title": "7 Johannesburg beauty and wellness spots worth treating yourself to experience",
-      "publisher": "SAPeople",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0taTRZOHZvQ256dUFqNDVRUVE2ekt6blc0bmYyS1JSd05Yb3dMYVJyWEs3ejdPNFVYU3F4MDI3YjFMbWZycWNXS1I2OWIzdHNuRlEteGxPU3I4TmE2dV9MR3FlNVgwWWFpdVVLY0V4YThVZkRzNFVGNlRR?oc=5",
+      "title": "Indulge in a 90-Minute Pamper Package for 2",
+      "price": "R 549",
+      "price_value": 549,
+      "was": "R 2,600",
+      "pct": 79,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulge-in-a-90-minute-pamper-package-for-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "Iris Blissful Spa (Relax, Refresh & Rejuvenate For 2 People)",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 2,800",
+      "pct": 79,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/iris-blissful-spa-relax-refresh-rejuvenate-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "Unwind Together with a 90-Minute Full Body Spa Escape",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,240",
+      "pct": 78,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-90-minute-full-body-spa-escape/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-07-15",
-      "title": "The art of Winter Wellness and the Ubusika Ritual that invites Joburg to slow down...",
-      "publisher": "Glamour South Africa",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQYzM4TS1wckJRaVA4aTJtNUJNTnNhbGxwM1VGSW5XUkZ2Z2Q4MlR1OThSQUt3S3VaMHpMRnJKUTJuOE44bElSWlRSU0xfTHY1YjZOOTBRWlIyc1NsdlJnMDBkUGd6d09qU0U0ZzRYeUVhc05YX1FjM0lyR1k4ZDNHVkNjbktzaC0xaHltWFZDRWtNUTJLVlhkQ1hVVEY0TVRJdnBTVV9qR1JDczFBSFdZUlZyR2pBV204cXdqWXNIOWVTVTBBWVFJZ0V2am5JLTBjTWkwNElVUmQ0RmlwSlBpY094S2RMMTljRlE?oc=5",
+      "title": "Non-Invasive Lipo Suction Treatment Package for 1 Person",
+      "price": "R 399",
+      "price_value": 399,
+      "was": "R 1,700",
+      "pct": 77,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/non-invasive-lipo-suction-treatment-package-for-1-person/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
+     },
+     {
+      "title": "Enjoy a Blissful 90-Minute Full-Body Massage for 2",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,190",
+      "pct": 77,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/enjoy-a-blissful-90-minute-full-body-massage-for-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "Unwind Together with a Blissful 2-Hour Pamper Experience",
+      "price": "R 649",
+      "price_value": 649,
+      "was": "R 2,840",
+      "pct": 77,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-blissful-2-hour-pamper-experience/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "Fat Dissolving Injection Treatment for 1 Person Including 100 Units Lipo Lab PPC",
+      "price": "R 425",
+      "price_value": 425,
+      "was": "R 1,700",
+      "pct": 75,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/fat-dissolving-injection-treatment-for-1-person-including-100-units-lipo-lab-ppc/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "90-Minute Luxury Pamper Experience for 2 People",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,000",
+      "pct": 75,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-luxury-pamper-experience-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 0,
+    "two_person_found": 69,
     "two_person_label": "For two / couples"
    },
    {
     "label": "Great events",
     "months": 12,
+    "source": "Daddy's Deals",
     "items": [
      {
-      "date": "2026-10-22",
-      "title": "Zee Nxumalo added to Milk + Cookies Festival\u2019s 2027 Johannesburg line-up",
-      "publisher": "IOL",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbkNhYUJON01nTW05WGxUS3NoeHZhTmFsNG96Y2hQLTd2NG9GY3RYbGFVSTlVTkJlQmtLaV9qbTF4SkpwLXZwSUVUOERJQ3FRLThBMjI5VzlPUEtseFhwQWMyX2FSRGs5aWJ4UVB3Zkd6SkNKSE5hWE02QTdOTkUzVnBJaUNrblQ0blNrMXE4MnQ0dUhBMDJRZ08xZFIwUzY2TVpMUC1MVkF6Z2VHZ2h1REJMYVA2QTRURjg5X0d3TGxmTDdaVnlNMQ?oc=5",
+      "title": "3 Hour Vaal Dam Cruise & Speed Boat Ride for 2 People",
+      "price": "R 799",
+      "price_value": 799,
+      "was": "R 2,500",
+      "pct": 68,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-hour-vaal-dam-cruise-speed-boat-ride-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Photoshoot Experience up to 4 people at Studio24.7 Cresta Branch",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 2,997",
+      "pct": 67,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/photoshoot-experience-up-to-4-people-at-studio24-7-cresta-branch/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-10-02",
-      "title": "Events and Festivals in Johannesburg : October 2026",
-      "publisher": "YoMzansi",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ZcWZnelpTYVFjY29xYWNqa0htRHQ3MV9yR0VIU2E3MkI3Ql9XUmhBUjVCRGNmenZOX2xMVW5zb1ZKeDNZTTRwSU9XNmZiQ00zWXEtV0llTDlCc1hMd2JQbmxfaHFSaGFpZzQyTlduamJDdVRSSWIzQzBNR0VKdw?oc=5",
+      "title": "3 Hour Vaal Dam Boat Cruise for 2 People",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 1,400",
+      "pct": 64,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-hour-vaal-dam-boat-cruise-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Introductory Flight Training Lesson for 1 Person",
+      "price": "R 1,999",
+      "price_value": 1999,
+      "was": "R 5,200",
+      "pct": 62,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/introductory-flight-training-lesson-for-1-person/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-09-30",
-      "title": "Johannesburg October Gig Guide: The concerts and festivals to add to your calendar",
-      "publisher": "IOL",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOY3JBUkhZZ2FTSzhROGRzZGJlM0hnUVFtS0Jma3dBRGNEZWRxZXpfemd6RTRPQS1ObnFDcEhOZktDaS1mQm9peTE2T245d3lFVkFWZ3N5LUVJVl9CaWFQcW0tZERxbEdRd3daTHJZa1NTdlZqOTJtRnRveGt1ZWFhUjNHNHJhWDl6amc5N3hISU1NQ1dyODllVzBISEFzU0dpX1VpS29JTnpmWWZjd1BBX1dwbTFCZEhXTEswQ3lHa3E0OVFrZEJybURDQkRTWkk?oc=5",
+      "title": "Classic Christmas Photoshoot for 4: 30-Minute Studio Session with Digital Images",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 1,247",
+      "pct": 60,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/classic-christmas-photoshoot-for-4-30-minute-studio-session-with-digital-images/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-09-11",
-      "title": "Events and Festivals in Johannesburg : September 2026",
-      "publisher": "YoMzansi",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9aOE1wdUlhbVBNRndEZGdKQkNKWWVvUlB0UHlhV3lzRnpCZWp2dHBGTFVoVlhpQlJNeHlwQzl1Qkd1eDBELURPUUdPZ2JoSXNSRndNQTRLRW9QWkVhSzZfWHNEOVVlTVc4MUNIMTBrbVFRYWpBTlE?oc=5",
+      "title": "1 Hour Speed Boat & Tube Adventure for 2 People",
+      "price": "R 799",
+      "price_value": 799,
+      "was": "R 2,000",
+      "pct": 60,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-hour-speed-boat-tube-adventure-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Ant Control for a 3-Bedroom Apartment, Cottage or Townhouse",
+      "price": "R 399",
+      "price_value": 399,
+      "was": "R 950",
+      "pct": 58,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/ant-control-for-a-3-bedroom-apartment-cottage-or-townhouse/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-07-31",
-      "title": "From the inaugural Scatterlings Music Festival to astronomy shows: Here's what's happening in Johannesburg this weekend",
-      "publisher": "The Citizen",
-      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPbzJ1TmRQTnlRMVhJVmxRWW5JQXU4VzNUTFdjSWk0dzBxYUtVdEVSQkFEbzd4eXBCUngtTlRRUHJ4al9ZM2FnOXlCekhkWHAxOG5SQnhSa3h0TDFkUjhMZlpyNXpDXzZBVkVLN3pURm81R0NmTG1PbGlEUXB5VjY5RzNEV0R6YnZKX1BhX3pHanNOVjJWbnNJMUo5MXJYQlBsWGRRcW9XXzRxbXhGUm53UVlTNTRjcmVBRHJ0b3JtWnJpWGJvelNKRW5RTmNuSllWbk52RVVaMVJGU202TnU2eUZrdG91VlJXZkJncGxxMXZkaXRkSU1vakxnMA?oc=5",
+      "title": "Professional Pest Control for a 3-Bedroom Apartment, Cottage, Townhouse or 2-Bedroom House",
+      "price": "R 299",
+      "price_value": 299,
+      "was": "R 700",
+      "pct": 57,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/professional-pest-control-for-a-3-bedroom-apartment-cottage-townhouse-or-2-bedroom-house/",
+      "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "date": "2026-07-29",
-      "title": "The best music festivals in and around Johannesburg",
-      "publisher": "Time Out Worldwide",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPR0NudTB6SGNKOVQxOWcySy1nWTdHOWZtelVrYk9JUnc0X0pNX25adnkyTnZUbEZrR2h2V0VnUXdrNzJKVmtiXzBwT1FITFpIOXVaVVcyZXdidXBac214QnpyTC14T3NKd2VEVEFwUV9kVE95TEE4RzZLX1luX3YwM3UtS2RBeVVHWG5uWVVfa25mYWNxTlI4T3pWeXJLMmtYdEVB?oc=5",
+      "title": "60 Minute Photoshoot for up to 5 People \u2013 Studio or On-Location",
+      "price": "R 650",
+      "price_value": 650,
+      "was": "R 1,500",
+      "pct": 57,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-photoshoot-for-up-to-5-people-studio-or-on-location/",
+      "headline_only": false,
       "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "Indoor Beach Photoshoot for 2: 30-Minute Studio Session with 10 Digital Images",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 1,347",
+      "pct": 56,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indoor-beach-photoshoot-for-2-30-minute-studio-session-with-10-digital-images/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     }
+    ],
+    "two_person_found": null,
+    "two_person_label": ""
+   },
+   {
+    "label": "Other priced deals in your area",
+    "months": 3,
+    "source": "Daddy's Deals",
+    "items": [
+     {
+      "title": "3-Night All-Inclusive Safari Stay for 2 People",
+      "price": "R 12,239",
+      "price_value": 12239,
+      "was": "R 33,000",
+      "pct": 63,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-night-all-inclusive-safari-stay-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Gel Hands & Gel Feet Nail Treatment for 1 Person",
+      "price": "R 225",
+      "price_value": 225,
+      "was": "R 550",
+      "pct": 59,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/gel-hands-gel-feet-nail-treatment-for-1-person/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "2 Nights Midweek Stay for 2 at DamView Holiday Apartments",
+      "price": "R 699",
+      "price_value": 699,
+      "was": "R 1,528",
+      "pct": 54,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-nights-midweek-stay-for-2-at-damview-holiday-apartments/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "1-Night Midweek Luxury Stay with Breakfast for 2 People",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 2,150",
+      "pct": 54,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-midweek-luxury-stay-with-breakfast-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "1-Night Stay with Breakfast & Spa Package for 2 People",
+      "price": "R 1,499",
+      "price_value": 1499,
+      "was": "R 3,247",
+      "pct": 54,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-stay-with-breakfast-spa-package-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "2-Night All-Inclusive Impi Suite Luxury Safari for 2 (SA Residents Only)",
+      "price": "R 24,999",
+      "price_value": 24999,
+      "was": "R 51,920",
+      "pct": 52,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-night-all-inclusive-impi-suite-luxury-safari-for-2-sa-residents-only/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "2-Night All-Inclusive King Suite Luxury Safari for 2 (SA Residents Only)",
+      "price": "R 29,999",
+      "price_value": 29999,
+      "was": "R 62,920",
+      "pct": 52,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-night-all-inclusive-king-suite-luxury-safari-for-2-sa-residents-only/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "2-Night Romantic Midweek Luxury Getaway for 2",
+      "price": "R 2,825",
+      "price_value": 2825,
+      "was": "R 5,650",
+      "pct": 50,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-night-romantic-midweek-luxury-getaway-for-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "1-Night Midweek Escape: Luxury Chalet Stay with Fireplace & Braai",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 1,950",
+      "pct": 49,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-midweek-escape-luxury-chalet-stay-with-fireplace-braai/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "1 Night Midweek Stay for 2 Adults \u2013 Luxury Room (Monday to Thursday)",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 1,900",
+      "pct": 47,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-midweek-stay-for-2-adults-luxury-room-monday-to-thursday/",
+      "headline_only": false,
+      "two_person": true,
       "two_person_label": ""
      }
     ],
@@ -1967,6 +3902,6 @@
    }
   ],
   "error": "",
-  "note": "These are headlines about local things to do, published in the last 12 months - not a verified event calendar. Check the venue and the current price before booking, and some may already be over."
+  "note": "256 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
