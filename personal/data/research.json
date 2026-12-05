@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-02T20:59:35Z",
+ "recorded_at": "2026-12-05T11:29:26Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -66,6 +66,13 @@
      "auto": true
     },
     {
+     "name": "ASB Classic",
+     "start": "2027-01-02",
+     "display": "Sat 02 Jan",
+     "display_end": "Mon 11 Jan",
+     "auto": true
+    },
+    {
      "name": "Brisbane International presented by ANZ",
      "start": "2027-01-02",
      "display": "Sat 02 Jan",
@@ -78,13 +85,6 @@
      "display": "Sat 02 Jan",
      "display_end": "Mon 11 Jan",
      "auto": true
-    },
-    {
-     "name": "Adelaide International",
-     "start": "2027-01-09",
-     "display": "Sat 09 Jan",
-     "display_end": "Sun 17 Jan",
-     "auto": true
     }
    ],
    "calendar_error": "",
@@ -92,13 +92,13 @@
   },
   {
    "sport": "Football",
-   "window_count": 33,
+   "window_count": 25,
    "next_up": {},
    "upcoming": [
     {
-     "name": "New England Revolution vs Philadelphia Union",
-     "start": "2026-12-03",
-     "display": "Thu 03 Dec 02:00",
+     "name": "New England Revolution vs Columbus Crew",
+     "start": "2026-12-06",
+     "display": "Sun 06 Dec 02:30",
      "display_end": "",
      "auto": true
     },
@@ -127,34 +127,34 @@
    "calendar_error": "",
    "events": [
     {
-     "name": "Sabah FK 1 vs Barcelona 4",
-     "when": "Wed 25 Nov 19:45",
-     "series": "UEFA Champions League"
+     "name": "Columbus Crew 1 vs Inter Miami CF 0",
+     "when": "Sat 28 Nov 03:00",
+     "series": "MLS (Messi)"
     },
     {
-     "name": "Slavia Prague 0 vs Villarreal 1",
-     "when": "Wed 25 Nov 19:45",
-     "series": "UEFA Champions League"
+     "name": "Charlotte FC 2 vs Chicago Fire FC 1",
+     "when": "Sat 28 Nov 19:30",
+     "series": "MLS (Messi)"
     },
     {
-     "name": "Atl\u00e9tico Madrid 2 vs Viking FK 0",
-     "when": "Wed 25 Nov 22:00",
-     "series": "UEFA Champions League"
+     "name": "Philadelphia Union 1 vs New England Revolution 0",
+     "when": "Sat 28 Nov 23:30",
+     "series": "MLS (Messi)"
     },
     {
-     "name": "Club Brugge 0 vs Liverpool 3",
-     "when": "Wed 25 Nov 22:00",
-     "series": "UEFA Champions League"
+     "name": "FC Cincinnati 1 vs Nashville SC 0",
+     "when": "Sun 29 Nov 01:30",
+     "series": "MLS (Messi)"
     },
     {
-     "name": "Internazionale 2 vs VfB Stuttgart 0",
-     "when": "Wed 25 Nov 22:00",
-     "series": "UEFA Champions League"
+     "name": "New England Revolution 2 vs Philadelphia Union 1",
+     "when": "Thu 03 Dec 02:00",
+     "series": "MLS (Messi)"
     },
     {
-     "name": "Lille 2 vs Bayern Munich 1",
-     "when": "Wed 25 Nov 22:00",
-     "series": "UEFA Champions League"
+     "name": "New England Revolution vs Columbus Crew",
+     "when": "Sun 06 Dec 02:30",
+     "series": "MLS (Messi)"
     }
    ]
   },
@@ -186,39 +186,16 @@
    "sport": "Rugby",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [
-    {
-     "name": "Ospreys vs Leinster",
-     "start": "2026-12-04",
-     "display": "Fri 04 Dec",
-     "display_end": "",
-     "auto": true
-    },
-    {
-     "name": "Edinburgh vs Dragons",
-     "start": "2026-12-04",
-     "display": "Fri 04 Dec",
-     "display_end": "",
-     "auto": true
-    }
-   ],
-   "calendar_error": "",
+   "upcoming": [],
+   "calendar_error": "the Rugby calendar lists nothing in the next 6 months",
    "events": []
   },
   {
    "sport": "F1",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [
-    {
-     "name": "Etihad Airways Abu Dhabi Grand Prix",
-     "start": "2026-12-04",
-     "display": "Fri 04 Dec",
-     "display_end": "Sun 06 Dec",
-     "auto": true
-    }
-   ],
-   "calendar_error": "",
+   "upcoming": [],
+   "calendar_error": "the F1 calendar lists nothing in the next 6 months",
    "events": []
   }
  ],
@@ -290,6 +267,13 @@
       "display_end": "Mon 14 Dec"
      },
      {
+      "name": "ASB Classic",
+      "start": "2027-01-02",
+      "end": "2027-01-11",
+      "display": "Sat 02 Jan",
+      "display_end": "Mon 11 Jan"
+     },
+     {
       "name": "Brisbane International presented by ANZ",
       "start": "2027-01-02",
       "end": "2027-01-11",
@@ -305,13 +289,6 @@
      },
      {
       "name": "Adelaide International",
-      "start": "2027-01-09",
-      "end": "2027-01-17",
-      "display": "Sat 09 Jan",
-      "display_end": "Sun 17 Jan"
-     },
-     {
-      "name": "ASB Classic",
       "start": "2027-01-09",
       "end": "2027-01-17",
       "display": "Sat 09 Jan",
@@ -334,10 +311,10 @@
     "error": "",
     "items": [
      {
-      "name": "New England Revolution vs Philadelphia Union",
-      "start": "2026-12-03",
-      "end": "2026-12-03",
-      "display": "Thu 03 Dec 02:00",
+      "name": "New England Revolution vs Columbus Crew",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "display": "Sun 06 Dec 02:30",
       "display_end": ""
      },
      {
@@ -404,41 +381,18 @@
    {
     "sport": "Rugby",
     "source": "ESPN Rugby calendar",
-    "auto": true,
-    "total": 2,
-    "error": "",
-    "items": [
-     {
-      "name": "Ospreys vs Leinster",
-      "start": "2026-12-04",
-      "end": "2026-12-04",
-      "display": "Fri 04 Dec",
-      "display_end": ""
-     },
-     {
-      "name": "Edinburgh vs Dragons",
-      "start": "2026-12-04",
-      "end": "2026-12-04",
-      "display": "Fri 04 Dec",
-      "display_end": ""
-     }
-    ]
+    "auto": false,
+    "total": 0,
+    "error": "the Rugby calendar lists nothing in the next 6 months",
+    "items": []
    },
    {
     "sport": "F1",
     "source": "ESPN F1 calendar",
-    "auto": true,
-    "total": 1,
-    "error": "",
-    "items": [
-     {
-      "name": "Etihad Airways Abu Dhabi Grand Prix",
-      "start": "2026-12-04",
-      "end": "2026-12-06",
-      "display": "Fri 04 Dec",
-      "display_end": "Sun 06 Dec"
-     }
-    ]
+    "auto": false,
+    "total": 0,
+    "error": "the F1 calendar lists nothing in the next 6 months",
+    "items": []
    }
   ],
   "error": "",
@@ -451,17 +405,17 @@
   {
    "sport": "Golf",
    "source": "ESPN Golf calendar",
-   "next": "Hero World Challenge",
-   "start": "2026-12-03",
-   "display": "Thu 03 Dec",
-   "display_end": "Sun 06 Dec",
-   "count": 24,
+   "next": "PGA Tour Q-School presented by Korn Ferry",
+   "start": "2026-12-10",
+   "display": "Thu 10 Dec",
+   "display_end": "Sun 13 Dec",
+   "count": 23,
    "add_with": "MANAGE_SPORTS.bat add Golf"
   },
   {
    "sport": "MMA",
    "source": "ESPN MMA calendar",
-   "next": "UFC Fight Night: Adesanya vs Magomedov",
+   "next": "UFC Fight Night: Adesanya vs Kopylov",
    "start": "2026-12-05",
    "display": "Sat 05 Dec",
    "display_end": "",
@@ -471,21 +425,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Memphis Grizzlies at Detroit Pistons",
-   "start": "2026-12-03",
-   "display": "Thu 03 Dec",
+   "next": "Philadelphia 76ers at Atlanta Hawks",
+   "start": "2026-12-05",
+   "display": "Sat 05 Dec",
    "display_end": "",
-   "count": 11,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Kansas City Chiefs at Los Angeles Rams",
-   "start": "2026-12-04",
-   "display": "Fri 04 Dec",
+   "next": "Detroit Lions at Atlanta Falcons",
+   "start": "2026-12-06",
+   "display": "Sun 06 Dec",
    "display_end": "",
-   "count": 14,
+   "count": 13,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -827,168 +781,6 @@
       {
        "name": "Lille",
        "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T17:45Z",
-     "display": "Wed 25 Nov 19:45",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Sabah FK",
-       "score": "1",
-       "winner": false
-      },
-      {
-       "name": "Barcelona",
-       "score": "4",
-       "winner": true
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T17:45Z",
-     "display": "Wed 25 Nov 19:45",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Slavia Prague",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Villarreal",
-       "score": "1",
-       "winner": true
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Atl\u00e9tico Madrid",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Viking FK",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Club Brugge",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Liverpool",
-       "score": "3",
-       "winner": true
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Internazionale",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "VfB Stuttgart",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Lille",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Bayern Munich",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Paris Saint-Germain",
-       "score": "2",
-       "winner": false
-      },
-      {
-       "name": "AS Roma",
-       "score": "2",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Shakhtar Donetsk",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Fenerbahce",
-       "score": "1",
-       "winner": true
-      }
-     ]
-    },
-    {
-     "when": "2026-11-25T20:00Z",
-     "display": "Wed 25 Nov 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Sporting CP",
-       "score": "2",
-       "winner": false
-      },
-      {
-       "name": "Manchester United",
-       "score": "2",
        "winner": false
       }
      ]
@@ -1560,8 +1352,8 @@
    "scope": "top 5 in the table plus Inter Miami CF",
    "rows": [
     {
-     "when": "2026-12-03T00:00Z",
-     "display": "Thu 03 Dec 02:00",
+     "when": "2026-12-06T00:30Z",
+     "display": "Sun 06 Dec 02:30",
      "state": "pre",
      "detail": "Scheduled",
      "teams": [
@@ -1571,7 +1363,7 @@
        "winner": false
       },
       {
-       "name": "Philadelphia Union",
+       "name": "Columbus Crew",
        "score": "0",
        "winner": false
       }
@@ -1591,6 +1383,24 @@
       {
        "name": "FC Cincinnati",
        "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-03T00:00Z",
+     "display": "Thu 03 Dec 02:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "New England Revolution",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "Philadelphia Union",
+       "score": "1",
        "winner": false
       }
      ]
@@ -2854,7 +2664,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,174",
+     "pretty": "From R 4,138",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -2928,7 +2738,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "R 1,265",
+     "pretty": "From R 1,282",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -3012,16 +2822,33 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,032",
-     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
+     "pretty": "R 5,339",
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
      "note": "",
      "save": ""
     }
    ],
-   "below_market": [],
-   "count": 3,
+   "below_market": [
+    {
+     "title": "ASUS PRIME B850M-F WiFi AM5 B850 Micro-ATX Motherboard | Evetech",
+     "price": 3299,
+     "pretty": "R 3,299",
+     "retailer": "evetech.co.za",
+     "pct": 25,
+     "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
+    },
+    {
+     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
+     "price": 3459,
+     "pretty": "R 3,459",
+     "retailer": "Takealot",
+     "pct": 21,
+     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
+    }
+   ],
+   "count": 4,
    "error": ""
   },
   {
@@ -3053,6 +2880,24 @@
    "special_count": 10,
    "items": [
     {
+     "title": "Under Armour Men's Sonic 7 Road Running Shoes",
+     "pretty": "R 999",
+     "was": "R 2,499",
+     "pct": 60,
+     "saving": 1500,
+     "url": "https://www.takealot.com/under-armour-men-s-sonic-7-road-running-shoes",
+     "on_special": true
+    },
+    {
+     "title": "Salomon Men's Genesis Trail Running Shoes",
+     "pretty": "R 1,999",
+     "was": "R 3,499",
+     "pct": 43,
+     "saving": 1500,
+     "url": "https://www.takealot.com/salomon-men-s-genesis-trail-running-shoes",
+     "on_special": true
+    },
+    {
      "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
      "pretty": "R 2,399",
      "was": "R 3,799",
@@ -3062,21 +2907,12 @@
      "on_special": true
     },
     {
-     "title": "SKECHERS Men's Max Cushioning Endeavour Road Running Shoes - Blue",
-     "pretty": "R 899",
-     "was": "R 1,599",
-     "pct": 44,
+     "title": "Salomon Women's Alphaglide Trail Running Shoe",
+     "pretty": "R 1,299",
+     "was": "R 1,999",
+     "pct": 35,
      "saving": 700,
-     "url": "https://www.takealot.com/skechers-men-s-max-cushioning-endeavour-road-running-shoes-blue",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Vibrant Unique Canvas Sneakers - Sabie Size 6.5",
-     "pretty": "R 554",
-     "was": "R 1,049",
-     "pct": 47,
-     "saving": 495,
-     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-sabie-size-6-5",
+     "url": "https://www.takealot.com/salomon-women-s-alphaglide-trail-running-shoe",
      "on_special": true
     },
     {
@@ -3098,12 +2934,12 @@
      "on_special": true
     },
     {
-     "title": "New Balance Women Fuelcell Rebel V5 Neutral Road Running - Burgundy",
-     "pretty": "R 3,239",
-     "was": "R 3,499",
-     "pct": 7,
-     "saving": 260,
-     "url": "https://www.takealot.com/new-balance-women-fuelcell-rebel-v5-neutral-road-running-burgund",
+     "title": "Ladies Vibrant Unique Canvas Sneakers - Sabie Size 6.5",
+     "pretty": "R 553",
+     "was": "R 830",
+     "pct": 33,
+     "saving": 277,
+     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-sabie-size-6-5",
      "on_special": true
     },
     {
@@ -3116,15 +2952,6 @@
      "on_special": true
     },
     {
-     "title": "Ladies Unique Printed Canvas Sneakers- Mozambique Size 7",
-     "pretty": "R 599",
-     "was": "R 749",
-     "pct": 20,
-     "saving": 150,
-     "url": "https://www.takealot.com/ladies-unique-printed-canvas-sneakers-mozambique-size-7",
-     "on_special": true
-    },
-    {
      "title": "Ladies Vibrant Unique Canvas Sneakers - Marula Size 6",
      "pretty": "R 599",
      "was": "R 749",
@@ -3134,12 +2961,12 @@
      "on_special": true
     },
     {
-     "title": "Swivel Lace Technology Mens Sneakers",
-     "pretty": "R 399",
-     "was": "R 499",
-     "pct": 20,
-     "saving": 100,
-     "url": "https://www.takealot.com/swivel-lace-technology-mens-sneakers",
+     "title": "Tomy Takkies - Unisex Canvas Lace Up Two-Toned Sneakers",
+     "pretty": "R 109",
+     "was": "R 249",
+     "pct": 56,
+     "saving": 140,
+     "url": "https://www.takealot.com/tomy-takkies-unisex-canvas-lace-up-two-toned-sneakers",
      "on_special": true
     }
    ]
@@ -3161,12 +2988,12 @@
      "on_special": true
     },
     {
-     "title": "Women Fleece Lined Leggings Dark Grey Leather Tag High Waist Stretchy M",
-     "pretty": "R 470",
-     "was": "R 1,410",
-     "pct": 67,
+     "title": "5-Pack Women's Ultra-Soft Stretch Long Leggings",
+     "pretty": "R 559",
+     "was": "R 1,499",
+     "pct": 63,
      "saving": 940,
-     "url": "https://www.takealot.com/women-fleece-lined-leggings-dark-grey-leather-tag-high-waist-str",
+     "url": "https://www.takealot.com/5-pack-women-s-ultra-soft-stretch-long-leggings",
      "on_special": true
     },
     {
@@ -3179,21 +3006,21 @@
      "on_special": true
     },
     {
-     "title": "Reebok Women's Vector Track Pants - Berry Chill/Black",
-     "pretty": "R 579",
-     "was": "R 1,299",
-     "pct": 55,
-     "saving": 720,
-     "url": "https://www.takealot.com/reebok-women-s-vector-track-pants-berry-chill-black",
+     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
+     "pretty": "R 436",
+     "was": "R 1,143",
+     "pct": 62,
+     "saving": 707,
+     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l",
      "on_special": true
     },
     {
-     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
-     "pretty": "R 440",
-     "was": "R 1,143",
-     "pct": 62,
-     "saving": 703,
-     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l",
+     "title": "Breathable Sexy Backless Long-Sleeve Sports Top for Women",
+     "pretty": "R 481",
+     "was": "R 1,017",
+     "pct": 53,
+     "saving": 536,
+     "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women",
      "on_special": true
     },
     {
@@ -3215,52 +3042,62 @@
      "on_special": true
     },
     {
-     "title": "Nike Women's One Dri-FIT Mid-Rise 3-Inch Brief-Lined Shorts - Black/White",
-     "pretty": "R 399",
-     "was": "R 849",
-     "pct": 53,
-     "saving": 450,
-     "url": "https://www.takealot.com/nike-women-s-one-dri-fit-mid-rise-3-inch-brief-lined-shorts-blac",
-     "on_special": true
-    },
-    {
-     "title": "Men Sport Shirt Zip Pullover Tops Quick Dry Running Clothes Long Sleeves",
-     "pretty": "R 258",
-     "was": "R 699",
-     "pct": 63,
-     "saving": 441,
-     "url": "https://www.takealot.com/men-sport-shirt-zip-pullover-tops-quick-dry-running-clothes-long",
-     "on_special": true
-    },
-    {
      "title": "Women's Seamless High Waist Workout Running Leggings Blue XL",
-     "pretty": "R 466",
+     "pretty": "R 464",
      "was": "R 869",
-     "pct": 46,
-     "saving": 403,
+     "pct": 47,
+     "saving": 405,
      "url": "https://www.takealot.com/women-s-seamless-high-waist-workout-running-leggings-blue-xl",
+     "on_special": true
+    },
+    {
+     "title": "Women's Quick Dry Athletic Joggers - Lightweight Hiking Running Pants",
+     "pretty": "R 200",
+     "was": "R 600",
+     "pct": 67,
+     "saving": 400,
+     "url": "https://www.takealot.com/women-s-quick-dry-athletic-joggers-lightweight-hiking-running-pa",
+     "on_special": true
+    },
+    {
+     "title": "Jelex Angelina Women Fitness Leggings",
+     "pretty": "R 249",
+     "was": "R 599",
+     "pct": 58,
+     "saving": 350,
+     "url": "https://www.takealot.com/jelex-angelina-women-fitness-leggings",
      "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 25s",
-  "elapsed_seconds": 84.5556449249998,
+  "elapsed": "43s",
+  "elapsed_seconds": 43.019759469,
   "recent": [
    {
-    "seconds": 35.0,
-    "at": "2026-12-01T20:21:54Z",
+    "seconds": 9.0,
+    "at": "2026-12-05T11:28:34Z",
+    "conclusion": ""
+   },
+   {
+    "seconds": 41.0,
+    "at": "2026-12-04T03:52:02Z",
+    "conclusion": "success"
+   },
+   {
+    "seconds": 43.0,
+    "at": "2026-12-03T01:33:09Z",
     "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "19m 50s",
-  "basis": "average of the last 1 measured digest runs",
+  "monthly": "17m 34s",
+  "basis": "average of the last 3 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 16.4,
-  "minutes_left": 1983.6,
-  "runs_measured": 1
+  "minutes_used": 15.9,
+  "minutes_left": 1984.2,
+  "runs_measured": 3
  },
  "suggestions": {
   "groups": [
@@ -3304,6 +3141,10 @@
       "why": "from ESPN Tennis calendar"
      },
      {
+      "name": "ASB Classic",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
       "name": "Brisbane International presented by ANZ",
       "why": "from ESPN Tennis calendar"
      },
@@ -3313,10 +3154,6 @@
      },
      {
       "name": "Adelaide International",
-      "why": "from ESPN Tennis calendar"
-     },
-     {
-      "name": "ASB Classic",
       "why": "from ESPN Tennis calendar"
      },
      {
@@ -3331,7 +3168,7 @@
     "source": "ESPN football competitions",
     "items": [
      {
-      "name": "New England Revolution vs Philadelphia Union",
+      "name": "New England Revolution vs Columbus Crew",
       "why": "from ESPN football competitions"
      },
      {
@@ -3364,32 +3201,6 @@
      {
       "name": "PREMIER PADEL FINALS",
       "why": "from Premier Padel calendar"
-     }
-    ],
-    "total": 1
-   },
-   {
-    "sport": "Rugby",
-    "source": "ESPN Rugby calendar",
-    "items": [
-     {
-      "name": "Ospreys vs Leinster",
-      "why": "from ESPN Rugby calendar"
-     },
-     {
-      "name": "Edinburgh vs Dragons",
-      "why": "from ESPN Rugby calendar"
-     }
-    ],
-    "total": 2
-   },
-   {
-    "sport": "F1",
-    "source": "ESPN F1 calendar",
-    "items": [
-     {
-      "name": "Etihad Airways Abu Dhabi Grand Prix",
-      "why": "from ESPN F1 calendar"
      }
     ],
     "total": 1
@@ -3428,14 +3239,14 @@
       "two_person_label": "For two / couples"
      },
      {
-      "title": "Indulge in a Delicious Pork Rib Burger Combo with Chips & Onion Rings for 1 at Hornbill Lodge",
+      "title": "Ultimate Pork Rib Burger Experience with Chips and Onion Rings at Hornbill Lodge",
       "price": "R 59",
       "price_value": 59,
       "was": "R 110",
       "pct": 46,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulge-in-a-delicious-pork-rib-burger-combo-with-chips-onion-rings-for-1-at-hornbill-lodge/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/ultimate-pork-rib-burger-experience-with-chips-and-onion-rings-at-hornbill-lodge/",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
