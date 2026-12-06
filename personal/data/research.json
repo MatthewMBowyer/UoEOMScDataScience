@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-05T11:29:26Z",
+ "recorded_at": "2026-12-06T11:21:24Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -92,11 +92,11 @@
   },
   {
    "sport": "Football",
-   "window_count": 25,
+   "window_count": 21,
    "next_up": {},
    "upcoming": [
     {
-     "name": "New England Revolution vs Columbus Crew",
+     "name": "New England Revolution 2 vs Columbus Crew 1",
      "start": "2026-12-06",
      "display": "Sun 06 Dec 02:30",
      "display_end": "",
@@ -127,34 +127,34 @@
    "calendar_error": "",
    "events": [
     {
-     "name": "Columbus Crew 1 vs Inter Miami CF 0",
-     "when": "Sat 28 Nov 03:00",
-     "series": "MLS (Messi)"
-    },
-    {
-     "name": "Charlotte FC 2 vs Chicago Fire FC 1",
-     "when": "Sat 28 Nov 19:30",
-     "series": "MLS (Messi)"
-    },
-    {
-     "name": "Philadelphia Union 1 vs New England Revolution 0",
-     "when": "Sat 28 Nov 23:30",
-     "series": "MLS (Messi)"
-    },
-    {
-     "name": "FC Cincinnati 1 vs Nashville SC 0",
-     "when": "Sun 29 Nov 01:30",
-     "series": "MLS (Messi)"
-    },
-    {
      "name": "New England Revolution 2 vs Philadelphia Union 1",
      "when": "Thu 03 Dec 02:00",
      "series": "MLS (Messi)"
     },
     {
-     "name": "New England Revolution vs Columbus Crew",
+     "name": "New England Revolution 2 vs Columbus Crew 1",
      "when": "Sun 06 Dec 02:30",
      "series": "MLS (Messi)"
+    },
+    {
+     "name": "Charlotte FC vs FC Cincinnati",
+     "when": "Sun 06 Dec 19:00",
+     "series": "MLS (Messi)"
+    },
+    {
+     "name": "Viking FK vs Feyenoord Rotterdam",
+     "when": "Tue 08 Dec 19:45",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "Villarreal vs Sabah FK",
+     "when": "Tue 08 Dec 19:45",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "AEK Athens vs Galatasaray",
+     "when": "Tue 08 Dec 22:00",
+     "series": "UEFA Champions League"
     }
    ]
   },
@@ -311,7 +311,7 @@
     "error": "",
     "items": [
      {
-      "name": "New England Revolution vs Columbus Crew",
+      "name": "New England Revolution 2 vs Columbus Crew 1",
       "start": "2026-12-06",
       "end": "2026-12-06",
       "display": "Sun 06 Dec 02:30",
@@ -409,25 +409,25 @@
    "start": "2026-12-10",
    "display": "Thu 10 Dec",
    "display_end": "Sun 13 Dec",
-   "count": 23,
+   "count": 24,
    "add_with": "MANAGE_SPORTS.bat add Golf"
   },
   {
    "sport": "MMA",
    "source": "ESPN MMA calendar",
-   "next": "UFC Fight Night: Adesanya vs Kopylov",
-   "start": "2026-12-05",
-   "display": "Sat 05 Dec",
+   "next": "UFC 335: Oliveira vs. Lopes",
+   "start": "2026-12-12",
+   "display": "Sat 12 Dec",
    "display_end": "",
-   "count": 8,
+   "count": 7,
    "add_with": "MANAGE_SPORTS.bat add MMA"
   },
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Philadelphia 76ers at Atlanta Hawks",
-   "start": "2026-12-05",
-   "display": "Sat 05 Dec",
+   "next": "Boston Celtics at Detroit Pistons",
+   "start": "2026-12-06",
+   "display": "Sun 06 Dec",
    "display_end": "",
    "count": 2,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
@@ -1354,17 +1354,17 @@
     {
      "when": "2026-12-06T00:30Z",
      "display": "Sun 06 Dec 02:30",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "New England Revolution",
-       "score": "0",
-       "winner": false
+       "score": "2",
+       "winner": true
       },
       {
        "name": "Columbus Crew",
-       "score": "0",
+       "score": "1",
        "winner": false
       }
      ]
@@ -1401,78 +1401,6 @@
       {
        "name": "Philadelphia Union",
        "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-28T01:00Z",
-     "display": "Sat 28 Nov 03:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Columbus Crew",
-       "score": "1",
-       "winner": true
-      },
-      {
-       "name": "Inter Miami CF",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-28T17:30Z",
-     "display": "Sat 28 Nov 19:30",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Charlotte FC",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Chicago Fire FC",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-28T21:30Z",
-     "display": "Sat 28 Nov 23:30",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Philadelphia Union",
-       "score": "1",
-       "winner": true
-      },
-      {
-       "name": "New England Revolution",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-11-28T23:30Z",
-     "display": "Sun 29 Nov 01:30",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "FC Cincinnati",
-       "score": "1",
-       "winner": true
-      },
-      {
-       "name": "Nashville SC",
-       "score": "0",
        "winner": false
       }
      ]
@@ -2663,20 +2591,20 @@
    "featured": false,
    "offers": [
     {
-     "retailer": "Takealot",
-     "pretty": "From R 4,138",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
-     "condition": "new",
-     "note": "",
-     "save": ""
-    },
-    {
      "retailer": "evetech.co.za",
      "pretty": "R 4,299",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
      "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993",
      "condition": "",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 4,336",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
+     "condition": "new",
      "note": "",
      "save": ""
     },
@@ -2738,7 +2666,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "From R 1,282",
+     "pretty": "R 1,269",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -2822,7 +2750,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,339",
+     "pretty": "From R 5,338",
      "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
      "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
@@ -2877,7 +2805,7 @@
    "label": "Running / gym / takkies (men + women)",
    "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'.",
    "error": "",
-   "special_count": 10,
+   "special_count": 4,
    "items": [
     {
      "title": "Under Armour Men's Sonic 7 Road Running Shoes",
@@ -2886,15 +2814,6 @@
      "pct": 60,
      "saving": 1500,
      "url": "https://www.takealot.com/under-armour-men-s-sonic-7-road-running-shoes",
-     "on_special": true
-    },
-    {
-     "title": "Salomon Men's Genesis Trail Running Shoes",
-     "pretty": "R 1,999",
-     "was": "R 3,499",
-     "pct": 43,
-     "saving": 1500,
-     "url": "https://www.takealot.com/salomon-men-s-genesis-trail-running-shoes",
      "on_special": true
     },
     {
@@ -2907,12 +2826,12 @@
      "on_special": true
     },
     {
-     "title": "Salomon Women's Alphaglide Trail Running Shoe",
-     "pretty": "R 1,299",
-     "was": "R 1,999",
-     "pct": 35,
+     "title": "SKECHERS Men's Max Cushioning Endeavour Road Running Shoes - Blue",
+     "pretty": "R 899",
+     "was": "R 1,599",
+     "pct": 44,
      "saving": 700,
-     "url": "https://www.takealot.com/salomon-women-s-alphaglide-trail-running-shoe",
+     "url": "https://www.takealot.com/skechers-men-s-max-cushioning-endeavour-road-running-shoes-blue",
      "on_special": true
     },
     {
@@ -2923,51 +2842,6 @@
      "saving": 370,
      "url": "https://www.takealot.com/puma-unisex-skyrocket-lite-2-road-running-shoes-puma-white-vibra",
      "on_special": true
-    },
-    {
-     "title": "Mens Soviet Campsbay Low Cut Athleisure Sneaker Trainer - Olive/Off White",
-     "pretty": "R 520",
-     "was": "R 799",
-     "pct": 35,
-     "saving": 279,
-     "url": "https://www.takealot.com/mens-soviet-campsbay-low-cut-athleisure-sneaker-trainer-olive-of",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Vibrant Unique Canvas Sneakers - Sabie Size 6.5",
-     "pretty": "R 553",
-     "was": "R 830",
-     "pct": 33,
-     "saving": 277,
-     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-sabie-size-6-5",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Vibrant Unique Canvas Sneakers - Kirstenbosch Size 5",
-     "pretty": "R 599",
-     "was": "R 749",
-     "pct": 20,
-     "saving": 150,
-     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-kirstenbosch-size-5",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Vibrant Unique Canvas Sneakers - Marula Size 6",
-     "pretty": "R 599",
-     "was": "R 749",
-     "pct": 20,
-     "saving": 150,
-     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-marula-size-6",
-     "on_special": true
-    },
-    {
-     "title": "Tomy Takkies - Unisex Canvas Lace Up Two-Toned Sneakers",
-     "pretty": "R 109",
-     "was": "R 249",
-     "pct": 56,
-     "saving": 140,
-     "url": "https://www.takealot.com/tomy-takkies-unisex-canvas-lace-up-two-toned-sneakers",
-     "on_special": true
     }
    ]
   },
@@ -2975,110 +2849,24 @@
    "key": "gymwear",
    "label": "Gym clothes",
    "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
-   "error": "",
-   "special_count": 10,
-   "items": [
-    {
-     "title": "Ladies Buttery Soft Leggings 12 Pack - Assorted Clearance Special Offer",
-     "pretty": "R 1,539",
-     "was": "R 2,770",
-     "pct": 44,
-     "saving": 1231,
-     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-",
-     "on_special": true
-    },
-    {
-     "title": "5-Pack Women's Ultra-Soft Stretch Long Leggings",
-     "pretty": "R 559",
-     "was": "R 1,499",
-     "pct": 63,
-     "saving": 940,
-     "url": "https://www.takealot.com/5-pack-women-s-ultra-soft-stretch-long-leggings",
-     "on_special": true
-    },
-    {
-     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
-     "pretty": "R 359",
-     "was": "R 1,249",
-     "pct": 71,
-     "saving": 890,
-     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom",
-     "on_special": true
-    },
-    {
-     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
-     "pretty": "R 436",
-     "was": "R 1,143",
-     "pct": 62,
-     "saving": 707,
-     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l",
-     "on_special": true
-    },
-    {
-     "title": "Breathable Sexy Backless Long-Sleeve Sports Top for Women",
-     "pretty": "R 481",
-     "was": "R 1,017",
-     "pct": 53,
-     "saving": 536,
-     "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women",
-     "on_special": true
-    },
-    {
-     "title": "adidas Women's Oversized Power Tee - White",
-     "pretty": "R 399",
-     "was": "R 849",
-     "pct": 53,
-     "saving": 450,
-     "url": "https://www.takealot.com/adidas-women-s-oversized-power-tee-white",
-     "on_special": true
-    },
-    {
-     "title": "Nike Women's Tempo Swoosh Mid-Rise Dri-Fit Shorts - Tattoo/Silver/Pink Foam",
-     "pretty": "R 399",
-     "was": "R 849",
-     "pct": 53,
-     "saving": 450,
-     "url": "https://www.takealot.com/nike-women-s-tempo-swoosh-mid-rise-dri-fit-shorts-tattoo-silver-",
-     "on_special": true
-    },
-    {
-     "title": "Women's Seamless High Waist Workout Running Leggings Blue XL",
-     "pretty": "R 464",
-     "was": "R 869",
-     "pct": 47,
-     "saving": 405,
-     "url": "https://www.takealot.com/women-s-seamless-high-waist-workout-running-leggings-blue-xl",
-     "on_special": true
-    },
-    {
-     "title": "Women's Quick Dry Athletic Joggers - Lightweight Hiking Running Pants",
-     "pretty": "R 200",
-     "was": "R 600",
-     "pct": 67,
-     "saving": 400,
-     "url": "https://www.takealot.com/women-s-quick-dry-athletic-joggers-lightweight-hiking-running-pa",
-     "on_special": true
-    },
-    {
-     "title": "Jelex Angelina Women Fitness Leggings",
-     "pretty": "R 249",
-     "was": "R 599",
-     "pct": 58,
-     "saving": 350,
-     "url": "https://www.takealot.com/jelex-angelina-women-fitness-leggings",
-     "on_special": true
-    }
-   ]
+   "error": "no listing on Takealot states a discount for this watch right now - that is no special, not a failed search",
+   "special_count": 0,
+   "items": []
   }
  ],
  "timing": {
-  "elapsed": "43s",
-  "elapsed_seconds": 43.019759469,
+  "elapsed": "32s",
+  "elapsed_seconds": 32.441896894,
   "recent": [
    {
-    "seconds": 9.0,
-    "at": "2026-12-05T11:28:34Z",
+    "seconds": 3.0,
+    "at": "2026-12-06T11:20:44Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 57.0,
+    "at": "2026-12-05T11:28:34Z",
+    "conclusion": "success"
    },
    {
     "seconds": 41.0,
@@ -3092,12 +2880,12 @@
    }
   ],
   "recent_error": "",
-  "monthly": "17m 34s",
-  "basis": "average of the last 3 measured digest runs",
+  "monthly": "20m 24s",
+  "basis": "average of the last 4 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 15.9,
-  "minutes_left": 1984.2,
-  "runs_measured": 3
+  "minutes_used": 16.0,
+  "minutes_left": 1984.0,
+  "runs_measured": 4
  },
  "suggestions": {
   "groups": [
@@ -3168,7 +2956,7 @@
     "source": "ESPN football competitions",
     "items": [
      {
-      "name": "New England Revolution vs Columbus Crew",
+      "name": "New England Revolution 2 vs Columbus Crew 1",
       "why": "from ESPN football competitions"
      },
      {
