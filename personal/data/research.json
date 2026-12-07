@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-06T11:21:24Z",
+ "recorded_at": "2026-12-07T12:38:19Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -59,21 +59,14 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "Next Gen ATP Finals presented by PIF",
-     "start": "2026-12-08",
-     "display": "Tue 08 Dec",
-     "display_end": "Mon 14 Dec",
+     "name": "Brisbane International presented by ANZ",
+     "start": "2027-01-01",
+     "display": "Fri 01 Jan",
+     "display_end": "Tue 12 Jan",
      "auto": true
     },
     {
      "name": "ASB Classic",
-     "start": "2027-01-02",
-     "display": "Sat 02 Jan",
-     "display_end": "Mon 11 Jan",
-     "auto": true
-    },
-    {
-     "name": "Brisbane International presented by ANZ",
      "start": "2027-01-02",
      "display": "Sat 02 Jan",
      "display_end": "Mon 11 Jan",
@@ -85,6 +78,13 @@
      "display": "Sat 02 Jan",
      "display_end": "Mon 11 Jan",
      "auto": true
+    },
+    {
+     "name": "Adelaide International",
+     "start": "2027-01-09",
+     "display": "Sat 09 Jan",
+     "display_end": "Sun 17 Jan",
+     "auto": true
     }
    ],
    "calendar_error": "",
@@ -92,23 +92,9 @@
   },
   {
    "sport": "Football",
-   "window_count": 21,
+   "window_count": 22,
    "next_up": {},
    "upcoming": [
-    {
-     "name": "New England Revolution 2 vs Columbus Crew 1",
-     "start": "2026-12-06",
-     "display": "Sun 06 Dec 02:30",
-     "display_end": "",
-     "auto": true
-    },
-    {
-     "name": "Charlotte FC vs FC Cincinnati",
-     "start": "2026-12-06",
-     "display": "Sun 06 Dec 19:00",
-     "display_end": "",
-     "auto": true
-    },
     {
      "name": "Viking FK vs Feyenoord Rotterdam",
      "start": "2026-12-08",
@@ -122,6 +108,20 @@
      "display": "Tue 08 Dec 19:45",
      "display_end": "",
      "auto": true
+    },
+    {
+     "name": "AEK Athens vs Galatasaray",
+     "start": "2026-12-08",
+     "display": "Tue 08 Dec 22:00",
+     "display_end": "",
+     "auto": true
+    },
+    {
+     "name": "AS Roma vs Sporting CP",
+     "start": "2026-12-08",
+     "display": "Tue 08 Dec 22:00",
+     "display_end": "",
+     "auto": true
     }
    ],
    "calendar_error": "",
@@ -132,13 +132,13 @@
      "series": "MLS (Messi)"
     },
     {
-     "name": "New England Revolution 2 vs Columbus Crew 1",
-     "when": "Sun 06 Dec 02:30",
+     "name": "Charlotte FC 3 vs FC Cincinnati 1",
+     "when": "Sun 06 Dec 19:00",
      "series": "MLS (Messi)"
     },
     {
-     "name": "Charlotte FC vs FC Cincinnati",
-     "when": "Sun 06 Dec 19:00",
+     "name": "New England Revolution 2 vs Columbus Crew 1",
+     "when": "Sun 06 Dec 02:30",
      "series": "MLS (Messi)"
     },
     {
@@ -186,8 +186,23 @@
    "sport": "Rugby",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [],
-   "calendar_error": "the Rugby calendar lists nothing in the next 6 months",
+   "upcoming": [
+    {
+     "name": "Ulster vs Ospreys",
+     "start": "2026-12-18",
+     "display": "Fri 18 Dec",
+     "display_end": "",
+     "auto": true
+    },
+    {
+     "name": "Munster vs Scarlets",
+     "start": "2026-12-18",
+     "display": "Fri 18 Dec",
+     "display_end": "",
+     "auto": true
+    }
+   ],
+   "calendar_error": "",
    "events": []
   },
   {
@@ -205,7 +220,7 @@
     "sport": "Motorsport",
     "source": "MotoGP calendar",
     "auto": true,
-    "total": 8,
+    "total": 9,
     "error": "",
     "items": [
      {
@@ -256,25 +271,18 @@
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "auto": true,
-    "total": 31,
+    "total": 30,
     "error": "",
     "items": [
      {
-      "name": "Next Gen ATP Finals presented by PIF",
-      "start": "2026-12-08",
-      "end": "2026-12-14",
-      "display": "Tue 08 Dec",
-      "display_end": "Mon 14 Dec"
+      "name": "Brisbane International presented by ANZ",
+      "start": "2027-01-01",
+      "end": "2027-01-12",
+      "display": "Fri 01 Jan",
+      "display_end": "Tue 12 Jan"
      },
      {
       "name": "ASB Classic",
-      "start": "2027-01-02",
-      "end": "2027-01-11",
-      "display": "Sat 02 Jan",
-      "display_end": "Mon 11 Jan"
-     },
-     {
-      "name": "Brisbane International presented by ANZ",
       "start": "2027-01-02",
       "end": "2027-01-11",
       "display": "Sat 02 Jan",
@@ -300,6 +308,13 @@
       "end": "2027-02-01",
       "display": "Sun 10 Jan",
       "display_end": "Mon 01 Feb"
+     },
+     {
+      "name": "Open Occitanie",
+      "start": "2027-01-30",
+      "end": "2027-02-08",
+      "display": "Sat 30 Jan",
+      "display_end": "Mon 08 Feb"
      }
     ]
    },
@@ -307,23 +322,9 @@
     "sport": "Football",
     "source": "ESPN football competitions",
     "auto": true,
-    "total": 20,
+    "total": 19,
     "error": "",
     "items": [
-     {
-      "name": "New England Revolution 2 vs Columbus Crew 1",
-      "start": "2026-12-06",
-      "end": "2026-12-06",
-      "display": "Sun 06 Dec 02:30",
-      "display_end": ""
-     },
-     {
-      "name": "Charlotte FC vs FC Cincinnati",
-      "start": "2026-12-06",
-      "end": "2026-12-06",
-      "display": "Sun 06 Dec 19:00",
-      "display_end": ""
-     },
      {
       "name": "Viking FK vs Feyenoord Rotterdam",
       "start": "2026-12-08",
@@ -347,6 +348,20 @@
      },
      {
       "name": "AS Roma vs Sporting CP",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "display": "Tue 08 Dec 22:00",
+      "display_end": ""
+     },
+     {
+      "name": "Aston Villa vs Paris Saint-Germain",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "display": "Tue 08 Dec 22:00",
+      "display_end": ""
+     },
+     {
+      "name": "Barcelona vs Manchester City",
       "start": "2026-12-08",
       "end": "2026-12-08",
       "display": "Tue 08 Dec 22:00",
@@ -381,10 +396,25 @@
    {
     "sport": "Rugby",
     "source": "ESPN Rugby calendar",
-    "auto": false,
-    "total": 0,
-    "error": "the Rugby calendar lists nothing in the next 6 months",
-    "items": []
+    "auto": true,
+    "total": 2,
+    "error": "",
+    "items": [
+     {
+      "name": "Ulster vs Ospreys",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "display": "Fri 18 Dec",
+      "display_end": ""
+     },
+     {
+      "name": "Munster vs Scarlets",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "display": "Fri 18 Dec",
+      "display_end": ""
+     }
+    ]
    },
    {
     "sport": "F1",
@@ -425,21 +455,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Boston Celtics at Detroit Pistons",
-   "start": "2026-12-06",
-   "display": "Sun 06 Dec",
+   "next": "LA Clippers at Minnesota Timberwolves",
+   "start": "2026-12-07",
+   "display": "Mon 07 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 3,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Detroit Lions at Atlanta Falcons",
-   "start": "2026-12-06",
-   "display": "Sun 06 Dec",
+   "next": "Houston Texans at Pittsburgh Steelers",
+   "start": "2026-12-07",
+   "display": "Mon 07 Dec",
    "display_end": "",
-   "count": 13,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -449,7 +479,7 @@
    "start": "2027-02-04",
    "display": "Thu 04 Feb",
    "display_end": "Sun 07 Feb",
-   "count": 14,
+   "count": 15,
    "add_with": "MANAGE_SPORTS.bat add LPGA Golf"
   }
  ],
@@ -1352,6 +1382,42 @@
    "scope": "top 5 in the table plus Inter Miami CF",
    "rows": [
     {
+     "when": "2026-12-12T23:30Z",
+     "display": "Sun 13 Dec 01:30",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "New England Revolution",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Charlotte FC",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-06T17:00Z",
+     "display": "Sun 06 Dec 19:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Charlotte FC",
+       "score": "3",
+       "winner": true
+      },
+      {
+       "name": "FC Cincinnati",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
      "when": "2026-12-06T00:30Z",
      "display": "Sun 06 Dec 02:30",
      "state": "post",
@@ -1365,24 +1431,6 @@
       {
        "name": "Columbus Crew",
        "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-06T17:00Z",
-     "display": "Sun 06 Dec 19:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Charlotte FC",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "FC Cincinnati",
-       "score": "0",
        "winner": false
       }
      ]
@@ -2518,7 +2566,11 @@
      {
       "kind": "summary",
       "label": "How the top 5 are doing",
-      "line": "no tournament carrying a top-5 player yet"
+      "line": "no top-5 player is in the events being played right now"
+     },
+     {
+      "kind": "note",
+      "text": "No top-5 match for this tour in the event(s) on now (Next Gen ATP Finals). They are not entered for these, rather than missing from the feed."
      }
     ]
    },
@@ -2555,7 +2607,7 @@
      {
       "kind": "summary",
       "label": "How the top 5 are doing",
-      "line": "no top-5 player is in the events being played right now"
+      "line": "Open Angers Loire Tr\u00e9laz\u00e9: still in - none; out - none; not placed yet - 1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula | Quito Open: still in - none; out - none; not placed yet - 1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula"
      },
      {
       "kind": "note",
@@ -2601,18 +2653,18 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,336",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
+     "pretty": "From R 4,299",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,359",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
+     "pretty": "From R 4,337",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
      "note": "",
      "save": ""
@@ -2647,7 +2699,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 9,409",
+     "pretty": "R 9,509",
      "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
      "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
      "condition": "new",
@@ -2741,7 +2793,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,459",
+     "pretty": "R 3,499",
      "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
      "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
      "condition": "new",
@@ -2750,7 +2802,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 5,338",
+     "pretty": "R 5,339",
      "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
      "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
@@ -2769,8 +2821,8 @@
     },
     {
      "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "price": 3459,
-     "pretty": "R 3,459",
+     "price": 3499,
+     "pretty": "R 3,499",
      "retailer": "Takealot",
      "pct": 21,
      "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
@@ -2805,7 +2857,7 @@
    "label": "Running / gym / takkies (men + women)",
    "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'.",
    "error": "",
-   "special_count": 4,
+   "special_count": 10,
    "items": [
     {
      "title": "Under Armour Men's Sonic 7 Road Running Shoes",
@@ -2826,12 +2878,30 @@
      "on_special": true
     },
     {
-     "title": "SKECHERS Men's Max Cushioning Endeavour Road Running Shoes - Blue",
-     "pretty": "R 899",
-     "was": "R 1,599",
-     "pct": 44,
-     "saving": 700,
-     "url": "https://www.takealot.com/skechers-men-s-max-cushioning-endeavour-road-running-shoes-blue",
+     "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
+     "pretty": "R 2,199",
+     "was": "R 3,299",
+     "pct": 33,
+     "saving": 1100,
+     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray",
+     "on_special": true
+    },
+    {
+     "title": "Men's Outdoor Hiking Shoes Breathable Non-Slip Trail Running Sneakers",
+     "pretty": "R 1,999",
+     "was": "R 2,999",
+     "pct": 33,
+     "saving": 1000,
+     "url": "https://www.takealot.com/men-s-outdoor-hiking-shoes-breathable-non-slip-trail-running-sne",
+     "on_special": true
+    },
+    {
+     "title": "ASICS Women's UPCOURT 6 Indoor Court Squash Shoes",
+     "pretty": "R 999",
+     "was": "R 1,499",
+     "pct": 33,
+     "saving": 500,
+     "url": "https://www.takealot.com/asics-women-s-upcourt-6-indoor-court-squash-shoes",
      "on_special": true
     },
     {
@@ -2842,6 +2912,42 @@
      "saving": 370,
      "url": "https://www.takealot.com/puma-unisex-skyrocket-lite-2-road-running-shoes-puma-white-vibra",
      "on_special": true
+    },
+    {
+     "title": "Mens Soviet Campsbay Low Cut Athleisure Sneaker Trainer - Olive/Off White",
+     "pretty": "R 520",
+     "was": "R 799",
+     "pct": 35,
+     "saving": 279,
+     "url": "https://www.takealot.com/mens-soviet-campsbay-low-cut-athleisure-sneaker-trainer-olive-of",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Vibrant Unique Canvas Sneakers - Kirstenbosch Size 5",
+     "pretty": "R 599",
+     "was": "R 749",
+     "pct": 20,
+     "saving": 150,
+     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-kirstenbosch-size-5",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Vibrant Unique Canvas Sneakers - Marula Size 6",
+     "pretty": "R 599",
+     "was": "R 749",
+     "pct": 20,
+     "saving": 150,
+     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-marula-size-6",
+     "on_special": true
+    },
+    {
+     "title": "Swivel Lace Technology Mens Sneakers",
+     "pretty": "R 399",
+     "was": "R 499",
+     "pct": 20,
+     "saving": 100,
+     "url": "https://www.takealot.com/swivel-lace-technology-mens-sneakers",
+     "on_special": true
     }
    ]
   },
@@ -2849,19 +2955,120 @@
    "key": "gymwear",
    "label": "Gym clothes",
    "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
-   "error": "no listing on Takealot states a discount for this watch right now - that is no special, not a failed search",
-   "special_count": 0,
-   "items": []
+   "error": "",
+   "special_count": 10,
+   "items": [
+    {
+     "title": "Smalldog High End Top Quality Active Wear",
+     "pretty": "R 829",
+     "was": "R 2,980",
+     "pct": 72,
+     "saving": 2151,
+     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear",
+     "on_special": true
+    },
+    {
+     "title": "Ladies Buttery Soft Leggings 12 Pack - Assorted Clearance Special Offer",
+     "pretty": "R 1,539",
+     "was": "R 2,770",
+     "pct": 44,
+     "saving": 1231,
+     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-",
+     "on_special": true
+    },
+    {
+     "title": "Umbro Iconic Drill Top",
+     "pretty": "R 899",
+     "was": "R 1,799",
+     "pct": 50,
+     "saving": 900,
+     "url": "https://www.takealot.com/umbro-iconic-drill-top",
+     "on_special": true
+    },
+    {
+     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
+     "pretty": "R 359",
+     "was": "R 1,249",
+     "pct": 71,
+     "saving": 890,
+     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom",
+     "on_special": true
+    },
+    {
+     "title": "Breathable Sexy Backless Long-Sleeve Sports Top for Women",
+     "pretty": "R 481",
+     "was": "R 1,017",
+     "pct": 53,
+     "saving": 536,
+     "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women",
+     "on_special": true
+    },
+    {
+     "title": "adidas Women's Oversized Power Tee - White",
+     "pretty": "R 399",
+     "was": "R 849",
+     "pct": 53,
+     "saving": 450,
+     "url": "https://www.takealot.com/adidas-women-s-oversized-power-tee-white",
+     "on_special": true
+    },
+    {
+     "title": "Nike Women's Tempo Swoosh Mid-Rise Dri-Fit Shorts - Tattoo/Silver/Pink Foam",
+     "pretty": "R 399",
+     "was": "R 849",
+     "pct": 53,
+     "saving": 450,
+     "url": "https://www.takealot.com/nike-women-s-tempo-swoosh-mid-rise-dri-fit-shorts-tattoo-silver-",
+     "on_special": true
+    },
+    {
+     "title": "Women's Seamless High Waist Workout Running Leggings Blue XL",
+     "pretty": "R 452",
+     "was": "R 869",
+     "pct": 48,
+     "saving": 417,
+     "url": "https://www.takealot.com/women-s-seamless-high-waist-workout-running-leggings-blue-xl",
+     "on_special": true
+    },
+    {
+     "title": "Women's Quick Dry Athletic Joggers - Lightweight Hiking Running Pants",
+     "pretty": "R 200",
+     "was": "R 600",
+     "pct": 67,
+     "saving": 400,
+     "url": "https://www.takealot.com/women-s-quick-dry-athletic-joggers-lightweight-hiking-running-pa",
+     "on_special": true
+    },
+    {
+     "title": "Jelex Angelina Women Fitness Leggings",
+     "pretty": "R 249",
+     "was": "R 599",
+     "pct": 58,
+     "saving": 350,
+     "url": "https://www.takealot.com/jelex-angelina-women-fitness-leggings",
+     "on_special": true
+    }
+   ]
   }
  ],
  "timing": {
-  "elapsed": "32s",
-  "elapsed_seconds": 32.441896894,
+  "elapsed": "40s",
+  "elapsed_seconds": 39.519078149,
   "recent": [
    {
     "seconds": 3.0,
-    "at": "2026-12-06T11:20:44Z",
+    "at": "2026-12-07T12:37:31Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 40.0,
+    "at": "2026-12-06T14:14:35Z",
+    "conclusion": "success"
+   },
+   {
+    "seconds": 45.0,
+    "at": "2026-12-06T11:20:44Z",
+    "conclusion": "success"
    },
    {
     "seconds": 57.0,
@@ -2872,20 +3079,15 @@
     "seconds": 41.0,
     "at": "2026-12-04T03:52:02Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 43.0,
-    "at": "2026-12-03T01:33:09Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "20m 24s",
-  "basis": "average of the last 4 measured digest runs",
+  "monthly": "21m 38s",
+  "basis": "average of the last 6 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 16.0,
-  "minutes_left": 1984.0,
-  "runs_measured": 4
+  "minutes_used": 15.7,
+  "minutes_left": 1984.3,
+  "runs_measured": 6
  },
  "suggestions": {
   "groups": [
@@ -2918,22 +3120,18 @@
       "why": "from MotoGP calendar"
      }
     ],
-    "total": 8
+    "total": 9
    },
    {
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "items": [
      {
-      "name": "Next Gen ATP Finals presented by PIF",
+      "name": "Brisbane International presented by ANZ",
       "why": "from ESPN Tennis calendar"
      },
      {
       "name": "ASB Classic",
-      "why": "from ESPN Tennis calendar"
-     },
-     {
-      "name": "Brisbane International presented by ANZ",
       "why": "from ESPN Tennis calendar"
      },
      {
@@ -2947,22 +3145,18 @@
      {
       "name": "Australian Open",
       "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "Open Occitanie",
+      "why": "from ESPN Tennis calendar"
      }
     ],
-    "total": 31
+    "total": 30
    },
    {
     "sport": "Football",
     "source": "ESPN football competitions",
     "items": [
-     {
-      "name": "New England Revolution 2 vs Columbus Crew 1",
-      "why": "from ESPN football competitions"
-     },
-     {
-      "name": "Charlotte FC vs FC Cincinnati",
-      "why": "from ESPN football competitions"
-     },
      {
       "name": "Viking FK vs Feyenoord Rotterdam",
       "why": "from ESPN football competitions"
@@ -2978,9 +3172,17 @@
      {
       "name": "AS Roma vs Sporting CP",
       "why": "from ESPN football competitions"
+     },
+     {
+      "name": "Aston Villa vs Paris Saint-Germain",
+      "why": "from ESPN football competitions"
+     },
+     {
+      "name": "Barcelona vs Manchester City",
+      "why": "from ESPN football competitions"
      }
     ],
-    "total": 20
+    "total": 19
    },
    {
     "sport": "Padel",
@@ -2992,6 +3194,21 @@
      }
     ],
     "total": 1
+   },
+   {
+    "sport": "Rugby",
+    "source": "ESPN Rugby calendar",
+    "items": [
+     {
+      "name": "Ulster vs Ospreys",
+      "why": "from ESPN Rugby calendar"
+     },
+     {
+      "name": "Munster vs Scarlets",
+      "why": "from ESPN Rugby calendar"
+     }
+    ],
+    "total": 2
    }
   ],
   "errors": [],
@@ -3053,19 +3270,6 @@
       "two_person_label": ""
      },
      {
-      "title": "Any 2 Gourmet Pizzas for 2 People \u2013 Weekend Dining Special",
-      "price": "R 175",
-      "price_value": 175,
-      "was": "R 280",
-      "pct": 38,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/any-2-gourmet-pizzas-for-2-people-weekend-dining-special/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
       "title": "500g Flintstone Short Rib Meal with Mash, Sides & Drink for 1 Person",
       "price": "R 155",
       "price_value": 155,
@@ -3079,7 +3283,7 @@
       "two_person_label": ""
      }
     ],
-    "two_person_found": 2,
+    "two_person_found": 1,
     "two_person_label": "For two / couples"
    },
    {
@@ -3218,7 +3422,7 @@
       "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 69,
+    "two_person_found": 68,
     "two_person_label": "For two / couples"
    },
    {
