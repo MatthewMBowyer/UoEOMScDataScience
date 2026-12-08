@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-07T12:38:19Z",
+ "recorded_at": "2026-12-08T13:55:42Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -271,7 +271,7 @@
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "auto": true,
-    "total": 30,
+    "total": 32,
     "error": "",
     "items": [
      {
@@ -455,21 +455,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "LA Clippers at Minnesota Timberwolves",
-   "start": "2026-12-07",
-   "display": "Mon 07 Dec",
+   "next": "Miami Heat at Indiana Pacers",
+   "start": "2026-12-08",
+   "display": "Tue 08 Dec",
    "display_end": "",
-   "count": 3,
+   "count": 4,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Houston Texans at Pittsburgh Steelers",
-   "start": "2026-12-07",
-   "display": "Mon 07 Dec",
+   "next": "Dallas Cowboys at Seattle Seahawks",
+   "start": "2026-12-08",
+   "display": "Tue 08 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 1,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -2653,24 +2653,41 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,299",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
+     "pretty": "From R 4,342",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,337",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
+     "pretty": "R 5,479",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
      "condition": "new",
      "note": "",
      "save": ""
     }
    ],
-   "below_market": [],
+   "below_market": [
+    {
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
+     "price": 4299,
+     "pretty": "R 4,299",
+     "retailer": "evetech.co.za",
+     "pct": 22,
+     "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993"
+    },
+    {
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "price": 4342,
+     "pretty": "From R 4,342",
+     "retailer": "Takealot",
+     "pct": 21,
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438"
+    }
+   ],
    "count": 5,
    "error": ""
   },
@@ -2696,19 +2713,10 @@
      "condition": "new",
      "note": "",
      "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 9,509",
-     "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
-     "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
-     "condition": "new",
-     "note": "",
-     "save": ""
     }
    ],
    "below_market": [],
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -2718,7 +2726,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "R 1,269",
+     "pretty": "From R 1,282",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -2746,7 +2754,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,348",
+     "pretty": "From R 3,348",
      "title": "Western Digital WD Blue SN5000 NVMe SSD 1TB",
      "url": "https://www.takealot.com/western-digital-wd-blue-sn5000-nvme-ssd-1tb/PLID97515184",
      "condition": "new",
@@ -2793,18 +2801,18 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,499",
-     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
+     "pretty": "From R 5,338",
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,339",
-     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
+     "pretty": "R 8,028",
+     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
      "condition": "new",
      "note": "",
      "save": ""
@@ -2816,19 +2824,11 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 25,
+     "pct": 38,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
-    },
-    {
-     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "price": 3499,
-     "pretty": "R 3,499",
-     "retailer": "Takealot",
-     "pct": 21,
-     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
     }
    ],
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
@@ -2896,6 +2896,15 @@
      "on_special": true
     },
     {
+     "title": "Salomon Women's Alphaglide Trail Running Shoe",
+     "pretty": "R 1,299",
+     "was": "R 1,999",
+     "pct": 35,
+     "saving": 700,
+     "url": "https://www.takealot.com/salomon-women-s-alphaglide-trail-running-shoe",
+     "on_special": true
+    },
+    {
      "title": "ASICS Women's UPCOURT 6 Indoor Court Squash Shoes",
      "pretty": "R 999",
      "was": "R 1,499",
@@ -2923,30 +2932,21 @@
      "on_special": true
     },
     {
+     "title": "OLYMPIC | Women's | Road Running Shoes | Bounce 4",
+     "pretty": "R 799",
+     "was": "R 1,049",
+     "pct": 24,
+     "saving": 250,
+     "url": "https://www.takealot.com/olympic-women-s-road-running-shoes-bounce-4",
+     "on_special": true
+    },
+    {
      "title": "Ladies Vibrant Unique Canvas Sneakers - Kirstenbosch Size 5",
      "pretty": "R 599",
      "was": "R 749",
      "pct": 20,
      "saving": 150,
      "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-kirstenbosch-size-5",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Vibrant Unique Canvas Sneakers - Marula Size 6",
-     "pretty": "R 599",
-     "was": "R 749",
-     "pct": 20,
-     "saving": 150,
-     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-marula-size-6",
-     "on_special": true
-    },
-    {
-     "title": "Swivel Lace Technology Mens Sneakers",
-     "pretty": "R 399",
-     "was": "R 499",
-     "pct": 20,
-     "saving": 100,
-     "url": "https://www.takealot.com/swivel-lace-technology-mens-sneakers",
      "on_special": true
     }
    ]
@@ -2977,15 +2977,6 @@
      "on_special": true
     },
     {
-     "title": "Umbro Iconic Drill Top",
-     "pretty": "R 899",
-     "was": "R 1,799",
-     "pct": 50,
-     "saving": 900,
-     "url": "https://www.takealot.com/umbro-iconic-drill-top",
-     "on_special": true
-    },
-    {
      "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
      "pretty": "R 359",
      "was": "R 1,249",
@@ -3001,6 +2992,15 @@
      "pct": 53,
      "saving": 536,
      "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women",
+     "on_special": true
+    },
+    {
+     "title": "Women's Loose Fit Straight Sweatpants Slouchy Cotton Hiking Baggy Bottoms",
+     "pretty": "R 129",
+     "was": "R 659",
+     "pct": 80,
+     "saving": 530,
+     "url": "https://www.takealot.com/women-s-loose-fit-straight-sweatpants-slouchy-cotton-hiking-bagg",
      "on_special": true
     },
     {
@@ -3022,21 +3022,21 @@
      "on_special": true
     },
     {
-     "title": "Women's Seamless High Waist Workout Running Leggings Blue XL",
-     "pretty": "R 452",
-     "was": "R 869",
-     "pct": 48,
-     "saving": 417,
-     "url": "https://www.takealot.com/women-s-seamless-high-waist-workout-running-leggings-blue-xl",
-     "on_special": true
-    },
-    {
      "title": "Women's Quick Dry Athletic Joggers - Lightweight Hiking Running Pants",
      "pretty": "R 200",
      "was": "R 600",
      "pct": 67,
      "saving": 400,
      "url": "https://www.takealot.com/women-s-quick-dry-athletic-joggers-lightweight-hiking-running-pa",
+     "on_special": true
+    },
+    {
+     "title": "Women's Quick-Dry Running Shorts Activewear Perfect for Gym & Lounging",
+     "pretty": "R 159",
+     "was": "R 529",
+     "pct": 70,
+     "saving": 370,
+     "url": "https://www.takealot.com/women-s-quick-dry-running-shorts-activewear-perfect-for-gym-loun",
      "on_special": true
     },
     {
@@ -3052,13 +3052,18 @@
   }
  ],
  "timing": {
-  "elapsed": "40s",
-  "elapsed_seconds": 39.519078149,
+  "elapsed": "39s",
+  "elapsed_seconds": 39.323267699000006,
   "recent": [
    {
-    "seconds": 3.0,
-    "at": "2026-12-07T12:37:31Z",
+    "seconds": 10.0,
+    "at": "2026-12-08T13:54:48Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 53.0,
+    "at": "2026-12-07T12:37:31Z",
+    "conclusion": "success"
    },
    {
     "seconds": 40.0,
@@ -3074,20 +3079,15 @@
     "seconds": 57.0,
     "at": "2026-12-05T11:28:34Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 41.0,
-    "at": "2026-12-04T03:52:02Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "21m 38s",
-  "basis": "average of the last 6 measured digest runs",
+  "monthly": "23m 24s",
+  "basis": "average of the last 7 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 15.7,
-  "minutes_left": 1984.3,
-  "runs_measured": 6
+  "minutes_used": 15.5,
+  "minutes_left": 1984.5,
+  "runs_measured": 7
  },
  "suggestions": {
   "groups": [
@@ -3151,7 +3151,7 @@
       "why": "from ESPN Tennis calendar"
      }
     ],
-    "total": 30
+    "total": 32
    },
    {
     "sport": "Football",
@@ -3318,14 +3318,14 @@
       "two_person_label": ""
      },
      {
-      "title": "Indulge in a 90-Minute Pamper Package for 2",
+      "title": "Indulgent 90-Minute Spa Package for 2 People",
       "price": "R 549",
       "price_value": 549,
       "was": "R 2,600",
       "pct": 79,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulge-in-a-90-minute-pamper-package-for-2/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulgent-90-minute-spa-package-for-2-people/",
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
@@ -3383,17 +3383,17 @@
       "two_person_label": "For two / couples"
      },
      {
-      "title": "Unwind Together with a Blissful 2-Hour Pamper Experience",
+      "title": "2-Hour Couples Pamper Experience with Relaxing Spa Treatments",
       "price": "R 649",
       "price_value": 649,
       "was": "R 2,840",
       "pct": 77,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-blissful-2-hour-pamper-experience/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-hour-couples-pamper-experience-with-relaxing-spa-treatments/",
       "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
+      "two_person": true,
+      "two_person_label": "For two / couples"
      },
      {
       "title": "Fat Dissolving Injection Treatment for 1 Person Including 100 Units Lipo Lab PPC",
@@ -3409,20 +3409,20 @@
       "two_person_label": ""
      },
      {
-      "title": "90-Minute Luxury Pamper Experience for 2 People",
+      "title": "90-Minute Couples Pamper Experience with Luxury Spa Treatments",
       "price": "R 499",
       "price_value": 499,
       "was": "R 2,000",
       "pct": 75,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-luxury-pamper-experience-for-2-people/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-couples-pamper-experience-with-luxury-spa-treatments/",
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 68,
+    "two_person_found": 69,
     "two_person_label": "For two / couples"
    },
    {
@@ -3509,6 +3509,19 @@
       "two_person_label": ""
      },
      {
+      "title": "1 Night Stay for 2 People \u2013 Welcome Drink & Breakfast Included",
+      "price": "R 1,999",
+      "price_value": 1999,
+      "was": "R 4,900",
+      "pct": 59,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-stay-for-2-people-welcome-drink-breakfast-included-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
       "title": "Ant Control for a 3-Bedroom Apartment, Cottage or Townhouse",
       "price": "R 399",
       "price_value": 399,
@@ -3545,19 +3558,6 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-photoshoot-for-up-to-5-people-studio-or-on-location/",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Indoor Beach Photoshoot for 2: 30-Minute Studio Session with 10 Digital Images",
-      "price": "R 599",
-      "price_value": 599,
-      "was": "R 1,347",
-      "pct": 56,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indoor-beach-photoshoot-for-2-30-minute-studio-session-with-10-digital-images/",
-      "headline_only": false,
-      "two_person": true,
       "two_person_label": ""
      }
     ],
@@ -3705,6 +3705,6 @@
    }
   ],
   "error": "",
-  "note": "256 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "258 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
