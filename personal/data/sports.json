@@ -287,7 +287,7 @@
   },
   "pruning": {
     "rule": "events whose end date has passed are dropped from the generated page and .ics; the source list keeps all 16",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "as_of_note": "the date the delivered page is pruned to; a later refresh re-derives this and records it in docs/PERSONAL_PAGES.md"
   }
 }

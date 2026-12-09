@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-08T13:55:42Z",
+ "recorded_at": "2026-12-09T15:55:37Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -96,30 +96,30 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "Viking FK vs Feyenoord Rotterdam",
-     "start": "2026-12-08",
-     "display": "Tue 08 Dec 19:45",
+     "name": "Real Betis vs Como",
+     "start": "2026-12-09",
+     "display": "Wed 09 Dec 19:45",
      "display_end": "",
      "auto": true
     },
     {
-     "name": "Villarreal vs Sabah FK",
-     "start": "2026-12-08",
-     "display": "Tue 08 Dec 19:45",
+     "name": "Slovan Bratislava vs Shakhtar Donetsk",
+     "start": "2026-12-09",
+     "display": "Wed 09 Dec 19:45",
      "display_end": "",
      "auto": true
     },
     {
-     "name": "AEK Athens vs Galatasaray",
-     "start": "2026-12-08",
-     "display": "Tue 08 Dec 22:00",
+     "name": "Arsenal vs Real Madrid",
+     "start": "2026-12-09",
+     "display": "Wed 09 Dec 22:00",
      "display_end": "",
      "auto": true
     },
     {
-     "name": "AS Roma vs Sporting CP",
-     "start": "2026-12-08",
-     "display": "Tue 08 Dec 22:00",
+     "name": "Borussia Dortmund vs Internazionale",
+     "start": "2026-12-09",
+     "display": "Wed 09 Dec 22:00",
      "display_end": "",
      "auto": true
     }
@@ -132,27 +132,27 @@
      "series": "MLS (Messi)"
     },
     {
-     "name": "Charlotte FC 3 vs FC Cincinnati 1",
-     "when": "Sun 06 Dec 19:00",
-     "series": "MLS (Messi)"
-    },
-    {
      "name": "New England Revolution 2 vs Columbus Crew 1",
      "when": "Sun 06 Dec 02:30",
      "series": "MLS (Messi)"
     },
     {
-     "name": "Viking FK vs Feyenoord Rotterdam",
+     "name": "Charlotte FC 3 vs FC Cincinnati 1",
+     "when": "Sun 06 Dec 19:00",
+     "series": "MLS (Messi)"
+    },
+    {
+     "name": "Viking FK 3 vs Feyenoord Rotterdam 2",
      "when": "Tue 08 Dec 19:45",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Villarreal vs Sabah FK",
+     "name": "Villarreal 4 vs Sabah FK 2",
      "when": "Tue 08 Dec 19:45",
      "series": "UEFA Champions League"
     },
     {
-     "name": "AEK Athens vs Galatasaray",
+     "name": "AEK Athens 3 vs Galatasaray 3",
      "when": "Tue 08 Dec 22:00",
      "series": "UEFA Champions League"
     }
@@ -322,49 +322,49 @@
     "sport": "Football",
     "source": "ESPN football competitions",
     "auto": true,
-    "total": 19,
+    "total": 10,
     "error": "",
     "items": [
      {
-      "name": "Viking FK vs Feyenoord Rotterdam",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "display": "Tue 08 Dec 19:45",
+      "name": "Real Betis vs Como",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "display": "Wed 09 Dec 19:45",
       "display_end": ""
      },
      {
-      "name": "Villarreal vs Sabah FK",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "display": "Tue 08 Dec 19:45",
+      "name": "Slovan Bratislava vs Shakhtar Donetsk",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "display": "Wed 09 Dec 19:45",
       "display_end": ""
      },
      {
-      "name": "AEK Athens vs Galatasaray",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "display": "Tue 08 Dec 22:00",
+      "name": "Arsenal vs Real Madrid",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "display": "Wed 09 Dec 22:00",
       "display_end": ""
      },
      {
-      "name": "AS Roma vs Sporting CP",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "display": "Tue 08 Dec 22:00",
+      "name": "Borussia Dortmund vs Internazionale",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "display": "Wed 09 Dec 22:00",
       "display_end": ""
      },
      {
-      "name": "Aston Villa vs Paris Saint-Germain",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "display": "Tue 08 Dec 22:00",
+      "name": "LASK Linz vs Fenerbahce",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "display": "Wed 09 Dec 22:00",
       "display_end": ""
      },
      {
-      "name": "Barcelona vs Manchester City",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "display": "Tue 08 Dec 22:00",
+      "name": "Lens vs Bodo/Glimt",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "display": "Wed 09 Dec 22:00",
       "display_end": ""
      }
     ]
@@ -455,21 +455,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Miami Heat at Indiana Pacers",
-   "start": "2026-12-08",
-   "display": "Tue 08 Dec",
+   "next": "Boston Celtics at Atlanta Hawks",
+   "start": "2026-12-09",
+   "display": "Wed 09 Dec",
    "display_end": "",
-   "count": 4,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Dallas Cowboys at Seattle Seahawks",
-   "start": "2026-12-08",
-   "display": "Tue 08 Dec",
+   "next": "Minnesota Vikings at New England Patriots",
+   "start": "2026-12-11",
+   "display": "Fri 11 Dec",
    "display_end": "",
-   "count": 1,
+   "count": 15,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -491,168 +491,6 @@
    "filtered": false,
    "scope": "",
    "rows": [
-    {
-     "when": "2026-12-08T17:45Z",
-     "display": "Tue 08 Dec 19:45",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Viking FK",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Feyenoord Rotterdam",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T17:45Z",
-     "display": "Tue 08 Dec 19:45",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Villarreal",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Sabah FK",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "AEK Athens",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Galatasaray",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "AS Roma",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Sporting CP",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Aston Villa",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Paris Saint-Germain",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Barcelona",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Manchester City",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Bayern Munich",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Slavia Prague",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Manchester United",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "RB Leipzig",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
-     "teams": [
-      {
-       "name": "Napoli",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Club Brugge",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
     {
      "when": "2026-12-09T17:45Z",
      "display": "Wed 09 Dec 19:45",
@@ -814,6 +652,168 @@
        "winner": false
       }
      ]
+    },
+    {
+     "when": "2026-12-08T17:45Z",
+     "display": "Tue 08 Dec 19:45",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Viking FK",
+       "score": "3",
+       "winner": true
+      },
+      {
+       "name": "Feyenoord Rotterdam",
+       "score": "2",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T17:45Z",
+     "display": "Tue 08 Dec 19:45",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Villarreal",
+       "score": "4",
+       "winner": true
+      },
+      {
+       "name": "Sabah FK",
+       "score": "2",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "AEK Athens",
+       "score": "3",
+       "winner": false
+      },
+      {
+       "name": "Galatasaray",
+       "score": "3",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "AS Roma",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Sporting CP",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Aston Villa",
+       "score": "1",
+       "winner": false
+      },
+      {
+       "name": "Paris Saint-Germain",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Barcelona",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "Manchester City",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Bayern Munich",
+       "score": "3",
+       "winner": false
+      },
+      {
+       "name": "Slavia Prague",
+       "score": "5",
+       "winner": true
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Manchester United",
+       "score": "1",
+       "winner": false
+      },
+      {
+       "name": "RB Leipzig",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-08T20:00Z",
+     "display": "Tue 08 Dec 22:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Napoli",
+       "score": "2",
+       "winner": true
+      },
+      {
+       "name": "Club Brugge",
+       "score": "1",
+       "winner": false
+      }
+     ]
     }
    ],
    "table": {
@@ -833,6 +833,21 @@
     "rows": [
      {
       "position": 1,
+      "team": "Barcelona",
+      "stats": {
+       "GP": "6",
+       "W": "5",
+       "D": "0",
+       "L": "1",
+       "F": "20",
+       "A": "8",
+       "GD": "+12",
+       "P": "15"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 2,
       "team": "Real Madrid",
       "stats": {
        "GP": "5",
@@ -847,22 +862,22 @@
       "note": "Qualifies for round of 16"
      },
      {
-      "position": 2,
+      "position": 3,
       "team": "Paris Saint-Germain",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "4",
-       "D": "1",
+       "D": "2",
        "L": "0",
-       "F": "22",
-       "A": "7",
+       "F": "23",
+       "A": "8",
        "GD": "+15",
-       "P": "13"
+       "P": "14"
       },
       "note": "Qualifies for round of 16"
      },
      {
-      "position": 3,
+      "position": 4,
       "team": "Como",
       "stats": {
        "GP": "5",
@@ -872,21 +887,6 @@
        "F": "20",
        "A": "6",
        "GD": "+14",
-       "P": "12"
-      },
-      "note": "Qualifies for round of 16"
-     },
-     {
-      "position": 4,
-      "team": "Barcelona",
-      "stats": {
-       "GP": "5",
-       "W": "4",
-       "D": "0",
-       "L": "1",
-       "F": "18",
-       "A": "7",
-       "GD": "+11",
        "P": "12"
       },
       "note": "Qualifies for round of 16"
@@ -938,36 +938,51 @@
      },
      {
       "position": 8,
-      "team": "Manchester City",
+      "team": "Sporting CP",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "3",
-       "D": "1",
+       "D": "2",
        "L": "1",
-       "F": "14",
-       "A": "9",
-       "GD": "+5",
-       "P": "10"
+       "F": "10",
+       "A": "6",
+       "GD": "+4",
+       "P": "11"
       },
       "note": "Qualifies for round of 16"
      },
      {
       "position": 9,
-      "team": "Sporting CP",
+      "team": "Aston Villa",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "3",
        "D": "1",
-       "L": "1",
-       "F": "10",
-       "A": "6",
-       "GD": "+4",
+       "L": "2",
+       "F": "13",
+       "A": "8",
+       "GD": "+5",
        "P": "10"
       },
       "note": "Knockout phase playoffs - seeded"
      },
      {
       "position": 10,
+      "team": "Manchester City",
+      "stats": {
+       "GP": "6",
+       "W": "3",
+       "D": "1",
+       "L": "2",
+       "F": "15",
+       "A": "11",
+       "GD": "+4",
+       "P": "10"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 11,
       "team": "Borussia Dortmund",
       "stats": {
        "GP": "5",
@@ -982,22 +997,22 @@
       "note": "Knockout phase playoffs - seeded"
      },
      {
-      "position": 11,
-      "team": "Aston Villa",
+      "position": 12,
+      "team": "Galatasaray",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "3",
-       "D": "0",
+       "D": "1",
        "L": "2",
        "F": "12",
-       "A": "7",
-       "GD": "+5",
-       "P": "9"
+       "A": "12",
+       "GD": "0",
+       "P": "10"
       },
       "note": "Knockout phase playoffs - seeded"
      },
      {
-      "position": 12,
+      "position": 13,
       "team": "Internazionale",
       "stats": {
        "GP": "5",
@@ -1012,30 +1027,15 @@
       "note": "Knockout phase playoffs - seeded"
      },
      {
-      "position": 13,
+      "position": 14,
       "team": "Club Brugge",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "3",
        "D": "0",
-       "L": "2",
-       "F": "11",
-       "A": "10",
-       "GD": "+1",
-       "P": "9"
-      },
-      "note": "Knockout phase playoffs - seeded"
-     },
-     {
-      "position": 14,
-      "team": "Galatasaray",
-      "stats": {
-       "GP": "5",
-       "W": "3",
-       "D": "0",
-       "L": "2",
-       "F": "9",
-       "A": "9",
+       "L": "3",
+       "F": "12",
+       "A": "12",
        "GD": "0",
        "P": "9"
       },
@@ -1043,21 +1043,51 @@
      },
      {
       "position": 15,
-      "team": "Bayern Munich",
+      "team": "Villarreal",
       "stats": {
-       "GP": "5",
-       "W": "2",
-       "D": "2",
-       "L": "1",
+       "GP": "6",
+       "W": "3",
+       "D": "0",
+       "L": "3",
        "F": "13",
-       "A": "7",
-       "GD": "+6",
-       "P": "8"
+       "A": "16",
+       "GD": "-3",
+       "P": "9"
       },
       "note": "Knockout phase playoffs - seeded"
      },
      {
       "position": 16,
+      "team": "Bayern Munich",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "2",
+       "L": "2",
+       "F": "16",
+       "A": "12",
+       "GD": "+4",
+       "P": "8"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 17,
+      "team": "Manchester United",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "2",
+       "L": "2",
+       "F": "11",
+       "A": "11",
+       "GD": "0",
+       "P": "8"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 18,
       "team": "Fenerbahce",
       "stats": {
        "GP": "5",
@@ -1069,10 +1099,10 @@
        "GD": "-4",
        "P": "8"
       },
-      "note": "Knockout phase playoffs - seeded"
+      "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 17,
+      "position": 19,
       "team": "VfB Stuttgart",
       "stats": {
        "GP": "5",
@@ -1087,7 +1117,7 @@
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 18,
+      "position": 20,
       "team": "Atl\u00e9tico Madrid",
       "stats": {
        "GP": "5",
@@ -1102,22 +1132,52 @@
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 19,
-      "team": "Manchester United",
+      "position": 21,
+      "team": "Viking FK",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "2",
        "D": "1",
-       "L": "2",
-       "F": "10",
-       "A": "10",
-       "GD": "0",
+       "L": "3",
+       "F": "12",
+       "A": "14",
+       "GD": "-2",
        "P": "7"
       },
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 20,
+      "position": 22,
+      "team": "Napoli",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "1",
+       "L": "3",
+       "F": "10",
+       "A": "14",
+       "GD": "-4",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 23,
+      "team": "RB Leipzig",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "1",
+       "L": "3",
+       "F": "9",
+       "A": "13",
+       "GD": "-4",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 24,
       "team": "Bodo/Glimt",
       "stats": {
        "GP": "5",
@@ -1132,7 +1192,22 @@
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 21,
+      "position": 25,
+      "team": "AS Roma",
+      "stats": {
+       "GP": "6",
+       "W": "1",
+       "D": "3",
+       "L": "2",
+       "F": "12",
+       "A": "10",
+       "GD": "+2",
+       "P": "6"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 26,
       "team": "LASK Linz",
       "stats": {
        "GP": "5",
@@ -1144,10 +1219,10 @@
        "GD": "0",
        "P": "6"
       },
-      "note": "Knockout phase playoffs - unseeded"
+      "note": "Eliminated"
      },
      {
-      "position": 22,
+      "position": 27,
       "team": "FC Porto",
       "stats": {
        "GP": "5",
@@ -1159,55 +1234,10 @@
        "GD": "0",
        "P": "6"
       },
-      "note": "Knockout phase playoffs - unseeded"
-     },
-     {
-      "position": 23,
-      "team": "RB Leipzig",
-      "stats": {
-       "GP": "5",
-       "W": "2",
-       "D": "0",
-       "L": "3",
-       "F": "8",
-       "A": "12",
-       "GD": "-4",
-       "P": "6"
-      },
-      "note": "Knockout phase playoffs - unseeded"
-     },
-     {
-      "position": 24,
-      "team": "Villarreal",
-      "stats": {
-       "GP": "5",
-       "W": "2",
-       "D": "0",
-       "L": "3",
-       "F": "9",
-       "A": "14",
-       "GD": "-5",
-       "P": "6"
-      },
-      "note": "Knockout phase playoffs - unseeded"
-     },
-     {
-      "position": 25,
-      "team": "AS Roma",
-      "stats": {
-       "GP": "5",
-       "W": "1",
-       "D": "2",
-       "L": "2",
-       "F": "12",
-       "A": "10",
-       "GD": "+2",
-       "P": "5"
-      },
       "note": "Eliminated"
      },
      {
-      "position": 26,
+      "position": 28,
       "team": "Shakhtar Donetsk",
       "stats": {
        "GP": "5",
@@ -1222,37 +1252,22 @@
       "note": "Eliminated"
      },
      {
-      "position": 27,
-      "team": "Viking FK",
+      "position": 29,
+      "team": "Slavia Prague",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "1",
        "D": "1",
-       "L": "3",
-       "F": "9",
-       "A": "12",
+       "L": "4",
+       "F": "10",
+       "A": "13",
        "GD": "-3",
        "P": "4"
       },
       "note": "Eliminated"
      },
      {
-      "position": 28,
-      "team": "Napoli",
-      "stats": {
-       "GP": "5",
-       "W": "1",
-       "D": "1",
-       "L": "3",
-       "F": "8",
-       "A": "13",
-       "GD": "-5",
-       "P": "4"
-      },
-      "note": "Eliminated"
-     },
-     {
-      "position": 29,
+      "position": 30,
       "team": "Lille",
       "stats": {
        "GP": "5",
@@ -1267,7 +1282,7 @@
       "note": "Eliminated"
      },
      {
-      "position": 30,
+      "position": 31,
       "team": "PSV Eindhoven",
       "stats": {
        "GP": "5",
@@ -1282,45 +1297,30 @@
       "note": "Eliminated"
      },
      {
-      "position": 31,
+      "position": 32,
       "team": "AEK Athens",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "1",
-       "D": "0",
+       "D": "1",
        "L": "4",
-       "F": "5",
-       "A": "12",
+       "F": "8",
+       "A": "15",
        "GD": "-7",
-       "P": "3"
-      },
-      "note": "Eliminated"
-     },
-     {
-      "position": 32,
-      "team": "Feyenoord Rotterdam",
-      "stats": {
-       "GP": "5",
-       "W": "1",
-       "D": "0",
-       "L": "4",
-       "F": "4",
-       "A": "12",
-       "GD": "-8",
-       "P": "3"
+       "P": "4"
       },
       "note": "Eliminated"
      },
      {
       "position": 33,
-      "team": "Sabah FK",
+      "team": "Feyenoord Rotterdam",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "1",
        "D": "0",
-       "L": "4",
-       "F": "5",
-       "A": "14",
+       "L": "5",
+       "F": "6",
+       "A": "15",
        "GD": "-9",
        "P": "3"
       },
@@ -1328,6 +1328,21 @@
      },
      {
       "position": 34,
+      "team": "Sabah FK",
+      "stats": {
+       "GP": "6",
+       "W": "1",
+       "D": "0",
+       "L": "5",
+       "F": "7",
+       "A": "18",
+       "GD": "-11",
+       "P": "3"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 35,
       "team": "Lens",
       "stats": {
        "GP": "5",
@@ -1338,21 +1353,6 @@
        "A": "19",
        "GD": "-14",
        "P": "3"
-      },
-      "note": "Eliminated"
-     },
-     {
-      "position": 35,
-      "team": "Slavia Prague",
-      "stats": {
-       "GP": "5",
-       "W": "0",
-       "D": "1",
-       "L": "4",
-       "F": "5",
-       "A": "10",
-       "GD": "-5",
-       "P": "1"
       },
       "note": "Eliminated"
      },
@@ -1400,24 +1400,6 @@
      ]
     },
     {
-     "when": "2026-12-06T17:00Z",
-     "display": "Sun 06 Dec 19:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Charlotte FC",
-       "score": "3",
-       "winner": true
-      },
-      {
-       "name": "FC Cincinnati",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
      "when": "2026-12-06T00:30Z",
      "display": "Sun 06 Dec 02:30",
      "state": "post",
@@ -1430,6 +1412,24 @@
       },
       {
        "name": "Columbus Crew",
+       "score": "1",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2026-12-06T17:00Z",
+     "display": "Sun 06 Dec 19:00",
+     "state": "post",
+     "detail": "FT",
+     "teams": [
+      {
+       "name": "Charlotte FC",
+       "score": "3",
+       "winner": true
+      },
+      {
+       "name": "FC Cincinnati",
        "score": "1",
        "winner": false
       }
@@ -1731,6 +1731,21 @@
    "rows": [
     {
      "position": 1,
+     "team": "Barcelona",
+     "stats": {
+      "GP": "6",
+      "W": "5",
+      "D": "0",
+      "L": "1",
+      "F": "20",
+      "A": "8",
+      "GD": "+12",
+      "P": "15"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 2,
      "team": "Real Madrid",
      "stats": {
       "GP": "5",
@@ -1745,22 +1760,22 @@
      "note": "Qualifies for round of 16"
     },
     {
-     "position": 2,
+     "position": 3,
      "team": "Paris Saint-Germain",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "4",
-      "D": "1",
+      "D": "2",
       "L": "0",
-      "F": "22",
-      "A": "7",
+      "F": "23",
+      "A": "8",
       "GD": "+15",
-      "P": "13"
+      "P": "14"
      },
      "note": "Qualifies for round of 16"
     },
     {
-     "position": 3,
+     "position": 4,
      "team": "Como",
      "stats": {
       "GP": "5",
@@ -1770,21 +1785,6 @@
       "F": "20",
       "A": "6",
       "GD": "+14",
-      "P": "12"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 4,
-     "team": "Barcelona",
-     "stats": {
-      "GP": "5",
-      "W": "4",
-      "D": "0",
-      "L": "1",
-      "F": "18",
-      "A": "7",
-      "GD": "+11",
       "P": "12"
      },
      "note": "Qualifies for round of 16"
@@ -1836,36 +1836,51 @@
     },
     {
      "position": 8,
-     "team": "Manchester City",
+     "team": "Sporting CP",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "3",
-      "D": "1",
+      "D": "2",
       "L": "1",
-      "F": "14",
-      "A": "9",
-      "GD": "+5",
-      "P": "10"
+      "F": "10",
+      "A": "6",
+      "GD": "+4",
+      "P": "11"
      },
      "note": "Qualifies for round of 16"
     },
     {
      "position": 9,
-     "team": "Sporting CP",
+     "team": "Aston Villa",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "3",
       "D": "1",
-      "L": "1",
-      "F": "10",
-      "A": "6",
-      "GD": "+4",
+      "L": "2",
+      "F": "13",
+      "A": "8",
+      "GD": "+5",
       "P": "10"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 10,
+     "team": "Manchester City",
+     "stats": {
+      "GP": "6",
+      "W": "3",
+      "D": "1",
+      "L": "2",
+      "F": "15",
+      "A": "11",
+      "GD": "+4",
+      "P": "10"
+     },
+     "note": "Knockout phase playoffs - seeded"
+    },
+    {
+     "position": 11,
      "team": "Borussia Dortmund",
      "stats": {
       "GP": "5",
@@ -1880,22 +1895,22 @@
      "note": "Knockout phase playoffs - seeded"
     },
     {
-     "position": 11,
-     "team": "Aston Villa",
+     "position": 12,
+     "team": "Galatasaray",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "3",
-      "D": "0",
+      "D": "1",
       "L": "2",
       "F": "12",
-      "A": "7",
-      "GD": "+5",
-      "P": "9"
+      "A": "12",
+      "GD": "0",
+      "P": "10"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
-     "position": 12,
+     "position": 13,
      "team": "Internazionale",
      "stats": {
       "GP": "5",
@@ -1910,30 +1925,15 @@
      "note": "Knockout phase playoffs - seeded"
     },
     {
-     "position": 13,
+     "position": 14,
      "team": "Club Brugge",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "3",
       "D": "0",
-      "L": "2",
-      "F": "11",
-      "A": "10",
-      "GD": "+1",
-      "P": "9"
-     },
-     "note": "Knockout phase playoffs - seeded"
-    },
-    {
-     "position": 14,
-     "team": "Galatasaray",
-     "stats": {
-      "GP": "5",
-      "W": "3",
-      "D": "0",
-      "L": "2",
-      "F": "9",
-      "A": "9",
+      "L": "3",
+      "F": "12",
+      "A": "12",
       "GD": "0",
       "P": "9"
      },
@@ -1941,21 +1941,51 @@
     },
     {
      "position": 15,
-     "team": "Bayern Munich",
+     "team": "Villarreal",
      "stats": {
-      "GP": "5",
-      "W": "2",
-      "D": "2",
-      "L": "1",
+      "GP": "6",
+      "W": "3",
+      "D": "0",
+      "L": "3",
       "F": "13",
-      "A": "7",
-      "GD": "+6",
-      "P": "8"
+      "A": "16",
+      "GD": "-3",
+      "P": "9"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 16,
+     "team": "Bayern Munich",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "2",
+      "L": "2",
+      "F": "16",
+      "A": "12",
+      "GD": "+4",
+      "P": "8"
+     },
+     "note": "Knockout phase playoffs - seeded"
+    },
+    {
+     "position": 17,
+     "team": "Manchester United",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "2",
+      "L": "2",
+      "F": "11",
+      "A": "11",
+      "GD": "0",
+      "P": "8"
+     },
+     "note": "Knockout phase playoffs - unseeded"
+    },
+    {
+     "position": 18,
      "team": "Fenerbahce",
      "stats": {
       "GP": "5",
@@ -1967,10 +1997,10 @@
       "GD": "-4",
       "P": "8"
      },
-     "note": "Knockout phase playoffs - seeded"
+     "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 17,
+     "position": 19,
      "team": "VfB Stuttgart",
      "stats": {
       "GP": "5",
@@ -1985,7 +2015,7 @@
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 18,
+     "position": 20,
      "team": "Atl\u00e9tico Madrid",
      "stats": {
       "GP": "5",
@@ -2000,22 +2030,52 @@
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 19,
-     "team": "Manchester United",
+     "position": 21,
+     "team": "Viking FK",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "2",
       "D": "1",
-      "L": "2",
-      "F": "10",
-      "A": "10",
-      "GD": "0",
+      "L": "3",
+      "F": "12",
+      "A": "14",
+      "GD": "-2",
       "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 20,
+     "position": 22,
+     "team": "Napoli",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "1",
+      "L": "3",
+      "F": "10",
+      "A": "14",
+      "GD": "-4",
+      "P": "7"
+     },
+     "note": "Knockout phase playoffs - unseeded"
+    },
+    {
+     "position": 23,
+     "team": "RB Leipzig",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "1",
+      "L": "3",
+      "F": "9",
+      "A": "13",
+      "GD": "-4",
+      "P": "7"
+     },
+     "note": "Knockout phase playoffs - unseeded"
+    },
+    {
+     "position": 24,
      "team": "Bodo/Glimt",
      "stats": {
       "GP": "5",
@@ -2030,7 +2090,22 @@
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 21,
+     "position": 25,
+     "team": "AS Roma",
+     "stats": {
+      "GP": "6",
+      "W": "1",
+      "D": "3",
+      "L": "2",
+      "F": "12",
+      "A": "10",
+      "GD": "+2",
+      "P": "6"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 26,
      "team": "LASK Linz",
      "stats": {
       "GP": "5",
@@ -2042,10 +2117,10 @@
       "GD": "0",
       "P": "6"
      },
-     "note": "Knockout phase playoffs - unseeded"
+     "note": "Eliminated"
     },
     {
-     "position": 22,
+     "position": 27,
      "team": "FC Porto",
      "stats": {
       "GP": "5",
@@ -2057,55 +2132,10 @@
       "GD": "0",
       "P": "6"
      },
-     "note": "Knockout phase playoffs - unseeded"
-    },
-    {
-     "position": 23,
-     "team": "RB Leipzig",
-     "stats": {
-      "GP": "5",
-      "W": "2",
-      "D": "0",
-      "L": "3",
-      "F": "8",
-      "A": "12",
-      "GD": "-4",
-      "P": "6"
-     },
-     "note": "Knockout phase playoffs - unseeded"
-    },
-    {
-     "position": 24,
-     "team": "Villarreal",
-     "stats": {
-      "GP": "5",
-      "W": "2",
-      "D": "0",
-      "L": "3",
-      "F": "9",
-      "A": "14",
-      "GD": "-5",
-      "P": "6"
-     },
-     "note": "Knockout phase playoffs - unseeded"
-    },
-    {
-     "position": 25,
-     "team": "AS Roma",
-     "stats": {
-      "GP": "5",
-      "W": "1",
-      "D": "2",
-      "L": "2",
-      "F": "12",
-      "A": "10",
-      "GD": "+2",
-      "P": "5"
-     },
      "note": "Eliminated"
     },
     {
-     "position": 26,
+     "position": 28,
      "team": "Shakhtar Donetsk",
      "stats": {
       "GP": "5",
@@ -2120,37 +2150,22 @@
      "note": "Eliminated"
     },
     {
-     "position": 27,
-     "team": "Viking FK",
+     "position": 29,
+     "team": "Slavia Prague",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "1",
       "D": "1",
-      "L": "3",
-      "F": "9",
-      "A": "12",
+      "L": "4",
+      "F": "10",
+      "A": "13",
       "GD": "-3",
       "P": "4"
      },
      "note": "Eliminated"
     },
     {
-     "position": 28,
-     "team": "Napoli",
-     "stats": {
-      "GP": "5",
-      "W": "1",
-      "D": "1",
-      "L": "3",
-      "F": "8",
-      "A": "13",
-      "GD": "-5",
-      "P": "4"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 29,
+     "position": 30,
      "team": "Lille",
      "stats": {
       "GP": "5",
@@ -2165,7 +2180,7 @@
      "note": "Eliminated"
     },
     {
-     "position": 30,
+     "position": 31,
      "team": "PSV Eindhoven",
      "stats": {
       "GP": "5",
@@ -2180,45 +2195,30 @@
      "note": "Eliminated"
     },
     {
-     "position": 31,
+     "position": 32,
      "team": "AEK Athens",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "1",
-      "D": "0",
+      "D": "1",
       "L": "4",
-      "F": "5",
-      "A": "12",
+      "F": "8",
+      "A": "15",
       "GD": "-7",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 32,
-     "team": "Feyenoord Rotterdam",
-     "stats": {
-      "GP": "5",
-      "W": "1",
-      "D": "0",
-      "L": "4",
-      "F": "4",
-      "A": "12",
-      "GD": "-8",
-      "P": "3"
+      "P": "4"
      },
      "note": "Eliminated"
     },
     {
      "position": 33,
-     "team": "Sabah FK",
+     "team": "Feyenoord Rotterdam",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "1",
       "D": "0",
-      "L": "4",
-      "F": "5",
-      "A": "14",
+      "L": "5",
+      "F": "6",
+      "A": "15",
       "GD": "-9",
       "P": "3"
      },
@@ -2226,6 +2226,21 @@
     },
     {
      "position": 34,
+     "team": "Sabah FK",
+     "stats": {
+      "GP": "6",
+      "W": "1",
+      "D": "0",
+      "L": "5",
+      "F": "7",
+      "A": "18",
+      "GD": "-11",
+      "P": "3"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 35,
      "team": "Lens",
      "stats": {
       "GP": "5",
@@ -2236,21 +2251,6 @@
       "A": "19",
       "GD": "-14",
       "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 35,
-     "team": "Slavia Prague",
-     "stats": {
-      "GP": "5",
-      "W": "0",
-      "D": "1",
-      "L": "4",
-      "F": "5",
-      "A": "10",
-      "GD": "-5",
-      "P": "1"
      },
      "note": "Eliminated"
     },
@@ -2625,7 +2625,7 @@
    "offers": [
     {
      "retailer": "evetech.co.za",
-     "pretty": "R 11,999",
+     "pretty": "R 12,999",
      "title": "XFX SWIFT RX 9060 XT OC 16GB Dual Fan Graphics Card | Evetech",
      "url": "https://www.evetech.co.za/xfx-swift-rx-9060-xt-oc-16gb/best-deal/23117",
      "condition": "",
@@ -2726,7 +2726,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "From R 1,282",
+     "pretty": "R 1,269",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -2810,7 +2810,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,028",
+     "pretty": "R 8,014",
      "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
      "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
      "condition": "new",
@@ -2860,6 +2860,15 @@
    "special_count": 10,
    "items": [
     {
+     "title": "Red-White Casual UNISEX SNEAKER",
+     "pretty": "R 1,899",
+     "was": "R 3,418",
+     "pct": 44,
+     "saving": 1519,
+     "url": "https://www.takealot.com/red-white-casual-unisex-sneaker",
+     "on_special": true
+    },
+    {
      "title": "Under Armour Men's Sonic 7 Road Running Shoes",
      "pretty": "R 999",
      "was": "R 2,499",
@@ -2905,6 +2914,15 @@
      "on_special": true
     },
     {
+     "title": "Mens casual Takkies - Urban art brand",
+     "pretty": "R 1,028",
+     "was": "R 1,542",
+     "pct": 33,
+     "saving": 514,
+     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand",
+     "on_special": true
+    },
+    {
      "title": "ASICS Women's UPCOURT 6 Indoor Court Squash Shoes",
      "pretty": "R 999",
      "was": "R 1,499",
@@ -2929,24 +2947,6 @@
      "pct": 35,
      "saving": 279,
      "url": "https://www.takealot.com/mens-soviet-campsbay-low-cut-athleisure-sneaker-trainer-olive-of",
-     "on_special": true
-    },
-    {
-     "title": "OLYMPIC | Women's | Road Running Shoes | Bounce 4",
-     "pretty": "R 799",
-     "was": "R 1,049",
-     "pct": 24,
-     "saving": 250,
-     "url": "https://www.takealot.com/olympic-women-s-road-running-shoes-bounce-4",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Vibrant Unique Canvas Sneakers - Kirstenbosch Size 5",
-     "pretty": "R 599",
-     "was": "R 749",
-     "pct": 20,
-     "saving": 150,
-     "url": "https://www.takealot.com/ladies-vibrant-unique-canvas-sneakers-kirstenbosch-size-5",
      "on_special": true
     }
    ]
@@ -3004,6 +3004,15 @@
      "on_special": true
     },
     {
+     "title": "Puma Men's FPF Training Short Sleeve Jersey - Ocean Tropic/Silver Mist",
+     "pretty": "R 499",
+     "was": "R 999",
+     "pct": 50,
+     "saving": 500,
+     "url": "https://www.takealot.com/puma-men-s-fpf-training-short-sleeve-jersey-ocean-tropic-silver-",
+     "on_special": true
+    },
+    {
      "title": "adidas Women's Oversized Power Tee - White",
      "pretty": "R 399",
      "was": "R 849",
@@ -3019,15 +3028,6 @@
      "pct": 53,
      "saving": 450,
      "url": "https://www.takealot.com/nike-women-s-tempo-swoosh-mid-rise-dri-fit-shorts-tattoo-silver-",
-     "on_special": true
-    },
-    {
-     "title": "Women's Quick Dry Athletic Joggers - Lightweight Hiking Running Pants",
-     "pretty": "R 200",
-     "was": "R 600",
-     "pct": 67,
-     "saving": 400,
-     "url": "https://www.takealot.com/women-s-quick-dry-athletic-joggers-lightweight-hiking-running-pa",
      "on_special": true
     },
     {
@@ -3052,13 +3052,18 @@
   }
  ],
  "timing": {
-  "elapsed": "39s",
-  "elapsed_seconds": 39.323267699000006,
+  "elapsed": "46s",
+  "elapsed_seconds": 46.17559988000001,
   "recent": [
    {
-    "seconds": 10.0,
-    "at": "2026-12-08T13:54:48Z",
+    "seconds": 4.0,
+    "at": "2026-12-09T15:54:42Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 59.0,
+    "at": "2026-12-08T13:54:48Z",
+    "conclusion": "success"
    },
    {
     "seconds": 53.0,
@@ -3074,20 +3079,15 @@
     "seconds": 45.0,
     "at": "2026-12-06T11:20:44Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 57.0,
-    "at": "2026-12-05T11:28:34Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "23m 24s",
-  "basis": "average of the last 7 measured digest runs",
+  "monthly": "24m 14s",
+  "basis": "average of the last 8 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 15.5,
-  "minutes_left": 1984.5,
-  "runs_measured": 7
+  "minutes_used": 16.5,
+  "minutes_left": 1983.5,
+  "runs_measured": 8
  },
  "suggestions": {
   "groups": [
@@ -3158,31 +3158,31 @@
     "source": "ESPN football competitions",
     "items": [
      {
-      "name": "Viking FK vs Feyenoord Rotterdam",
+      "name": "Real Betis vs Como",
       "why": "from ESPN football competitions"
      },
      {
-      "name": "Villarreal vs Sabah FK",
+      "name": "Slovan Bratislava vs Shakhtar Donetsk",
       "why": "from ESPN football competitions"
      },
      {
-      "name": "AEK Athens vs Galatasaray",
+      "name": "Arsenal vs Real Madrid",
       "why": "from ESPN football competitions"
      },
      {
-      "name": "AS Roma vs Sporting CP",
+      "name": "Borussia Dortmund vs Internazionale",
       "why": "from ESPN football competitions"
      },
      {
-      "name": "Aston Villa vs Paris Saint-Germain",
+      "name": "LASK Linz vs Fenerbahce",
       "why": "from ESPN football competitions"
      },
      {
-      "name": "Barcelona vs Manchester City",
+      "name": "Lens vs Bodo/Glimt",
       "why": "from ESPN football competitions"
      }
     ],
-    "total": 19
+    "total": 10
    },
    {
     "sport": "Padel",
@@ -3622,19 +3622,6 @@
       "two_person_label": ""
      },
      {
-      "title": "1-Night Stay with Breakfast & Spa Package for 2 People",
-      "price": "R 1,499",
-      "price_value": 1499,
-      "was": "R 3,247",
-      "pct": 54,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-stay-with-breakfast-spa-package-for-2-people/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
       "title": "2-Night All-Inclusive Impi Suite Luxury Safari for 2 (SA Residents Only)",
       "price": "R 24,999",
       "price_value": 24999,
@@ -3698,6 +3685,19 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": ""
+     },
+     {
+      "title": "1-Night Bed & Breakfast Stay with 60-Minute Full Body Massage for 2 People",
+      "price": "R 1,599",
+      "price_value": 1599,
+      "was": "R 3,000",
+      "pct": 47,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-bed-breakfast-stay-with-60-minute-full-body-massage-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
      }
     ],
     "two_person_found": null,
@@ -3705,6 +3705,6 @@
    }
   ],
   "error": "",
-  "note": "258 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "256 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
