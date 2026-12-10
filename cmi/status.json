@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T20:11:46+00:00",
+ "generated_at": "2026-12-10T16:31:46+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -10,19 +10,22 @@
   "base_url": "http://localhost:8000"
  },
  "summary": {
-  "projects": 27,
-  "live": 0,
-  "enabled": 0,
-  "blocked": 3,
-  "total_cost_usd": 171.08,
-  "total_active_hours": 306.8,
-  "live_hours": 0
+  "projects": 29,
+  "live": 1,
+  "enabled": 1,
+  "blocked": 4,
+  "total_cost_usd": 259.1,
+  "total_active_hours": 399.6,
+  "live_hours": 0.59
  },
  "night": {
-  "running": 0,
-  "running_names": [],
-  "parked": 3,
+  "running": 1,
+  "running_names": [
+   "ctt_invoice_automation"
+  ],
+  "parked": 4,
   "parked_names": [
+   "am_smashers_batch3",
    "next_role_hunt",
    "am_contract_audit",
    "sim6"
@@ -42,11 +45,106 @@
   "last_run_started": "2026-08-24T07:37:01+00:00"
  },
  "queue": {
-  "blocked": false,
-  "blockers": [],
-  "driven_count": 0
+  "blocked": true,
+  "blockers": [
+   {
+    "project": "ctt_invoice_automation",
+    "role": "reviewer",
+    "running_hours": 0.59,
+    "conversation": "fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9"
+   }
+  ],
+  "driven_count": 1
  },
  "projects": [
+  {
+   "name": "ctt_invoice_automation",
+   "status": "reviewing",
+   "enabled": true,
+   "driven": true,
+   "kind": "generic",
+   "role": "reviewer",
+   "conversation": "fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9",
+   "conversation_status": "running",
+   "live": true,
+   "running_hours": 0.59,
+   "started_at": "2026-12-10T15:56:08+00:00",
+   "chats": [
+    {
+     "role": "planner",
+     "conversation": "ce32c478-36cb-4a04-86a0-5bfdb7d9128a",
+     "status": "finished",
+     "started_at": "2026-12-08T14:54:58+00:00"
+    },
+    {
+     "role": "contract reviewer",
+     "conversation": "33b3b08b-4d8a-4d1d-a2be-5195a3e33f65",
+     "status": "finished",
+     "started_at": "2026-12-08T15:31:04+00:00"
+    },
+    {
+     "role": "worker",
+     "conversation": "a30db655-79b1-4c37-ab4c-5791ad90ca94",
+     "status": "finished",
+     "started_at": "2026-12-08T20:54:25+00:00"
+    },
+    {
+     "role": "reviewer",
+     "conversation": "fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9",
+     "status": "running",
+     "started_at": "2026-12-10T15:56:08+00:00"
+    }
+   ],
+   "cost_usd": 28.76,
+   "requests": 4566,
+   "active_hours": 21.12,
+   "last_action": "2026-12-10T15:56:08+00:00 started reviewer fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9",
+   "blocker": "",
+   "attention": "",
+   "progress_note": "CMi is in the reviewing stage: planned reviewer iteration chunk boundary; continuing the same review with a compact continuity handoff. Usage so far: measured: $28.10/$120.00, 4481/30000 requests.",
+   "generation": 1
+  },
+  {
+   "name": "market_gap_pm",
+   "status": "working",
+   "enabled": false,
+   "driven": false,
+   "kind": "generic",
+   "role": "worker",
+   "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
+   "conversation_status": "paused",
+   "live": false,
+   "running_hours": 94.89,
+   "started_at": "2026-12-06T17:38:06+00:00",
+   "chats": [
+    {
+     "role": "planner",
+     "conversation": "8fbc24ed-88df-487f-9a3f-ca33ef734c80",
+     "status": "finished",
+     "started_at": "2026-12-06T14:56:25+00:00"
+    },
+    {
+     "role": "contract reviewer",
+     "conversation": "b3881262-f26d-4105-86aa-7df86670eb38",
+     "status": "finished",
+     "started_at": "2026-12-06T15:22:55+00:00"
+    },
+    {
+     "role": "worker",
+     "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
+     "status": "paused",
+     "started_at": "2026-12-06T17:38:06+00:00"
+    }
+   ],
+   "cost_usd": 57.53,
+   "requests": 16128,
+   "active_hours": 124.31,
+   "last_action": "2026-12-06T18:43:49+00:00 project stopped and disabled by user",
+   "blocker": "",
+   "attention": "",
+   "progress_note": "CMi is in the working stage: stopped and disabled by operator. Usage so far: measured: $57.53/$190.00, 16128/26700 requests.",
+   "generation": 26
+  },
   {
    "name": "amsmashers_website",
    "status": "complete",
@@ -142,8 +240,8 @@
    "generation": 13
   },
   {
-   "name": "market_gap_pm",
-   "status": "working",
+   "name": "am_smashers_batch3",
+   "status": "needs_attention",
    "enabled": false,
    "driven": false,
    "kind": "generic",
@@ -153,15 +251,40 @@
    "live": false,
    "running_hours": null,
    "started_at": null,
-   "chats": [],
-   "cost_usd": 24.5,
-   "requests": 8951,
-   "active_hours": 77.96,
-   "last_action": "2026-10-15T05:50:59+00:00 started worker 1665cfb9-da5b-47d1-b84c-5cdb4df28142",
-   "blocker": "Independent review round limit reached (30) while the reviewer keeps returning NEEDS_WORK; the implementation/evidence/QA work requires internal repair.",
+   "chats": [
+    {
+     "role": "planner",
+     "conversation": "4dbc64db-c861-47d9-9f10-3a99c8e9287d",
+     "status": "finished",
+     "started_at": "2026-12-06T23:38:51+00:00"
+    },
+    {
+     "role": "contract reviewer",
+     "conversation": "73548e47-3944-469e-9af1-6537e3ac6c3e",
+     "status": "finished",
+     "started_at": "2026-12-06T23:46:55+00:00"
+    },
+    {
+     "role": "worker",
+     "conversation": "ec0f920a-11cb-4951-a177-bdbd328abef3",
+     "status": "finished",
+     "started_at": "2026-12-07T11:34:56+00:00"
+    },
+    {
+     "role": "reviewer",
+     "conversation": "f238c817-6f82-4642-9668-a3952358a00e",
+     "status": "finished",
+     "started_at": "2026-12-08T04:26:13+00:00"
+    }
+   ],
+   "cost_usd": 26.23,
+   "requests": 5953,
+   "active_hours": 25.25,
+   "last_action": "2026-12-08T05:41:25+00:00 project stopped and disabled by user",
+   "blocker": "",
    "attention": "",
-   "progress_note": "CMi is in the working stage: disabled by operator; no new work will start. Usage so far: measured: $24.50/$50.00, 8951/11700 requests.",
-   "generation": 17
+   "progress_note": "CMi is in the needs_attention stage: stopped and disabled by operator. Usage so far: measured: $26.23/$34.00, 5953/7400 requests.",
+   "generation": 2
   },
   {
    "name": "model_watch",
@@ -267,7 +390,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 946.42,
+   "running_hours": 1134.75,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -704,7 +827,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1624.75,
+   "running_hours": 1813.09,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
