@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T14:21:45+00:00",
+ "generated_at": "2026-12-10T15:26:46+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -14,9 +14,9 @@
   "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 256.73,
-  "total_active_hours": 397.5,
-  "live_hours": 0.03
+  "total_cost_usd": 257.84,
+  "total_active_hours": 398.5,
+  "live_hours": 0.36
  },
  "night": {
   "running": 1,
@@ -50,8 +50,8 @@
    {
     "project": "ctt_invoice_automation",
     "role": "reviewer",
-    "running_hours": 0.03,
-    "conversation": "b5ee6247-5764-4ee1-a225-f60aab749f59"
+    "running_hours": 0.36,
+    "conversation": "0941c082-3c81-4024-97f3-7d575875fb12"
    }
   ],
   "driven_count": 1
@@ -64,11 +64,11 @@
    "driven": true,
    "kind": "generic",
    "role": "reviewer",
-   "conversation": "b5ee6247-5764-4ee1-a225-f60aab749f59",
+   "conversation": "0941c082-3c81-4024-97f3-7d575875fb12",
    "conversation_status": "running",
    "live": true,
-   "running_hours": 0.03,
-   "started_at": "2026-12-10T14:20:01+00:00",
+   "running_hours": 0.36,
+   "started_at": "2026-12-10T15:04:53+00:00",
    "chats": [
     {
      "role": "planner",
@@ -90,15 +90,15 @@
     },
     {
      "role": "reviewer",
-     "conversation": "b5ee6247-5764-4ee1-a225-f60aab749f59",
+     "conversation": "0941c082-3c81-4024-97f3-7d575875fb12",
      "status": "running",
-     "started_at": "2026-12-10T14:20:01+00:00"
+     "started_at": "2026-12-10T15:04:53+00:00"
     }
    ],
-   "cost_usd": 26.39,
-   "requests": 4250,
-   "active_hours": 19.04,
-   "last_action": "2026-12-10T14:20:01+00:00 started reviewer b5ee6247-5764-4ee1-a225-f60aab749f59",
+   "cost_usd": 27.5,
+   "requests": 4437,
+   "active_hours": 20.09,
+   "last_action": "2026-12-10T15:04:53+00:00 started reviewer 0941c082-3c81-4024-97f3-7d575875fb12",
    "blocker": "",
    "attention": "",
    "progress_note": "CMi is in the reviewing stage: planned reviewer iteration chunk boundary; continuing the same review with a compact continuity handoff. Usage so far: measured: $26.36/$120.00, 4241/30000 requests.",
@@ -114,7 +114,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 92.73,
+   "running_hours": 93.81,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -390,7 +390,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1132.58,
+   "running_hours": 1133.67,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -827,7 +827,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1810.92,
+   "running_hours": 1812.0,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
