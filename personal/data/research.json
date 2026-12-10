@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-10T16:05:00Z",
+ "recorded_at": "2026-12-10T17:41:19Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -2770,15 +2770,6 @@
      "on_special": true
     },
     {
-     "title": "Under Armour Men's Sonic 7 Road Running Shoes",
-     "pretty": "R 999",
-     "was": "R 2,499",
-     "pct": 60,
-     "saving": 1500,
-     "url": "https://www.takealot.com/under-armour-men-s-sonic-7-road-running-shoes/PLID100237252",
-     "on_special": true
-    },
-    {
      "title": "UltraRange Neo 2.0 Shoe",
      "pretty": "R 999",
      "was": "R 2,499",
@@ -2812,6 +2803,15 @@
      "pct": 33,
      "saving": 1100,
      "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
+     "on_special": true
+    },
+    {
+     "title": "Men's Outdoor Hiking Shoes Breathable Non-Slip Trail Running Sneakers",
+     "pretty": "R 1,999",
+     "was": "R 2,999",
+     "pct": 33,
+     "saving": 1000,
+     "url": "https://www.takealot.com/men-s-outdoor-hiking-shoes-breathable-non-slip-trail-running-sne/PLID104746095",
      "on_special": true
     }
    ]
@@ -2917,9 +2917,14 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 42s",
-  "elapsed_seconds": 101.93076376798854,
+  "elapsed": "52s",
+  "elapsed_seconds": 51.68069072300001,
   "recent": [
+   {
+    "seconds": 6.0,
+    "at": "2026-12-10T17:40:20Z",
+    "conclusion": ""
+   },
    {
     "seconds": 62.0,
     "at": "2026-12-09T15:54:42Z",
@@ -2939,20 +2944,15 @@
     "seconds": 40.0,
     "at": "2026-12-06T14:14:35Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 45.0,
-    "at": "2026-12-06T11:20:44Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "28m 20s",
-  "basis": "average of the last 8 measured digest runs",
+  "monthly": "26m 04s",
+  "basis": "average of the last 7 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 17.3,
-  "minutes_left": 1982.7,
-  "runs_measured": 8
+  "minutes_used": 17.6,
+  "minutes_left": 1982.4,
+  "runs_measured": 7
  },
  "suggestions": {
   "groups": [
