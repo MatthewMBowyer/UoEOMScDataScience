@@ -1444,11 +1444,17 @@ def tennis_tour_blocks(tour: dict, top_n: int) -> list[dict]:
             "players": [{"position": p["rank"], "name": p["name"]} for p in top],
             "line": ", ".join(f"{p['rank']}. {p['name']}" for p in top),
         })
-        blocks.append({
-            "kind": "summary",
-            "label": "How the top 5 are doing",
-            "line": _top_n_summary(tour, top_n),
-        })
+        line = _top_n_summary(tour, top_n)
+        # When there is nothing to report, the note below already names the
+        # events and explains it. Printing "no top-5 player is in the events
+        # being played right now" above that sentence made the same point
+        # twice, under both tours.
+        if "no top-" not in line:
+            blocks.append({
+                "kind": "summary",
+                "label": "How the top 5 are doing",
+                "line": line,
+            })
     else:
         # Never a remembered or guessed list: say the ranking could not be read
         # and carry on with whatever the events can say.
@@ -2400,6 +2406,136 @@ def _wikideals(f: Fetcher, city_terms: list[str], limit: int,
     return out
 
 
+HYPERLI_FEED = "https://www.hyperli.com/products.json"
+BUFFET_RE = r"buffet|all[ -]you[ -]can[ -]eat|carvery|eat as much"
+
+# Owner, 2026-12-10: "Great events" was filled by "Ant Control for a 3-Bedroom
+# Apartment" and "Professional Pest Control" - Daddy's Deals files those under
+# Lifestyle & Entertainment, so the feed category alone let them through. These
+# words name a chore or a service, never a night out.
+SERVICE_WORDS = ("pest control", "ant control", "cockroach", "bedbug", "fumigat",
+                 "cleaning", "laundry", "repair", "installation",
+                 "insurance", "solar", "wifi", "fibre", "online course",
+                 "tyres", "car service", "windscreen")
+
+
+def is_service(title: str) -> bool:
+    """A chore or a course, not a day out.
+
+    Matched on whole words: a bare substring test on "course" also killed the
+    "3 course buffet" rows, which is the one thing in this section the owner
+    said he wants.
+    """
+    low = (title or "").lower()
+    return any(re.search(r"(?<![a-z])" + re.escape(w), low) for w in SERVICE_WORDS)
+
+
+def _cheapest(p: dict) -> int:
+    """The lowest advertised price on a product, or 0."""
+    prices = []
+    for v in (p.get("variants") or []):
+        try:
+            price = float(v.get("price") or 0)
+        except (TypeError, ValueError):
+            continue
+        if price > 0:
+            prices.append(price)
+    return int(round(min(prices))) if prices else 0
+
+
+def _hyperli(f: Fetcher, city_terms: list[str], limit: int,
+             max_pages: int = 6) -> list[dict]:
+    """Priced Johannesburg experiences from Hyperli's own Shopify feed.
+
+    Owner, 2026-12-10: "This still expects me to parse the websites myself and
+    not instead go through them all and find me actual real good deals!!!" and
+    "For now give me up to 10". Daddy's Deals publishes exactly one buffet in
+    Johannesburg, so a buffet section built on it alone has one row however it
+    is tuned. Hyperli is a Shopify shop: 1,239 of its Johannesburg listings
+    carry both a price and a strike-through on 2026-12-10.
+
+    Its catalogue is mostly retail goods (sofas, tool sets), which are not
+    deals for a night out, so `product_type: Shopping` is dropped and only the
+    experience types are kept. The location tag has to name one of the owner's
+    own places - a Cape Town spa is not a Roodepoort special.
+    """
+    out, seen = [], set()
+    for page in range(1, max_pages + 1):
+        data = f.json(f"{HYPERLI_FEED}?limit=250&page={page}",
+                      headers=_FEED_HEADERS)
+        products = (data or {}).get("products") or []
+        if not products:
+            break
+        for p in products:
+            tags = [str(t) for t in (p.get("tags") or [])]
+            low_tags = " ".join(tags).lower()
+            place = ""
+            for t in tags:
+                if t.lower() in city_terms:
+                    place = t.lower()
+                    break
+            if not place and not any(w in low_tags for w in ("national", "online")):
+                continue
+            if place in ("cape town", "durban", "pretoria") and not any(
+                    w in low_tags for w in ("national", "online")):
+                continue
+            kind = (p.get("product_type") or "").lower()
+            # Shopping is sofas and tool sets; Online Learning is a R499 Excel
+            # course, which is not a night out. Neither is a deal he asked for.
+            if kind in ("shopping", "", "online learning", "personalised items",
+                        "automotive"):
+                continue
+            title = (p.get("title") or "").strip()
+            if not title or title.lower() in seen:
+                continue
+            best = None
+            for v in (p.get("variants") or []):
+                try:
+                    price = float(v.get("price") or 0)
+                    was = float(v.get("compare_at_price") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if was <= price or price <= 0:
+                    continue
+                if best is None or (was - price) > (best[1] - best[0]):
+                    best = (price, was)
+            if best is None:
+                # Owner, 2026-12-10: "i only care for buffets". Hyperli's one
+                # Johannesburg buffet (Copper Lake, Christmas Day) publishes a
+                # price with no strike-through, and dropping it left the section
+                # with a single row from one shop. A buffet at a real price is
+                # kept and shown without a discount claim.
+                plain = _cheapest(p) if re.search(BUFFET_RE, title, re.I) else None
+                if not plain:
+                    continue
+                price, was = plain, 0
+            else:
+                price, was = int(round(best[0])), int(round(best[1]))
+            seen.add(title.lower())
+            out.append({
+                "title": title,
+                "price": f"R {price:,}",
+                "price_value": price,
+                "was": f"R {was:,}" if was else "",
+                "was_value": was,
+                "pct": (round((was - price) / was * 100) if was else 0),
+                "venue": "",
+                "expiry": "",
+                "categories": [p.get("product_type") or ""] + [
+                    t for t in tags if t.lower() in ("beauty & spas",
+                                                    "food & drinks",
+                                                    "activities", "bundle",
+                                                    "travel")],
+                "source": "Hyperli",
+                "link": f"https://www.hyperli.com/products/{p.get('handle') or ''}",
+                "two_person": is_two_person(title),
+                "two_person_label": "",
+            })
+            if len(out) >= limit:
+                return out
+    return out
+
+
 def _local_fallback(cfg: dict, f: Fetcher, today: dt.date,
                     cat: dict, city_terms: list[str],
                     months: int = 6) -> list[dict]:
@@ -2550,6 +2686,22 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
         out["sources"].append("WikiDeals")
     else:
         errors.append("WikiDeals did not answer")
+    hype = _hyperli(f, places, 400)
+    if hype:
+        pool.extend(hype)
+        out["sources"].append("Hyperli")
+    else:
+        errors.append("Hyperli did not answer")
+
+    # The two feeds overlap ("Iris Blissful spa for 2" is on both), and the owner
+    # has asked twice not to be shown the same thing twice. One row per distinct
+    # title, keeping the first source that published it.
+    by_title: dict[str, dict] = {}
+    for d in pool:
+        if is_service(d["title"]):
+            continue
+        by_title.setdefault(d["title"].lower(), d)
+    pool = list(by_title.values())
 
     # A deal with a stated discount leads, then the biggest discount, then the
     # cheapest - deterministic, and no score is invented anywhere.
@@ -2598,6 +2750,19 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
         for d in picked:
             if d.get("two_person"):
                 d["two_person_label"] = label
+        # The same spa deal is published twice under two venue spellings ("Iris
+        # On 4 Hill Road, Morningside" and "Iris Blissful Day Spa, Morningside")
+        # at an identical price and "was". Owner, 2026-12-10: "Dont repeat
+        # things." Same two numbers in one category is the same offer.
+        seen_prices: set[tuple] = set()
+        unique = []
+        for d in picked:
+            sig = (d.get("price_value"), d.get("was_value"))
+            if d.get("was_value") and sig in seen_prices:
+                continue
+            seen_prices.add(sig)
+            unique.append(d)
+        picked = unique
         row = {
             "key": key,
             "label": cat.get("label") or key,
@@ -2609,7 +2774,8 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
         }
         if label:
             row["two_person_label"] = label
-            row["two_person_found"] = sum(1 for d in picked if d.get("two_person"))
+            row["two_person_found"] = len({d["title"].lower() for d in picked
+                                           if d.get("two_person")})
         out["categories"].append(row)
 
     # Owner: "give me up to 10". The three categories are a filter he asked for,
@@ -2626,8 +2792,20 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
         cats = " ".join(c or "" for c in (d.get("categories") or [])).lower()
         return any(w in cats for w in ("restaurant", "food & drink", "food & drinks"))
 
+    # Owner, 2026-12-10: the spare rows filled with "4 Online Courses - Excel"
+    # and "IELTS Academic Online Course", which are not a deal to go out to.
+    # Only a day out survives: an experience, spa, activity or bundle.
+    def _is_day_out(d: dict) -> bool:
+        cats = " ".join(c or "" for c in (d.get("categories") or [])).lower()
+        if any(w in cats for w in ("online learning", "travel", "shopping")):
+            return False
+        return any(w in cats for w in ("beauty & spas", "activities", "bundle",
+                                       "health & fitness", "experiences",
+                                       "food & drink", "restaurant"))
+
     spare = [d for d in pool
-             if d["title"].lower() not in used and not _is_meal(d)]
+             if d["title"].lower() not in used and not _is_meal(d)
+             and _is_day_out(d)]
     if spare:
         out["categories"].append({
             "key": "nearby",
@@ -3776,19 +3954,34 @@ def _standing_lines(st: dict, indent: str = "      ") -> list[str]:
              if any(str(r["stats"].get(k, "")) != "" for r in st["rows"])]
     out.append(indent + "  " + f"{'#':>3} {'Team':<24}" + "".join(
         f"{STANDINGS_HEAD.get(k, k):>{_col_width(k)}}" for k in shown))
+    last_note = None
     for r in st["rows"]:
         stt = r["stats"]
         rank = r["rank"] if r["rank"] is not None else ""
         # The note ESPN attaches to a row ("Advances to round of 16") is part
         # of the table, so the plain-text copy carries it too; without it the
-        # email and the page disagreed about what the same table said.
-        qual = f"  {{{r['note']}}}" if r.get("note") else ""
+        # email and the page disagreed about what the same table said. It is
+        # printed once at the start of each run of identical notes rather than
+        # on all eight rows - Owner, 2026-12-10: "Dont repeat things."
+        qual = f"  {{{r['note']}}}" if r.get("note") and r["note"] != last_note else ""
+        last_note = r.get("note")
         out.append(indent + "  " + f"{rank:>3} {r['team'][:24]:<24}" + "".join(
             f"{stt.get(k, ''):>{_col_width(k)}}" for k in shown) + qual)
     band = _qualification_bands(st["rows"])
     if band:
         out.append(f"{indent}  In brief: {band}")
     return out
+
+
+def _prices_all_down(prices: dict) -> bool:
+    """True when every watched part failed for the same reason.
+
+    Eight identical "the price source could not be reached" lines under eight
+    headings is the repetition the owner objects to; one line says the same
+    thing.
+    """
+    items = prices.get("items") or []
+    return bool(items) and all(i.get("error") and not i.get("offers") for i in items)
 
 
 def render_text(data: dict, today: dt.date | None = None) -> str:
@@ -3852,8 +4045,6 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                 out.append(f"    ({g['error']})")
         if ahead.get("error"):
             out.append(f"  {ahead['error']}")
-        if ahead.get("excluded") and not any(g["items"] for g in ahead.get("groups") or []):
-            out.append(f"  Never suggested (you removed): {', '.join(ahead['excluded'])}")
         out.append("")
 
     more = data.get("suggest_more") or []
@@ -3920,12 +4111,14 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
             else:
                 out.append(f"  {cat['label']}: nothing found in this window "
                            f"({cat['months']} months)")
-            # Only worth saying when there WERE deals in the category. On an
-            # empty category it read as a second failure and told the owner
-            # nothing: "Massages: nothing found" already said it.
-            if cat["items"] and "two_person_found" in cat and not cat["two_person_found"]:
-                out.append(f"    {cat.get('two_person_label') or 'Two-person'}: "
-                           "no two-person offers found in this window")
+        # Said ONCE for the whole section, not under every card. Owner,
+        # 2026-12-10: "Dont repeat things." The information is still here, and
+        # the rows that ARE for two already carry the label.
+        pair_cats = [c for c in loc.get("categories") or []
+                     if c["items"] and "two_person_found" in c]
+        if pair_cats and not any(c["two_person_found"] for c in pair_cats):
+            out.append(f"  {pair_cats[0].get('two_person_label') or 'Two-person'}: "
+                       "no two-person offers found in this window")
         if loc.get("error"):
             out.append(f"  {loc['error']}")
         if loc.get("note"):
@@ -3934,12 +4127,22 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
 
     prices = data.get("prices") or {}
     if prices.get("enabled"):
+        # Same error under eight headings is said once, at the top.
+        said: set[str] = set()
+
+        def err_line(item: dict) -> None:
+            e = item.get("error") or ""
+            if e and e not in said:
+                said.add(e)
+                out.append(f"    {e}" + (" - every watched part this run" if
+                                         _prices_all_down(prices) else ""))
+
         feats = [i for i in (prices.get("items") or []) if i.get("featured")]
         rest = [i for i in (prices.get("items") or []) if not i.get("featured")]
         for item in feats:
-            out.append(f"  {item['label'].upper()} - BEST PRICES NOW")
-            if item.get("error"):
-                out.append(f"    {item['error']}")
+            out.append(f"  {item['label'].upper()} - BEST PRICES NOW "
+                       f"(cheapest first)")
+            err_line(item)
             for o in (item.get("offers") or [])[:prices.get("top_n") or 3]:
                 cond = "USED" if o.get("condition") == "used" else "new"
                 stock = f" [{o['stock']}]" if o.get("stock") else ""
@@ -3948,17 +4151,16 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                            f"{_kind_word(item, o)}{stock}{beat}")
                 out.append(f"                {o['title']}")
                 out.append(f"                {o['url']}")
-            if item.get("all_count"):
-                out.append(f"    ({item['all_count']} listings with a price were "
-                           f"compared, cheapest first)")
+            if (item.get("all_count") or 0) > 1:
+                out.append(f"    ({item['all_count']} listings compared, "
+                           f"cheapest first)")
             out.append("")
         if rest:
             out.append("OTHER PARTS YOU WATCH")
         for item in rest:
             n = prices.get("top_n") or 3
             out.append(f"  {item['label']} - the {n} cheapest found")
-            if item.get("error"):
-                out.append(f"    {item['error']}")
+            err_line(item)
             for o in (item.get("offers") or [])[:n]:
                 kind = _kind_word(item, o)
                 cond = "USED" if o.get("condition") == "used" else "new"
@@ -3968,9 +4170,9 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                            f"{kind}{stock}{beat}")
                 out.append(f"                {o['title']}")
                 out.append(f"                {o['url']}")
-            if item.get("all_count"):
-                out.append(f"    ({item['all_count']} listings with a price were "
-                           f"compared)")
+            if (item.get("all_count") or 0) > 1:
+                out.append(f"    ({item['all_count']} listings compared, "
+                           f"cheapest first)")
         out.append("")
 
     dd = data.get("deals") or {}
@@ -4048,9 +4250,12 @@ def _standing_table_html(st: dict, ink: str, muted: str) -> str:
                       for k in shown)
             + "</tr>")
     body = []
+    last_note = None
     for r in st["rows"]:
         q = r["stats"]
-        tag = r["note"] or ""
+        # Once per run of identical notes, not once per row.
+        tag = (r["note"] or "") if (r["note"] or "") != last_note else ""
+        last_note = r["note"] or ""
         dot = ("background:#15803d" if "round of 16" in tag
                else "background:#b45309" if "playoff" in tag
                else "background:#b91c1c" if "Eliminated" in tag
@@ -4332,11 +4537,13 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                     f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                     f'{esc(cat["label"])}: nothing found in this window '
                     f'({cat["months"]} months)</div>')
-            if cat["items"] and "two_person_found" in cat and not cat["two_person_found"]:
-                local_rows.append(
-                    f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
-                    f'{esc(cat.get("two_person_label") or "Two-person")}: '
-                    f'no two-person offers found in this window</div>')
+        pair_cats = [c for c in loc.get("categories") or []
+                     if c["items"] and "two_person_found" in c]
+        if pair_cats and not any(c["two_person_found"] for c in pair_cats):
+            local_rows.append(
+                f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
+                f'{esc(pair_cats[0].get("two_person_label") or "Two-person")}: '
+                f'no two-person offers found in this window</div>')
         if loc.get("error"):
             local_rows.append(f'<div style="font-size:12px;color:{muted};margin:4px 0 0">'
                               f'{esc(loc["error"])}</div>')
@@ -4376,8 +4583,7 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
             if item.get("all_count", 0) > 1:
                 price_rows.append(
                     f'<div style="font-size:11px;color:{muted};margin:2px 0 8px">'
-                    f'{item["all_count"]} listings with a price were compared, '
-                    f'cheapest first</div>')
+                    f'{item["all_count"]} listings compared, cheapest first</div>')
         for item in rest:
             n = prices.get("top_n") or 3
             price_rows.append(head(f'{item["label"]} &middot; the {n} cheapest found'))
