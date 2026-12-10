@@ -506,10 +506,21 @@ def _sport_detail_html(blocks: list[dict]) -> str:
         # sport, so this block would list every Grand Prix twice on one page.
         if b.get("calendar_error"):
             parts.append(f'<p class="note">{_esc(b["calendar_error"])}</p>')
-        if not b.get("events"):
-            parts.append('<p class="small muted">Nothing of yours in this window '
-                         '- the next events are in Coming up below.</p>')
     return "".join(parts)
+
+
+def _quiet_sports(blocks: list[dict]) -> str:
+    """One line listing the sports with nothing in the window.
+
+    Owner, 2026-12-10: "Dont repeat things." This used to print
+    "Nothing of yours in this window - the next events are in Coming up below"
+    under five separate headings on the same screen.
+    """
+    quiet = [b["sport"] for b in blocks if not b.get("events")]
+    if not quiet or len(quiet) == len(blocks):
+        return ""
+    return ('<p class="small muted">Nothing in this window: '
+            + _esc(", ".join(quiet)) + '. Their next dates are in Coming up.</p>')
 
 
 def _standings_html(tables: list[dict]) -> str:
@@ -538,9 +549,12 @@ def _standings_html(tables: list[dict]) -> str:
                         for k in keys[:2])
                 + "".join(f"<th>{_esc(labels[k])}</th>" for k in shown))
         body = []
+        last_note = None
         for r in t["rows"]:
             s = r["stats"]
-            note = (f' <span class="qual">{_esc(r["note"])}</span>' if r["note"] else "")
+            note = (f' <span class="qual">{_esc(r["note"])}</span>'
+                    if r["note"] and r["note"] != last_note else "")
+            last_note = r["note"]
             body.append(
                 f'<tr><td class="num">{_esc(r["position"])}</td>'
                 f'<td>{_esc(r["team"])}{note}</td>'
@@ -639,12 +653,9 @@ def _coming_up_html(cu: dict, more: list[dict] | None = None) -> str:
         body.append(f'<p class="note">{_esc(err)}</p>')
     if cu.get("error"):
         body.append(f'<p class="note">{_esc(cu["error"])}</p>')
-    # Owner, 2026-11-21: naming the muted sports every run ("Never suggested,
-    # because you removed them: Cycling, Gymnastics") read as a suggestion he
-    # had been denied. It is only worth a line when there was nothing else.
-    if cu.get("excluded") and not any(g["items"] for g in groups):
-        body.append('<p class="note">Never shown, because you removed them: '
-                    f'{_esc(", ".join(cu["excluded"]))}</p>')
+    # No "Never shown, because you removed them: Cycling, Gymnastics" line.
+    # Owner, 2026-12-10: it appeared twice and asked him why a sport he had
+    # removed was being raised at all. A muted sport is simply absent.
     if not body:
         body.append('<p class="note">Nothing dated is coming up for the sports you '
                     'follow.</p>')
@@ -707,11 +718,13 @@ def _fixtures_html(blocks: list[dict]) -> str:
                      if any(str(r["stats"].get(k, "")) != "" for r in t["rows"])]
             head_cells = "".join(f'<th>{_esc(STANDINGS_HEAD.get(k, k))}</th>' for k in shown)
             body_rows = []
+            last_note = None
             for r in t["rows"]:
                 cells = "".join(f'<td class="num">{_esc(str(r["stats"].get(k, "")))}</td>'
                                 for k in shown)
                 tag = (f' <span class="qual">{_esc(r["note"])}</span>'
-                       if r.get("note") else "")
+                       if r.get("note") and r["note"] != last_note else "")
+                last_note = r.get("note")
                 body_rows.append(f'<tr><td class="num">{_esc(str(r["position"] or ""))}</td>'
                                  f'<td>{_esc(r["team"])}{tag}</td>{cells}</tr>')
             bands = (f'<p class="small muted">{_esc(t["bands"])}</p>'
@@ -768,15 +781,15 @@ def _prices_html(blocks: list[dict]) -> str:
             + "</h4><ul>" + "".join(rows) + "</ul>"
             + (f'<p class="small"><strong>Below market:</strong></p><ul>{below}</ul>'
                if below else "")
-            + (f'<p class="small muted">({b["count"]} listings with a price were compared, '
-               f'cheapest first. New and second-hand both counted; a saving is only ever '
-               f'the difference between two listed prices.)</p>' if b["count"] > 1 else "")
+            + (f'<p class="small muted">{b["count"]} listings compared, '
+               f'cheapest first</p>' if b["count"] > 1 else "")
             + '</div>')
     return ('<section class="card prices" id="prices">'
             '<h2>Best prices right now</h2>'
             '<p class="small muted">The parts you are watching, cheapest real listing first. '
             'Nothing here is estimated - a saving is the difference between two prices that '
-            'were actually published.</p>' + "".join(cards) + "</section>")
+            'were actually published. New and second-hand are both counted.</p>'
+            + "".join(cards) + "</section>")
 
 
 def _deals_html(groups: list[dict]) -> str:
@@ -878,9 +891,10 @@ def _local_html(loc: dict) -> str:
         else:
             body.append(f'<p class="note">{_esc(c["label"])}: '
                         f'{_esc(c.get("error") or "nothing found in this window")}</p>')
-        if "two_person_found" in c and not c["two_person_found"]:
-            body.append(f'<p class="note">{_esc(c.get("two_person_label") or "Two-person")}: '
-                        'no two-person offer was on the pages read this run</p>')
+        # A "no two-person offer" line per category was itself repetition: it
+        # printed under every card that has no couple's deal, and the rows that
+        # ARE for two already carry a "For two / couples" chip. Silence says it.
+
     if loc.get("error"):
         body.append(f'<p class="note">{_esc(loc["error"])}</p>')
     if loc.get("note"):
@@ -982,12 +996,6 @@ def build_sports(data: dict, today: dt.date | None = None,
     removed_ser = FR.removed_series(follow_cfg)
     only_ser = FR.series_only(follow_cfg)
     pref = data.get("preferences", {})
-    pref_rows = "".join(
-        f'<tr><td>{html.escape(s["sport"])}</td>'
-        f'<td class="num">{s["event_count"]}</td>'
-        f'<td>{html.escape(", ".join(ser for ser in s["series"] if FR.series_allowed({"sport": s["sport"], "series": ser}, only_ser) and ser.strip().lower() not in removed_ser))}</td></tr>'
-        for s in pref.get("sports", [])
-    )
 
     # The "pruned as already finished" line is gone. It listed every expired
     # event by name, so the page carried the MotoGP and NASCAR rounds the owner
@@ -1009,9 +1017,9 @@ def build_sports(data: dict, today: dt.date | None = None,
                 if r["events"]:
                     nxt = html.escape(f'{r["next_name"]} - {r["next"]}'.strip(" -"))
                 elif r["live_source"]:
-                    nxt = "live fixtures - see the digest"
+                    nxt = "live fixtures - see Fixtures below"
                 else:
-                    nxt = "nothing in the window"
+                    nxt = "none on your list - next dates in Coming up"
             else:
                 nxt = "muted - no digest section shows this sport"
             trs.append(
@@ -1037,7 +1045,9 @@ def build_sports(data: dict, today: dt.date | None = None,
         'and the local matching.</p></div>')
 
     research = research if research is not None else load_research_snapshot()
-    sports_detail_html = _sport_detail_html(research.get("sports_detail") or [])
+    detail_blocks = research.get("sports_detail") or []
+    sports_detail_html = (_sport_detail_html(detail_blocks)
+                          + _quiet_sports(detail_blocks))
     fixtures_html = _fixtures_html(research.get("fixtures") or [])
     coming_up_html = _coming_up_html(research.get("coming_up") or {},
                                      research.get("suggest_more") or [])
@@ -1074,11 +1084,6 @@ def build_sports(data: dict, today: dt.date | None = None,
   can always see it and turn it back on with <code>MANAGE_SPORTS.bat</code>. Nothing here was added that
   you did not ask for.</p>
   {follow_table or '<p class="muted small">No sports are listed yet. Add one with <code>MANAGE_SPORTS.bat</code>.</p>'}
-  <h3>Series behind each sport</h3>
-  <table>
-    <tr><th>Sport</th><th>Events</th><th>Series</th></tr>
-    {pref_rows}
-  </table>
 </section>
 
 {fixtures_html}
