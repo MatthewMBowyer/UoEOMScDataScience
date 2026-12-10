@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T16:31:46+00:00",
+ "generated_at": "2026-12-10T17:32:15+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -14,9 +14,9 @@
   "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 259.1,
-  "total_active_hours": 399.6,
-  "live_hours": 0.59
+  "total_cost_usd": 260.25,
+  "total_active_hours": 400.5,
+  "live_hours": 0.12
  },
  "night": {
   "running": 1,
@@ -50,8 +50,8 @@
    {
     "project": "ctt_invoice_automation",
     "role": "reviewer",
-    "running_hours": 0.59,
-    "conversation": "fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9"
+    "running_hours": 0.12,
+    "conversation": "f582c59d-ac21-4cf4-a247-da971d3a0ca8"
    }
   ],
   "driven_count": 1
@@ -64,11 +64,11 @@
    "driven": true,
    "kind": "generic",
    "role": "reviewer",
-   "conversation": "fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9",
+   "conversation": "f582c59d-ac21-4cf4-a247-da971d3a0ca8",
    "conversation_status": "running",
    "live": true,
-   "running_hours": 0.59,
-   "started_at": "2026-12-10T15:56:08+00:00",
+   "running_hours": 0.12,
+   "started_at": "2026-12-10T17:25:16+00:00",
    "chats": [
     {
      "role": "planner",
@@ -90,18 +90,18 @@
     },
     {
      "role": "reviewer",
-     "conversation": "fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9",
+     "conversation": "f582c59d-ac21-4cf4-a247-da971d3a0ca8",
      "status": "running",
-     "started_at": "2026-12-10T15:56:08+00:00"
+     "started_at": "2026-12-10T17:25:16+00:00"
     }
    ],
-   "cost_usd": 28.76,
-   "requests": 4566,
-   "active_hours": 21.12,
-   "last_action": "2026-12-10T15:56:08+00:00 started reviewer fd66d8d5-e8eb-4aed-b946-f9e3b06bb6a9",
+   "cost_usd": 29.91,
+   "requests": 4750,
+   "active_hours": 22.08,
+   "last_action": "2026-12-10T17:25:16+00:00 started reviewer f582c59d-ac21-4cf4-a247-da971d3a0ca8",
    "blocker": "",
    "attention": "",
-   "progress_note": "CMi is in the reviewing stage: planned reviewer iteration chunk boundary; continuing the same review with a compact continuity handoff. Usage so far: measured: $28.10/$120.00, 4481/30000 requests.",
+   "progress_note": "CMi is in the reviewing stage: planned reviewer iteration chunk boundary; continuing the same review with a compact continuity handoff. Usage so far: measured: $29.86/$120.00, 4721/30000 requests.",
    "generation": 1
   },
   {
@@ -114,7 +114,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 94.89,
+   "running_hours": 95.9,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -390,7 +390,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1134.75,
+   "running_hours": 1135.76,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -827,7 +827,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1813.09,
+   "running_hours": 1814.1,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
