@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T21:56:45+00:00",
+ "generated_at": "2026-12-10T22:56:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -14,9 +14,9 @@
   "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 264.08,
-  "total_active_hours": 404.8,
-  "live_hours": 0.48
+  "total_cost_usd": 265.28,
+  "total_active_hours": 405.8,
+  "live_hours": 1.48
  },
  "night": {
   "running": 1,
@@ -50,7 +50,7 @@
    {
     "project": "ctt_invoice_automation",
     "role": "reviewer",
-    "running_hours": 0.48,
+    "running_hours": 1.48,
     "conversation": "89744c59-a010-4776-a1aa-735503c38c81"
    }
   ],
@@ -67,7 +67,7 @@
    "conversation": "89744c59-a010-4776-a1aa-735503c38c81",
    "conversation_status": "running",
    "live": true,
-   "running_hours": 0.48,
+   "running_hours": 1.48,
    "started_at": "2026-12-10T21:28:13+00:00",
    "chats": [
     {
@@ -95,9 +95,9 @@
      "started_at": "2026-12-10T21:28:13+00:00"
     }
    ],
-   "cost_usd": 33.74,
-   "requests": 5383,
-   "active_hours": 26.41,
+   "cost_usd": 34.94,
+   "requests": 5569,
+   "active_hours": 27.41,
    "last_action": "2026-12-10T21:28:13+00:00 reviewer exceeded 150m; interrupted; fresh reviewer started",
    "blocker": "",
    "attention": "",
@@ -114,7 +114,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 100.31,
+   "running_hours": 101.31,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -390,7 +390,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1140.17,
+   "running_hours": 1141.17,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -827,7 +827,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1818.5,
+   "running_hours": 1819.5,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
