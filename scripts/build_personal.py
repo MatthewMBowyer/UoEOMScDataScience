@@ -750,7 +750,17 @@ def _prices_html(blocks: list[dict]) -> str:
     """Item 7: the watched parts with their cheapest real listings."""
     if not blocks:
         return ""
+    all_down = bool(blocks) and all(b["error"] and not b["offers"] for b in blocks)
     cards = []
+    if all_down:
+        # One line for the outage, then the parts by name. Eight copies of the
+        # same sentence is exactly the repetition the owner objects to.
+        cards.append(f'<p class="note">{_esc(blocks[0]["error"])} - '
+                     f'every watched part this run, retried next run.</p>')
+        cards.append('<ul class="small muted">' + "".join(
+            f'<li>{_esc(b["label"])}</li>' for b in blocks) + '</ul>')
+        return ('<section class="card prices" id="prices">'
+                '<h2>Best prices right now</h2>' + "".join(cards) + '</section>')
     for b in blocks:
         if b["error"]:
             cards.append(f'<div class="price res"><h4>{_esc(b["label"])}</h4>'
@@ -781,8 +791,8 @@ def _prices_html(blocks: list[dict]) -> str:
             + "</h4><ul>" + "".join(rows) + "</ul>"
             + (f'<p class="small"><strong>Below market:</strong></p><ul>{below}</ul>'
                if below else "")
-            + (f'<p class="small muted">{b["count"]} listings compared, '
-               f'cheapest first</p>' if b["count"] > 1 else "")
+            + (f'<p class="small muted">{b["count"]} listings compared</p>'
+               if b["count"] > 1 else "")
             + '</div>')
     return ('<section class="card prices" id="prices">'
             '<h2>Best prices right now</h2>'
@@ -1010,6 +1020,9 @@ def build_sports(data: dict, today: dt.date | None = None,
     rows_follow = follow_rows(follow or {}, data, events)
     if rows_follow:
         trs = []
+        # A source quote printed once already does not need printing again on
+        # the next row that shares it. Owner: "Dont repeat things."
+        done_sources: set[str] = set()
         for r in rows_follow:
             state = ('<span class="tag on">On</span>' if r["enabled"]
                      else '<span class="tag off">Off</span>')
@@ -1017,23 +1030,33 @@ def build_sports(data: dict, today: dt.date | None = None,
                 if r["events"]:
                     nxt = html.escape(f'{r["next_name"]} - {r["next"]}'.strip(" -"))
                 elif r["live_source"]:
-                    nxt = "live fixtures - see Fixtures below"
+                    nxt = "see Fixtures"
                 else:
-                    nxt = "none on your list - next dates in Coming up"
+                    nxt = "see Coming up"
             else:
-                nxt = "muted - no digest section shows this sport"
+                nxt = "-"
+            src = r["source"] or ""
+            src_cell = ('<span class="muted">as above</span>'
+                        if src in done_sources else html.escape(src))
+            done_sources.add(src)
             trs.append(
                 f'<tr{" class=\"off\"" if not r["enabled"] else ""}>'
                 f'<td>{html.escape(r["sport"])}</td>'
                 f'<td>{state}</td>'
                 f'<td class="num">{r["events"] if r["enabled"] else "-"}</td>'
                 f'<td>{nxt}</td>'
-                f'<td class="small muted">{html.escape(r["source"])}</td></tr>')
+                f'<td class="small muted">{src_cell}</td></tr>')
         follow_table = (
             '<table class="follow">'
             '<tr><th>Sport</th><th>State</th><th>Events</th>'
             '<th>Next event</th><th>Where the follow came from</th></tr>'
             + "".join(trs) + '</table>')
+        if any(not r["enabled"] for r in rows_follow):
+            # Said once, under the table, instead of on every muted row.
+            follow_table += ('<p class="small muted">Off means no digest section '
+                             'shows this sport; the row stays only so you can turn '
+                             'it back on. "as above" means the same source as the '
+                             'row above it.</p>')
 
     pointer = (
         '<div class="pointer"><strong>Add or remove a sport - the easy switch</strong>'
