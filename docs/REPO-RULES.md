@@ -1,11 +1,3 @@
-# Repo rules for this project (ready to install)
-
-`AGENTS.md` is owner-controlled, so the agent cannot create it. Rename this file
-to `AGENTS.md` in the repository root (or run `INSTALL_AGENTS_MD.bat`) and every
-future agent session in this folder inherits it.
-
----
-
 # AGENTS.md — UoEOMScDataScience
 
 Repository skill file. It exists so a future session does not relearn the hard
@@ -13,9 +5,9 @@ parts. Keep it about how this repo works, not about any one task.
 
 ## What this repo is
 
-A static e-portfolio (plain HTML/CSS/JS, no bundler, no package manager) plus two
-unlisted personal pages, `sports.html` and `good_hubby.html`. Those two are not
-private: the repository is public and Pages serves them.
+A static e-portfolio (plain HTML/CSS/JS, no bundler, no package manager) plus
+three unlisted personal pages: `sports.html`, `good_hubby.html` and `Cute.html`.
+None of them are private: the repository is public and Pages serves them.
 
 Served by GitHub Pages from **`main`, root path**. There is no build step for the
 portfolio pages. `sports.html` and `good_hubby.html` ARE build artefacts and must
@@ -34,6 +26,100 @@ never be hand-edited.
 | `personal/data/follow.json` | Followed sports, competitions, local deals, price watch |
 | `personal/data/research.json` | Snapshot of the last gather; the page renders THIS |
 | `.github/workflows/personal-digest.yml` | Daily email + daily page publish |
+| `Cute.html` | Chloe's page: 6 message banks + `relationshipImages`. Hand-written, not generated |
+| `photos-in/` | Where the owner drops new photos. Gitignored, never committed |
+| `images/cute/` | Published photos: resized, EXIF-stripped, random names |
+| `personal/data/cute-log.json` | Every cute-page suggestion and verdict. Read it before suggesting |
+
+## The Chloe page: "I want to add cute pics"
+
+`Cute.html` is the owner's gift page for Chloe. It is a single hand-written file
+that holds 6 message banks (`badDay`, `pumpedUp`, `missMe`, `loveYou`, `special`,
+`badBody`, 202 lines total) and a `relationshipImages` array of 43 photos, all
+served from the public repo. The owner knows this and accepts it. He chose
+"hard to guess, not private" over moving it off the public host.
+
+When he says any of: "add cute pics", "add photos to Chloe's page", "update the
+cute page", "suggest new wording for the cute page" - this section is the whole
+brief. Do not design a new pipeline, do not propose a private host, and do not
+scaffold `scripts/build_cute.py` unless a step below actually needs it.
+
+### Where photos go
+
+`photos-in\` in the repo root. It is gitignored. He drops files there and says in
+chat what each one is - for example "the first two are from Whitby, the third is
+her new haircut, drop the old gym line".
+
+If `photos-in\` does not exist, create it and add `photos-in/` to `.gitignore`
+before asking him for anything else.
+
+### What to do with a new batch, in order
+
+1. Read every file in `photos-in/`. Ignore anything already in `images/`.
+2. Re-save each one, which strips EXIF (location, camera, date). Never skip this:
+   phone photos carry GPS and the repo is public.
+3. Resize to 900px wide, save as WebP, quality 75. The page displays photos at
+   most 500px (`.photo` max-width), so 900 is retina enough. Target 100-150 KB
+   each. A 1.6 MB phone photo must not go in as-is.
+4. Name it randomly, 12 hex characters plus `.webp`, under `images/cute/`.
+   Random, not sequential: `RelationshipImage1.jpg` is guessable and that is the
+   one thing his chosen privacy level depends on.
+5. Append the new paths to the `relationshipImages` array in `Cute.html`.
+6. Move the originals to `photos-in/archive/` so a second run cannot double-add
+   them.
+7. Fix the two known bugs while you are in there:
+   - `images/June20261.jpeg` is referenced with a capital J but the file on disk
+     is `june20261.jpeg`, so it 404s. Renaming it during ingest fixes it.
+   - `Cute.html` has no `noindex` meta tag. Add
+     `<meta name="robots" content="noindex, nofollow" />` like `sports.html` has,
+     and add `Disallow: /Cute.html` and `Disallow: /images/cute/` to
+     `robots.txt`.
+
+### Wording changes
+
+He will describe what he wants in chat, in plain English. Treat it as an edit to
+`Cute.html`'s `messages` object, nothing more:
+
+- Removing a line means deleting that string from its bank.
+- Adding a line means adding a string to the bank he named.
+- If he does not name a bank, ask which one. Do not guess.
+- Keep his voice. These are his words to Chloe, not copy to improve.
+- Never repeat a line that is already in the file.
+
+### Non-repetition across runs
+
+Every suggestion you make, and every change you apply, gets appended to
+`personal/data/cute-log.json` with the date and whether he accepted or rejected
+it. Read that file first on every run and never suggest anything already in it.
+Without the log each run regresses to the same safe advice, which is the thing he
+specifically asked to avoid. If the file does not exist, create it.
+
+Do not rely on prompt edits alone for this. He edits those freely; the log is
+what actually enforces it.
+
+### Verify before reporting
+
+```
+python3 - <<'EOF'
+import os,re
+h=open('Cute.html',encoding='utf-8').read()
+refs=re.findall(r"'images/([^']+)'",h)
+disk=set(os.listdir('images'))
+print("missing:",[r for r in refs if r not in disk])
+EOF
+```
+
+Every referenced file must exist, including the two whose case is wrong today.
+Then confirm no photo in `images/cute/` is over 250 KB and none still has EXIF.
+
+### Publishing
+
+He asked for one keypress. Commit on a branch, tell him the branch name and the
+count of photos added, and push only when he says to publish. Then squash-merge
+to `main` so Pages picks it up. Never push straight to `main`.
+
+His Windows path for this repo is in the environment section below. Give him that
+path, never a sandbox path and never a `localhost` URL.
 
 ## The rule that caused the most wasted work
 

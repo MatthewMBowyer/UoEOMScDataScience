@@ -48,3 +48,8 @@ research.json
 # Byte-code: an artefact of running the tests, never a deliverable.
 __pycache__/
 *.pyc
+
+# Photos dropped here for the Chloe page. Processed into images/cute/, then
+# moved to photos-in/archive/. Never committed: the site only needs the
+# resized copies.
+photos-in/

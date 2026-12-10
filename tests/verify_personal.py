@@ -226,12 +226,13 @@ def test_digest_with_frozen_clock() -> None:
     check("AC-P7 5 Oct digest omits Petit Le Mans (already run)", "Petit Le Mans" not in out)
     check("AC-P7 5 Oct digest flags no special days", "Nothing in this window" in out)
 
-    # 24 Oct 2026: MotoGP Australia and Talladega on the 25th. Talladega is a
-    # NASCAR round and NASCAR is in `removed_series`, so the reminder list must
-    # NOT carry it: asserting its presence was pinning the bug that let a
-    # removed series sit at the top of the email.
+    # 24 Oct 2026: MotoGP Australia and Talladega on the 25th. Both are now out
+    # of scope - owner, 2026-12-10: "Motorsport only ever include F1 and F1
+    # esports, trackmania. Nothing else" - so the reminder list must carry
+    # neither. Asserting the MotoGP round was pinning the old behaviour.
     out = run_digest("2026-10-24")
-    check("AC-P7 24 Oct digest includes the MotoGP Australian GP", "MotoGP Australian Grand Prix" in out)
+    check("AC-P7 24 Oct digest omits MotoGP now that only F1 is in scope",
+          "MotoGP Australian Grand Prix" not in out, "MotoGP leaked")
     check("AC-R16 24 Oct digest omits the removed NASCAR round",
           "NASCAR at Talladega" not in out, "removed series leaked")
 
@@ -1134,9 +1135,11 @@ def test_sport_list_is_first_class_and_complete() -> None:
     evidenced |= {"Football"}   # his UEFA Champions League follow, news[0]
     check("AC-194 every evidenced sport is in the delivered follow list",
           evidenced <= names, f"missing {sorted(evidenced - names)}")
-    check("AC-194 all nine are present",
+    # Eight, not nine: "F1" was a separate row until Motorsport became the
+    # single home for F1, F1 esports and Trackmania (owner, 2026-12-10).
+    check("AC-194 every sport on the list is present",
           names == {"Motorsport", "Tennis", "Football", "Cycling",
-                    "Gymnastics", "Weightlifting", "Padel", "Rugby", "F1"},
+                    "Gymnastics", "Weightlifting", "Padel", "Rugby"},
           str(sorted(names)))
     # Not "every row is enabled": the owner switched Cycling and Gymnastics off
     # on 2026-11-05 ("I never wanna see cycling and gymnastics"), so requiring
@@ -1172,7 +1175,7 @@ def test_follow_edit_cli_contract() -> None:
     shown = run("--show")
     check("AC-141 --show exits 0", shown.returncode == 0, shown.stderr[-200:])
     check("AC-141 --show prints the sport list with on/off state",
-          "Sports (9)" in shown.stdout and "[on ]" in shown.stdout, shown.stdout[:400])
+          "Sports (8)" in shown.stdout and "[on ]" in shown.stdout, shown.stdout[:400])
 
     check("AC-141 add-sport and remove-sport are real subcommands",
           "add-sport" in run("--help").stdout and "remove-sport" in run("--help").stdout)
