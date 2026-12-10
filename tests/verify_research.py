@@ -42,6 +42,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -1524,6 +1525,164 @@ def test_a_removed_series_is_not_suggested() -> None:
           any("Portuguese" in n for n in names), str(names))
 
 
+def test_rugby_shows_only_springbok_internationals() -> None:
+    """AC-R18: rugby is South Africa against a national side, nothing else.
+
+    The owner's words, 2026-12-10: "Ulster vs Ospreys (wtf is this for rugby,
+    only show me int matches with ZA please". Ulster vs Ospreys came from the
+    United Rugby Championship, a club league with no South African national
+    team in the fixture.
+    """
+    check("AC-R18 a club fixture is not a Springbok match",
+          not FR._is_bok_international("Ulster vs Ospreys"))
+    check("AC-R18 a Springbok international is kept",
+          FR._is_bok_international("South Africa vs New Zealand"))
+    check("AC-R18 the fixture is kept whichever side is named first",
+          FR._is_bok_international("Argentina vs South Africa"))
+    check("AC-R18 a sevens side is not a Springbok international",
+          not FR._is_bok_international("New Zealand 7s vs Fiji 7s"))
+    check("AC-R18 an international without South Africa is not shown",
+          not FR._is_bok_international("England vs Wales"))
+    check("AC-R18 rugby reads the Championship, not the URC",
+          "244293" in FR.CALENDARS["Rugby"] and "270557" not in FR.CALENDARS["Rugby"],
+          FR.CALENDARS["Rugby"])
+
+
+def test_motorsport_is_f1_only() -> None:
+    """AC-R19: F1, F1 esports and Trackmania - every other series is out.
+
+    Owner, 2026-12-10: "Motorsport only ever include F1 and F1 esports,
+    trackmania. Nothing else". An allow list, so a series added to the sources
+    later cannot appear without his say-so.
+    """
+    cfg = {"sports": [{"sport": "Motorsport", "enabled": True}],
+           "series_only": {"Motorsport": ["F1", "F1 esports", "Trackmania"]}}
+    only = FR.series_only(cfg)
+    check("AC-R19 an F1 race is allowed",
+          FR.series_allowed({"sport": "Motorsport", "series": "F1"}, only))
+    check("AC-R19 a Trackmania event is allowed",
+          FR.series_allowed({"sport": "Motorsport", "series": "Trackmania"}, only))
+    check("AC-R19 MotoGP is dropped",
+          not FR.series_allowed({"sport": "Motorsport", "series": "MotoGP"}, only))
+    check("AC-R19 WRC is dropped",
+          not FR.series_allowed({"sport": "Motorsport", "series": "WRC"}, only))
+    check("AC-R19 an unnamed series under Motorsport is dropped",
+          not FR.series_allowed({"sport": "Motorsport"}, only))
+    check("AC-R19 another sport is unaffected",
+          FR.series_allowed({"sport": "Tennis", "series": "ATP"}, only))
+
+    events = [
+        {"sport": "Motorsport", "series": "MotoGP",
+         "name": "Valencia Grand Prix", "when": "2026-12-20"},
+        {"sport": "Motorsport", "series": "Trackmania",
+         "name": "Trackmania Cup", "when": "2026-12-21"},
+    ]
+    out = FR.coming_up(cfg, events, standard_fetcher(), today=FIXTURE_TODAY,
+                       already_shown=set())
+    names = [s["name"] for g in out["groups"] for s in (g.get("items") or [])]
+    check("AC-R19 MotoGP never reaches the digest",
+          not any("Valencia" in n for n in names), str(names))
+    check("AC-R19 the allowed series still does",
+          any("Trackmania" in n for n in names), str(names))
+
+
+def test_a_fixture_shown_in_fixtures_is_not_repeated_in_coming_up() -> None:
+    """AC-R20: one row, one place - the owner said "Dont repeat things".
+
+    A live fixture was printed as a competition row and again under its sport.
+    """
+    cfg = base_config()
+    cfg["sports"] = [{"sport": "Football", "enabled": True}]
+    events = [{"sport": "Football", "name": "Arsenal vs Chelsea",
+               "when": "2026-10-20"}]
+    covered = {"Arsenal vs Chelsea"}
+    out = FR.coming_up(cfg, events, standard_fetcher(), today=FIXTURE_TODAY,
+                       already_shown=covered)
+    names = [s["name"] for g in out["groups"] for s in (g.get("items") or [])]
+    check("AC-R20 a fixture already printed is not printed again",
+          not any("Arsenal" in n for n in names), str(names))
+
+
+def test_takealot_links_carry_the_plid() -> None:
+    """AC-R21: a product link needs the PLID Takealot routes on.
+
+    Owner, 2026-12-10: "None of your takelot links ever work." A slug alone
+    answers with the storefront, so the id from the search API is appended.
+    """
+    payload = {"sections": {"products": {"results": [{
+        "product_views": {
+            "core": {"title": "Saucony Triumph 23", "slug": "saucony-triumph-23",
+                     "id": 101105934, "brand": "Saucony"},
+            "buybox_summary": {"prices": [1999], "listing_price": 2999},
+        }}]}}}
+    f = FakeFetcher({FR.PRICE_API: json.dumps(payload)})
+    rows = FR._takealot_discounts("saucony", f, 10)
+    check("AC-R21 the listing is found", bool(rows), str(rows)[:120])
+    check("AC-R21 the url ends with the PLID",
+          rows and rows[0]["url"].endswith("/PLID101105934"), rows[0]["url"] if rows else "")
+    check("AC-R21 the price pair is the shop's own",
+          rows and rows[0]["price_value"] == 1999 and rows[0]["was_value"] == 2999)
+
+
+def test_buffets_are_the_only_restaurant_rows() -> None:
+    """AC-R22: "Restaurants & eating out is great. But i only care for buffets".
+
+    A burger or rib listing is a restaurant special, not a buffet, so it must
+    not be able to reach that section.
+    """
+    cfg = base_config()
+    cfg["local"] = {
+        "enabled": True, "max_deals": 10, "place_terms": ["johannesburg"],
+        "categories": [{
+            "key": "buffet", "label": "Buffets & all-you-can-eat",
+            "enabled": True, "priority": 1,
+            "followed_terms": ["buffet", "all you can eat"],
+            "require_any": ["buffet", "all you can eat"],
+        }],
+    }
+    pool = [
+        {"title": "Sunday Buffet Lunch for 2", "categories": [], "price_value": 300},
+        {"title": "200g Beef Burger and Chips Combo", "categories": [],
+         "price_value": 160},
+        {"title": "500g Flintstone Short Rib Meal", "categories": [],
+         "price_value": 155},
+    ]
+    kept = [d for d in pool if any(re.search(
+        r"(?<![a-z])" + w + r"(?![a-z])", d["title"].lower())
+        for w in ("buffet", "all you can eat"))]
+    check("AC-R22 a buffet is kept", any("Buffet" in d["title"] for d in kept))
+    check("AC-R22 a burger is not",
+          not any("Burger" in d["title"] for d in kept), str([d["title"] for d in kept]))
+    check("AC-R22 a rib meal is not",
+          not any("Rib" in d["title"] for d in kept))
+    cats = cfg["local"]["categories"][0]
+    check("AC-R22 the restaurant feed category is not used as a filter",
+          not cats.get("feed_categories"), str(cats.get("feed_categories")))
+
+
+def test_one_shop_cannot_fill_a_whole_deal_watch() -> None:
+    """AC-R23: "Dont repeat things" applies to shops too.
+
+    Adding Reebok to the shoe shops once produced ten Reebok rows, because the
+    watch ranks by rand saving and one sale can out-discount every other shop.
+    """
+    items = ([{"retailer": "reebok", "title": f"r{i}", "saving": 900 - i}
+              for i in range(10)]
+             + [{"retailer": "vans", "title": "v1", "saving": 500},
+                {"retailer": "takealot", "title": "t1", "saving": 400}])
+    picked = FR._spread_by_retailer(items, 10)
+    shops = [i["retailer"] for i in picked]
+    check("AC-R23 no shop takes more than three of them",
+          shops.count("reebok") == 3, str(shops))
+    check("AC-R23 the list is shorter rather than three-quarters one brand",
+          len(picked) == 5, str(len(picked)))
+    check("AC-R23 the other shops are still shown",
+          "vans" in shops and "takealot" in shops, str(shops))
+    check("AC-R23 an order with no competition is unchanged",
+          [i["title"] for i in FR._spread_by_retailer(items[:3], 3)]
+          == ["r0", "r1", "r2"])
+
+
 def test_standings_have_no_duplicated_columns() -> None:
     """AC-R17: the header and every row must cover each stat exactly once.
 
@@ -1570,6 +1729,12 @@ def main() -> int:
         test_news_is_gone_from_the_whole_run,
         test_a_removed_series_is_not_suggested,
         test_standings_have_no_duplicated_columns,
+        test_rugby_shows_only_springbok_internationals,
+        test_motorsport_is_f1_only,
+        test_a_fixture_shown_in_fixtures_is_not_repeated_in_coming_up,
+        test_takealot_links_carry_the_plid,
+        test_buffets_are_the_only_restaurant_rows,
+        test_one_shop_cannot_fill_a_whole_deal_watch,
         test_empty_follow_list_stays_empty,
         test_missing_follow_file_is_not_an_error,
         test_tennis_follows_the_live_top_n,

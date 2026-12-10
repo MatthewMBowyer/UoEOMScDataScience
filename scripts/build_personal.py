@@ -501,22 +501,14 @@ def _sport_detail_html(blocks: list[dict]) -> str:
                 f' &middot; {_esc(ev["when"])}</li>'
                 for ev in b["events"])
             parts.append(f'<ul>{items}</ul>')
-        if b.get("upcoming"):
-            items = []
-            for ev in b["upcoming"]:
-                span = (f'{_esc(ev["display"])} to {_esc(ev["display_end"])}'
-                        if ev.get("display_end") else _esc(ev["display"]))
-                auto = (' <span class="chip">auto</span>' if ev.get("auto") else
-                        ' <span class="chip quiet">your list</span>')
-                items.append(f'<li><span class="when">{span}</span> '
-                             f'{_esc(ev["name"])}{auto}</li>')
-            parts.append('<p class="small muted">Next up, with dates:</p>'
-                         f'<ul>{"".join(items)}</ul>')
-        elif b.get("calendar_error"):
+        # No dated look-ahead here. Owner, 2026-12-10: "Dont repeat things" -
+        # the COMING UP card directly below prints the same dates for the same
+        # sport, so this block would list every Grand Prix twice on one page.
+        if b.get("calendar_error"):
             parts.append(f'<p class="note">{_esc(b["calendar_error"])}</p>')
-        if not b.get("events") and not b.get("upcoming"):
-            parts.append('<p class="small muted">Nothing of yours in this window, and '
-                         'nothing dated ahead.</p>')
+        if not b.get("events"):
+            parts.append('<p class="small muted">Nothing of yours in this window '
+                         '- the next events are in Coming up below.</p>')
     return "".join(parts)
 
 
@@ -776,9 +768,10 @@ def _prices_html(blocks: list[dict]) -> str:
             + "</h4><ul>" + "".join(rows) + "</ul>"
             + (f'<p class="small"><strong>Below market:</strong></p><ul>{below}</ul>'
                if below else "")
-            + f'<p class="small muted">({b["count"]} listings with a price were compared, '
-              f'cheapest first. New and second-hand both counted; a saving is only ever '
-              f'the difference between two listed prices.)</p></div>')
+            + (f'<p class="small muted">({b["count"]} listings with a price were compared, '
+               f'cheapest first. New and second-hand both counted; a saving is only ever '
+               f'the difference between two listed prices.)</p>' if b["count"] > 1 else "")
+            + '</div>')
     return ('<section class="card prices" id="prices">'
             '<h2>Best prices right now</h2>'
             '<p class="small muted">The parts you are watching, cheapest real listing first. '
@@ -978,19 +971,28 @@ def build_sports(data: dict, today: dt.date | None = None,
     )
 
     # Machine-readable preference profile, surfaced as a human table too.
+    #
+    # The series column is filtered through the SAME rules the rest of the page
+    # obeys. It is derived from the owner's own event list, which still holds
+    # the MotoGP, NASCAR and WRC rounds he removed, so printing it raw told him
+    # on the live page that he follows series he had explicitly dropped.
+    import follow_research as FR
+
+    follow_cfg = follow or {}
+    removed_ser = FR.removed_series(follow_cfg)
+    only_ser = FR.series_only(follow_cfg)
     pref = data.get("preferences", {})
     pref_rows = "".join(
         f'<tr><td>{html.escape(s["sport"])}</td>'
         f'<td class="num">{s["event_count"]}</td>'
-        f'<td>{html.escape(", ".join(s["series"]))}</td></tr>'
+        f'<td>{html.escape(", ".join(ser for ser in s["series"] if FR.series_allowed({"sport": s["sport"], "series": ser}, only_ser) and ser.strip().lower() not in removed_ser))}</td></tr>'
         for s in pref.get("sports", [])
     )
 
+    # The "pruned as already finished" line is gone. It listed every expired
+    # event by name, so the page carried the MotoGP and NASCAR rounds the owner
+    # had removed, in a sentence he had no use for.
     pruned_note = ""
-    if pruned:
-        names = ", ".join(html.escape(p["name"]) for p in pruned)
-        pruned_note = (f'<p class="small muted">Pruned as already finished before this build: '
-                       f'{names}.</p>')
 
     # AC-147: the per-sport table is driven by the FOLLOW LIST, not by the
     # derived `preferences` block. A sport that is switched OFF still appears,

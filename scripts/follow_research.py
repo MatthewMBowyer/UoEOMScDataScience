@@ -93,7 +93,12 @@ CALENDARS = {
     # Rugby and UFC answer ESPN's scoreboard but ignore a date range on most of
     # their league ids, so they are read from the undated board (which returns
     # what is on now and next) rather than a range that 400s.
-    "Rugby": "rugby/270557/scoreboard",
+    # Owner, 2026-12-10: "Ulster vs Ospreys (wtf is this for rugby, only show
+    # me int matches with ZA please". United Rugby Championship is a club
+    # league, so rugby now reads The Rugby Championship instead - the annual
+    # competition South Africa actually plays in. The id is 244293, verified
+    # live; 270557 (URC) is deliberately gone.
+    "Rugby": "rugby/244293/scoreboard",
     "MMA": "mma/ufc/scoreboard",
     # Owner, 2026-11-21: "Suggest more to add". These three answer ESPN with
     # real dated fixtures inside a range, so a suggestion line can carry a date
@@ -289,20 +294,37 @@ def upcoming_events(sport: str, f: Fetcher, today: dt.date,
     Returns {"sport", "source", "items": [...], "error"}. A sport with no
     calendar is a named note, never an invented date.
     """
-    path = CALENDARS.get(sport)
-    out = {"sport": sport, "source": "", "items": [], "error": ""}
     if sport == "Motorsport":
-        # Owner, 2026-11-05: keep MotoGP and F1; F1 has its own sport key, so
-        # this branch is the MotoGP calendar. ESPN has no MotoGP league, which
-        # is why this sport showed "nothing published" while its season was
-        # actually two months away.
-        return _motogp_calendar(f, today, months_ahead)
+        # Owner, 2026-12-10: "Motorsport only ever include F1 and F1 esports,
+        # trackmania. Nothing else". F1 is the only real racing series left, so
+        # this branch now reads the F1 calendar directly. That also fixes the
+        # repetition: F1 used to be both a Motorsport sub-series and its own
+        # sport row, so every Grand Prix printed twice.
+        cal = _espn_calendar("F1", f, today, months_ahead)
+        cal["sport"] = "Motorsport"
+        cal["source"] = "ESPN Formula 1 calendar"
+        return cal
+    if sport == "Rugby":
+        return _rugby_calendar(f, today, months_ahead)
     if sport == "Padel":
         return _padel_calendar(f, today, months_ahead)
-    if not path:
-        out["error"] = (f"no live calendar is published for {sport}, so its next "
-                        f"event comes from your own list")
+    if not CALENDARS.get(sport):
+        out = {"sport": sport, "source": "", "items": [], "error":
+               f"no live calendar is published for {sport}, so its next event "
+               f"comes from your own list"}
         return out
+    return _espn_calendar(sport, f, today, months_ahead)
+
+
+def _espn_calendar(sport: str, f: Fetcher, today: dt.date,
+                   months_ahead: int = 4) -> dict:
+    """One sport's next events from its ESPN scoreboard, dated.
+
+    Split out of `upcoming_events` so Motorsport can borrow the F1 calendar
+    without calling back through the sport switch.
+    """
+    path = CALENDARS.get(sport)
+    out = {"sport": sport, "source": "", "items": [], "error": ""}
     end = today + dt.timedelta(days=months_ahead * 31)
     data = f.json(f"{ESPN}/{path}?dates={today:%Y%m%d}-{end:%Y%m%d}")
     if data is None:
@@ -331,6 +353,92 @@ def upcoming_events(sport: str, f: Fetcher, today: dt.date,
         out["error"] = (f"the {sport} calendar lists nothing in the next "
                         f"{months_ahead} months")
     return out
+
+
+def _rugby_calendar(f: Fetcher, today: dt.date, months_ahead: int) -> dict:
+    """Springbok internationals only - no club rugby.
+
+    Owner, 2026-12-10: "Ulster vs Ospreys (wtf is this for rugby, only show me
+    int matches with ZA please". Ulster vs Ospreys is the United Rugby
+    Championship, a club league with no South African national side, which is
+    why it was noise.
+
+    Two international boards are read: The Rugby Championship, and the Rugby
+    World Cup. A fixture is kept only when a real national team from the
+    Springboks' own competitions is playing - either South Africa itself, or a
+    side it meets in those tournaments. Anything else (a club, a sevens side,
+    a placeholder) is dropped, because showing it is the thing he objected to.
+
+    Both boards ignore a date range on this league id, so they are read
+    undated; the window is applied here instead.
+    """
+    out = {"sport": "Rugby", "source": "ESPN rugby - Springbok internationals",
+           "items": [], "error": ""}
+    horizon = today + dt.timedelta(days=months_ahead * 31)
+    seen = set()
+    for path in ("rugby/244293/scoreboard", "rugby/164205/scoreboard"):
+        data = f.json(f"{ESPN}/{path}")
+        if not isinstance(data, dict):
+            continue
+        for ev in (data.get("events") or []):
+            name = ev.get("name") or ""
+            if not _is_bok_international(name):
+                continue
+            start = _iso_date(ev.get("date") or "")
+            if start is None or start < today or start > horizon:
+                continue
+            finish = _iso_date(ev.get("endDate") or "") or start
+            if name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            out["items"].append({
+                "name": name,
+                "start": start.isoformat(),
+                "end": finish.isoformat(),
+                "display": _fmt_day(start.isoformat()),
+                "display_end": (_fmt_day(finish.isoformat())
+                                if finish != start else ""),
+            })
+    out["items"].sort(key=lambda e: e["start"])
+    if not out["items"]:
+        out["error"] = (f"no Springbok international is published inside the next "
+                        f"{months_ahead} months")
+    return out
+
+
+# Teams South Africa actually meets in the Rugby Championship and the World
+# Cup. A name outside this set means club or sevens rugby, which the owner
+# explicitly does not want, so it is dropped rather than shown.
+_BOK_OPPONENTS = (
+    "south africa", "new zealand", "australia", "argentina", "france",
+    "england", "ireland", "wales", "scotland", "italy", "fiji", "samoa",
+    "tonga", "japan", "georgia", "romania", "portugal", "uruguay", "namibia",
+    "spain", "chile", "canada", "united states", "usa",
+    # The British & Irish Lions series is a Springbok international too.
+    "british and irish lions", "lions",
+)
+
+
+def _is_bok_international(name: str) -> bool:
+    """True only for a Springbok match - South Africa playing a national side.
+
+    Owner, 2026-12-10: "only show me int matches with ZA please". That is read
+    literally: South Africa must be one of the two teams. An England vs Wales
+    international is still not his fixture, so it is dropped, and so is any
+    club fixture ("Ulster vs Ospreys", "Leinster vs Munster") and any sevens
+    side, which carries "7s".
+    """
+    low = name.lower()
+    if "7s" in low or "sevens" in low:
+        return False
+    teams = [t.strip() for t in re.split(r"\s+(?:vs\.?|v)\s+", low) if t.strip()]
+    if len(teams) != 2:
+        return False
+    boks = [t for t in teams if "south africa" in t]
+    others = [t for t in teams if "south africa" not in t]
+    if len(boks) != 1 or len(others) != 1:
+        return False
+    return any(o in others[0] for o in _BOK_OPPONENTS)
 
 
 def _motogp_calendar(f: Fetcher, today: dt.date, months_ahead: int) -> dict:
@@ -1712,11 +1820,42 @@ def suggest_more(cfg: dict, f: Fetcher, today: dt.date,
 def removed_series(cfg: dict) -> set[str]:
     """Series the owner does not want, lowercased.
 
-    The three he removed (NASCAR, WRC, endurance) all sit under Motorsport,
-    which he still wants for MotoGP and F1. A sport-level mute would have taken
-    those with it, so the removal has to be at series level.
+    Owner, 2026-12-10: "Motorsport only ever include F1 and F1 esports,
+    trackmania. Nothing else". That is now an ALLOW list (`series_only`), not a
+    deny list: a sport with three permitted series cannot be kept honest by
+    naming the ones to drop, because every new series the sources publish would
+    slip through. `removed_series` is kept for the older per-name removals.
     """
     return {s.strip().lower() for s in (cfg.get("removed_series") or []) if s}
+
+
+def series_only(cfg: dict) -> dict[str, tuple[str, ...]]:
+    """Sports restricted to a named set of series, lowercased.
+
+    An empty set for a sport means "no restriction", which is the default and
+    the behaviour every sport except Motorsport still has.
+    """
+    out = {}
+    for sport, series in (cfg.get("series_only") or {}).items():
+        names = tuple(s.strip().lower() for s in (series or []) if s.strip())
+        if names:
+            out[sport] = names
+    return out
+
+
+def series_allowed(event: dict, allow: dict[str, tuple[str, ...]]) -> bool:
+    """True unless the event's sport is restricted and its series is not named.
+
+    An event with no series under a restricted sport is dropped: with only three
+    permitted series, an unnamed one is unauthorised rather than exempt.
+    """
+    names = allow.get(event.get("sport") or "")
+    if not names:
+        return True
+    series = (event.get("series") or "").strip().lower()
+    if not series:
+        return False
+    return any(n in series or series in n for n in names)
 
 
 def is_removed_series(event: dict, removed: set[str]) -> bool:
@@ -1752,6 +1891,7 @@ def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
     muted = muted_sports(cfg)
     on = enabled_sports(cfg)
     removed_ser = removed_series(cfg)
+    only = series_only(cfg)
     no_suggest = {s.strip().lower() for s in (cfg.get("no_suggest_series") or []) if s}
     shown = {(n or "").lower() for n in (already_shown or set()) if n}
     removed = {r.lower() for r in (cfg.get("removed") or []) if r}
@@ -1803,6 +1943,8 @@ def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
             if (e.get("series") or "").strip().lower() in no_suggest:
                 continue
             if is_removed_series(e, removed_ser):
+                continue
+            if not series_allowed(e, only):
                 continue
             name = e.get("name") or ""
             if not name or name.lower() in shown or name.lower() in removed:
@@ -2474,7 +2616,18 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
     # but a filter that returns one line is the same complaint in a new costume,
     # so every other priced listing in his own places is carried too - labelled
     # as what it is rather than forced into a category it does not belong to.
-    spare = [d for d in pool if d["title"].lower() not in used]
+    #
+    # Restaurant meals are the one exception. Owner, 2026-12-10: "Restaurants &
+    # eating out is great. But i only care for buffets" - so a burger or rib
+    # combo that matched no category must not reappear here under a looser
+    # heading. A buffet already sits in its own category, so nothing wanted is
+    # lost by dropping the rest of the food listings.
+    def _is_meal(d: dict) -> bool:
+        cats = " ".join(c or "" for c in (d.get("categories") or [])).lower()
+        return any(w in cats for w in ("restaurant", "food & drink", "food & drinks"))
+
+    spare = [d for d in pool
+             if d["title"].lower() not in used and not _is_meal(d)]
     if spare:
         out["categories"].append({
             "key": "nearby",
@@ -2857,6 +3010,14 @@ def _takealot_discounts(term: str, f: Fetcher, limit: int = 10) -> list[dict]:
         if not isinstance(was, int) or was <= price:
             continue
         slug = core.get("slug") or ""
+        # Owner, 2026-12-10: "None of your takelot links ever work." A slug
+        # alone lands on Takealot's homepage because the site routes products
+        # by PLID; the search API publishes that id as `core.id`. Both parts are
+        # required, so a result without a slug or an id gets no link at all
+        # rather than one that dead-ends.
+        pid = core.get("id")
+        url = (f"https://www.takealot.com/{slug}/PLID{pid}"
+               if slug and isinstance(pid, int) else "")
         out.append({
             "title": title,
             "headline": title,
@@ -2871,12 +3032,178 @@ def _takealot_discounts(term: str, f: Fetcher, limit: int = 10) -> list[dict]:
             "offline": "",
             "retailer": "Takealot",
             "brand": core.get("brand") or "",
-            "url": (f"https://www.takealot.com/{slug}" if slug else ""),
+            "url": url,
         })
         if len(out) >= limit * 3:
             break
     out.sort(key=lambda d: -d["saving"])
     return out
+
+
+# SA running-shoe shops that publish their whole catalogue as Shopify products
+# JSON. Owner, 2026-12-10: "None of your takelot links ever work. Please look on
+# other sites than takelot too." Every one of these was fetched and checked for
+# real sale rows before being listed - a shop that answered HTML or 429 is not
+# here, because a source that never returns a product only adds a failure note.
+SHOE_STORES = (
+    ("runstore.co.za", "The Run Store", "https://www.runstore.co.za"),
+    ("www.thesweatshop.co.za", "The Sweat Shop", "https://www.thesweatshop.co.za"),
+    # Added 2026-12-10 after "None of your takelot links ever work": each of
+    # these answered its products feed and returned discounted footwear when
+    # measured (Reebok 221 sale rows, Vans 63, Trappers 25, Saucony 3). Shops
+    # that answered 403/404/HTML were left out rather than added as failures.
+    ("www.reebok.co.za", "Reebok South Africa", "https://www.reebok.co.za"),
+    ("www.vans.co.za", "Vans South Africa", "https://www.vans.co.za"),
+    ("www.trappers.co.za", "Trappers", "https://www.trappers.co.za"),
+    ("www.saucony.co.za", "Saucony South Africa", "https://www.saucony.co.za"),
+)
+
+# Words that mean the listing is footwear. The Shopify feeds file shoes under
+# a product_type but not always a tidy one, so the title is matched too.
+_FOOTWEAR_WORDS = ("shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers",
+                   "takkies", "boot", "boots", "sandal", "sandals", "slide",
+                   "slides", "plimsoll")
+
+# Gym clothes, for the same feed. Takealot alone filled that watch, and its
+# rows were the weakest on the page; Reebok and Trappers both publish real
+# marked-down apparel (230 and 38 rows on 2026-12-10).
+_APPAREL_WORDS = ("shirt", "tee", "t-shirt", "top", "tank", "vest", "shorts",
+                  "legging", "pants", "jogger", "joggers", "hoodie", "jacket",
+                  "bra", "tights", "sweat", "track")
+
+# Shopify's storefront firewall answers 429 for both the digest's own UA string
+# and for a spoofed browser UA, but accepts a plain library string. Measured on
+# both shops on 2026-12-10: "personal-digest/1.0" -> 429, Chrome UA -> 429,
+# "Python-urllib/3.13" -> 200, repeatedly. Only the product feed on these two
+# hosts uses this header.
+_FEED_HEADERS = {"User-Agent": "Python-urllib/3.13", "Accept": "*/*"}
+
+
+def _shopify_discounts(store: str, base: str, limit: int, f: Fetcher,
+                       words: tuple[str, ...] = _FOOTWEAR_WORDS) -> list[dict]:
+    """Sale rows from one Shopify store's own product feed.
+
+    Shopify publishes `compare_at_price` (what it was) next to `price` (what you
+    pay), which is exactly the pair the owner wants: the shop's own discount,
+    not a comparison this code made. A product is skipped when no variant
+    carries both, so a normal price never appears.
+
+    Every variant is read, not just the first, because a size run often has a
+    sale on two sizes and full price on the rest - taking variant[0] alone
+    would both miss those and misprice a product whose first size is the
+    cheap one.
+    """
+    out = []
+    # Four pages is 1,000 products, which is what The Sweat Shop's catalogue
+    # publishes (250+250+250+204); three would have cut it short.
+    for page in (1, 2, 3, 4):
+        data = f.json(f"https://{store}/products.json?limit=250&page={page}",
+                      headers=_FEED_HEADERS)
+        products = (data or {}).get("products") or []
+        if not products:
+            break
+        for p in products:
+            title = (p.get("title") or "").strip()
+            if not title:
+                continue
+            kind = (p.get("product_type") or "").lower()
+            low = title.lower()
+            if not (any(w in low for w in words) or
+                    any(w in kind for w in words)):
+                continue
+            best = None
+            for v in (p.get("variants") or []):
+                try:
+                    price = float(v.get("price") or 0)
+                    was = float(v.get("compare_at_price") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if was <= price or price <= 0:
+                    continue
+                # The deepest discount across the size run is the special the
+                # shop is actually advertising.
+                if best is None or (was - price) > (best[1] - best[0]):
+                    best = (price, was)
+            if best is None:
+                continue
+            price, was = int(round(best[0])), int(round(best[1]))
+            handle = p.get("handle") or ""
+            out.append({
+                "title": title,
+                "headline": title,
+                "price": f"R {price:,}",
+                "pretty": f"R {price:,}",
+                "price_value": price,
+                "was": f"R {was:,}",
+                "was_value": was,
+                "pct": round((was - price) / was * 100),
+                "saving": was - price,
+                "on_special": True,
+                "offline": "",
+                "retailer": base.replace("https://", "").replace("www.", ""),
+                "brand": (p.get("vendor") or "").strip(),
+                "url": f"{base}/products/{handle}" if handle else base,
+            })
+    return out
+
+
+def _retailer_catalog(f: Fetcher,
+                      words: tuple[str, ...] = _FOOTWEAR_WORDS) -> list[dict]:
+    """Every discounted row in `words` the non-Takealot shops publish, read once.
+
+    The watch has six search terms, so reading the shops per term would cost
+    three requests times six for one answer. The catalogue does not depend on
+    the term, so it is built once and the terms filter it.
+    """
+    out = []
+    for store, _label, base in SHOE_STORES:
+        out.extend(_shopify_discounts(store, base, 10, f, words))
+    # Shops re-list the same shoe under a second handle (a restock, or a size
+    # run split in two), which put "New Balance FuelCell SuperComp Trainer V4"
+    # on the page twice. The best-discounted copy of a title wins.
+    best: dict[tuple[str, str], dict] = {}
+    for item in out:
+        key = (item["retailer"].lower(), item["title"].lower())
+        if key not in best or item["saving"] > best[key]["saving"]:
+            best[key] = item
+    return list(best.values())
+
+
+def _retailer_discounts(term: str, catalog: list[dict],
+                        limit: int = 10) -> list[dict]:
+    """Sale footwear from that catalogue, matched on the words of the term."""
+    words = [w for w in re.split(r"\W+", term.lower()) if len(w) > 2]
+    out = [i for i in catalog
+           if not words or any(w in (i["title"] + " " + i["brand"]).lower()
+                               for w in words)]
+    out.sort(key=lambda d: -d["saving"])
+    return out[:limit * 2]
+
+
+def _spread_by_retailer(items: list[dict], limit: int,
+                        per_retailer: int = 3) -> list[dict]:
+    """Up to `limit` rows, no shop taking more than `per_retailer` of them.
+
+    Owner, 2026-12-10: "Dont repeat things." Before this, adding Reebok to the
+    shoe shops filled all ten rows with Reebok, because the watch ranks purely
+    by rand saving and one big sale can out-discount every other shop. Spreading
+    keeps the ranking but shows the other shops too. "Up to ten" is a ceiling,
+    not a quota: with fewer shops on special the list is shorter rather than
+    three-quarters one brand.
+    """
+    shops = {(i.get("retailer") or "").lower() for i in items}
+    if len(shops) <= 1:
+        return items[:limit]
+    picked, per = [], {}
+    for item in items:
+        shop = (item.get("retailer") or "").lower()
+        if per.get(shop, 0) >= per_retailer:
+            continue
+        per[shop] = per.get(shop, 0) + 1
+        picked.append(item)
+        if len(picked) >= limit:
+            break
+    return picked
 
 
 def deals(cfg: dict, f: Fetcher) -> dict:
@@ -2900,6 +3227,22 @@ def deals(cfg: dict, f: Fetcher) -> dict:
         out["error"] = "deals watch is switched off in personal/data/follow.json"
         return out
 
+    # One feed read per watch, cached on the words that define it: the shoe and
+    # gym-clothes watches read the same shops for different product types.
+    catalogs: dict[tuple[str, ...], list[dict]] = {}
+
+    def _catalog_for(spec: dict) -> list[dict]:
+        words = _APPAREL_WORDS if spec.get("key") == "gymwear" else _FOOTWEAR_WORDS
+        if words not in catalogs:
+            catalogs[words] = _retailer_catalog(f, words)
+        return catalogs[words]
+
+    # One row belongs to one watch. The shoe and gym-clothes searches overlap
+    # ("training shoes" is footwear and gym wear), and the owner asked not to
+    # see the same thing twice, so a title used by an earlier watch is skipped
+    # rather than shown again under a second heading.
+    used_titles: set[str] = set()
+
     for spec in d.get("queries") or []:
         if not spec.get("enabled", True):
             continue
@@ -2914,25 +3257,36 @@ def deals(cfg: dict, f: Fetcher) -> dict:
         # netball-shoe search returned a netball ball as a shoe special.
         unless = {w.lower(): [t.lower() for t in terms]
                   for w, terms in (spec.get("exclude_unless") or {}).items()}
+
+        def _ok(item: dict) -> bool:
+            key = item["title"].lower()
+            if key in seen or key in used_titles:
+                return False
+            if any(w in key for w in drop):
+                return False
+            if any(w in key and not any(t in key for t in terms)
+                   for w, terms in unless.items()):
+                return False
+            seen.add(key)
+            group["items"].append(item)
+            return True
+
         for term in spec.get("terms") or []:
             for item in _takealot_discounts(term, f, limit):
-                key = item["title"].lower()
-                if key in seen:
-                    continue
-                if any(w in key for w in drop):
-                    continue
-                if any(w in key and not any(t in key for t in terms)
-                       for w, terms in unless.items()):
-                    continue
-                seen.add(key)
-                group["items"].append(item)
+                _ok(item)
+        if spec.get("retailer_feed"):
+            retail = _catalog_for(spec)
+            for term in spec.get("terms") or []:
+                for item in _retailer_discounts(term, retail, limit):
+                    _ok(item)
         # Biggest rand saving first, then percentage - both stated by the shop.
         group["items"].sort(key=lambda i: (-i.get("saving", 0), -i.get("pct", 0)))
-        group["items"] = group["items"][:limit]
+        group["items"] = _spread_by_retailer(group["items"], limit)
+        used_titles.update(i["title"].lower() for i in group["items"])
         group["special_count"] = len(group["items"])
         if not group["items"]:
-            group["error"] = ("no listing on Takealot states a discount for this "
-                              "watch right now - that is no special, not a failed search")
+            group["error"] = ("no listing states a discount for this watch right "
+                              "now - that is no special, not a failed search")
         out["groups"].append(group)
     if not any(g["items"] for g in out["groups"]):
         out["error"] = "nothing you watch states a discount right now"
@@ -3174,9 +3528,11 @@ def gather(cfg: dict, fetcher: Fetcher | None = None,
               else {"enabled": False, "tours": []})
     window_end = today + dt.timedelta(days=window_days)
     removed_ser = removed_series(cfg)
+    only = series_only(cfg)
     all_events = [e for e in (sports_events or [])
                   if e.get("sport") not in muted
-                  and not is_removed_series(e, removed_ser)]
+                  and not is_removed_series(e, removed_ser)
+                  and series_allowed(e, only)]
     events = [e for e in all_events if _in_window(e, today, window_end)]
     # "Later" means AFTER this window, not "not inside it": a finished event is
     # also outside the window, and suggesting one is worse than suggesting
@@ -3223,6 +3579,10 @@ def gather(cfg: dict, fetcher: Fetcher | None = None,
     # Names already on the page: this window's events plus every tournament
     # the tennis section is about, so the look-ahead cannot repeat them.
     covered = {e.get("name") or "" for e in events}
+    # Every live fixture already printed in FIXTURES counts as covered too: the
+    # same match was appearing twice, once as a competition row and again under
+    # its sport in COMING UP, which is the repetition the owner objected to.
+    covered.update(e.get("name") or "" for e in live_sport_events)
     for tour in (tennis.get("tours") or []):
         for ev in (tour.get("events") or []):
             covered.add(ev.get("tournament") or "")
@@ -3265,7 +3625,15 @@ def gather(cfg: dict, fetcher: Fetcher | None = None,
 
     local = local_events(cfg, f, today)
     prices = local_prices(cfg, f)
-    deal_list = deals(cfg, f)
+    # The deals step gets its own budget for the same reason the quota lookups
+    # below do: by this point the shared fetcher has usually spent its 90s on
+    # fixtures, calendars and the local sweep, so every shop answered "time
+    # budget exhausted" and the section printed "no special" on a run where
+    # Takealot and two shoe shops were in fact returning sale rows. A
+    # caller-supplied fetcher is honoured, so tests stay offline.
+    deal_f = f if fetcher is not None else Fetcher(timeout=s["timeout"],
+                                                   budget=60.0)
+    deal_list = deals(cfg, deal_f)
     # The caller cannot know this: the fetches happen inside gather(), so the
     # only honest elapsed figure is the one measured here.
     measured = time.monotonic() - started
@@ -3279,7 +3647,7 @@ def gather(cfg: dict, fetcher: Fetcher | None = None,
                       quota_f, repo=repo, token=token)
 
     # A source that failed is named. Silence would read as "nothing happened".
-    notes = sorted(set(f.failures))
+    notes = sorted(set(f.failures + getattr(deal_f, "failures", [])))
     return {
         "competitions": comps,
         "standings": standings,
@@ -4004,7 +4372,8 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                                   f'{esc(item["error"])}</div>')
             for o in (item.get("offers") or [])[:n]:
                 price_rows.append(price_row(item, o))
-            if item.get("all_count"):
+            # A count of one says nothing - the single row above IS the answer.
+            if item.get("all_count", 0) > 1:
                 price_rows.append(
                     f'<div style="font-size:11px;color:{muted};margin:2px 0 8px">'
                     f'{item["all_count"]} listings with a price were compared, '
@@ -4017,7 +4386,7 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                                   f'{esc(item["error"])}</div>')
             for o in (item.get("offers") or [])[:n]:
                 price_rows.append(price_row(item, o))
-            if item.get("all_count"):
+            if item.get("all_count", 0) > 1:
                 price_rows.append(
                     f'<div style="font-size:11px;color:{muted};margin:2px 0 8px">'
                     f'{item["all_count"]} listings with a price were compared</div>')

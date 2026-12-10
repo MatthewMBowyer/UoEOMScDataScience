@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-09T15:55:37Z",
+ "recorded_at": "2026-12-10T16:05:00Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -7,8 +7,7 @@
    "Football",
    "Weightlifting",
    "Padel",
-   "Rugby",
-   "F1"
+   "Rugby"
   ],
   "muted": [
    "Cycling",
@@ -22,28 +21,28 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "GRAND PRIX OF THAILAND  - Chang International Circuit",
-     "start": "2027-03-05",
-     "display": "Fri 05 Mar",
-     "display_end": "Sun 07 Mar",
-     "auto": true
-    },
-    {
-     "name": "GRAND PRIX OF QATAR  - Lusail International Circuit",
+     "name": "Gulf Air Bahrain Grand Prix",
      "start": "2027-03-12",
      "display": "Fri 12 Mar",
      "display_end": "Sun 14 Mar",
      "auto": true
     },
     {
-     "name": "GRAND PRIX OF BRAZIL  - Aut\u00f3dromo Internacional de Goi\u00e2nia \u2013 Ayrton Senna",
+     "name": "STC Saudi Arabian Grand Prix",
+     "start": "2027-03-19",
+     "display": "Fri 19 Mar",
+     "display_end": "Sun 21 Mar",
+     "auto": true
+    },
+    {
+     "name": "Mo\u00ebt & Chandon Australian Grand Prix",
      "start": "2027-04-02",
      "display": "Fri 02 Apr",
      "display_end": "Sun 04 Apr",
      "auto": true
     },
     {
-     "name": "GRAND PRIX OF ARGENTINA - Aut\u00f3dromo Oscar y Juan G\u00e1lvez",
+     "name": "Lenovo Japanese Grand Prix",
      "start": "2027-04-09",
      "display": "Fri 09 Apr",
      "display_end": "Sun 11 Apr",
@@ -60,13 +59,6 @@
    "upcoming": [
     {
      "name": "Brisbane International presented by ANZ",
-     "start": "2027-01-01",
-     "display": "Fri 01 Jan",
-     "display_end": "Tue 12 Jan",
-     "auto": true
-    },
-    {
-     "name": "ASB Classic",
      "start": "2027-01-02",
      "display": "Sat 02 Jan",
      "display_end": "Mon 11 Jan",
@@ -85,6 +77,13 @@
      "display": "Sat 09 Jan",
      "display_end": "Sun 17 Jan",
      "auto": true
+    },
+    {
+     "name": "ASB Classic",
+     "start": "2027-01-09",
+     "display": "Sat 09 Jan",
+     "display_end": "Sun 17 Jan",
+     "auto": true
     }
    ],
    "calendar_error": "",
@@ -94,37 +93,8 @@
    "sport": "Football",
    "window_count": 22,
    "next_up": {},
-   "upcoming": [
-    {
-     "name": "Real Betis vs Como",
-     "start": "2026-12-09",
-     "display": "Wed 09 Dec 19:45",
-     "display_end": "",
-     "auto": true
-    },
-    {
-     "name": "Slovan Bratislava vs Shakhtar Donetsk",
-     "start": "2026-12-09",
-     "display": "Wed 09 Dec 19:45",
-     "display_end": "",
-     "auto": true
-    },
-    {
-     "name": "Arsenal vs Real Madrid",
-     "start": "2026-12-09",
-     "display": "Wed 09 Dec 22:00",
-     "display_end": "",
-     "auto": true
-    },
-    {
-     "name": "Borussia Dortmund vs Internazionale",
-     "start": "2026-12-09",
-     "display": "Wed 09 Dec 22:00",
-     "display_end": "",
-     "auto": true
-    }
-   ],
-   "calendar_error": "",
+   "upcoming": [],
+   "calendar_error": "no dated Football event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
    "events": [
     {
      "name": "New England Revolution 2 vs Philadelphia Union 1",
@@ -170,47 +140,16 @@
    "sport": "Padel",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [
-    {
-     "name": "PREMIER PADEL FINALS",
-     "start": "2026-12-10",
-     "display": "Thu 10 Dec",
-     "display_end": "Sun 13 Dec",
-     "auto": true
-    }
-   ],
-   "calendar_error": "",
+   "upcoming": [],
+   "calendar_error": "the Premier Padel calendar lists nothing inside the next 6 months",
    "events": []
   },
   {
    "sport": "Rugby",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [
-    {
-     "name": "Ulster vs Ospreys",
-     "start": "2026-12-18",
-     "display": "Fri 18 Dec",
-     "display_end": "",
-     "auto": true
-    },
-    {
-     "name": "Munster vs Scarlets",
-     "start": "2026-12-18",
-     "display": "Fri 18 Dec",
-     "display_end": "",
-     "auto": true
-    }
-   ],
-   "calendar_error": "",
-   "events": []
-  },
-  {
-   "sport": "F1",
-   "window_count": 0,
-   "next_up": {},
    "upcoming": [],
-   "calendar_error": "the F1 calendar lists nothing in the next 6 months",
+   "calendar_error": "no Springbok international is published inside the next 6 months",
    "events": []
   }
  ],
@@ -218,52 +157,52 @@
   "groups": [
    {
     "sport": "Motorsport",
-    "source": "MotoGP calendar",
+    "source": "ESPN Formula 1 calendar",
     "auto": true,
-    "total": 9,
+    "total": 8,
     "error": "",
     "items": [
      {
-      "name": "GRAND PRIX OF THAILAND  - Chang International Circuit",
-      "start": "2027-03-05",
-      "end": "2027-03-07",
-      "display": "Fri 05 Mar",
-      "display_end": "Sun 07 Mar"
-     },
-     {
-      "name": "GRAND PRIX OF QATAR  - Lusail International Circuit",
+      "name": "Gulf Air Bahrain Grand Prix",
       "start": "2027-03-12",
       "end": "2027-03-14",
       "display": "Fri 12 Mar",
       "display_end": "Sun 14 Mar"
      },
      {
-      "name": "GRAND PRIX OF BRAZIL  - Aut\u00f3dromo Internacional de Goi\u00e2nia \u2013 Ayrton Senna",
+      "name": "STC Saudi Arabian Grand Prix",
+      "start": "2027-03-19",
+      "end": "2027-03-21",
+      "display": "Fri 19 Mar",
+      "display_end": "Sun 21 Mar"
+     },
+     {
+      "name": "Mo\u00ebt & Chandon Australian Grand Prix",
       "start": "2027-04-02",
       "end": "2027-04-04",
       "display": "Fri 02 Apr",
       "display_end": "Sun 04 Apr"
      },
      {
-      "name": "GRAND PRIX OF ARGENTINA - Aut\u00f3dromo Oscar y Juan G\u00e1lvez",
+      "name": "Lenovo Japanese Grand Prix",
       "start": "2027-04-09",
       "end": "2027-04-11",
       "display": "Fri 09 Apr",
       "display_end": "Sun 11 Apr"
      },
      {
-      "name": "GRAND PRIX OF THE UNITED STATES  - Circuit Of The Americas",
-      "start": "2027-04-23",
-      "end": "2027-04-25",
-      "display": "Fri 23 Apr",
-      "display_end": "Sun 25 Apr"
+      "name": "Heineken Chinese Grand Prix",
+      "start": "2027-04-16",
+      "end": "2027-04-18",
+      "display": "Fri 16 Apr",
+      "display_end": "Sun 18 Apr"
      },
      {
-      "name": "GRAND PRIX OF SPAIN  - Circuito de Jerez - \u00c1ngel Nieto",
-      "start": "2027-05-07",
-      "end": "2027-05-09",
-      "display": "Fri 07 May",
-      "display_end": "Sun 09 May"
+      "name": "Hard Rock Miami Grand Prix",
+      "start": "2027-04-30",
+      "end": "2027-05-02",
+      "display": "Fri 30 Apr",
+      "display_end": "Sun 02 May"
      }
     ]
    },
@@ -276,13 +215,6 @@
     "items": [
      {
       "name": "Brisbane International presented by ANZ",
-      "start": "2027-01-01",
-      "end": "2027-01-12",
-      "display": "Fri 01 Jan",
-      "display_end": "Tue 12 Jan"
-     },
-     {
-      "name": "ASB Classic",
       "start": "2027-01-02",
       "end": "2027-01-11",
       "display": "Sat 02 Jan",
@@ -297,6 +229,13 @@
      },
      {
       "name": "Adelaide International",
+      "start": "2027-01-09",
+      "end": "2027-01-17",
+      "display": "Sat 09 Jan",
+      "display_end": "Sun 17 Jan"
+     },
+     {
+      "name": "ASB Classic",
       "start": "2027-01-09",
       "end": "2027-01-17",
       "display": "Sat 09 Jan",
@@ -321,53 +260,10 @@
    {
     "sport": "Football",
     "source": "ESPN football competitions",
-    "auto": true,
-    "total": 10,
-    "error": "",
-    "items": [
-     {
-      "name": "Real Betis vs Como",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "display": "Wed 09 Dec 19:45",
-      "display_end": ""
-     },
-     {
-      "name": "Slovan Bratislava vs Shakhtar Donetsk",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "display": "Wed 09 Dec 19:45",
-      "display_end": ""
-     },
-     {
-      "name": "Arsenal vs Real Madrid",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "display": "Wed 09 Dec 22:00",
-      "display_end": ""
-     },
-     {
-      "name": "Borussia Dortmund vs Internazionale",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "display": "Wed 09 Dec 22:00",
-      "display_end": ""
-     },
-     {
-      "name": "LASK Linz vs Fenerbahce",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "display": "Wed 09 Dec 22:00",
-      "display_end": ""
-     },
-     {
-      "name": "Lens vs Bodo/Glimt",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "display": "Wed 09 Dec 22:00",
-      "display_end": ""
-     }
-    ]
+    "auto": false,
+    "total": 0,
+    "error": "no dated Football event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
+    "items": []
    },
    {
     "sport": "Weightlifting",
@@ -380,48 +276,17 @@
    {
     "sport": "Padel",
     "source": "Premier Padel calendar",
-    "auto": true,
-    "total": 1,
-    "error": "",
-    "items": [
-     {
-      "name": "PREMIER PADEL FINALS",
-      "start": "2026-12-10",
-      "end": "2026-12-13",
-      "display": "Thu 10 Dec",
-      "display_end": "Sun 13 Dec"
-     }
-    ]
+    "auto": false,
+    "total": 0,
+    "error": "the Premier Padel calendar lists nothing inside the next 6 months",
+    "items": []
    },
    {
     "sport": "Rugby",
-    "source": "ESPN Rugby calendar",
-    "auto": true,
-    "total": 2,
-    "error": "",
-    "items": [
-     {
-      "name": "Ulster vs Ospreys",
-      "start": "2026-12-18",
-      "end": "2026-12-18",
-      "display": "Fri 18 Dec",
-      "display_end": ""
-     },
-     {
-      "name": "Munster vs Scarlets",
-      "start": "2026-12-18",
-      "end": "2026-12-18",
-      "display": "Fri 18 Dec",
-      "display_end": ""
-     }
-    ]
-   },
-   {
-    "sport": "F1",
-    "source": "ESPN F1 calendar",
+    "source": "ESPN rugby - Springbok internationals",
     "auto": false,
     "total": 0,
-    "error": "the F1 calendar lists nothing in the next 6 months",
+    "error": "no Springbok international is published inside the next 6 months",
     "items": []
    }
   ],
@@ -455,11 +320,11 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Boston Celtics at Atlanta Hawks",
-   "start": "2026-12-09",
-   "display": "Wed 09 Dec",
+   "next": "New York Knicks at Charlotte Hornets",
+   "start": "2026-12-11",
+   "display": "Fri 11 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 13,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
@@ -494,8 +359,8 @@
     {
      "when": "2026-12-09T17:45Z",
      "display": "Wed 09 Dec 19:45",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Real Betis",
@@ -512,8 +377,8 @@
     {
      "when": "2026-12-09T17:45Z",
      "display": "Wed 09 Dec 19:45",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Slovan Bratislava",
@@ -522,43 +387,43 @@
       },
       {
        "name": "Shakhtar Donetsk",
-       "score": "0",
-       "winner": false
+       "score": "3",
+       "winner": true
       }
      ]
     },
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Arsenal",
-       "score": "0",
+       "score": "2",
        "winner": false
       },
       {
        "name": "Real Madrid",
-       "score": "0",
-       "winner": false
+       "score": "4",
+       "winner": true
       }
      ]
     },
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Borussia Dortmund",
-       "score": "0",
-       "winner": false
+       "score": "2",
+       "winner": true
       },
       {
        "name": "Internazionale",
-       "score": "0",
+       "score": "1",
        "winner": false
       }
      ]
@@ -566,17 +431,17 @@
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "LASK Linz",
-       "score": "0",
+       "score": "2",
        "winner": false
       },
       {
        "name": "Fenerbahce",
-       "score": "0",
+       "score": "2",
        "winner": false
       }
      ]
@@ -584,13 +449,13 @@
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Lens",
-       "score": "0",
-       "winner": false
+       "score": "4",
+       "winner": true
       },
       {
        "name": "Bodo/Glimt",
@@ -602,35 +467,35 @@
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Liverpool",
-       "score": "0",
+       "score": "1",
        "winner": false
       },
       {
        "name": "FC Porto",
-       "score": "0",
-       "winner": false
+       "score": "2",
+       "winner": true
       }
      ]
     },
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "PSV Eindhoven",
-       "score": "0",
+       "score": "1",
        "winner": false
       },
       {
        "name": "Atl\u00e9tico Madrid",
-       "score": "0",
+       "score": "1",
        "winner": false
       }
      ]
@@ -638,8 +503,8 @@
     {
      "when": "2026-12-09T20:00Z",
      "display": "Wed 09 Dec 22:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "VfB Stuttgart",
@@ -648,8 +513,8 @@
       },
       {
        "name": "Lille",
-       "score": "0",
-       "winner": false
+       "score": "1",
+       "winner": true
       }
      ]
     },
@@ -833,6 +698,21 @@
     "rows": [
      {
       "position": 1,
+      "team": "Real Madrid",
+      "stats": {
+       "GP": "6",
+       "W": "6",
+       "D": "0",
+       "L": "0",
+       "F": "22",
+       "A": "10",
+       "GD": "+12",
+       "P": "18"
+      },
+      "note": "Qualifies for round of 16"
+     },
+     {
+      "position": 2,
       "team": "Barcelona",
       "stats": {
        "GP": "6",
@@ -842,21 +722,6 @@
        "F": "20",
        "A": "8",
        "GD": "+12",
-       "P": "15"
-      },
-      "note": "Qualifies for round of 16"
-     },
-     {
-      "position": 2,
-      "team": "Real Madrid",
-      "stats": {
-       "GP": "5",
-       "W": "5",
-       "D": "0",
-       "L": "0",
-       "F": "18",
-       "A": "8",
-       "GD": "+10",
        "P": "15"
       },
       "note": "Qualifies for round of 16"
@@ -880,59 +745,59 @@
       "position": 4,
       "team": "Como",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "4",
-       "D": "0",
+       "D": "1",
        "L": "1",
        "F": "20",
        "A": "6",
        "GD": "+14",
-       "P": "12"
+       "P": "13"
       },
       "note": "Qualifies for round of 16"
      },
      {
       "position": 5,
-      "team": "Liverpool",
+      "team": "Real Betis",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "4",
-       "D": "0",
+       "D": "1",
        "L": "1",
-       "F": "17",
-       "A": "10",
-       "GD": "+7",
-       "P": "12"
+       "F": "10",
+       "A": "6",
+       "GD": "+4",
+       "P": "13"
       },
       "note": "Qualifies for round of 16"
      },
      {
       "position": 6,
-      "team": "Real Betis",
+      "team": "Borussia Dortmund",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "4",
-       "D": "0",
+       "D": "1",
        "L": "1",
        "F": "10",
-       "A": "6",
-       "GD": "+4",
-       "P": "12"
+       "A": "7",
+       "GD": "+3",
+       "P": "13"
       },
       "note": "Qualifies for round of 16"
      },
      {
       "position": 7,
-      "team": "Arsenal",
+      "team": "Liverpool",
       "stats": {
-       "GP": "5",
-       "W": "3",
-       "D": "2",
-       "L": "0",
-       "F": "9",
-       "A": "4",
-       "GD": "+5",
-       "P": "11"
+       "GP": "6",
+       "W": "4",
+       "D": "0",
+       "L": "2",
+       "F": "18",
+       "A": "12",
+       "GD": "+6",
+       "P": "12"
       },
       "note": "Qualifies for round of 16"
      },
@@ -953,6 +818,21 @@
      },
      {
       "position": 9,
+      "team": "Arsenal",
+      "stats": {
+       "GP": "6",
+       "W": "3",
+       "D": "2",
+       "L": "1",
+       "F": "11",
+       "A": "8",
+       "GD": "+3",
+       "P": "11"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 10,
       "team": "Aston Villa",
       "stats": {
        "GP": "6",
@@ -967,7 +847,7 @@
       "note": "Knockout phase playoffs - seeded"
      },
      {
-      "position": 10,
+      "position": 11,
       "team": "Manchester City",
       "stats": {
        "GP": "6",
@@ -977,21 +857,6 @@
        "F": "15",
        "A": "11",
        "GD": "+4",
-       "P": "10"
-      },
-      "note": "Knockout phase playoffs - seeded"
-     },
-     {
-      "position": 11,
-      "team": "Borussia Dortmund",
-      "stats": {
-       "GP": "5",
-       "W": "3",
-       "D": "1",
-       "L": "1",
-       "F": "8",
-       "A": "6",
-       "GD": "+2",
        "P": "10"
       },
       "note": "Knockout phase playoffs - seeded"
@@ -1015,19 +880,34 @@
       "position": 13,
       "team": "Internazionale",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "3",
        "D": "0",
-       "L": "2",
-       "F": "10",
-       "A": "6",
-       "GD": "+4",
+       "L": "3",
+       "F": "11",
+       "A": "8",
+       "GD": "+3",
        "P": "9"
       },
       "note": "Knockout phase playoffs - seeded"
      },
      {
       "position": 14,
+      "team": "FC Porto",
+      "stats": {
+       "GP": "6",
+       "W": "3",
+       "D": "0",
+       "L": "3",
+       "F": "9",
+       "A": "8",
+       "GD": "+1",
+       "P": "9"
+      },
+      "note": "Knockout phase playoffs - seeded"
+     },
+     {
+      "position": 15,
       "team": "Club Brugge",
       "stats": {
        "GP": "6",
@@ -1042,7 +922,7 @@
       "note": "Knockout phase playoffs - seeded"
      },
      {
-      "position": 15,
+      "position": 16,
       "team": "Villarreal",
       "stats": {
        "GP": "6",
@@ -1057,7 +937,22 @@
       "note": "Knockout phase playoffs - seeded"
      },
      {
-      "position": 16,
+      "position": 17,
+      "team": "Fenerbahce",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "3",
+       "L": "1",
+       "F": "9",
+       "A": "13",
+       "GD": "-4",
+       "P": "9"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 18,
       "team": "Bayern Munich",
       "stats": {
        "GP": "6",
@@ -1069,10 +964,25 @@
        "GD": "+4",
        "P": "8"
       },
-      "note": "Knockout phase playoffs - seeded"
+      "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 17,
+      "position": 19,
+      "team": "Atl\u00e9tico Madrid",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "2",
+       "L": "2",
+       "F": "7",
+       "A": "6",
+       "GD": "+1",
+       "P": "8"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 20,
       "team": "Manchester United",
       "stats": {
        "GP": "6",
@@ -1087,52 +997,52 @@
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 18,
-      "team": "Fenerbahce",
+      "position": 21,
+      "team": "Shakhtar Donetsk",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "2",
-       "D": "2",
-       "L": "1",
+       "D": "1",
+       "L": "3",
        "F": "7",
-       "A": "11",
-       "GD": "-4",
-       "P": "8"
+       "A": "5",
+       "GD": "+2",
+       "P": "7"
       },
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 19,
+      "position": 22,
+      "team": "LASK Linz",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "1",
+       "L": "3",
+       "F": "12",
+       "A": "12",
+       "GD": "0",
+       "P": "7"
+      },
+      "note": "Knockout phase playoffs - unseeded"
+     },
+     {
+      "position": 23,
       "team": "VfB Stuttgart",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "2",
        "D": "1",
-       "L": "2",
+       "L": "3",
        "F": "7",
-       "A": "6",
-       "GD": "+1",
+       "A": "7",
+       "GD": "0",
        "P": "7"
       },
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 20,
-      "team": "Atl\u00e9tico Madrid",
-      "stats": {
-       "GP": "5",
-       "W": "2",
-       "D": "1",
-       "L": "2",
-       "F": "6",
-       "A": "5",
-       "GD": "+1",
-       "P": "7"
-      },
-      "note": "Knockout phase playoffs - unseeded"
-     },
-     {
-      "position": 21,
+      "position": 24,
       "team": "Viking FK",
       "stats": {
        "GP": "6",
@@ -1147,7 +1057,7 @@
       "note": "Knockout phase playoffs - unseeded"
      },
      {
-      "position": 22,
+      "position": 25,
       "team": "Napoli",
       "stats": {
        "GP": "6",
@@ -1159,10 +1069,10 @@
        "GD": "-4",
        "P": "7"
       },
-      "note": "Knockout phase playoffs - unseeded"
+      "note": "Eliminated"
      },
      {
-      "position": 23,
+      "position": 26,
       "team": "RB Leipzig",
       "stats": {
        "GP": "6",
@@ -1174,25 +1084,40 @@
        "GD": "-4",
        "P": "7"
       },
-      "note": "Knockout phase playoffs - unseeded"
+      "note": "Eliminated"
      },
      {
-      "position": 24,
-      "team": "Bodo/Glimt",
+      "position": 27,
+      "team": "Lille",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "2",
        "D": "1",
-       "L": "2",
-       "F": "5",
-       "A": "9",
+       "L": "3",
+       "F": "7",
+       "A": "11",
        "GD": "-4",
        "P": "7"
       },
-      "note": "Knockout phase playoffs - unseeded"
+      "note": "Eliminated"
      },
      {
-      "position": 25,
+      "position": 28,
+      "team": "Bodo/Glimt",
+      "stats": {
+       "GP": "6",
+       "W": "2",
+       "D": "1",
+       "L": "3",
+       "F": "5",
+       "A": "13",
+       "GD": "-8",
+       "P": "7"
+      },
+      "note": "Eliminated"
+     },
+     {
+      "position": 29,
       "team": "AS Roma",
       "stats": {
        "GP": "6",
@@ -1207,52 +1132,37 @@
       "note": "Eliminated"
      },
      {
-      "position": 26,
-      "team": "LASK Linz",
+      "position": 30,
+      "team": "Lens",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "2",
        "D": "0",
-       "L": "3",
-       "F": "10",
-       "A": "10",
-       "GD": "0",
+       "L": "4",
+       "F": "9",
+       "A": "19",
+       "GD": "-10",
        "P": "6"
       },
       "note": "Eliminated"
      },
      {
-      "position": 27,
-      "team": "FC Porto",
+      "position": 31,
+      "team": "PSV Eindhoven",
       "stats": {
-       "GP": "5",
-       "W": "2",
-       "D": "0",
-       "L": "3",
-       "F": "7",
-       "A": "7",
-       "GD": "0",
-       "P": "6"
-      },
-      "note": "Eliminated"
-     },
-     {
-      "position": 28,
-      "team": "Shakhtar Donetsk",
-      "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "1",
-       "D": "1",
+       "D": "2",
        "L": "3",
-       "F": "4",
-       "A": "5",
-       "GD": "-1",
-       "P": "4"
+       "F": "5",
+       "A": "10",
+       "GD": "-5",
+       "P": "5"
       },
       "note": "Eliminated"
      },
      {
-      "position": 29,
+      "position": 32,
       "team": "Slavia Prague",
       "stats": {
        "GP": "6",
@@ -1267,37 +1177,7 @@
       "note": "Eliminated"
      },
      {
-      "position": 30,
-      "team": "Lille",
-      "stats": {
-       "GP": "5",
-       "W": "1",
-       "D": "1",
-       "L": "3",
-       "F": "6",
-       "A": "11",
-       "GD": "-5",
-       "P": "4"
-      },
-      "note": "Eliminated"
-     },
-     {
-      "position": 31,
-      "team": "PSV Eindhoven",
-      "stats": {
-       "GP": "5",
-       "W": "1",
-       "D": "1",
-       "L": "3",
-       "F": "4",
-       "A": "9",
-       "GD": "-5",
-       "P": "4"
-      },
-      "note": "Eliminated"
-     },
-     {
-      "position": 32,
+      "position": 33,
       "team": "AEK Athens",
       "stats": {
        "GP": "6",
@@ -1312,7 +1192,7 @@
       "note": "Eliminated"
      },
      {
-      "position": 33,
+      "position": 34,
       "team": "Feyenoord Rotterdam",
       "stats": {
        "GP": "6",
@@ -1327,7 +1207,7 @@
       "note": "Eliminated"
      },
      {
-      "position": 34,
+      "position": 35,
       "team": "Sabah FK",
       "stats": {
        "GP": "6",
@@ -1342,31 +1222,16 @@
       "note": "Eliminated"
      },
      {
-      "position": 35,
-      "team": "Lens",
-      "stats": {
-       "GP": "5",
-       "W": "1",
-       "D": "0",
-       "L": "4",
-       "F": "5",
-       "A": "19",
-       "GD": "-14",
-       "P": "3"
-      },
-      "note": "Eliminated"
-     },
-     {
       "position": 36,
       "team": "Slovan Bratislava",
       "stats": {
-       "GP": "5",
+       "GP": "6",
        "W": "0",
        "D": "0",
-       "L": "5",
+       "L": "6",
        "F": "1",
-       "A": "19",
-       "GD": "-18",
+       "A": "22",
+       "GD": "-21",
        "P": "0"
       },
       "note": "Eliminated"
@@ -1731,6 +1596,21 @@
    "rows": [
     {
      "position": 1,
+     "team": "Real Madrid",
+     "stats": {
+      "GP": "6",
+      "W": "6",
+      "D": "0",
+      "L": "0",
+      "F": "22",
+      "A": "10",
+      "GD": "+12",
+      "P": "18"
+     },
+     "note": "Qualifies for round of 16"
+    },
+    {
+     "position": 2,
      "team": "Barcelona",
      "stats": {
       "GP": "6",
@@ -1740,21 +1620,6 @@
       "F": "20",
       "A": "8",
       "GD": "+12",
-      "P": "15"
-     },
-     "note": "Qualifies for round of 16"
-    },
-    {
-     "position": 2,
-     "team": "Real Madrid",
-     "stats": {
-      "GP": "5",
-      "W": "5",
-      "D": "0",
-      "L": "0",
-      "F": "18",
-      "A": "8",
-      "GD": "+10",
       "P": "15"
      },
      "note": "Qualifies for round of 16"
@@ -1778,59 +1643,59 @@
      "position": 4,
      "team": "Como",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "4",
-      "D": "0",
+      "D": "1",
       "L": "1",
       "F": "20",
       "A": "6",
       "GD": "+14",
-      "P": "12"
+      "P": "13"
      },
      "note": "Qualifies for round of 16"
     },
     {
      "position": 5,
-     "team": "Liverpool",
+     "team": "Real Betis",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "4",
-      "D": "0",
+      "D": "1",
       "L": "1",
-      "F": "17",
-      "A": "10",
-      "GD": "+7",
-      "P": "12"
+      "F": "10",
+      "A": "6",
+      "GD": "+4",
+      "P": "13"
      },
      "note": "Qualifies for round of 16"
     },
     {
      "position": 6,
-     "team": "Real Betis",
+     "team": "Borussia Dortmund",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "4",
-      "D": "0",
+      "D": "1",
       "L": "1",
       "F": "10",
-      "A": "6",
-      "GD": "+4",
-      "P": "12"
+      "A": "7",
+      "GD": "+3",
+      "P": "13"
      },
      "note": "Qualifies for round of 16"
     },
     {
      "position": 7,
-     "team": "Arsenal",
+     "team": "Liverpool",
      "stats": {
-      "GP": "5",
-      "W": "3",
-      "D": "2",
-      "L": "0",
-      "F": "9",
-      "A": "4",
-      "GD": "+5",
-      "P": "11"
+      "GP": "6",
+      "W": "4",
+      "D": "0",
+      "L": "2",
+      "F": "18",
+      "A": "12",
+      "GD": "+6",
+      "P": "12"
      },
      "note": "Qualifies for round of 16"
     },
@@ -1851,6 +1716,21 @@
     },
     {
      "position": 9,
+     "team": "Arsenal",
+     "stats": {
+      "GP": "6",
+      "W": "3",
+      "D": "2",
+      "L": "1",
+      "F": "11",
+      "A": "8",
+      "GD": "+3",
+      "P": "11"
+     },
+     "note": "Knockout phase playoffs - seeded"
+    },
+    {
+     "position": 10,
      "team": "Aston Villa",
      "stats": {
       "GP": "6",
@@ -1865,7 +1745,7 @@
      "note": "Knockout phase playoffs - seeded"
     },
     {
-     "position": 10,
+     "position": 11,
      "team": "Manchester City",
      "stats": {
       "GP": "6",
@@ -1875,21 +1755,6 @@
       "F": "15",
       "A": "11",
       "GD": "+4",
-      "P": "10"
-     },
-     "note": "Knockout phase playoffs - seeded"
-    },
-    {
-     "position": 11,
-     "team": "Borussia Dortmund",
-     "stats": {
-      "GP": "5",
-      "W": "3",
-      "D": "1",
-      "L": "1",
-      "F": "8",
-      "A": "6",
-      "GD": "+2",
       "P": "10"
      },
      "note": "Knockout phase playoffs - seeded"
@@ -1913,19 +1778,34 @@
      "position": 13,
      "team": "Internazionale",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "3",
       "D": "0",
-      "L": "2",
-      "F": "10",
-      "A": "6",
-      "GD": "+4",
+      "L": "3",
+      "F": "11",
+      "A": "8",
+      "GD": "+3",
       "P": "9"
      },
      "note": "Knockout phase playoffs - seeded"
     },
     {
      "position": 14,
+     "team": "FC Porto",
+     "stats": {
+      "GP": "6",
+      "W": "3",
+      "D": "0",
+      "L": "3",
+      "F": "9",
+      "A": "8",
+      "GD": "+1",
+      "P": "9"
+     },
+     "note": "Knockout phase playoffs - seeded"
+    },
+    {
+     "position": 15,
      "team": "Club Brugge",
      "stats": {
       "GP": "6",
@@ -1940,7 +1820,7 @@
      "note": "Knockout phase playoffs - seeded"
     },
     {
-     "position": 15,
+     "position": 16,
      "team": "Villarreal",
      "stats": {
       "GP": "6",
@@ -1955,7 +1835,22 @@
      "note": "Knockout phase playoffs - seeded"
     },
     {
-     "position": 16,
+     "position": 17,
+     "team": "Fenerbahce",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "3",
+      "L": "1",
+      "F": "9",
+      "A": "13",
+      "GD": "-4",
+      "P": "9"
+     },
+     "note": "Knockout phase playoffs - unseeded"
+    },
+    {
+     "position": 18,
      "team": "Bayern Munich",
      "stats": {
       "GP": "6",
@@ -1967,10 +1862,25 @@
       "GD": "+4",
       "P": "8"
      },
-     "note": "Knockout phase playoffs - seeded"
+     "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 17,
+     "position": 19,
+     "team": "Atl\u00e9tico Madrid",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "2",
+      "L": "2",
+      "F": "7",
+      "A": "6",
+      "GD": "+1",
+      "P": "8"
+     },
+     "note": "Knockout phase playoffs - unseeded"
+    },
+    {
+     "position": 20,
      "team": "Manchester United",
      "stats": {
       "GP": "6",
@@ -1985,52 +1895,52 @@
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 18,
-     "team": "Fenerbahce",
+     "position": 21,
+     "team": "Shakhtar Donetsk",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "2",
-      "D": "2",
-      "L": "1",
+      "D": "1",
+      "L": "3",
       "F": "7",
-      "A": "11",
-      "GD": "-4",
-      "P": "8"
+      "A": "5",
+      "GD": "+2",
+      "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 19,
+     "position": 22,
+     "team": "LASK Linz",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "1",
+      "L": "3",
+      "F": "12",
+      "A": "12",
+      "GD": "0",
+      "P": "7"
+     },
+     "note": "Knockout phase playoffs - unseeded"
+    },
+    {
+     "position": 23,
      "team": "VfB Stuttgart",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "2",
       "D": "1",
-      "L": "2",
+      "L": "3",
       "F": "7",
-      "A": "6",
-      "GD": "+1",
+      "A": "7",
+      "GD": "0",
       "P": "7"
      },
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 20,
-     "team": "Atl\u00e9tico Madrid",
-     "stats": {
-      "GP": "5",
-      "W": "2",
-      "D": "1",
-      "L": "2",
-      "F": "6",
-      "A": "5",
-      "GD": "+1",
-      "P": "7"
-     },
-     "note": "Knockout phase playoffs - unseeded"
-    },
-    {
-     "position": 21,
+     "position": 24,
      "team": "Viking FK",
      "stats": {
       "GP": "6",
@@ -2045,7 +1955,7 @@
      "note": "Knockout phase playoffs - unseeded"
     },
     {
-     "position": 22,
+     "position": 25,
      "team": "Napoli",
      "stats": {
       "GP": "6",
@@ -2057,10 +1967,10 @@
       "GD": "-4",
       "P": "7"
      },
-     "note": "Knockout phase playoffs - unseeded"
+     "note": "Eliminated"
     },
     {
-     "position": 23,
+     "position": 26,
      "team": "RB Leipzig",
      "stats": {
       "GP": "6",
@@ -2072,25 +1982,40 @@
       "GD": "-4",
       "P": "7"
      },
-     "note": "Knockout phase playoffs - unseeded"
+     "note": "Eliminated"
     },
     {
-     "position": 24,
-     "team": "Bodo/Glimt",
+     "position": 27,
+     "team": "Lille",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "2",
       "D": "1",
-      "L": "2",
-      "F": "5",
-      "A": "9",
+      "L": "3",
+      "F": "7",
+      "A": "11",
       "GD": "-4",
       "P": "7"
      },
-     "note": "Knockout phase playoffs - unseeded"
+     "note": "Eliminated"
     },
     {
-     "position": 25,
+     "position": 28,
+     "team": "Bodo/Glimt",
+     "stats": {
+      "GP": "6",
+      "W": "2",
+      "D": "1",
+      "L": "3",
+      "F": "5",
+      "A": "13",
+      "GD": "-8",
+      "P": "7"
+     },
+     "note": "Eliminated"
+    },
+    {
+     "position": 29,
      "team": "AS Roma",
      "stats": {
       "GP": "6",
@@ -2105,52 +2030,37 @@
      "note": "Eliminated"
     },
     {
-     "position": 26,
-     "team": "LASK Linz",
+     "position": 30,
+     "team": "Lens",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "2",
       "D": "0",
-      "L": "3",
-      "F": "10",
-      "A": "10",
-      "GD": "0",
+      "L": "4",
+      "F": "9",
+      "A": "19",
+      "GD": "-10",
       "P": "6"
      },
      "note": "Eliminated"
     },
     {
-     "position": 27,
-     "team": "FC Porto",
+     "position": 31,
+     "team": "PSV Eindhoven",
      "stats": {
-      "GP": "5",
-      "W": "2",
-      "D": "0",
-      "L": "3",
-      "F": "7",
-      "A": "7",
-      "GD": "0",
-      "P": "6"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 28,
-     "team": "Shakhtar Donetsk",
-     "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "1",
-      "D": "1",
+      "D": "2",
       "L": "3",
-      "F": "4",
-      "A": "5",
-      "GD": "-1",
-      "P": "4"
+      "F": "5",
+      "A": "10",
+      "GD": "-5",
+      "P": "5"
      },
      "note": "Eliminated"
     },
     {
-     "position": 29,
+     "position": 32,
      "team": "Slavia Prague",
      "stats": {
       "GP": "6",
@@ -2165,37 +2075,7 @@
      "note": "Eliminated"
     },
     {
-     "position": 30,
-     "team": "Lille",
-     "stats": {
-      "GP": "5",
-      "W": "1",
-      "D": "1",
-      "L": "3",
-      "F": "6",
-      "A": "11",
-      "GD": "-5",
-      "P": "4"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 31,
-     "team": "PSV Eindhoven",
-     "stats": {
-      "GP": "5",
-      "W": "1",
-      "D": "1",
-      "L": "3",
-      "F": "4",
-      "A": "9",
-      "GD": "-5",
-      "P": "4"
-     },
-     "note": "Eliminated"
-    },
-    {
-     "position": 32,
+     "position": 33,
      "team": "AEK Athens",
      "stats": {
       "GP": "6",
@@ -2210,7 +2090,7 @@
      "note": "Eliminated"
     },
     {
-     "position": 33,
+     "position": 34,
      "team": "Feyenoord Rotterdam",
      "stats": {
       "GP": "6",
@@ -2225,7 +2105,7 @@
      "note": "Eliminated"
     },
     {
-     "position": 34,
+     "position": 35,
      "team": "Sabah FK",
      "stats": {
       "GP": "6",
@@ -2240,31 +2120,16 @@
      "note": "Eliminated"
     },
     {
-     "position": 35,
-     "team": "Lens",
-     "stats": {
-      "GP": "5",
-      "W": "1",
-      "D": "0",
-      "L": "4",
-      "F": "5",
-      "A": "19",
-      "GD": "-14",
-      "P": "3"
-     },
-     "note": "Eliminated"
-    },
-    {
      "position": 36,
      "team": "Slovan Bratislava",
      "stats": {
-      "GP": "5",
+      "GP": "6",
       "W": "0",
       "D": "0",
-      "L": "5",
+      "L": "6",
       "F": "1",
-      "A": "19",
-      "GD": "-18",
+      "A": "22",
+      "GD": "-21",
       "P": "0"
      },
      "note": "Eliminated"
@@ -2607,11 +2472,11 @@
      {
       "kind": "summary",
       "label": "How the top 5 are doing",
-      "line": "Open Angers Loire Tr\u00e9laz\u00e9: still in - none; out - none; not placed yet - 1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula | Quito Open: still in - none; out - none; not placed yet - 1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula"
+      "line": "no top-5 player is in the events being played right now"
      },
      {
       "kind": "note",
-      "text": "No top-5 match for this tour in the event(s) on now (Open Angers Loire Tr\u00e9laz\u00e9, Quito Open). They are not entered for these, rather than missing from the feed."
+      "text": "No top-5 match for this tour in the event(s) on now (Open BLS de Limoges). They are not entered for these, rather than missing from the feed."
      }
     ]
    }
@@ -2707,7 +2572,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,549",
+     "pretty": "From R 5,548",
      "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
      "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
      "condition": "new",
@@ -2855,17 +2720,53 @@
   {
    "key": "shoes",
    "label": "Running / gym / takkies (men + women)",
-   "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'.",
+   "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'. Retailer feed added 2026-12-10 after 'None of your takelot links ever work. Please look on other sites than takelot too'",
    "error": "",
    "special_count": 10,
    "items": [
     {
-     "title": "Red-White Casual UNISEX SNEAKER",
-     "pretty": "R 1,899",
-     "was": "R 3,418",
-     "pct": 44,
-     "saving": 1519,
-     "url": "https://www.takealot.com/red-white-casual-unisex-sneaker",
+     "title": "Instapump Fury 94 Sneakers",
+     "pretty": "R 1,050",
+     "was": "R 3,499",
+     "pct": 70,
+     "saving": 2449,
+     "url": "https://www.reebok.co.za/products/instapump-fury-94-sneakers-4",
+     "on_special": true
+    },
+    {
+     "title": "Court Victory Pump Shoes",
+     "pretty": "R 1,440",
+     "was": "R 3,599",
+     "pct": 60,
+     "saving": 2159,
+     "url": "https://www.reebok.co.za/products/court-victory-pump-shoes-1",
+     "on_special": true
+    },
+    {
+     "title": "Women's Nano X5 Edge Training Shoes",
+     "pretty": "R 870",
+     "was": "R 2,899",
+     "pct": 70,
+     "saving": 2029,
+     "url": "https://www.reebok.co.za/products/womens-nano-x5-edge-training-shoes-8",
+     "on_special": true
+    },
+    {
+     "title": "Asics METAFUJI TRAIL Unisex - Cool Matcha/Black",
+     "pretty": "R 3,849",
+     "was": "R 5,499",
+     "pct": 30,
+     "saving": 1650,
+     "url": "https://www.thesweatshop.co.za/products/asics-fuji-speed-2-mens-copy",
+     "on_special": true
+    },
+    {
+     "title": "Premium Authentic Shoe",
+     "pretty": "R 1,099",
+     "was": "R 2,699",
+     "pct": 59,
+     "saving": 1600,
+     "url": "https://www.vans.co.za/products/lx-authentic-44-vn000db8-mcg",
      "on_special": true
     },
     {
@@ -2874,7 +2775,16 @@
      "was": "R 2,499",
      "pct": 60,
      "saving": 1500,
-     "url": "https://www.takealot.com/under-armour-men-s-sonic-7-road-running-shoes",
+     "url": "https://www.takealot.com/under-armour-men-s-sonic-7-road-running-shoes/PLID100237252",
+     "on_special": true
+    },
+    {
+     "title": "UltraRange Neo 2.0 Shoe",
+     "pretty": "R 999",
+     "was": "R 2,499",
+     "pct": 60,
+     "saving": 1500,
+     "url": "https://www.vans.co.za/products/ultrarange-neo-2-0-vn000ej8-g6p",
      "on_special": true
     },
     {
@@ -2883,7 +2793,16 @@
      "was": "R 3,799",
      "pct": 37,
      "saving": 1400,
-     "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel",
+     "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel/PLID101105934",
+     "on_special": true
+    },
+    {
+     "title": "Ryland Ls Shoe",
+     "pretty": "R 649",
+     "was": "R 1,899",
+     "pct": 66,
+     "saving": 1250,
+     "url": "https://www.vans.co.za/products/ryland-ls-shoe-vn000d4a-ba2",
      "on_special": true
     },
     {
@@ -2892,61 +2811,7 @@
      "was": "R 3,299",
      "pct": 33,
      "saving": 1100,
-     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray",
-     "on_special": true
-    },
-    {
-     "title": "Men's Outdoor Hiking Shoes Breathable Non-Slip Trail Running Sneakers",
-     "pretty": "R 1,999",
-     "was": "R 2,999",
-     "pct": 33,
-     "saving": 1000,
-     "url": "https://www.takealot.com/men-s-outdoor-hiking-shoes-breathable-non-slip-trail-running-sne",
-     "on_special": true
-    },
-    {
-     "title": "Salomon Women's Alphaglide Trail Running Shoe",
-     "pretty": "R 1,299",
-     "was": "R 1,999",
-     "pct": 35,
-     "saving": 700,
-     "url": "https://www.takealot.com/salomon-women-s-alphaglide-trail-running-shoe",
-     "on_special": true
-    },
-    {
-     "title": "Mens casual Takkies - Urban art brand",
-     "pretty": "R 1,028",
-     "was": "R 1,542",
-     "pct": 33,
-     "saving": 514,
-     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand",
-     "on_special": true
-    },
-    {
-     "title": "ASICS Women's UPCOURT 6 Indoor Court Squash Shoes",
-     "pretty": "R 999",
-     "was": "R 1,499",
-     "pct": 33,
-     "saving": 500,
-     "url": "https://www.takealot.com/asics-women-s-upcourt-6-indoor-court-squash-shoes",
-     "on_special": true
-    },
-    {
-     "title": "Puma Unisex Skyrocket Lite 2 Road Running Shoes - PUMA White/Vibrant Silver",
-     "pretty": "R 829",
-     "was": "R 1,199",
-     "pct": 31,
-     "saving": 370,
-     "url": "https://www.takealot.com/puma-unisex-skyrocket-lite-2-road-running-shoes-puma-white-vibra",
-     "on_special": true
-    },
-    {
-     "title": "Mens Soviet Campsbay Low Cut Athleisure Sneaker Trainer - Olive/Off White",
-     "pretty": "R 520",
-     "was": "R 799",
-     "pct": 35,
-     "saving": 279,
-     "url": "https://www.takealot.com/mens-soviet-campsbay-low-cut-athleisure-sneaker-trainer-olive-of",
+     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
      "on_special": true
     }
    ]
@@ -2964,7 +2829,7 @@
      "was": "R 2,980",
      "pct": 72,
      "saving": 2151,
-     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear",
+     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear/PLID97992794",
      "on_special": true
     },
     {
@@ -2973,7 +2838,43 @@
      "was": "R 2,770",
      "pct": 44,
      "saving": 1231,
-     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-",
+     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-/PLID100499813",
+     "on_special": true
+    },
+    {
+     "title": "Heritage Curve Track Jacket",
+     "pretty": "R 800",
+     "was": "R 1,999",
+     "pct": 60,
+     "saving": 1199,
+     "url": "https://www.reebok.co.za/products/heritage-curve-track-jacket",
+     "on_special": true
+    },
+    {
+     "title": "Street Sport Jogger Pants",
+     "pretty": "R 510",
+     "was": "R 1,699",
+     "pct": 70,
+     "saving": 1189,
+     "url": "https://www.reebok.co.za/products/street-sport-jogger-pants",
+     "on_special": true
+    },
+    {
+     "title": "Street Sport Vector Fleece Track Jacket",
+     "pretty": "R 720",
+     "was": "R 1,799",
+     "pct": 60,
+     "saving": 1079,
+     "url": "https://www.reebok.co.za/products/street-sport-vector-fleece-track-jacket",
+     "on_special": true
+    },
+    {
+     "title": "MTE Everride Scalloped Boardshorts",
+     "pretty": "R 399",
+     "was": "R 1,299",
+     "pct": 69,
+     "saving": 900,
+     "url": "https://www.vans.co.za/products/mte-everride-scalloped-solid-boardshort-vn000m8h-zbf",
      "on_special": true
     },
     {
@@ -2982,83 +2883,47 @@
      "was": "R 1,249",
      "pct": 71,
      "saving": 890,
-     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom",
+     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
      "on_special": true
     },
     {
-     "title": "Breathable Sexy Backless Long-Sleeve Sports Top for Women",
-     "pretty": "R 481",
-     "was": "R 1,017",
-     "pct": 53,
-     "saving": 536,
-     "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women",
+     "title": "Classic V Crew Sweatshirt",
+     "pretty": "R 349",
+     "was": "R 899",
+     "pct": 61,
+     "saving": 550,
+     "url": "https://www.vans.co.za/products/classic-v-bff-crew-vn000a5q-blk",
      "on_special": true
     },
     {
-     "title": "Women's Loose Fit Straight Sweatpants Slouchy Cotton Hiking Baggy Bottoms",
-     "pretty": "R 129",
-     "was": "R 659",
-     "pct": 80,
-     "saving": 530,
-     "url": "https://www.takealot.com/women-s-loose-fit-straight-sweatpants-slouchy-cotton-hiking-bagg",
+     "title": "NNormal Trail Crop Top",
+     "pretty": "R 2,079",
+     "was": "R 2,599",
+     "pct": 20,
+     "saving": 520,
+     "url": "https://www.runstore.co.za/products/nnormal-trail-crop-top",
      "on_special": true
     },
     {
-     "title": "Puma Men's FPF Training Short Sleeve Jersey - Ocean Tropic/Silver Mist",
-     "pretty": "R 499",
-     "was": "R 999",
-     "pct": 50,
+     "title": "Classic Vans Crew Sweatshirt",
+     "pretty": "R 399",
+     "was": "R 899",
+     "pct": 56,
      "saving": 500,
-     "url": "https://www.takealot.com/puma-men-s-fpf-training-short-sleeve-jersey-ocean-tropic-silver-",
-     "on_special": true
-    },
-    {
-     "title": "adidas Women's Oversized Power Tee - White",
-     "pretty": "R 399",
-     "was": "R 849",
-     "pct": 53,
-     "saving": 450,
-     "url": "https://www.takealot.com/adidas-women-s-oversized-power-tee-white",
-     "on_special": true
-    },
-    {
-     "title": "Nike Women's Tempo Swoosh Mid-Rise Dri-Fit Shorts - Tattoo/Silver/Pink Foam",
-     "pretty": "R 399",
-     "was": "R 849",
-     "pct": 53,
-     "saving": 450,
-     "url": "https://www.takealot.com/nike-women-s-tempo-swoosh-mid-rise-dri-fit-shorts-tattoo-silver-",
-     "on_special": true
-    },
-    {
-     "title": "Women's Quick-Dry Running Shorts Activewear Perfect for Gym & Lounging",
-     "pretty": "R 159",
-     "was": "R 529",
-     "pct": 70,
-     "saving": 370,
-     "url": "https://www.takealot.com/women-s-quick-dry-running-shorts-activewear-perfect-for-gym-loun",
-     "on_special": true
-    },
-    {
-     "title": "Jelex Angelina Women Fitness Leggings",
-     "pretty": "R 249",
-     "was": "R 599",
-     "pct": 58,
-     "saving": 350,
-     "url": "https://www.takealot.com/jelex-angelina-women-fitness-leggings",
+     "url": "https://www.vans.co.za/products/classic-vans-crew-b-vn0a7y3u-blk",
      "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "46s",
-  "elapsed_seconds": 46.17559988000001,
+  "elapsed": "1m 42s",
+  "elapsed_seconds": 101.93076376798854,
   "recent": [
    {
-    "seconds": 4.0,
+    "seconds": 62.0,
     "at": "2026-12-09T15:54:42Z",
-    "conclusion": ""
+    "conclusion": "success"
    },
    {
     "seconds": 59.0,
@@ -3082,45 +2947,45 @@
    }
   ],
   "recent_error": "",
-  "monthly": "24m 14s",
+  "monthly": "28m 20s",
   "basis": "average of the last 8 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 16.5,
-  "minutes_left": 1983.5,
+  "minutes_used": 17.3,
+  "minutes_left": 1982.7,
   "runs_measured": 8
  },
  "suggestions": {
   "groups": [
    {
     "sport": "Motorsport",
-    "source": "MotoGP calendar",
+    "source": "ESPN Formula 1 calendar",
     "items": [
      {
-      "name": "GRAND PRIX OF THAILAND  - Chang International Circuit",
-      "why": "from MotoGP calendar"
+      "name": "Gulf Air Bahrain Grand Prix",
+      "why": "from ESPN Formula 1 calendar"
      },
      {
-      "name": "GRAND PRIX OF QATAR  - Lusail International Circuit",
-      "why": "from MotoGP calendar"
+      "name": "STC Saudi Arabian Grand Prix",
+      "why": "from ESPN Formula 1 calendar"
      },
      {
-      "name": "GRAND PRIX OF BRAZIL  - Aut\u00f3dromo Internacional de Goi\u00e2nia \u2013 Ayrton Senna",
-      "why": "from MotoGP calendar"
+      "name": "Mo\u00ebt & Chandon Australian Grand Prix",
+      "why": "from ESPN Formula 1 calendar"
      },
      {
-      "name": "GRAND PRIX OF ARGENTINA - Aut\u00f3dromo Oscar y Juan G\u00e1lvez",
-      "why": "from MotoGP calendar"
+      "name": "Lenovo Japanese Grand Prix",
+      "why": "from ESPN Formula 1 calendar"
      },
      {
-      "name": "GRAND PRIX OF THE UNITED STATES  - Circuit Of The Americas",
-      "why": "from MotoGP calendar"
+      "name": "Heineken Chinese Grand Prix",
+      "why": "from ESPN Formula 1 calendar"
      },
      {
-      "name": "GRAND PRIX OF SPAIN  - Circuito de Jerez - \u00c1ngel Nieto",
-      "why": "from MotoGP calendar"
+      "name": "Hard Rock Miami Grand Prix",
+      "why": "from ESPN Formula 1 calendar"
      }
     ],
-    "total": 9
+    "total": 8
    },
    {
     "sport": "Tennis",
@@ -3131,15 +2996,15 @@
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "ASB Classic",
-      "why": "from ESPN Tennis calendar"
-     },
-     {
       "name": "Bank of China Hong Kong Tennis Open",
       "why": "from ESPN Tennis calendar"
      },
      {
       "name": "Adelaide International",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "ASB Classic",
       "why": "from ESPN Tennis calendar"
      },
      {
@@ -3152,63 +3017,6 @@
      }
     ],
     "total": 32
-   },
-   {
-    "sport": "Football",
-    "source": "ESPN football competitions",
-    "items": [
-     {
-      "name": "Real Betis vs Como",
-      "why": "from ESPN football competitions"
-     },
-     {
-      "name": "Slovan Bratislava vs Shakhtar Donetsk",
-      "why": "from ESPN football competitions"
-     },
-     {
-      "name": "Arsenal vs Real Madrid",
-      "why": "from ESPN football competitions"
-     },
-     {
-      "name": "Borussia Dortmund vs Internazionale",
-      "why": "from ESPN football competitions"
-     },
-     {
-      "name": "LASK Linz vs Fenerbahce",
-      "why": "from ESPN football competitions"
-     },
-     {
-      "name": "Lens vs Bodo/Glimt",
-      "why": "from ESPN football competitions"
-     }
-    ],
-    "total": 10
-   },
-   {
-    "sport": "Padel",
-    "source": "Premier Padel calendar",
-    "items": [
-     {
-      "name": "PREMIER PADEL FINALS",
-      "why": "from Premier Padel calendar"
-     }
-    ],
-    "total": 1
-   },
-   {
-    "sport": "Rugby",
-    "source": "ESPN Rugby calendar",
-    "items": [
-     {
-      "name": "Ulster vs Ospreys",
-      "why": "from ESPN Rugby calendar"
-     },
-     {
-      "name": "Munster vs Scarlets",
-      "why": "from ESPN Rugby calendar"
-     }
-    ],
-    "total": 2
    }
   ],
   "errors": [],
@@ -3226,60 +3034,21 @@
   ],
   "categories": [
    {
-    "label": "Restaurants & eating out",
+    "label": "Buffets & all-you-can-eat",
     "months": 3,
     "source": "Daddy's Deals",
     "items": [
      {
-      "title": "200g Beef Burger and Chips Combo for 2 with a Complimentary Drink",
-      "price": "R 160",
-      "price_value": 160,
-      "was": "R 300",
-      "pct": 47,
+      "title": "2 hour lunch cruise for two people including 3 course buffet and entertainment.",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 1,360",
+      "pct": 27,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/200g-beef-burger-and-chips-combo-for-2-with-a-complimentary-drink/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-hour-vaal-wine-route-cruise-for-two-people-including-3-course-buffet-and-entertainment/",
       "headline_only": false,
       "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Ultimate Pork Rib Burger Experience with Chips and Onion Rings at Hornbill Lodge",
-      "price": "R 59",
-      "price_value": 59,
-      "was": "R 110",
-      "pct": 46,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/ultimate-pork-rib-burger-experience-with-chips-and-onion-rings-at-hornbill-lodge/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Philly Cheese Baguette for 1 Person \u2013 with Chips, Veg & Cr\u00e8me Br\u00fbl\u00e9e Bites",
-      "price": "R 155",
-      "price_value": 155,
-      "was": "R 250",
-      "pct": 38,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/philly-cheese-baguette-for-1-person-with-chips-veg-creme-brulee-bites/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "500g Flintstone Short Rib Meal with Mash, Sides & Drink for 1 Person",
-      "price": "R 155",
-      "price_value": 155,
-      "was": "R 230",
-      "pct": 33,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/500g-flintstone-short-rib-meal-with-mash-sides-drink-for-1-person/",
-      "headline_only": false,
-      "two_person": false,
       "two_person_label": ""
      }
     ],
@@ -3422,7 +3191,7 @@
       "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 69,
+    "two_person_found": 68,
     "two_person_label": "For two / couples"
    },
    {
@@ -3509,19 +3278,6 @@
       "two_person_label": ""
      },
      {
-      "title": "1 Night Stay for 2 People \u2013 Welcome Drink & Breakfast Included",
-      "price": "R 1,999",
-      "price_value": 1999,
-      "was": "R 4,900",
-      "pct": 59,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-stay-for-2-people-welcome-drink-breakfast-included-2/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
       "title": "Ant Control for a 3-Bedroom Apartment, Cottage or Townhouse",
       "price": "R 399",
       "price_value": 399,
@@ -3559,6 +3315,19 @@
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
+     },
+     {
+      "title": "Indoor Beach Photoshoot for 2: 30-Minute Studio Session with 10 Digital Images",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 1,347",
+      "pct": 56,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indoor-beach-photoshoot-for-2-30-minute-studio-session-with-10-digital-images/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
      }
     ],
     "two_person_found": null,
@@ -3569,19 +3338,6 @@
     "months": 3,
     "source": "Daddy's Deals",
     "items": [
-     {
-      "title": "3-Night All-Inclusive Safari Stay for 2 People",
-      "price": "R 12,239",
-      "price_value": 12239,
-      "was": "R 33,000",
-      "pct": 63,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-night-all-inclusive-safari-stay-for-2-people/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
      {
       "title": "Gel Hands & Gel Feet Nail Treatment for 1 Person",
       "price": "R 225",
@@ -3698,6 +3454,19 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": ""
+     },
+     {
+      "title": "1-Night Stay and 90-Minute Spa Retreat for 2 with Hot Stone Massage and Choice of Treatment",
+      "price": "R 1,399",
+      "price_value": 1399,
+      "was": "R 2,600",
+      "pct": 46,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-stay-and-90-minute-spa-retreat-for-2-with-hot-stone-massage-and-choice-of-treatment/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
      }
     ],
     "two_person_found": null,
@@ -3705,6 +3474,6 @@
    }
   ],
   "error": "",
-  "note": "256 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "252 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }

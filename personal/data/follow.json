@@ -5,7 +5,7 @@
     {
       "sport": "Motorsport",
       "enabled": true,
-      "source": "Owner, 2026-11-05: keep MotoGP and F1; remove NASCAR, rally (WRC) and endurance (WEC/IMSA)."
+      "source": "Owner, 2026-12-10: Motorsport is F1, F1 esports and Trackmania only. Nothing else."
     },
     {
       "sport": "Tennis",
@@ -41,11 +41,6 @@
       "sport": "Rugby",
       "enabled": true,
       "source": "Owner, 2026-11-05: 'Please add rugby to it. I want to follow that.'"
-    },
-    {
-      "sport": "F1",
-      "enabled": true,
-      "source": "Owner, 2026-11-05: 'follow all top P1 or i think its F1 ... Dont suggest just add automatically.'"
     }
   ],
   "_sports_note": "THE ONE LIST THAT ADDS OR REMOVES A SPORT. Set enabled=false to mute a sport: it then disappears from the event list, the per-sport block, suggestions and the local-events matching. Muting is a switch, not a delete - the row stays so you can turn it back on. Edit it here, or double-click MANAGE_SPORTS.bat (menu items 1 and 2).",
@@ -94,7 +89,7 @@
     "categories": [
       {
         "key": "buffet",
-        "label": "Restaurants & eating out",
+        "label": "Buffets & all-you-can-eat",
         "enabled": true,
         "queries": [
           "all you can eat buffet Johannesburg",
@@ -106,30 +101,28 @@
           "buffet",
           "all you can eat",
           "all-you-can-eat",
-          "eats",
-          "restaurant",
-          "brunch",
-          "carvery"
+          "carvery",
+          "smorgasbord"
         ],
         "priority": 1,
         "annual": false,
         "followed_terms": [
           "buffet",
           "all you can eat",
-          "all-you-can-eat"
+          "all-you-can-eat",
+          "carvery",
+          "smorgasbord",
+          "eat as much as you like"
         ],
         "two_person": {
           "label": "For two / couples",
           "queries": [
-            "couples buffet Johannesburg",
             "buffet for two Johannesburg",
-            "date night buffet Johannesburg"
+            "couples all you can eat Johannesburg"
           ]
         },
-        "feed_categories": [
-          "Restaurants",
-          "Food & Drink"
-        ]
+        "feed_categories": [],
+        "_buffer_note": "Owner, 2026-12-10: 'Restaurants & eating out is great. But i only care for buffets'. The section now keeps only buffet/all-you-can-eat/carvery listings; burgers, ribs and pizza were the previous content and are gone."
       },
       {
         "key": "massage",
@@ -383,7 +376,8 @@
     "NASCAR Cup Series",
     "WRC",
     "FIA WEC",
-    "IMSA WeatherTech SportsCar Championship"
+    "IMSA WeatherTech SportsCar Championship",
+    "MotoGP"
   ],
   "_removed_series_note": "Series the owner does not want. Matched case-insensitively against an event's `series`. This exists because the three he removed all sit under Motorsport, which he still wants for MotoGP and F1 - a sport-level mute would have taken those with it.",
   "no_team_suggestions": true,
@@ -402,7 +396,7 @@
           "netball shoes sale",
           "trail running shoes sale"
         ],
-        "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'.",
+        "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'. Retailer feed added 2026-12-10 after 'None of your takelot links ever work. Please look on other sites than takelot too'",
         "exclude": [
           "bag",
           "backpack",
@@ -432,7 +426,8 @@
             "trainers"
           ]
         },
-        "_exclude_note": "'ball' is dropped unless the title also names footwear: the netball-shoe search returned a netball ball at R 420 as a 'running/gym/takkies' special."
+        "_exclude_note": "'ball' is dropped unless the title also names footwear: the netball-shoe search returned a netball ball at R 420 as a 'running/gym/takkies' special.",
+        "retailer_feed": true
       },
       {
         "key": "gymwear",
@@ -446,18 +441,30 @@
           "gym shirt"
         ],
         "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
-        "_note": "Owner, 2026-11-21: 'The same thing with running shoes etc!!! Do better' - the old terms ('gym clothing sale South Africa') returned zero priced specials on Takealot. These six each return real discounted listings; a term that returns nothing is replaced, not left in to look busy."
+        "_note": "Owner, 2026-11-21: 'The same thing with running shoes etc!!! Do better' - the old terms ('gym clothing sale South Africa') returned zero priced specials on Takealot. These six each return real discounted listings; a term that returns nothing is replaced, not left in to look busy.",
+        "retailer_feed": true
       }
     ],
     "_note": "Sale watches. Owner, 2026-11-21: 'go through them all and find me actual real good deals!!! For now give me up to 10.' Each watch searches real listings and keeps only those carrying a struck-through 'was' price, so a row is always a discount the shop itself states. Biggest rand saving first. max_per_watch caps each watch.",
     "source": "Owner, 2026-11-05: 'i want to know black Friday specials on Gta 6 ... Shoe sales ... Anywhere doing big sales ... and Monitors'.",
     "max_per_watch": 10,
-    "_removed_note": "Removed 2026-11-21: 'gta6' and 'monitors'. Owner: 'Rmove all on gta6 plz' and 'Remove monitors please'. Every remaining watch now reports only listings that state a discount, up to ten per watch."
+    "_removed_note": "Removed 2026-11-21: 'gta6' and 'monitors'. Owner: 'Rmove all on gta6 plz' and 'Remove monitors please'. Every remaining watch now reports only listings that state a discount, up to ten per watch.",
+    "_retailer_note": "Owner, 2026-12-10: 'None of your takelot links ever work. Please look on other sites than takelot too'. Takealot links now carry the PLID the site routes on. The shoe watch also reads two SA running shops (runstore.co.za, thesweatshop.co.za) whose Shopify feeds publish a real was/now pair. Only shops verified to return products are listed; the ones that answered HTML or 429 were dropped rather than left in as a failure note.",
+    "_dedupe_note": "Owner, 2026-12-10: 'Dont repeat things.' A title shown under one watch is not repeated under another."
   },
   "no_suggest_series": [
     "MotoGP"
   ],
   "_no_suggest_series_note": "Owner, 2026-11-05: 'Dont give me anything on motoGP in suggested.' These series stay in the digest (he still follows them) but are never offered as a suggestion.",
   "_removed_competitions_note": "Removed 2026-11-21: FIFA World Cup and UEFA Euro. Owner: 'Why is international fifa world cup group A there??? How old is that? Whats the point?' Both ESPN endpoints only return the 2026 World Cup / 2024 Euro - months old - so they can never show a fixture in the window. Removed, not muted: they are not coming round inside this page's horizon. Removed now: International - FIFA World Cup, International - UEFA Euro.",
-  "_removed_note": "Removed 2026-11-21: owner said 'Just remove news'. Nothing in the digest prints a headline any more, so there is no news list to keep."
+  "_removed_note": "Removed 2026-11-21: owner said 'Just remove news'. Nothing in the digest prints a headline any more, so there is no news list to keep.",
+  "series_only": {
+    "Motorsport": [
+      "F1",
+      "F1 esports",
+      "Trackmania"
+    ]
+  },
+  "_series_only_note": "Owner, 2026-12-10: 'Motorsport only ever include F1 and F1 esports, trackmania. Nothing else'. An allow list, so a series nobody has thought of yet cannot slip in. MotoGP is removed with it; the MotoGP calendar is no longer read.",
+  "_f1_note": "Owner, 2026-12-10: 'Dont repeat things.' F1 races were printed twice - once by the Motorsport calendar and once by the F1 calendar - because F1 was both a Motorsport series and its own sport row. F1 now appears only under Motorsport, restricted by series_only."
 }
