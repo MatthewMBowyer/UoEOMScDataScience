@@ -155,6 +155,13 @@ Consequences when touching anything under `research`:
   never produce a fixture in the window). Muted sports must not appear in output
   or in suggestions. The muted-sports line is only printed when there is nothing
   else to print, because it read as a denial of a suggestion.
+- **Rugby is Springbok internationals only.** South Africa against a national
+  side, nothing else. Ulster vs Ospreys, URC, Champions Cup and Super Rugby are
+  club rugby and are not shown; `_is_bok_international` is the gate (AC-R18).
+- **Motorsport is F1, F1 esports and Trackmania.** No MotoGP, NASCAR, WRC, FIA
+  WEC or IMSA in fixtures, coming up, standings or suggestions (AC-R19).
+- **Eating out means buffets.** Buffet, all-you-can-eat, carvery, smorgasbord.
+  Burgers, ribs, pizza and restaurant news are dropped (AC-R20).
 - **A deal is only a deal if the page states a discount.** Normal prices are shown
   as normal. Cap 10 per section. No headline-only rows unless every priced source
   failed, and then the row says so.
