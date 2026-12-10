@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-10T18:58:18Z",
+ "recorded_at": "2026-12-10T19:27:28Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -2477,73 +2477,233 @@
    "label": "XFX Swift RX 9060 XT OC 16GB",
    "unit": "card",
    "featured": false,
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 12,999",
+     "title": "XFX SWIFT RX 9060 XT OC 16GB Dual Fan Graphics Card | Evetech",
+     "url": "https://www.evetech.co.za/xfx-swift-rx-9060-xt-oc-16gb/best-deal/23117",
+     "condition": "",
+     "note": "",
+     "save": ""
+    }
+   ],
    "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "count": 1,
+   "error": ""
   },
   {
    "label": "AMD Ryzen 5 9600X",
    "unit": "CPU",
    "featured": false,
-   "offers": [],
-   "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 4,299",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
+     "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993",
+     "condition": "",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 4,342",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 5,479",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    }
+   ],
+   "below_market": [
+    {
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
+     "price": 4299,
+     "pretty": "R 4,299",
+     "retailer": "evetech.co.za",
+     "pct": 22,
+     "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993"
+    },
+    {
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "price": 4342,
+     "pretty": "From R 4,342",
+     "retailer": "Takealot",
+     "pct": 21,
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438"
+    }
+   ],
+   "count": 5,
+   "error": ""
   },
   {
    "label": "Kingston Fury Beast 16GB DDR5 5600 CL40",
    "unit": "module",
    "featured": true,
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 5,299",
+     "title": "Kingston Fury Beast 16GB 5600MHz DDR5 CL40 Desktop Memory | Evetech",
+     "url": "https://www.evetech.co.za/kingston-fury-beast-16gb-5600mhz-ddr5-cl40-memory/best-deal/18012",
+     "condition": "",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 5,548",
+     "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
+     "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    }
+   ],
    "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "count": 2,
+   "error": ""
   },
   {
    "label": "MSI MAG A650BN 650W 80+ Bronze",
    "unit": "unit",
    "featured": false,
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Takealot",
+     "pretty": "R 1,269",
+     "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
+     "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    }
+   ],
    "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "count": 1,
+   "error": ""
   },
   {
    "label": "WD Blue SN5000 1TB NVMe",
    "unit": "drive",
    "featured": false,
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 3,249",
+     "title": "Western Digital WD Blue SN5000 1TB NVMe PCIe Gen4 SSD | Evetech",
+     "url": "https://www.evetech.co.za/wd-blue-sn5000-1tb-m2-nvme-ssd/best-deal/22563",
+     "condition": "",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 3,348",
+     "title": "Western Digital WD Blue SN5000 NVMe SSD 1TB",
+     "url": "https://www.takealot.com/western-digital-wd-blue-sn5000-nvme-ssd-1tb/PLID97515184",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    }
+   ],
    "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "count": 2,
+   "error": ""
   },
   {
    "label": "Einarex Glide G100 CPU Cooler",
    "unit": "CPU",
    "featured": false,
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 529",
+     "title": "EINAREX GLIDE G100 White CPU Cooler \u2014 4 Copper Heat Pipes &amp; Display | Evetech",
+     "url": "https://www.evetech.co.za/einarex-glide-g100-white-cpu-cooler/best-deal/24589",
+     "condition": "",
+     "note": "",
+     "save": ""
+    }
+   ],
    "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "count": 1,
+   "error": ""
   },
   {
    "label": "ASUS Prime B850M-F WiFi AM5",
    "unit": "",
    "featured": false,
-   "offers": [],
-   "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 3,299",
+     "title": "ASUS PRIME B850M-F WiFi AM5 B850 Micro-ATX Motherboard | Evetech",
+     "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543",
+     "condition": "",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 5,338",
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 8,014",
+     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    }
+   ],
+   "below_market": [
+    {
+     "title": "ASUS PRIME B850M-F WiFi AM5 B850 Micro-ATX Motherboard | Evetech",
+     "price": 3299,
+     "pretty": "R 3,299",
+     "retailer": "evetech.co.za",
+     "pct": 38,
+     "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
+    }
+   ],
+   "count": 3,
+   "error": ""
   },
   {
    "label": "Cooler Master TD300 Mesh Case",
    "unit": "case",
    "featured": false,
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "evetech.co.za",
+     "pretty": "R 599",
+     "title": "Cooler Master TD300 Mesh TD300-KGNN-S00 Micro-ATX Case | Evetech",
+     "url": "https://www.evetech.co.za/cooler-master-td300-mesh-gaming-case/best-deal/19587",
+     "condition": "",
+     "note": "",
+     "save": ""
+    }
+   ],
    "below_market": [],
-   "count": 0,
-   "error": "the price source could not be reached"
+   "count": 1,
+   "error": ""
   }
  ],
  "deals": [
@@ -2747,8 +2907,8 @@
   }
  ],
  "timing": {
-  "elapsed": "2m 16s",
-  "elapsed_seconds": 136.25944527699903,
+  "elapsed": "1m 51s",
+  "elapsed_seconds": 111.48199556299369,
   "recent": [
    {
     "seconds": 71.0,
@@ -2777,12 +2937,12 @@
    }
   ],
   "recent_error": "",
-  "monthly": "31m 10s",
-  "basis": "average of the last 6 measured digest runs",
+  "monthly": "32m 18s",
+  "basis": "average of the last 5 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 19.6,
-  "minutes_left": 1980.4,
-  "runs_measured": 6
+  "minutes_used": 20.2,
+  "minutes_left": 1979.8,
+  "runs_measured": 5
  },
  "suggestions": {
   "groups": [
@@ -2860,21 +3020,49 @@
   "city": "Wilgeheuwel, Roodepoort",
   "max_deals": 10,
   "sources": [
-   "Daddy's Deals"
+   "Daddy's Deals",
+   "Hyperli"
   ],
   "categories": [
    {
     "label": "Buffets & all-you-can-eat",
     "months": 3,
-    "source": "Daddy's Deals",
-    "items": [],
-    "two_person_found": 0,
+    "source": "Daddy's Deals + Hyperli",
+    "items": [
+     {
+      "title": "2 hour lunch cruise for two people including 3 course buffet and entertainment.",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 1,360",
+      "pct": 27,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-hour-vaal-wine-route-cruise-for-two-people-including-3-course-buffet-and-entertainment/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Christmas Day 3-Course Buffet at Copper Lake Breweries, Lanseria",
+      "price": "R 145",
+      "price_value": 145,
+      "was": "",
+      "pct": 0,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/christmas-day-3-course-buffet-at-copper-lake-breweries-lanseria",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     }
+    ],
+    "two_person_found": 1,
     "two_person_label": "For two / couples"
    },
    {
     "label": "Massages & spa specials",
     "months": 3,
-    "source": "Daddy's Deals",
+    "source": "Daddy's Deals + Hyperli",
     "items": [
      {
       "title": "Unwind Together with a Full Body Massage and Facial for 2",
@@ -2890,6 +3078,32 @@
       "two_person_label": "For two / couples"
      },
      {
+      "title": "Ultimate 90-Minute Total Wellness Pamper Package for 1 Person with Pool Access",
+      "price": "R 399",
+      "price_value": 399,
+      "was": "R 1,995",
+      "pct": 80,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/ultimate-90-minute-total-wellness-pamper-package-for-1-person-with-pool-access/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "60-Min Hot Stone Massage & Spa Pamper for 2 at Iris On 4 Hill Road, Morningside",
+      "price": "R 579",
+      "price_value": 579,
+      "was": "R 2,850",
+      "pct": 80,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/60-min-hot-stone-massage-spa-pamper-for-2-at-iris-on-4-hill-road-morningside",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
       "title": "Indulgent 90-Minute Spa Package for 2 People",
       "price": "R 549",
       "price_value": 549,
@@ -2898,6 +3112,19 @@
       "venue": "",
       "source": "Daddy's Deals",
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulgent-90-minute-spa-package-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "Iris Blissful Spa (Relax, Refresh & Rejuvenate For 2 People)",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 2,800",
+      "pct": 79,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/iris-blissful-spa-relax-refresh-rejuvenate-for-2-people/",
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
@@ -2955,66 +3182,66 @@
       "two_person_label": "For two / couples"
      },
      {
-      "title": "90-Minute Couples Pamper Experience with Luxury Spa Treatments",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 2,000",
-      "pct": 75,
+      "title": "Hot Stone Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
+      "price": "R 649",
+      "price_value": 649,
+      "was": "R 2,850",
+      "pct": 77,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-couples-pamper-experience-with-luxury-spa-treatments/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Luxury 2-Hour Spa Package with Massage, Facial and Body Exfoliation",
-      "price": "R 399",
-      "price_value": 399,
-      "was": "R 1,500",
-      "pct": 73,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/luxury-2-hour-spa-package-with-massage-facial-and-body-exfoliation/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Luxury 2-Hour Spa Experience for 1 with Relaxing Treatments",
-      "price": "R 299",
-      "price_value": 299,
-      "was": "R 950",
-      "pct": 69,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/luxury-2-hour-spa-experience-for-1-with-relaxing-treatments/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Relax and Rejuvenate with a 2-Hour Couples Pamper Experience",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 1,600",
-      "pct": 69,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/relax-and-rejuvenate-with-a-2-hour-couples-pamper-experience/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/hot-stone-spa-treatment-facial-for-2-at-iris-on-4-hill-road-morningside",
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 34,
+    "two_person_found": 78,
     "two_person_label": "For two / couples"
    },
    {
     "label": "Great events",
     "months": 12,
-    "source": "Daddy's Deals",
+    "source": "Daddy's Deals + Hyperli",
     "items": [
+     {
+      "title": "3 Hour Vaal Dam Cruise & Speed Boat Ride for 2 People",
+      "price": "R 799",
+      "price_value": 799,
+      "was": "R 2,500",
+      "pct": 68,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-hour-vaal-dam-cruise-speed-boat-ride-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Photoshoot Experience up to 4 people at Studio24.7 Cresta Branch",
+      "price": "R 999",
+      "price_value": 999,
+      "was": "R 2,997",
+      "pct": 67,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/photoshoot-experience-up-to-4-people-at-studio24-7-cresta-branch/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "3 Hour Vaal Dam Boat Cruise for 2 People",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 1,400",
+      "pct": 64,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-hour-vaal-dam-boat-cruise-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
      {
       "title": "Introductory Flight Training Lesson for 1 Person",
       "price": "R 1,999",
@@ -3029,6 +3256,71 @@
       "two_person_label": ""
      },
      {
+      "title": "Classic Christmas Photoshoot for 4: 30-Minute Studio Session with Digital Images",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 1,247",
+      "pct": 60,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/classic-christmas-photoshoot-for-4-30-minute-studio-session-with-digital-images/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "1 Hour Speed Boat & Tube Adventure for 2 People",
+      "price": "R 799",
+      "price_value": 799,
+      "was": "R 2,000",
+      "pct": 60,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-hour-speed-boat-tube-adventure-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "60 Minute Photoshoot for up to 5 People \u2013 Studio or On-Location",
+      "price": "R 650",
+      "price_value": 650,
+      "was": "R 1,500",
+      "pct": 57,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-photoshoot-for-up-to-5-people-studio-or-on-location/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "Indoor Beach Photoshoot for 2: 30-Minute Studio Session with 10 Digital Images",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 1,347",
+      "pct": 56,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indoor-beach-photoshoot-for-2-30-minute-studio-session-with-10-digital-images/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Scenic 45-Minute Soweto Quad Bike Tour for Two from Orlando Towers",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 1,100",
+      "pct": 55,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/scenic-45-minute-soweto-quad-bike-tour-for-two-from-orlando-towers/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
       "title": "1 Night Accommodation & Spa Package for 2",
       "price": "R 1,199",
       "price_value": 1199,
@@ -3040,109 +3332,144 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": ""
+     }
+    ],
+    "two_person_found": null,
+    "two_person_label": ""
+   },
+   {
+    "label": "Other priced deals in your area",
+    "months": 3,
+    "source": "Daddy's Deals + Hyperli",
+    "items": [
+     {
+      "title": "1-Hour Brain Map Assessment for 1 or 2 at Brain Harmonics, Multiple Locations",
+      "price": "R 449",
+      "price_value": 449,
+      "was": "R 1,500",
+      "pct": 70,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/brain-map-assessment-for-1-or-2-at-brain-harmonics",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
      },
      {
-      "title": "30-Minute On-Location Christmas Photoshoot for up to 5 People",
-      "price": "R 649",
-      "price_value": 649,
-      "was": "R 1,400",
+      "title": "Quad Biking with Archery & Air Rifle for 4 at Horse Riding Adventure, Cullinan",
+      "price": "R 1,749",
+      "price_value": 1749,
+      "was": "R 3,800",
       "pct": 54,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-on-location-christmas-photoshoot-for-up-to-5-people/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/quad-biking-with-archery-air-rifle-for-4-at-horse-riding-adventure-cullinan",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "title": "30-Minute Mini Photoshoot for up to 5 People",
-      "price": "R 400",
-      "price_value": 400,
-      "was": "R 850",
-      "pct": 53,
+      "title": "Quad Biking & Paintball with Braai Lunch for 6 at Horse Riding Adventure, Cullinan",
+      "price": "R 3,389",
+      "price_value": 3389,
+      "was": "R 6,960",
+      "pct": 51,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-mini-photoshoot-for-up-to-5-people/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/quad-biking-paintball-with-braai-lunch-for-6-at-horse-riding-adventure-cullinan",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "title": "30-Minute Family Photoshoot for up to 3 People",
-      "price": "R 699",
-      "price_value": 699,
-      "was": "R 1,447",
-      "pct": 52,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-family-photoshoot-for-up-to-3-people/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "30-Minute Christmas Photoshoot for up to 6 People",
-      "price": "R 299",
-      "price_value": 299,
-      "was": "R 600",
+      "title": "Kids Indoor Play Passes for 1, 2, 3 or 4 Children at Playroom Caf\u00e9, Fourways",
+      "price": "R 209",
+      "price_value": 209,
+      "was": "R 420",
       "pct": 50,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-christmas-photoshoot-for-up-to-6-people/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/kids-indoor-play-passes-for-1-2-3-or-4-children-at-playroom-cafe-fourways",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "title": "15-Minute Birthday Photoshoot for 1 Person",
+      "title": "Cullinan Diamond Mine Tour for 2 or 4 with Fundani Tours, Pretoria",
       "price": "R 399",
       "price_value": 399,
-      "was": "R 797",
+      "was": "R 800",
       "pct": 50,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/15-minute-birthday-photoshoot-for-1-person/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Relaxing Magaliesburg Retreat for 2 with Overnight Accommodation and Breakfast",
-      "price": "R 1,149",
-      "price_value": 1149,
-      "was": "R 2,300",
-      "pct": 50,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/relaxing-magaliesburg-retreat-for-2-with-overnight-accommodation-and-breakfast/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/cullinan-diamond-mine-tour-for-2-or-4-with-fundani-tours-pretoria",
       "headline_only": false,
       "two_person": true,
       "two_person_label": ""
      },
      {
-      "title": "Activity Package for 4 People",
-      "price": "R 849",
-      "price_value": 849,
-      "was": "R 1,640",
-      "pct": 48,
+      "title": "Quad Biking with Braai Lunch for 2 or 4 at Horse Riding Adventure",
+      "price": "R 1,999",
+      "price_value": 1999,
+      "was": "R 3,760",
+      "pct": 47,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-4-people/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/quad-biking-with-braai-lunch-for-2-or-4-at-horse-riding-adventure",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Roller Skating Experience for 2 or 4 at Da Rolly Skating Rink, Roodepoort",
+      "price": "R 219",
+      "price_value": 219,
+      "was": "R 400",
+      "pct": 45,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/roller-skating-experience-for-2-or-4-at-da-rolly-skating-rink-roodepoort",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Horse Riding & Go-Karts with Braai Lunch for 4 at Horse Riding Adventure, Cullinan",
+      "price": "R 1,979",
+      "price_value": 1979,
+      "was": "R 3,520",
+      "pct": 44,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/horse-riding-go-karts-with-braai-lunch-for-4-at-horse-riding-adventure-cullinan",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
      },
      {
-      "title": "1 Night Luxury Stay with 30-Minute Back, Neck & Shoulder Massage for 2 People",
-      "price": "R 1,199",
-      "price_value": 1199,
-      "was": "R 2,200",
-      "pct": 46,
+      "title": "3D Maze & Forest Puzzle Walk Combo for Adults or Kids at Puzzle Park, Johannesburg",
+      "price": "R 199",
+      "price_value": 199,
+      "was": "R 345",
+      "pct": 42,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-luxury-stay-with-30-minute-back-neck-shoulder-massage-for-2-people/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/maze-forest-puzzle-walk-combo-for-adults-or-kids-at-puzzle-park-olifantsfontein",
       "headline_only": false,
-      "two_person": true,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "1-Hour Horse Riding with Archery & Cheeseburgers for 4 at Horse Riding Adventure, Cullinan",
+      "price": "R 1,499",
+      "price_value": 1499,
+      "was": "R 2,600",
+      "pct": 42,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/1-hour-horse-riding-with-archery-cheeseburgers-for-4-at-horse-riding-adventure-cullinan",
+      "headline_only": false,
+      "two_person": false,
       "two_person_label": ""
      }
     ],
@@ -3151,6 +3478,6 @@
    }
   ],
   "error": "",
-  "note": "114 priced listings were read from Daddy's Deals. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "458 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
