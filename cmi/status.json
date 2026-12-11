@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T05:46:45+00:00",
+ "generated_at": "2026-12-11T06:16:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -11,18 +11,16 @@
  },
  "summary": {
   "projects": 29,
-  "live": 1,
+  "live": 0,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 271.67,
-  "total_active_hours": 410.8,
-  "live_hours": 1.45
+  "total_cost_usd": 272.34,
+  "total_active_hours": 411.2,
+  "live_hours": 0
  },
  "night": {
-  "running": 1,
-  "running_names": [
-   "ctt_invoice_automation"
-  ],
+  "running": 0,
+  "running_names": [],
   "parked": 4,
   "parked_names": [
    "am_smashers_batch3",
@@ -45,15 +43,8 @@
   "last_run_started": "2026-08-24T07:37:01+00:00"
  },
  "queue": {
-  "blocked": true,
-  "blockers": [
-   {
-    "project": "ctt_invoice_automation",
-    "role": "reviewer",
-    "running_hours": 1.45,
-    "conversation": "1c9f9c4c-e9f0-4e60-b97f-8bc85f4f1850"
-   }
-  ],
+  "blocked": false,
+  "blockers": [],
   "driven_count": 1
  },
  "projects": [
@@ -65,9 +56,9 @@
    "kind": "generic",
    "role": "reviewer",
    "conversation": "1c9f9c4c-e9f0-4e60-b97f-8bc85f4f1850",
-   "conversation_status": "running",
-   "live": true,
-   "running_hours": 1.45,
+   "conversation_status": "paused",
+   "live": false,
+   "running_hours": 1.95,
    "started_at": "2026-12-11T04:19:40+00:00",
    "chats": [
     {
@@ -91,13 +82,13 @@
     {
      "role": "reviewer",
      "conversation": "1c9f9c4c-e9f0-4e60-b97f-8bc85f4f1850",
-     "status": "running",
+     "status": "paused",
      "started_at": "2026-12-11T04:19:40+00:00"
     }
    ],
-   "cost_usd": 41.33,
-   "requests": 6484,
-   "active_hours": 32.32,
+   "cost_usd": 42.0,
+   "requests": 6541,
+   "active_hours": 32.82,
    "last_action": "2026-12-11T04:19:40+00:00 started reviewer 1c9f9c4c-e9f0-4e60-b97f-8bc85f4f1850",
    "blocker": "",
    "attention": "",
@@ -114,7 +105,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 108.14,
+   "running_hours": 108.64,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -390,7 +381,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1148.0,
+   "running_hours": 1148.5,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -827,7 +818,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1826.34,
+   "running_hours": 1826.84,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
