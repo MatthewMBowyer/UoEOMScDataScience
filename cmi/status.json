@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T00:57:15+00:00",
+ "generated_at": "2026-12-11T02:02:15+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -14,9 +14,9 @@
   "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 268.54,
-  "total_active_hours": 407.8,
-  "live_hours": 1.34
+  "total_cost_usd": 269.6,
+  "total_active_hours": 408.9,
+  "live_hours": 0.37
  },
  "night": {
   "running": 1,
@@ -50,8 +50,8 @@
    {
     "project": "ctt_invoice_automation",
     "role": "reviewer",
-    "running_hours": 1.34,
-    "conversation": "66246d87-19c1-4a31-a85a-3c0d05cf2c22"
+    "running_hours": 0.37,
+    "conversation": "9a1a39e3-9131-46bb-9ab1-741e30a94abf"
    }
   ],
   "driven_count": 1
@@ -64,11 +64,11 @@
    "driven": true,
    "kind": "generic",
    "role": "reviewer",
-   "conversation": "66246d87-19c1-4a31-a85a-3c0d05cf2c22",
+   "conversation": "9a1a39e3-9131-46bb-9ab1-741e30a94abf",
    "conversation_status": "running",
    "live": true,
-   "running_hours": 1.34,
-   "started_at": "2026-12-10T23:36:39+00:00",
+   "running_hours": 0.37,
+   "started_at": "2026-12-11T01:39:48+00:00",
    "chats": [
     {
      "role": "planner",
@@ -90,15 +90,15 @@
     },
     {
      "role": "reviewer",
-     "conversation": "66246d87-19c1-4a31-a85a-3c0d05cf2c22",
+     "conversation": "9a1a39e3-9131-46bb-9ab1-741e30a94abf",
      "status": "running",
-     "started_at": "2026-12-10T23:36:39+00:00"
+     "started_at": "2026-12-11T01:39:48+00:00"
     }
    ],
-   "cost_usd": 38.2,
-   "requests": 6016,
-   "active_hours": 29.39,
-   "last_action": "2026-12-10T23:36:39+00:00 started reviewer 66246d87-19c1-4a31-a85a-3c0d05cf2c22",
+   "cost_usd": 39.26,
+   "requests": 6169,
+   "active_hours": 30.42,
+   "last_action": "2026-12-11T01:39:48+00:00 started reviewer 9a1a39e3-9131-46bb-9ab1-741e30a94abf",
    "blocker": "",
    "attention": "",
    "progress_note": "CMi is in the reviewing stage: enabled by operator; will run while the supervisor is ON. Usage so far: measured: $35.45/$120.00, 5630/30000 requests.",
@@ -114,7 +114,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 103.32,
+   "running_hours": 104.4,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -390,7 +390,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1143.17,
+   "running_hours": 1144.26,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -827,7 +827,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1821.51,
+   "running_hours": 1822.6,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
