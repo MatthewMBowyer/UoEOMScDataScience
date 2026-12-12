@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-10T19:27:28Z",
+ "recorded_at": "2026-12-12T17:42:24Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -91,16 +91,11 @@
   },
   {
    "sport": "Football",
-   "window_count": 22,
+   "window_count": 21,
    "next_up": {},
    "upcoming": [],
    "calendar_error": "no dated Football event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
    "events": [
-    {
-     "name": "New England Revolution 2 vs Philadelphia Union 1",
-     "when": "Thu 03 Dec 02:00",
-     "series": "MLS (Messi)"
-    },
     {
      "name": "New England Revolution 2 vs Columbus Crew 1",
      "when": "Sun 06 Dec 02:30",
@@ -123,6 +118,11 @@
     },
     {
      "name": "AEK Athens 3 vs Galatasaray 3",
+     "when": "Tue 08 Dec 22:00",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "AS Roma 0 vs Sporting CP 0",
      "when": "Tue 08 Dec 22:00",
      "series": "UEFA Champions League"
     }
@@ -300,11 +300,11 @@
   {
    "sport": "Golf",
    "source": "ESPN Golf calendar",
-   "next": "PGA Tour Q-School presented by Korn Ferry",
-   "start": "2026-12-10",
-   "display": "Thu 10 Dec",
-   "display_end": "Sun 13 Dec",
-   "count": 24,
+   "next": "The American Express",
+   "start": "2027-01-21",
+   "display": "Thu 21 Jan",
+   "display_end": "Sun 24 Jan",
+   "count": 23,
    "add_with": "MANAGE_SPORTS.bat add Golf"
   },
   {
@@ -320,21 +320,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "New York Knicks at Charlotte Hornets",
-   "start": "2026-12-11",
-   "display": "Fri 11 Dec",
+   "next": "Milwaukee Bucks at Memphis Grizzlies",
+   "start": "2026-12-12",
+   "display": "Sat 12 Dec",
    "display_end": "",
-   "count": 13,
+   "count": 8,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Minnesota Vikings at New England Patriots",
-   "start": "2026-12-11",
-   "display": "Fri 11 Dec",
+   "next": "Kansas City Chiefs at Cincinnati Bengals",
+   "start": "2026-12-13",
+   "display": "Sun 13 Dec",
    "display_end": "",
-   "count": 15,
+   "count": 14,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -1295,24 +1295,6 @@
       },
       {
        "name": "FC Cincinnati",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-03T00:00Z",
-     "display": "Thu 03 Dec 02:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "New England Revolution",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Philadelphia Union",
        "score": "1",
        "winner": false
       }
@@ -2498,6 +2480,15 @@
    "featured": false,
    "offers": [
     {
+     "retailer": "Takealot",
+     "pretty": "From R 4,259",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
      "retailer": "evetech.co.za",
      "pretty": "R 4,299",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
@@ -2508,41 +2499,15 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,342",
+     "pretty": "R 4,538",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
      "note": "",
      "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 5,479",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
-     "condition": "new",
-     "note": "",
-     "save": ""
     }
    ],
-   "below_market": [
-    {
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
-     "price": 4299,
-     "pretty": "R 4,299",
-     "retailer": "evetech.co.za",
-     "pct": 22,
-     "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993"
-    },
-    {
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
-     "price": 4342,
-     "pretty": "From R 4,342",
-     "retailer": "Takealot",
-     "pct": 21,
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438"
-    }
-   ],
+   "below_market": [],
    "count": 5,
    "error": ""
   },
@@ -2568,10 +2533,19 @@
      "condition": "new",
      "note": "",
      "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 9,407",
+     "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
+     "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
+     "condition": "new",
+     "note": "",
+     "save": ""
     }
    ],
    "below_market": [],
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
@@ -2581,7 +2555,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "R 1,269",
+     "pretty": "R 1,299",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -2609,7 +2583,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 3,348",
+     "pretty": "R 3,349",
      "title": "Western Digital WD Blue SN5000 NVMe SSD 1TB",
      "url": "https://www.takealot.com/western-digital-wd-blue-sn5000-nvme-ssd-1tb/PLID97515184",
      "condition": "new",
@@ -2656,18 +2630,18 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 5,338",
-     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
+     "pretty": "R 3,457",
+     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
+     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,014",
-     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
+     "pretty": "From R 5,338",
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
      "note": "",
      "save": ""
@@ -2679,11 +2653,19 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 38,
+     "pct": 25,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
+    },
+    {
+     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
+     "price": 3457,
+     "pretty": "R 3,457",
+     "retailer": "Takealot",
+     "pct": 21,
+     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
     }
    ],
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -2724,15 +2706,6 @@
      "on_special": true
     },
     {
-     "title": "Court Victory Pump Shoes",
-     "pretty": "R 1,440",
-     "was": "R 3,599",
-     "pct": 60,
-     "saving": 2159,
-     "url": "https://www.reebok.co.za/products/court-victory-pump-shoes-1",
-     "on_special": true
-    },
-    {
      "title": "Women's Nano X5 Edge Training Shoes",
      "pretty": "R 870",
      "was": "R 2,899",
@@ -2742,12 +2715,12 @@
      "on_special": true
     },
     {
-     "title": "Asics METAFUJI TRAIL Unisex - Cool Matcha/Black",
-     "pretty": "R 3,849",
-     "was": "R 5,499",
-     "pct": 30,
-     "saving": 1650,
-     "url": "https://www.thesweatshop.co.za/products/asics-fuji-speed-2-mens-copy",
+     "title": "Nano X5 Edge Training Shoes",
+     "pretty": "R 870",
+     "was": "R 2,899",
+     "pct": 70,
+     "saving": 2029,
+     "url": "https://www.reebok.co.za/products/nano-x5-edge-training-shoes-9",
      "on_special": true
     },
     {
@@ -2787,21 +2760,30 @@
      "on_special": true
     },
     {
-     "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
-     "pretty": "R 2,199",
-     "was": "R 3,299",
+     "title": "Mens casual Takkies - Urban art brand",
+     "pretty": "R 1,028",
+     "was": "R 1,542",
      "pct": 33,
-     "saving": 1100,
-     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
+     "saving": 514,
+     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand/PLID100748419",
      "on_special": true
     },
     {
-     "title": "Men's Outdoor Hiking Shoes Breathable Non-Slip Trail Running Sneakers",
-     "pretty": "R 1,999",
-     "was": "R 2,999",
-     "pct": 33,
-     "saving": 1000,
-     "url": "https://www.takealot.com/men-s-outdoor-hiking-shoes-breathable-non-slip-trail-running-sne/PLID104746095",
+     "title": "Puma Unisex Skyrocket Lite 2 Road Running Shoes - PUMA White/Vibrant Silver",
+     "pretty": "R 829",
+     "was": "R 1,199",
+     "pct": 31,
+     "saving": 370,
+     "url": "https://www.takealot.com/puma-unisex-skyrocket-lite-2-road-running-shoes-puma-white-vibra/PLID100790820",
+     "on_special": true
+    },
+    {
+     "title": "Hi-Tec Ladies Salema Beach Sandal",
+     "pretty": "R 549",
+     "was": "R 649",
+     "pct": 15,
+     "saving": 100,
+     "url": "https://www.trappers.co.za/products/hi-tec-l-shoe-salema-beach-l016143",
      "on_special": true
     }
    ]
@@ -2813,24 +2795,6 @@
    "error": "",
    "special_count": 10,
    "items": [
-    {
-     "title": "Smalldog High End Top Quality Active Wear",
-     "pretty": "R 829",
-     "was": "R 2,980",
-     "pct": 72,
-     "saving": 2151,
-     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear/PLID97992794",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Buttery Soft Leggings 12 Pack - Assorted Clearance Special Offer",
-     "pretty": "R 1,539",
-     "was": "R 2,770",
-     "pct": 44,
-     "saving": 1231,
-     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-/PLID100499813",
-     "on_special": true
-    },
     {
      "title": "Heritage Curve Track Jacket",
      "pretty": "R 800",
@@ -2868,15 +2832,6 @@
      "on_special": true
     },
     {
-     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
-     "pretty": "R 359",
-     "was": "R 1,249",
-     "pct": 71,
-     "saving": 890,
-     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
-     "on_special": true
-    },
-    {
      "title": "Classic V Crew Sweatshirt",
      "pretty": "R 349",
      "was": "R 899",
@@ -2902,47 +2857,59 @@
      "saving": 500,
      "url": "https://www.vans.co.za/products/classic-vans-crew-b-vn0a7y3u-blk",
      "on_special": true
+    },
+    {
+     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
+     "pretty": "R 1,099",
+     "was": "R 1,599",
+     "pct": 31,
+     "saving": 500,
+     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
+     "on_special": true
+    },
+    {
+     "title": "Asics Limited Series Metarun Split Shorts Women's - Birch",
+     "pretty": "R 1,199",
+     "was": "R 1,699",
+     "pct": 29,
+     "saving": 500,
+     "url": "https://www.thesweatshop.co.za/products/asics-limited-series-metarun-split-shorts-womens-birch-copy",
+     "on_special": true
+    },
+    {
+     "title": "Asics Metarun 5IN Shorts Men's - Oasis Green",
+     "pretty": "R 1,299",
+     "was": "R 1,799",
+     "pct": 28,
+     "saving": 500,
+     "url": "https://www.thesweatshop.co.za/products/asics-metarun-5in-shorts-mens-oasis-green",
+     "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 51s",
-  "elapsed_seconds": 111.48199556299369,
+  "elapsed": "54s",
+  "elapsed_seconds": 53.96204272600002,
   "recent": [
    {
-    "seconds": 71.0,
-    "at": "2026-12-10T17:40:20Z",
-    "conclusion": "success"
+    "seconds": 3.0,
+    "at": "2026-12-12T17:41:24Z",
+    "conclusion": ""
    },
    {
-    "seconds": 62.0,
-    "at": "2026-12-09T15:54:42Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 59.0,
-    "at": "2026-12-08T13:54:48Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 53.0,
-    "at": "2026-12-07T12:37:31Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 40.0,
-    "at": "2026-12-06T14:14:35Z",
-    "conclusion": "success"
+    "seconds": 73.0,
+    "at": "2026-12-11T18:58:27Z",
+    "conclusion": "failure"
    }
   ],
   "recent_error": "",
-  "monthly": "32m 18s",
-  "basis": "average of the last 5 measured digest runs",
+  "monthly": "21m 32s",
+  "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 20.2,
-  "minutes_left": 1979.8,
-  "runs_measured": 5
+  "minutes_used": 26.0,
+  "minutes_left": 1974.0,
+  "runs_measured": 2
  },
  "suggestions": {
   "groups": [
@@ -3282,6 +3249,19 @@
       "two_person_label": ""
      },
      {
+      "title": "60-Minute Full Body Massage for 1 Person \u2013 Choice of Hot Stone or Swedish",
+      "price": "R 299",
+      "price_value": 299,
+      "was": "R 700",
+      "pct": 57,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-full-body-massage-for-1-person-choice-of-hot-stone-or-swedish/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
       "title": "60 Minute Photoshoot for up to 5 People \u2013 Studio or On-Location",
       "price": "R 650",
       "price_value": 650,
@@ -3316,19 +3296,6 @@
       "venue": "",
       "source": "Daddy's Deals",
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/scenic-45-minute-soweto-quad-bike-tour-for-two-from-orlando-towers/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "1 Night Accommodation & Spa Package for 2",
-      "price": "R 1,199",
-      "price_value": 1199,
-      "was": "R 2,650",
-      "pct": 55,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-accommodation-spa-package-for-2-2/",
       "headline_only": false,
       "two_person": true,
       "two_person_label": ""
