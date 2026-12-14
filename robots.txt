@@ -23,4 +23,7 @@ Disallow: /good_hubby.ics
 # the browser loads reads it, so disallowing the folder costs nothing.
 Disallow: /personal/
 
+# Gym leaderboard: unlisted and temporary, so keep it out of search results.
+Disallow: /iron-order.html
+
 Sitemap: https://matthewmbowyer.github.io/UoEOMScDataScience/sitemap.xml

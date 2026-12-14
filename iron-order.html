@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>IRON ORDER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #06060f;
+    --panel: rgba(16, 14, 34, 0.86);
+    --line: rgba(140, 120, 255, 0.28);
+    --violet: #9d6bff;
+    --cyan: #48e6ff;
+    --pink: #ff4fd8;
+    --gold: #ffd166;
+    --green: #57ffa8;
+    --text: #e9e6ff;
+    --dim: #9a92c8;
+    --shadow: 0 0 24px rgba(157, 107, 255, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(157, 107, 255, 0.28), transparent 60%),
+      radial-gradient(900px 500px at 88% 0%, rgba(72, 230, 255, 0.18), transparent 60%),
+      radial-gradient(800px 700px at 50% 110%, rgba(255, 79, 216, 0.16), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+  .hero { padding: 46px 0 22px; text-align: center; }
+  .kicker {
+    display: inline-block;
+    letter-spacing: 0.42em;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    border: 1px solid rgba(72, 230, 255, 0.45);
+    border-radius: 999px;
+    padding: 6px 16px 6px 20px;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(72, 230, 255, 0.25) inset;
+  }
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(34px, 8vw, 74px);
+    letter-spacing: 0.06em;
+    margin: 16px 0 6px;
+    line-height: 0.98;
+    background: linear-gradient(96deg, #fff 0%, var(--cyan) 32%, var(--violet) 62%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(157, 107, 255, 0.55));
+    animation: hue 9s linear infinite;
+  }
+  @keyframes hue { 50% { filter: drop-shadow(0 0 34px rgba(72, 230, 255, 0.6)); } }
+  .tagline { color: var(--dim); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; margin: 0; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 20px 22px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), var(--shadow);
+    backdrop-filter: blur(9px);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+    opacity: 0.85;
+  }
+  .card h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  .card .sub { color: var(--dim); font-size: 13px; margin: 0 0 14px; letter-spacing: 0.04em; }
+  section { margin-top: 22px; }
+
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th {
+    text-align: left;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  td { padding: 9px 8px; border-bottom: 1px solid rgba(140, 120, 255, 0.12); vertical-align: middle; }
+  tbody tr { transition: background 0.18s ease; }
+  tbody tr:hover { background: rgba(157, 107, 255, 0.1); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .muted { color: var(--dim); font-weight: 600; }
+  .athlete { font-weight: 700; letter-spacing: 0.03em; }
+  .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  .rank {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 9px;
+    font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 900;
+    background: rgba(157, 107, 255, 0.16);
+    border: 1px solid rgba(157, 107, 255, 0.42);
+    color: var(--text);
+  }
+  .rank.r1 { background: linear-gradient(140deg, #ffe9a3, #ffb703); color: #241a00; border-color: #ffdf8a; box-shadow: 0 0 18px rgba(255, 209, 102, 0.6); }
+  .rank.r2 { background: linear-gradient(140deg, #eef2ff, #9fb0d8); color: #1a2035; border-color: #d6e0ff; }
+  .rank.r3 { background: linear-gradient(140deg, #ffc9a3, #c9743a); color: #2a1503; border-color: #ffb98a; }
+  tr.top1 { background: linear-gradient(90deg, rgba(255, 209, 102, 0.14), rgba(255, 209, 102, 0.02)); }
+  tr.top1 .athlete { color: var(--gold); text-shadow: 0 0 14px rgba(255, 209, 102, 0.45); }
+
+  .bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; min-width: 60px; }
+  .bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--cyan)); box-shadow: 0 0 12px rgba(72, 230, 255, 0.55); }
+  .gap { font-weight: 700; color: var(--green); white-space: nowrap; }
+  .gap.na { color: var(--dim); font-weight: 600; }
+  .lead { font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 0.18em; color: var(--gold); }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 10px;
+    padding: 9px 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 12px;
+    border: 1px solid rgba(157, 107, 255, 0.5);
+    background: rgba(157, 107, 255, 0.16);
+    color: var(--text);
+    transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  button:hover { background: rgba(157, 107, 255, 0.3); box-shadow: 0 0 18px rgba(157, 107, 255, 0.45); transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+
+  .statusbar {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+    justify-content: space-between; margin-top: 16px;
+    font-size: 12.5px; letter-spacing: 0.08em; color: var(--dim); text-transform: uppercase;
+  }
+  .statusbar .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--dim); margin-right: 8px; vertical-align: middle;
+  }
+  .statusbar .dot.live { background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .statusbar .dot.loading { background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: blink 1s steps(2) infinite; }
+  .statusbar .dot.err { background: #ff6b81; box-shadow: 0 0 10px #ff6b81; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+
+  .notice {
+    margin-top: 12px; font-size: 13.5px; padding: 11px 14px; border-radius: 10px;
+    border: 1px solid rgba(255, 209, 102, 0.32); background: rgba(255, 209, 102, 0.08);
+    color: #ffe6b0; display: none; line-height: 1.55;
+  }
+  .notice.show { display: block; }
+  .notice.bad { border-color: rgba(255, 107, 129, 0.4); background: rgba(255, 107, 129, 0.1); color: #ffc2cb; }
+  .notice code {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    background: rgba(255, 255, 255, 0.09); padding: 1px 6px; border-radius: 5px;
+  }
+
+  details.formula { margin-top: 22px; }
+  details.formula summary {
+    cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 12px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan);
+    padding: 12px 16px; border: 1px solid rgba(72, 230, 255, 0.3); border-radius: 12px;
+    background: rgba(72, 230, 255, 0.06); list-style: none;
+  }
+  details.formula summary::-webkit-details-marker { display: none; }
+  details.formula .body {
+    border: 1px solid rgba(72, 230, 255, 0.22); border-top: none;
+    border-radius: 0 0 12px 12px; padding: 16px 18px; color: var(--dim);
+    font-size: 14px; line-height: 1.65; background: rgba(8, 6, 22, 0.6);
+  }
+  details.formula code {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    color: var(--cyan); background: rgba(72, 230, 255, 0.1);
+    padding: 1px 6px; border-radius: 5px; font-size: 13px;
+  }
+  details.formula li { margin-bottom: 7px; }
+
+  .empty { color: var(--dim); font-size: 14px; padding: 14px 4px 4px; font-style: italic; }
+  footer { text-align: center; color: var(--dim); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 34px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Season 01 &middot; Bodyweight Adjusted</span>
+    <h1>IRON ORDER</h1>
+    <p class="tagline">No excuses &middot; only the normalized truth</p>
+  </header>
+
+  <section class="card" id="powerCard">
+    <h2>Power Ranking</h2>
+    <p class="sub">Every lift entered, averaged after normalising. 1000 = matching the leader of that lift.</p>
+    <div class="table-scroll"><table id="powerTable">
+      <thead>
+        <tr>
+          <th style="width:52px">Rank</th>
+          <th>Athlete</th>
+          <th style="width:100px">Class</th>
+          <th class="num" style="width:110px">Bodyweight</th>
+          <th class="num" style="width:96px">Lifts in</th>
+          <th class="num" style="width:110px">Avg score</th>
+          <th style="width:180px">Form</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="empty" id="powerEmpty">Waiting for the sheet&hellip;</div>
+    <div class="statusbar">
+      <span><span class="dot loading" id="statusDot"></span><span id="statusText">Reading the sheet&hellip;</span></span>
+      <span class="toolbar"><button id="refresh">Refresh</button></span>
+    </div>
+    <div class="notice" id="notice"></div>
+  </section>
+
+  <div id="lifts"></div>
+
+  <details class="formula">
+    <summary>How the scoring works</summary>
+    <div class="body">
+      <ul>
+        <li>Every result is scaled to bodyweight with the allometric exponent <code>BW<sup>2/3</sup></code>, the standard way to compare strength across different sizes. A heavy lift counts for less if you are the big athlete.</li>
+        <li>Class factor: the female athlete gets the real Wilks&nbsp;2020 cross-sex ratio at her own bodyweight (<code>male divisor / female divisor</code>), recalculated from the weight in the sheet. No hand-picked bonus points.</li>
+        <li>Pull-ups are reps, not kilos, so the same idea applies to work done: <code>reps &times; BW &divide; BW<sup>2/3</sup></code>. A heavier athlete pulling reps earns more.</li>
+        <li>Each lift's score is divided by the best score in that lift, so the leader always reads <strong>1000</strong> and everyone else is a percentage of them. That keeps the Power Ranking average fair across lifts measured in different units.</li>
+        <li>The last column tells a non-leader exactly what they must add on the day to pass the leader, in that lift's own unit.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>IRON ORDER &middot; unlisted &middot; <span id="stamp"></span></footer>
+</div>
+
+<script>
+"use strict";
+
+const SHEET_ID = "2PACX-1vSE44DUj3BzhfP1wzNp-uMlkzxLQLBptswbUkacEL0HUaz4Yca64Ej2OfRzlXRCBlnkB4ljbETJyDqh";
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/" + SHEET_ID + "/pub?output=csv";
+
+const LIFTS = [
+  { key: "bench",    name: "Bench Press", tag: "Push",     unit: "kg",   step: 0.5, blurb: "Max single. Pause optional, ego not." },
+  { key: "pullups",  name: "Pull-Ups",    tag: "Pull",     unit: "reps", step: 1,   blurb: "Strict reps, full hang to chin over the bar." },
+  { key: "legpress", name: "Leg Press",   tag: "Wheels",   unit: "kg",   step: 2.5, blurb: "Heaviest clean set of 1 to 3." },
+  { key: "cleans",   name: "Cleans",      tag: "Athletic", unit: "kg",   step: 2.5, blurb: "Power clean or full clean, best made lift." }
+];
+
+const COLORS = ["#48e6ff", "#ff4fd8", "#ffd166", "#57ffa8", "#9d6bff", "#ff9f43", "#7bdff2", "#f6a5c0"];
+
+const M_COEF = [47.46178854, 8.472061379, 0.07369410346, -0.001395833811, 7.07665973070743e-6, -1.20804336482315e-8];
+const F_COEF = [-125.4255398, 13.71219419, -0.03307250631, -0.001050400051, 9.38773881462799e-6, -2.3334613884954e-8];
+
+let state = { athletes: [], entries: {} };
+
+const poly = (coef, w) => coef.reduce((acc, c, i) => acc + c * Math.pow(w, i), 0);
+
+function sexFactor(a) {
+  if (a.sex !== "F" || !(a.bw > 0)) return 1;
+  // Wilks 2020 divides a total by the divisor, so a SMALLER divisor means a
+  // stronger athlete per kilo. Invert the ratio to get the cross-sex allowance.
+  return poly(M_COEF, a.bw) / poly(F_COEF, a.bw);
+}
+
+function scoreOf(a, lift, raw) {
+  if (!(a.bw > 0) || !(raw > 0)) return 0;
+  const perBw = Math.pow(a.bw, 2 / 3);
+  if (lift.unit === "reps") return (raw * a.bw / perBw) * sexFactor(a) * 10;
+  return (raw / perBw) * sexFactor(a) * 100;
+}
+
+function rawForScore(a, lift, score) {
+  if (!(a.bw > 0)) return null;
+  const perBw = Math.pow(a.bw, 2 / 3);
+  if (lift.unit === "reps") return score / ((a.bw / perBw) * sexFactor(a) * 10);
+  return score * perBw / (sexFactor(a) * 100);
+}
+
+const byId = id => state.athletes.find(a => a.id === id);
+const colorOf = id => COLORS[Math.max(0, state.athletes.findIndex(a => a.id === id)) % COLORS.length];
+
+function entryFor(liftKey, athleteId) {
+  const l = state.entries[liftKey];
+  const v = l ? l[athleteId] : undefined;
+  return typeof v === "number" && v > 0 ? v : null;
+}
+
+const fmtNum = n => Number(n).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmtRaw = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+
+function liftRows(lift) {
+  const rows = state.athletes
+    .map(a => ({ a: a, raw: entryFor(lift.key, a.id) }))
+    .filter(r => r.raw !== null && r.a.bw > 0)
+    .map(r => ({ a: r.a, raw: r.raw, score: scoreOf(r.a, lift, r.raw) }))
+    .filter(r => r.score > 0);
+  rows.sort((x, y) => y.score - x.score || y.raw - x.raw);
+  return { rows: rows, top: rows.length ? rows[0].score : 0 };
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function swatch(id) {
+  const s = el("span", "swatch");
+  s.style.background = colorOf(id);
+  s.style.boxShadow = "0 0 10px " + colorOf(id);
+  return s;
+}
+
+/* ------------------------------------------------------------- lift tables */
+
+function renderLift(lift) {
+  const card = document.getElementById("lift-" + lift.key);
+  const result = liftRows(lift);
+  const rows = result.rows;
+  const top = result.top;
+  const tb = card.querySelector("tbody");
+  const empty = card.querySelector(".empty");
+  tb.innerHTML = "";
+
+  if (!rows.length) {
+    empty.style.display = "block";
+    empty.textContent = "No results in the sheet yet.";
+    return;
+  }
+  empty.style.display = "none";
+
+  rows.forEach((r, i) => {
+    const tr = el("tr", i === 0 ? "top1" : "");
+
+    const tdR = el("td");
+    tdR.append(el("span", "rank" + (i === 0 ? " r1" : i === 1 ? " r2" : i === 2 ? " r3" : ""), i === 0 ? "\u2605" : String(i + 1)));
+
+    const tdN = el("td", "athlete");
+    tdN.append(swatch(r.a.id), document.createTextNode(r.a.name));
+
+    const tdRaw = el("td", "num", fmtRaw(r.raw) + (lift.unit === "kg" ? " kg" : " reps"));
+    const tdBw = el("td", "num muted", fmtNum(r.a.bw) + " kg");
+
+    const tdScore = el("td", "num", i === 0 ? "1000" : String(Math.round(r.score / top * 1000)));
+    if (i === 0) tdScore.style.color = "var(--gold)";
+
+    const tdGap = el("td");
+    if (i === 0) {
+      tdGap.append(el("span", "lead", "LEADER"));
+    } else {
+      const need = rawForScore(r.a, lift, top);
+      const short = need - r.raw;
+      const extra = lift.unit === "reps"
+        ? Math.ceil(short - 1e-9)
+        : Math.ceil(short / lift.step - 1e-9) * lift.step;
+      if (extra > 0) {
+        tdGap.append(el("span", "gap", "+" + fmtRaw(Number(extra.toFixed(2))) + (lift.unit === "kg" ? " kg" : " reps") + " to take #1"));
+      } else {
+        tdGap.append(el("span", "gap na", "level with #1, needs a tiebreak"));
+      }
+    }
+
+    tr.append(tdR, tdN, tdRaw, tdBw, tdScore, tdGap);
+    tb.append(tr);
+  });
+}
+
+/* ------------------------------------------------------------ power ladder */
+
+function renderPower() {
+  const tb = document.querySelector("#powerTable tbody");
+  tb.innerHTML = "";
+
+  const scores = {};
+  const liftsIn = {};
+
+  LIFTS.forEach(lift => {
+    const r = liftRows(lift);
+    if (!r.rows.length || !r.top) return;
+    r.rows.forEach(row => {
+      if (!scores[row.a.id]) scores[row.a.id] = [];
+      scores[row.a.id].push(row.score / r.top);
+      liftsIn[row.a.id] = (liftsIn[row.a.id] || 0) + 1;
+    });
+  });
+
+  const rows = Object.keys(scores).map(id => {
+    const arr = scores[id];
+    return { a: byId(id), avg: arr.reduce((s, v) => s + v, 0) / arr.length, n: liftsIn[id] || 0 };
+  }).filter(r => r.a).sort((x, y) => y.avg - x.avg);
+
+  const emptyEl = document.getElementById("powerEmpty");
+  emptyEl.style.display = rows.length ? "none" : "block";
+  if (!rows.length) {
+    emptyEl.textContent = "No results entered in the sheet yet.";
+    return;
+  }
+
+  rows.forEach((r, i) => {
+    const tr = el("tr", i === 0 ? "top1" : "");
+
+    const tdR = el("td");
+    tdR.append(el("span", "rank" + (i === 0 ? " r1" : i === 1 ? " r2" : i === 2 ? " r3" : ""), i === 0 ? "\u2605" : String(i + 1)));
+
+    const tdN = el("td", "athlete");
+    tdN.append(swatch(r.a.id), document.createTextNode(r.a.name));
+
+    const tdS = el("td", "muted", r.a.sex === "F" ? "Female" : "Male");
+    const tdW = el("td", "num muted", r.a.bw > 0 ? fmtNum(r.a.bw) + " kg" : "\u2014");
+    const tdIn = el("td", "num muted", r.n + " / " + LIFTS.length);
+
+    const tdAvg = el("td", "num", String(Math.round(r.avg * 1000)));
+    if (i === 0) tdAvg.style.color = "var(--gold)";
+
+    const tdBar = el("td");
+    const bar = el("div", "bar");
+    const fill = el("i");
+    fill.style.width = Math.max(6, Math.round(r.avg * 100)) + "%";
+    bar.append(fill);
+    tdBar.append(bar);
+
+    tr.append(tdR, tdN, tdS, tdW, tdIn, tdAvg, tdBar);
+    tb.append(tr);
+  });
+}
+
+/* ----------------------------------------------------------------- structure */
+
+function buildLiftCards() {
+  const host = document.getElementById("lifts");
+  host.innerHTML = "";
+  LIFTS.forEach(lift => {
+    const card = el("section", "card");
+    card.id = "lift-" + lift.key;
+    card.innerHTML =
+      '<h2>' + lift.name + ' <span style="color:var(--violet)">//</span> ' +
+      '<span style="font-size:11px;color:var(--dim)">' + lift.tag + '</span></h2>' +
+      '<p class="sub">' + lift.blurb + '</p>' +
+      '<div class="table-scroll"><table><thead><tr>' +
+        '<th style="width:52px">Rank</th>' +
+        '<th>Athlete</th>' +
+        '<th class="num" style="width:110px">Result</th>' +
+        '<th class="num" style="width:100px">BW</th>' +
+        '<th class="num" style="width:96px">Index</th>' +
+        '<th style="width:230px">To beat #1</th>' +
+      '</tr></thead><tbody></tbody></table></div>' +
+      '<div class="empty">No results in the sheet yet.</div>';
+    host.append(card);
+  });
+}
+
+/* ------------------------------------------------------------------- status */
+
+function setStatus(kind, text) {
+  document.getElementById("statusDot").className = "dot " + kind;
+  document.getElementById("statusText").textContent = text;
+}
+
+function notice(msg, bad) {
+  const n = document.getElementById("notice");
+  n.innerHTML = msg;
+  n.className = "notice show" + (bad ? " bad" : "");
+}
+
+function clearNotice() {
+  const n = document.getElementById("notice");
+  n.className = "notice";
+}
+
+/* ---------------------------------------------------------------- sheet read */
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ""));
+}
+
+const normHeader = h => String(h).toLowerCase().replace(/[^a-z]/g, "");
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const numOf = s => Number(String(s === undefined ? "" : s).replace(/[^0-9.]/g, "")) || 0;
+
+function parseSheet(csvText) {
+  const rows = parseCSV(csvText);
+  if (rows.length < 2) throw new Error("the published sheet has no data rows");
+
+  const head = rows[0].map(normHeader);
+  const col = function () {
+    for (let i = 0; i < arguments.length; i++) {
+      const idx = head.indexOf(normHeader(arguments[i]));
+      if (idx !== -1) return idx;
+    }
+    return -1;
+  };
+
+  const cName = col("athlete", "name");
+  const cSex = col("sex", "class", "gender");
+  const cBw = col("bodyweight", "bodyweightkg", "bw", "weight");
+  if (cName === -1) throw new Error('the sheet needs an "Athlete" column in row 1');
+
+  const liftCols = LIFTS.map(l => ({ lift: l, idx: col(l.name, l.key) }));
+  const athletes = [];
+  const entries = {};
+
+  rows.slice(1).forEach((r, i) => {
+    const name = String(r[cName] || "").trim();
+    if (!name) return;
+    let sex = cSex === -1 ? "M" : String(r[cSex] || "M").trim().toUpperCase();
+    sex = (sex.charAt(0) === "F" || sex.charAt(0) === "W") ? "F" : "M";
+    const bw = cBw === -1 ? 0 : numOf(r[cBw]);
+    const id = slug(name) || ("a" + i);
+    athletes.push({ id: id, name: name, sex: sex, bw: bw });
+
+    liftCols.forEach(function (pair) {
+      if (pair.idx === -1) return;
+      const v = numOf(r[pair.idx]);
+      if (v > 0) {
+        entries[pair.lift.key] = entries[pair.lift.key] || {};
+        entries[pair.lift.key][id] = v;
+      }
+    });
+  });
+
+  if (!athletes.length) throw new Error("no athlete names found in the sheet");
+  return { athletes: athletes, entries: entries };
+}
+
+async function loadSheet() {
+  setStatus("loading", "Reading the sheet\u2026");
+  clearNotice();
+  try {
+    const res = await fetch(SHEET_CSV + "&_=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("Google returned HTTP " + res.status);
+    const text = await res.text();
+    state = parseSheet(text);
+    renderPower();
+    LIFTS.forEach(renderLift);
+    const missing = state.athletes.filter(a => !(a.bw > 0)).map(a => a.name);
+    setStatus("live", "Sheet loaded \u00b7 " + state.athletes.length + " athletes \u00b7 " + new Date().toLocaleTimeString());
+    if (missing.length) {
+      notice("No bodyweight in the sheet for <strong>" + missing.join(", ") + "</strong>, so they cannot be scored yet. Fill the Bodyweight column.");
+    }
+  } catch (err) {
+    state = { athletes: [], entries: {} };
+    renderPower();
+    LIFTS.forEach(renderLift);
+    document.getElementById("powerEmpty").style.display = "block";
+    document.getElementById("powerEmpty").textContent = "Nothing to show yet.";
+    setStatus("err", "Sheet not readable");
+    notice("Could not read the published sheet (" + err.message + "). Check the tab is published as CSV and that row 1 is the header: " +
+      "<code>Athlete, Sex, Bodyweight, Bench Press, Pull-Ups, Leg Press, Cleans</code>", true);
+  }
+}
+
+document.getElementById("refresh").addEventListener("click", loadSheet);
+document.getElementById("stamp").textContent = "built " + new Date().toISOString().slice(0, 10);
+
+buildLiftCards();
+loadSheet();
+</script>
+</body>
+</html>
