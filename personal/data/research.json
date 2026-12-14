@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-14T10:01:53Z",
+ "recorded_at": "2026-12-14T18:28:36Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -58,17 +58,17 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "ASB Classic",
-     "start": "2027-01-02",
-     "display": "Sat 02 Jan",
+     "name": "Brisbane International presented by ANZ",
+     "start": "2027-01-03",
+     "display": "Sun 03 Jan",
      "display_end": "Mon 11 Jan",
      "auto": true
     },
     {
-     "name": "Brisbane International presented by ANZ",
+     "name": "ASB Classic",
      "start": "2027-01-04",
      "display": "Mon 04 Jan",
-     "display_end": "Mon 11 Jan",
+     "display_end": "Sun 17 Jan",
      "auto": true
     },
     {
@@ -79,10 +79,10 @@
      "auto": true
     },
     {
-     "name": "Adelaide International",
-     "start": "2027-01-09",
-     "display": "Sat 09 Jan",
-     "display_end": "Sun 17 Jan",
+     "name": "Australian Open",
+     "start": "2027-01-10",
+     "display": "Sun 10 Jan",
+     "display_end": "Mon 01 Feb",
      "auto": true
     }
    ],
@@ -228,19 +228,19 @@
     "error": "",
     "items": [
      {
-      "name": "ASB Classic",
-      "start": "2027-01-02",
+      "name": "Brisbane International presented by ANZ",
+      "start": "2027-01-03",
       "end": "2027-01-11",
-      "display": "Sat 02 Jan",
+      "display": "Sun 03 Jan",
       "display_end": "Mon 11 Jan",
       "source": "ESPN Tennis calendar"
      },
      {
-      "name": "Brisbane International presented by ANZ",
+      "name": "ASB Classic",
       "start": "2027-01-04",
-      "end": "2027-01-11",
+      "end": "2027-01-17",
       "display": "Mon 04 Jan",
-      "display_end": "Mon 11 Jan",
+      "display_end": "Sun 17 Jan",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -252,19 +252,19 @@
       "source": "ESPN Tennis calendar"
      },
      {
-      "name": "Adelaide International",
-      "start": "2027-01-09",
-      "end": "2027-01-17",
-      "display": "Sat 09 Jan",
-      "display_end": "Sun 17 Jan",
-      "source": "ESPN Tennis calendar"
-     },
-     {
       "name": "Australian Open",
       "start": "2027-01-10",
       "end": "2027-02-01",
       "display": "Sun 10 Jan",
       "display_end": "Mon 01 Feb",
+      "source": "ESPN Tennis calendar"
+     },
+     {
+      "name": "Adelaide International",
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "display": "Mon 11 Jan",
+      "display_end": "Sun 17 Jan",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -349,11 +349,11 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "LA Clippers at San Antonio Spurs",
-   "start": "2026-12-14",
-   "display": "Mon 14 Dec",
+   "next": "Toronto Raptors at Charlotte Hornets",
+   "start": "2026-12-15",
+   "display": "Tue 15 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 11,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
@@ -2496,6 +2496,15 @@
    "featured": false,
    "offers": [
     {
+     "retailer": "Takealot",
+     "pretty": "From R 4,259",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
      "retailer": "evetech.co.za",
      "pretty": "R 4,299",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
@@ -2506,16 +2515,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 4,299",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
-     "condition": "new",
-     "note": "",
-     "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 4,538",
+     "pretty": "R 4,536",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -2552,7 +2552,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 9,509",
+     "pretty": "R 9,409",
      "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
      "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
      "condition": "new",
@@ -2785,12 +2785,12 @@
      "on_special": true
     },
     {
-     "title": "Mens casual Takkies - Urban art brand",
-     "pretty": "R 1,028",
-     "was": "R 1,542",
-     "pct": 33,
-     "saving": 514,
-     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand/PLID100748419",
+     "title": "ASICS Women's TRABUCO 14 Trail Running Shoes",
+     "pretty": "R 2,299",
+     "was": "R 3,299",
+     "pct": 30,
+     "saving": 1000,
+     "url": "https://www.takealot.com/asics-women-s-trabuco-14-trail-running-shoes/PLID102867902",
      "on_special": true
     },
     {
@@ -2905,9 +2905,14 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 32s",
-  "elapsed_seconds": 92.279095934,
+  "elapsed": "1m 11s",
+  "elapsed_seconds": 71.300878001,
   "recent": [
+   {
+    "seconds": 4.0,
+    "at": "2026-12-14T18:27:17Z",
+    "conclusion": ""
+   },
    {
     "seconds": 66.0,
     "at": "2026-12-13T19:46:17Z",
@@ -2922,19 +2927,14 @@
     "seconds": 64.0,
     "at": "2026-12-12T17:41:24Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 73.0,
-    "at": "2026-12-11T18:58:27Z",
-    "conclusion": "failure"
    }
   ],
   "recent_error": "",
-  "monthly": "40m 06s",
+  "monthly": "30m 19s",
   "basis": "average of the last 4 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 19.6,
-  "minutes_left": 1980.4,
+  "minutes_used": 17.1,
+  "minutes_left": 1982.9,
   "runs_measured": 4
  },
  "suggestions": {
@@ -2975,11 +2975,11 @@
     "source": "ESPN Tennis calendar",
     "items": [
      {
-      "name": "ASB Classic",
+      "name": "Brisbane International presented by ANZ",
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "Brisbane International presented by ANZ",
+      "name": "ASB Classic",
       "why": "from ESPN Tennis calendar"
      },
      {
@@ -2987,11 +2987,11 @@
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "Adelaide International",
+      "name": "Australian Open",
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "Australian Open",
+      "name": "Adelaide International",
       "why": "from ESPN Tennis calendar"
      },
      {
@@ -3469,6 +3469,6 @@
    }
   ],
   "error": "",
-  "note": "357 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "361 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
