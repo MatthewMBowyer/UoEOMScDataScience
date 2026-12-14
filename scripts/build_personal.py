@@ -637,7 +637,12 @@ def _coming_up_html(cu: dict, more: list[dict] | None = None) -> str:
                 body.append(f'<p class="note"><strong>{_esc(g["sport"])}</strong>: '
                             f'{_esc(g["error"])}</p>')
             continue
-        tag = ("auto-added from the live calendar" if g.get("auto")
+        # A group can hold a dated row that is NOT from a season calendar (the
+        # next round of a competition in a break). The row itself says where it
+        # came from, so the heading must not claim the calendar for it.
+        own_rows = [i for i in g["items"] if (i.get("source") or "").startswith("from the competition")]
+        tag = ("from the competition's next round" if own_rows and len(own_rows) == len(g["items"])
+               else "auto-added from the live calendar" if g.get("auto")
                else "from your own event list")
         extra = (f' &middot; +{g["total"] - len(g["items"])} more'
                  if g.get("total", 0) > len(g["items"]) else "")

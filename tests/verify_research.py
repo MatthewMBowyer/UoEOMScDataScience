@@ -1449,6 +1449,63 @@ def test_stale_fixtures_are_dropped_not_shown() -> None:
         FR.gather(cfg, f2, today=FIXTURE_TODAY)))
 
 
+def test_a_competition_in_a_break_names_its_next_date() -> None:
+    """AC-R24: "When are next matches?" gets an answer, not a wall of results.
+
+    Owner, 2026-12-14: UEFA's last round was 9 December and the next is 19
+    January, outside the 21-day window. The page showed the results and stopped,
+    which reads as "no more football". One date is named after the window; the
+    window itself still governs what is listed as a fixture.
+    """
+    cfg = base_config()
+    cfg["competitions"][0]["teams"] = []
+    in_window = {**soccer_event("Arsenal", "Lille", 2, 1, state="post"),
+                 "date": "2026-10-12T19:00Z"}
+    next_round = {**soccer_event("Barcelona", "Lille", 0, 0, state="pre"),
+                  "date": "2026-11-24T19:00Z"}
+    comp = FR.competition_fixtures(
+        cfg["competitions"][0], standard_fetcher(**{
+            "soccer/uefa.champions/scoreboard": scoreboard([in_window, next_round])}),
+        None, FIXTURE_TODAY)
+    nxt = comp.get("next_outside") or {}
+    check("AC-R24 the next date after the window is found",
+          nxt.get("when") == "2026-11-24", str(nxt))
+    check("AC-R24 the fixture list itself is unchanged by it",
+          [r["state"] for r in comp["rows"]] == ["post"], str(comp["rows"]))
+    check("AC-R24 the digest says when the next one is",
+          "next after this window" in (comp.get("note") or ""), str(comp.get("note")))
+
+    with_next = FR.competition_fixtures(
+        cfg["competitions"][0], standard_fetcher(**{
+            "soccer/uefa.champions/scoreboard": scoreboard([
+                in_window,
+                {**soccer_event("Arsenal", "Lille", 0, 0), "date": "2026-10-20T19:00Z"},
+            ])}), None, FIXTURE_TODAY)
+    check("AC-R24 nothing extra is said when a fixture is already in the window",
+          not with_next.get("next_outside"), str(with_next.get("next_outside")))
+
+
+def test_a_stated_deal_expiry_is_read_and_respected() -> None:
+    """AC-R25: "valid for use until 30 August 2026" is a date, not prose.
+
+    The old pattern allowed an optional word before the day, so "until 30
+    August 2026" matched with day "0", strptime raised, and every stated expiry
+    was silently discarded. The Vaal cruise the owner quoted stayed on the page
+    long after its own end date.
+    """
+    check("AC-R25 the owner's own example parses",
+          FR._dd_expiry("<li>This deal is valid for use until 30 August 2026.</li>")
+          == dt.date(2026, 8, 30),
+          str(FR._dd_expiry("<li>This deal is valid for use until 30 August 2026.</li>")))
+    check("AC-R25 a weekday before the date does not break it",
+          FR._dd_expiry("<p>valid until Friday, 14 December 2026</p>")
+          == dt.date(2026, 12, 14))
+    check("AC-R25 a single-digit day still parses",
+          FR._dd_expiry("<p>valid till 3 January 2027</p>") == dt.date(2027, 1, 3))
+    check("AC-R25 text with no date is still None",
+          FR._dd_expiry("<p>no end date here</p>") is None)
+
+
 def test_top_n_competition_keeps_the_leaders_and_the_named_team() -> None:
     """AC-R14: MLS shows the top 5 plus Inter Miami wherever it sits."""
     cfg = base_config()
@@ -1753,6 +1810,8 @@ def main() -> int:
         test_team_filter,
         test_team_name_matching_is_loose_but_bounded,
         test_stale_fixtures_are_dropped_not_shown,
+        test_a_competition_in_a_break_names_its_next_date,
+        test_a_stated_deal_expiry_is_read_and_respected,
         test_top_n_competition_keeps_the_leaders_and_the_named_team,
         test_there_is_no_news_section_to_switch_on,
         test_timezone_conversion,
