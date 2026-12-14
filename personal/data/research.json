@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-13T17:00:16Z",
+ "recorded_at": "2026-12-14T10:01:53Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -58,28 +58,28 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "Brisbane International presented by ANZ",
+     "name": "ASB Classic",
      "start": "2027-01-02",
      "display": "Sat 02 Jan",
+     "display_end": "Mon 11 Jan",
+     "auto": true
+    },
+    {
+     "name": "Brisbane International presented by ANZ",
+     "start": "2027-01-04",
+     "display": "Mon 04 Jan",
      "display_end": "Mon 11 Jan",
      "auto": true
     },
     {
      "name": "Bank of China Hong Kong Tennis Open",
-     "start": "2027-01-02",
-     "display": "Sat 02 Jan",
+     "start": "2027-01-04",
+     "display": "Mon 04 Jan",
      "display_end": "Mon 11 Jan",
      "auto": true
     },
     {
      "name": "Adelaide International",
-     "start": "2027-01-09",
-     "display": "Sat 09 Jan",
-     "display_end": "Sun 17 Jan",
-     "auto": true
-    },
-    {
-     "name": "ASB Classic",
      "start": "2027-01-09",
      "display": "Sat 09 Jan",
      "display_end": "Sun 17 Jan",
@@ -91,21 +91,19 @@
   },
   {
    "sport": "Football",
-   "window_count": 22,
+   "window_count": 20,
    "next_up": {},
-   "upcoming": [],
-   "calendar_error": "no dated Football event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
+   "upcoming": [
+    {
+     "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
+     "start": "2027-01-19",
+     "display": "Tue 19 Jan 19:45",
+     "display_end": "",
+     "auto": true
+    }
+   ],
+   "calendar_error": "",
    "events": [
-    {
-     "name": "New England Revolution 2 vs Columbus Crew 1",
-     "when": "Sun 06 Dec 02:30",
-     "series": "MLS (Messi)"
-    },
-    {
-     "name": "Charlotte FC 3 vs FC Cincinnati 1",
-     "when": "Sun 06 Dec 19:00",
-     "series": "MLS (Messi)"
-    },
     {
      "name": "Viking FK 3 vs Feyenoord Rotterdam 2",
      "when": "Tue 08 Dec 19:45",
@@ -123,6 +121,16 @@
     },
     {
      "name": "AS Roma 0 vs Sporting CP 0",
+     "when": "Tue 08 Dec 22:00",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "Aston Villa 1 vs Paris Saint-Germain 1",
+     "when": "Tue 08 Dec 22:00",
+     "series": "UEFA Champions League"
+    },
+    {
+     "name": "Barcelona 2 vs Manchester City 1",
      "when": "Tue 08 Dec 22:00",
      "series": "UEFA Champions League"
     }
@@ -167,42 +175,48 @@
       "start": "2027-03-12",
       "end": "2027-03-14",
       "display": "Fri 12 Mar",
-      "display_end": "Sun 14 Mar"
+      "display_end": "Sun 14 Mar",
+      "source": "ESPN Formula 1 calendar"
      },
      {
       "name": "STC Saudi Arabian Grand Prix",
       "start": "2027-03-19",
       "end": "2027-03-21",
       "display": "Fri 19 Mar",
-      "display_end": "Sun 21 Mar"
+      "display_end": "Sun 21 Mar",
+      "source": "ESPN Formula 1 calendar"
      },
      {
       "name": "Mo\u00ebt & Chandon Australian Grand Prix",
       "start": "2027-04-02",
       "end": "2027-04-04",
       "display": "Fri 02 Apr",
-      "display_end": "Sun 04 Apr"
+      "display_end": "Sun 04 Apr",
+      "source": "ESPN Formula 1 calendar"
      },
      {
       "name": "Lenovo Japanese Grand Prix",
       "start": "2027-04-09",
       "end": "2027-04-11",
       "display": "Fri 09 Apr",
-      "display_end": "Sun 11 Apr"
+      "display_end": "Sun 11 Apr",
+      "source": "ESPN Formula 1 calendar"
      },
      {
       "name": "Heineken Chinese Grand Prix",
       "start": "2027-04-16",
       "end": "2027-04-18",
       "display": "Fri 16 Apr",
-      "display_end": "Sun 18 Apr"
+      "display_end": "Sun 18 Apr",
+      "source": "ESPN Formula 1 calendar"
      },
      {
       "name": "Hard Rock Miami Grand Prix",
       "start": "2027-04-30",
       "end": "2027-05-02",
       "display": "Fri 30 Apr",
-      "display_end": "Sun 02 May"
+      "display_end": "Sun 02 May",
+      "source": "ESPN Formula 1 calendar"
      }
     ]
    },
@@ -210,60 +224,75 @@
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "auto": true,
-    "total": 32,
+    "total": 33,
     "error": "",
     "items": [
      {
-      "name": "Brisbane International presented by ANZ",
+      "name": "ASB Classic",
       "start": "2027-01-02",
       "end": "2027-01-11",
       "display": "Sat 02 Jan",
-      "display_end": "Mon 11 Jan"
+      "display_end": "Mon 11 Jan",
+      "source": "ESPN Tennis calendar"
+     },
+     {
+      "name": "Brisbane International presented by ANZ",
+      "start": "2027-01-04",
+      "end": "2027-01-11",
+      "display": "Mon 04 Jan",
+      "display_end": "Mon 11 Jan",
+      "source": "ESPN Tennis calendar"
      },
      {
       "name": "Bank of China Hong Kong Tennis Open",
-      "start": "2027-01-02",
+      "start": "2027-01-04",
       "end": "2027-01-11",
-      "display": "Sat 02 Jan",
-      "display_end": "Mon 11 Jan"
+      "display": "Mon 04 Jan",
+      "display_end": "Mon 11 Jan",
+      "source": "ESPN Tennis calendar"
      },
      {
       "name": "Adelaide International",
       "start": "2027-01-09",
       "end": "2027-01-17",
       "display": "Sat 09 Jan",
-      "display_end": "Sun 17 Jan"
-     },
-     {
-      "name": "ASB Classic",
-      "start": "2027-01-09",
-      "end": "2027-01-17",
-      "display": "Sat 09 Jan",
-      "display_end": "Sun 17 Jan"
+      "display_end": "Sun 17 Jan",
+      "source": "ESPN Tennis calendar"
      },
      {
       "name": "Australian Open",
       "start": "2027-01-10",
       "end": "2027-02-01",
       "display": "Sun 10 Jan",
-      "display_end": "Mon 01 Feb"
+      "display_end": "Mon 01 Feb",
+      "source": "ESPN Tennis calendar"
      },
      {
       "name": "Open Occitanie",
       "start": "2027-01-30",
       "end": "2027-02-08",
       "display": "Sat 30 Jan",
-      "display_end": "Mon 08 Feb"
+      "display_end": "Mon 08 Feb",
+      "source": "ESPN Tennis calendar"
      }
     ]
    },
    {
     "sport": "Football",
     "source": "ESPN football competitions",
-    "auto": false,
-    "total": 0,
-    "error": "no dated Football event is published for the next 6 months, and none is on your own list - add one with MANAGE_SPORTS.bat",
-    "items": []
+    "auto": true,
+    "total": 1,
+    "error": "",
+    "items": [
+     {
+      "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
+      "start": "2027-01-19",
+      "end": "2027-01-19",
+      "display": "Tue 19 Jan 19:45",
+      "display_end": "",
+      "source": "from the competition's next round - the first date after this window"
+     }
+    ]
    },
    {
     "sport": "Weightlifting",
@@ -320,21 +349,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Boston Celtics at Brooklyn Nets",
-   "start": "2026-12-13",
-   "display": "Sun 13 Dec",
+   "next": "LA Clippers at San Antonio Spurs",
+   "start": "2026-12-14",
+   "display": "Mon 14 Dec",
    "display_end": "",
-   "count": 6,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Kansas City Chiefs at Cincinnati Bengals",
-   "start": "2026-12-13",
-   "display": "Sun 13 Dec",
+   "next": "Buffalo Bills at Green Bay Packers",
+   "start": "2026-12-14",
+   "display": "Mon 14 Dec",
    "display_end": "",
-   "count": 14,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -352,7 +381,7 @@
   {
    "label": "UEFA Champions League",
    "error": "",
-   "note": "",
+   "note": "next after this window: Tue 19 Jan 19:45 - Bodo/Glimt vs Atl\u00e9tico Madrid. Nothing else is published yet.",
    "filtered": false,
    "scope": "",
    "rows": [
@@ -1278,42 +1307,6 @@
       {
        "name": "Charlotte FC",
        "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-06T00:30Z",
-     "display": "Sun 06 Dec 02:30",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "New England Revolution",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Columbus Crew",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-06T17:00Z",
-     "display": "Sun 06 Dec 19:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Charlotte FC",
-       "score": "3",
-       "winner": true
-      },
-      {
-       "name": "FC Cincinnati",
-       "score": "1",
        "winner": false
       }
      ]
@@ -2429,6 +2422,11 @@
       "line": "1. Alexander Zverev, 2. Jannik Sinner, 3. Carlos Alcaraz, 4. Ben Shelton, 5. Daniil Medvedev"
      },
      {
+      "kind": "summary",
+      "label": "How the top 5 are doing",
+      "line": "Next Gen ATP Finals: still in - none; out - none; not placed yet - 1. Alexander Zverev, 2. Jannik Sinner, 3. Carlos Alcaraz, 4. Ben Shelton, 5. Daniil Medvedev"
+     },
+     {
       "kind": "note",
       "text": "No top-5 match for this tour in the event(s) on now (Next Gen ATP Finals). They are not entered for these, rather than missing from the feed."
      }
@@ -2498,20 +2496,20 @@
    "featured": false,
    "offers": [
     {
-     "retailer": "Takealot",
-     "pretty": "From R 4,259",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
-     "condition": "new",
-     "note": "",
-     "save": ""
-    },
-    {
      "retailer": "evetech.co.za",
      "pretty": "R 4,299",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
      "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993",
      "condition": "",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 4,299",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
+     "condition": "new",
      "note": "",
      "save": ""
     },
@@ -2554,7 +2552,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 9,407",
+     "pretty": "R 9,509",
      "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
      "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
      "condition": "new",
@@ -2648,7 +2646,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,457",
+     "pretty": "R 3,499",
      "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
      "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
      "condition": "new",
@@ -2671,19 +2669,19 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 25,
+     "pct": 38,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
     },
     {
      "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "price": 3457,
-     "pretty": "R 3,457",
+     "price": 3499,
+     "pretty": "R 3,499",
      "retailer": "Takealot",
-     "pct": 21,
+     "pct": 34,
      "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
     }
    ],
-   "count": 4,
+   "count": 5,
    "error": ""
   },
   {
@@ -2907,13 +2905,18 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 06s",
-  "elapsed_seconds": 66.30854198399999,
+  "elapsed": "1m 32s",
+  "elapsed_seconds": 92.279095934,
   "recent": [
    {
-    "seconds": 3.0,
+    "seconds": 66.0,
+    "at": "2026-12-13T19:46:17Z",
+    "conclusion": "success"
+   },
+   {
+    "seconds": 80.0,
     "at": "2026-12-13T16:59:02Z",
-    "conclusion": ""
+    "conclusion": "success"
    },
    {
     "seconds": 64.0,
@@ -2927,12 +2930,12 @@
    }
   ],
   "recent_error": "",
-  "monthly": "26m 27s",
-  "basis": "average of the last 3 measured digest runs",
+  "monthly": "40m 06s",
+  "basis": "average of the last 4 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 19.7,
-  "minutes_left": 1980.3,
-  "runs_measured": 3
+  "minutes_used": 19.6,
+  "minutes_left": 1980.4,
+  "runs_measured": 4
  },
  "suggestions": {
   "groups": [
@@ -2972,6 +2975,10 @@
     "source": "ESPN Tennis calendar",
     "items": [
      {
+      "name": "ASB Classic",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
       "name": "Brisbane International presented by ANZ",
       "why": "from ESPN Tennis calendar"
      },
@@ -2984,10 +2991,6 @@
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "ASB Classic",
-      "why": "from ESPN Tennis calendar"
-     },
-     {
       "name": "Australian Open",
       "why": "from ESPN Tennis calendar"
      },
@@ -2996,7 +2999,18 @@
       "why": "from ESPN Tennis calendar"
      }
     ],
-    "total": 32
+    "total": 33
+   },
+   {
+    "sport": "Football",
+    "source": "ESPN football competitions",
+    "items": [
+     {
+      "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
+      "why": "from ESPN football competitions"
+     }
+    ],
+    "total": 1
    }
   ],
   "errors": [],
@@ -3020,19 +3034,6 @@
     "source": "Daddy's Deals + Hyperli",
     "items": [
      {
-      "title": "2 hour lunch cruise for two people including 3 course buffet and entertainment.",
-      "price": "R 999",
-      "price_value": 999,
-      "was": "R 1,360",
-      "pct": 27,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-hour-vaal-wine-route-cruise-for-two-people-including-3-course-buffet-and-entertainment/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
       "title": "Christmas Day 3-Course Buffet at Copper Lake Breweries, Lanseria",
       "price": "R 145",
       "price_value": 145,
@@ -3046,7 +3047,7 @@
       "two_person_label": ""
      }
     ],
-    "two_person_found": 1,
+    "two_person_found": 0,
     "two_person_label": "For two / couples"
    },
    {
@@ -3054,19 +3055,6 @@
     "months": 3,
     "source": "Daddy's Deals + Hyperli",
     "items": [
-     {
-      "title": "Unwind Together with a Full Body Massage and Facial for 2",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 2,800",
-      "pct": 82,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-full-body-massage-and-facial-for-2/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
      {
       "title": "Ultimate 90-Minute Total Wellness Pamper Package for 1 Person with Pool Access",
       "price": "R 399",
@@ -3107,30 +3095,30 @@
       "two_person_label": "For two / couples"
      },
      {
-      "title": "Iris Blissful Spa (Relax, Refresh & Rejuvenate For 2 People)",
+      "title": "Unwind Together with a 90-Minute Spa Experience",
+      "price": "R 579",
+      "price_value": 579,
+      "was": "R 2,800",
+      "pct": 79,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-90-minute-spa-experience/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "Calming Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
       "price": "R 599",
       "price_value": 599,
       "was": "R 2,800",
       "pct": 79,
       "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/iris-blissful-spa-relax-refresh-rejuvenate-for-2-people/",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/calming-spa-treatment-facial-for-2-at-iris-on-4-hill-road-morningside",
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Unwind Together with a 90-Minute Full Body Spa Escape",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 2,240",
-      "pct": 78,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-90-minute-full-body-spa-escape/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
      },
      {
       "title": "Non-Invasive Lipo Suction Treatment Package for 1 Person",
@@ -3144,19 +3132,6 @@
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
-     },
-     {
-      "title": "Enjoy a Blissful 90-Minute Full-Body Massage for 2",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 2,190",
-      "pct": 77,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/enjoy-a-blissful-90-minute-full-body-massage-for-2/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
      },
      {
       "title": "2-Hour Couples Pamper Experience with Relaxing Spa Treatments",
@@ -3183,9 +3158,35 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
+     },
+     {
+      "title": "60-Min Swedish Massage & Facial for 2 at Iris Blissful Day Spa, Morningside",
+      "price": "R 529",
+      "price_value": 529,
+      "was": "R 2,200",
+      "pct": 76,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/60-min-swedish-massage-facial-for-2-at-iris-blissful-day-spa-morningside",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
+     {
+      "title": "90-Minute Couples Pamper Experience with Luxury Spa Treatments",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,000",
+      "pct": 75,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-couples-pamper-experience-with-luxury-spa-treatments/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 78,
+    "two_person_found": 67,
     "two_person_label": "For two / couples"
    },
    {
@@ -3193,45 +3194,6 @@
     "months": 12,
     "source": "Daddy's Deals + Hyperli",
     "items": [
-     {
-      "title": "3 Hour Vaal Dam Cruise & Speed Boat Ride for 2 People",
-      "price": "R 799",
-      "price_value": 799,
-      "was": "R 2,500",
-      "pct": 68,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-hour-vaal-dam-cruise-speed-boat-ride-for-2-people/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "Photoshoot Experience up to 4 people at Studio24.7 Cresta Branch",
-      "price": "R 999",
-      "price_value": 999,
-      "was": "R 2,997",
-      "pct": 67,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/photoshoot-experience-up-to-4-people-at-studio24-7-cresta-branch/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "3 Hour Vaal Dam Boat Cruise for 2 People",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 1,400",
-      "pct": 64,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/3-hour-vaal-dam-boat-cruise-for-2-people/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
      {
       "title": "Introductory Flight Training Lesson for 1 Person",
       "price": "R 1,999",
@@ -3259,40 +3221,14 @@
       "two_person_label": ""
      },
      {
-      "title": "1 Hour Speed Boat & Tube Adventure for 2 People",
-      "price": "R 799",
-      "price_value": 799,
-      "was": "R 2,000",
-      "pct": 60,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-hour-speed-boat-tube-adventure-for-2-people/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "60-Minute Full Body Massage for 1 Person \u2013 Choice of Hot Stone or Swedish",
+      "title": "60-Minute In-Studio Photoshoot for up to 6 People",
       "price": "R 299",
       "price_value": 299,
       "was": "R 700",
       "pct": 57,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-full-body-massage-for-1-person-choice-of-hot-stone-or-swedish/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "60 Minute Photoshoot for up to 5 People \u2013 Studio or On-Location",
-      "price": "R 650",
-      "price_value": 650,
-      "was": "R 1,500",
-      "pct": 57,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-photoshoot-for-up-to-5-people-studio-or-on-location/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-in-studio-photoshoot-for-up-to-6-people/",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
@@ -3311,16 +3247,81 @@
       "two_person_label": ""
      },
      {
-      "title": "Scenic 45-Minute Soweto Quad Bike Tour for Two from Orlando Towers",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 1,100",
-      "pct": 55,
+      "title": "30-Minute On-Location Christmas Photoshoot for up to 5 People",
+      "price": "R 649",
+      "price_value": 649,
+      "was": "R 1,400",
+      "pct": 54,
       "venue": "",
       "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/scenic-45-minute-soweto-quad-bike-tour-for-two-from-orlando-towers/",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-on-location-christmas-photoshoot-for-up-to-5-people/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "30-Minute Family Photoshoot for up to 3 People",
+      "price": "R 699",
+      "price_value": 699,
+      "was": "R 1,447",
+      "pct": 52,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-family-photoshoot-for-up-to-3-people/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "30-Minute Christmas Photoshoot for up to 6 People",
+      "price": "R 299",
+      "price_value": 299,
+      "was": "R 600",
+      "pct": 50,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-christmas-photoshoot-for-up-to-6-people/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "15-Minute Birthday Photoshoot for 1 Person",
+      "price": "R 399",
+      "price_value": 399,
+      "was": "R 797",
+      "pct": 50,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/15-minute-birthday-photoshoot-for-1-person/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "Relaxing Magaliesburg Retreat for 2 with Overnight Accommodation and Breakfast",
+      "price": "R 1,149",
+      "price_value": 1149,
+      "was": "R 2,300",
+      "pct": 50,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/relaxing-magaliesburg-retreat-for-2-with-overnight-accommodation-and-breakfast/",
       "headline_only": false,
       "two_person": true,
+      "two_person_label": ""
+     },
+     {
+      "title": "Activity Package for 4 People",
+      "price": "R 849",
+      "price_value": 849,
+      "was": "R 1,640",
+      "pct": 48,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-4-people/",
+      "headline_only": false,
+      "two_person": false,
       "two_person_label": ""
      }
     ],
@@ -3468,6 +3469,6 @@
    }
   ],
   "error": "",
-  "note": "458 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "357 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }

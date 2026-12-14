@@ -624,6 +624,34 @@ def _fixture_rows(events: list[dict]) -> list[dict]:
     return rows
 
 
+def _next_outside_window(f: Fetcher, league: str, after: dt.date,
+                         months_ahead: int = 6) -> dict | None:
+    """The next match after the window, for a competition in a break.
+
+    Owner, 2026-12-14: "UEFA, i see matches were played 8 dec. When are next
+    matches?" A 21-day look-ahead answered "nothing", which reads as "no
+    football for a month"; the answer was 19 January. Only the NEXT date is
+    reported - the first fixture of the next round that involves a team in this
+    competition - never a whole matchweek, so the window rules stand.
+    """
+    year = after.year
+    horizon = after + dt.timedelta(days=months_ahead * 31)
+    while year <= horizon.year:
+        data = f.json(f"{ESPN}/soccer/{league}/scoreboard"
+                      f"?dates={year}&limit=1000")
+        rows = _fixture_rows((data or {}).get("events") or [])
+        ahead = [r for r in rows
+                 if (_iso_date(r.get("when") or "") or after) > after
+                 and (_iso_date(r.get("when") or "") or after) <= horizon]
+        if ahead:
+            best = min(ahead, key=lambda r: r.get("when") or "")
+            return {"when": (best.get("when") or "")[:10],
+                    "display": _fmt_when(best.get("when") or ""),
+                    "match": " vs ".join(t["name"] for t in best["teams"])}
+        year += 1
+    return None
+
+
 def competition_fixtures(entry: dict, f: Fetcher,
                          table: dict | None = None,
                          today: dt.date | None = None) -> dict:
@@ -661,11 +689,11 @@ def competition_fixtures(entry: dict, f: Fetcher,
     year_data = f.json(f"{ESPN}/soccer/{league}/scoreboard"
                        f"?dates={today.year}&limit=1000")
     events = list(data.get("events") or [])
+    # Same match on both boards. Keyed by id where the payload has one and by
+    # date-plus-teams where it does not, so a source that omits ids cannot
+    # double every row.
+    seen = {_event_key(e) for e in events}
     if year_data:
-        # Same match on both boards. Keyed by id where the payload has one and
-        # by date-plus-teams where it does not, so a source that omits ids
-        # cannot double every row.
-        seen = {_event_key(e) for e in events}
         for e in (year_data.get("events") or []):
             k = _event_key(e)
             if k in seen:
@@ -722,6 +750,17 @@ def competition_fixtures(entry: dict, f: Fetcher,
         # matches, they are just history. Silence would look like a broken source.
         out["note"] = (f"nothing in the last {LOOKBACK_DAYS} days or the next "
                        f"{LOOKAHEAD_DAYS} - the feed's most recent match is older than that")
+    if not any(r["state"] != "post" for r in fresh):
+        # Owner, 2026-12-14: "UEFA, i see matches were played 8 dec. When are
+        # next matches?" Inside the window there is nothing left to play, so
+        # the next real date is named instead of leaving a wall of results
+        # that looks like the competition stopped. Only one date: the window
+        # rules still govern what is listed as fixtures.
+        nxt = _next_outside_window(f, league, today + dt.timedelta(days=LOOKAHEAD_DAYS))
+        if nxt:
+            out["next_outside"] = nxt
+            out["note"] = (f"next after this window: {nxt['display']} - "
+                           f"{nxt['match']}. Nothing else is published yet.")
     return out
 
 
@@ -1270,7 +1309,10 @@ def coming_up_blocks(data: dict) -> dict:
             "items": [{"name": i.get("name", ""), "start": i.get("start", ""),
                        "end": i.get("end", ""),
                        "display": i.get("display") or i.get("start", ""),
-                       "display_end": i.get("display_end", "")}
+                       "display_end": i.get("display_end", ""),
+                       # The row's own provenance: a next-round date is not
+                       # from a season calendar, and the page must not say it is.
+                       "source": i.get("source", "")}
                       for i in (g.get("items") or [])],
         } for g in (ahead.get("groups") or [])],
         "error": ahead.get("error", ""),
@@ -1873,7 +1915,8 @@ def is_removed_series(event: dict, removed: set[str]) -> bool:
 
 def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
               today: dt.date, already_shown: set[str] | None = None,
-              months_ahead: int = 6) -> dict:
+              months_ahead: int = 6,
+              next_football: dict | None = None) -> dict:
     """What is coming up next in each sport you follow - dated, and auto-added.
 
     Owner, 2026-11-21: "All i care about is fixtures coming up ... Also, knowing
@@ -1973,6 +2016,23 @@ def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
                 # of its own; everything else here is the owner's own list.
                 "auto": bool(e.get("auto")),
             })
+        if not items and not error:
+            # A competition in a break has nothing inside the window, but its
+            # next round is a real date. Owner, 2026-12-14: "UEFA ... When are
+            # next matches?" Saying "no dated event for the next 6 months" while
+            # FIXTURES knows the answer is the kind of dead end he objected to.
+            if sport == "Football":
+                for nxt in (next_football or {}).values():
+                    items.append({
+                        "name": nxt["match"],
+                        "start": nxt["when"],
+                        "end": nxt["when"],
+                        "display": nxt["display"],
+                        "display_end": "",
+                        "source": "from the competition's next round - the first "
+                                  "date after this window",
+                        "auto": True,
+                    })
         if not items and not error:
             error = (f"no dated {sport} event is published for the next "
                      f"{months_ahead} months, and none is on your own list - "
@@ -2201,9 +2261,17 @@ DD_STORE_API = "https://daddysdeals.co.za/wp-json/wc/store/products"
 
 
 def _dd_expiry(description: str) -> dt.date | None:
-    """The 'valid until 31 December 2025' date a listing states, or None."""
+    """The 'valid until 31 December 2025' date a listing states, or None.
+
+    The day is `\\d{1,2}` bounded and the weekday is spelled out. With the old
+    `(?:\\w+,?\\s*)?` prefix, "until 30 August 2026" matched with day="0", the
+    strptime then failed, and every stated expiry parsed as undated. That is how
+    the Vaal cruise ("valid for use until 30 August 2026") stayed on the page
+    long after its own end date.
+    """
     text = _html_text(description or "")
-    m = re.search(r"valid (?:for use )?(?:until|till)\s*:?\s*(?:\w+,?\s*)?"
+    m = re.search(r"valid (?:for use )?(?:until|till)\s*:?\s*"
+                  r"(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?"
                   r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", text, re.I)
     if not m:
         return None
@@ -3775,8 +3843,13 @@ def gather(cfg: dict, fetcher: Fetcher | None = None,
     # `months_ahead`, not days: this used to receive `window_days + 170`, so
     # every "nothing published" line read "the next 180 months" - a sentence
     # the owner rightly called nonsense.
+    # A competition with nothing left to play this month still has a next
+    # round, and that date is what answers "when are next matches?" - so it is
+    # handed to the look-ahead instead of the look-ahead guessing.
+    next_football = {c["label"]: c["next_outside"] for c in comps
+                     if c.get("next_outside")}
     ahead = coming_up(cfg, ahead_pool, f, today, already_shown=covered,
-                      months_ahead=6)
+                      months_ahead=6, next_football=next_football)
     # "Suggest more to add": sports he does not follow yet, dated from the same
     # live calendars. Separate from `ahead` because these are NOT added - the
     # section only ever names a sport and its next real date.
@@ -4032,8 +4105,12 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                 if g.get("error"):
                     out.append(f"  {g['sport']}: {g['error']}")
                 continue
-            tag = "auto-added from the live calendar" if g.get("auto") \
-                else "from your own list"
+            own_rows = [i for i in g["items"]
+                        if (i.get("source") or "").startswith("from the competition")]
+            tag = ("from the competition's next round"
+                   if own_rows and len(own_rows) == len(g["items"])
+                   else "auto-added from the live calendar" if g.get("auto")
+                   else "from your own list")
             extra = (f" (+{g['total'] - len(g['items'])} more not shown)"
                      if g.get("total", 0) > len(g["items"]) else "")
             out.append(f"  {g['sport']} - {tag}{extra}")
@@ -4404,7 +4481,11 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                         f'<strong style="color:{ink}">{esc(g["sport"])}</strong>: '
                         f'{esc(g["error"])}</div>')
                 continue
-            tag = ("auto-added from the live calendar" if g.get("auto")
+            own_rows = [i for i in g["items"]
+                        if (i.get("source") or "").startswith("from the competition")]
+            tag = ("from the competition's next round"
+                   if own_rows and len(own_rows) == len(g["items"])
+                   else "auto-added from the live calendar" if g.get("auto")
                    else "from your own list")
             more = (f' &middot; +{g["total"] - len(g["items"])} more'
                     if g.get("total", 0) > len(g["items"]) else "")
