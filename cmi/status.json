@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T09:06:45+00:00",
+ "generated_at": "2026-12-14T10:11:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -11,16 +11,18 @@
  },
  "summary": {
   "projects": 29,
-  "live": 0,
+  "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 279.44,
-  "total_active_hours": 418.6,
-  "live_hours": 0
+  "total_cost_usd": 280.18,
+  "total_active_hours": 419.7,
+  "live_hours": 1.05
  },
  "night": {
-  "running": 0,
-  "running_names": [],
+  "running": 1,
+  "running_names": [
+   "ctt_invoice_automation"
+  ],
   "parked": 4,
   "parked_names": [
    "am_smashers_batch3",
@@ -43,23 +45,30 @@
   "last_run_started": "2026-08-24T07:37:01+00:00"
  },
  "queue": {
-  "blocked": false,
-  "blockers": [],
+  "blocked": true,
+  "blockers": [
+   {
+    "project": "ctt_invoice_automation",
+    "role": "worker",
+    "running_hours": 1.05,
+    "conversation": "d20ffc26-175f-4770-8aff-689ca8cb35f6"
+   }
+  ],
   "driven_count": 1
  },
  "projects": [
   {
    "name": "ctt_invoice_automation",
-   "status": "reviewing",
+   "status": "working",
    "enabled": true,
    "driven": true,
    "kind": "generic",
-   "role": "reviewer",
-   "conversation": "e3043986-be7f-432f-a8f7-7da6aad2a972",
-   "conversation_status": "finished",
-   "live": false,
-   "running_hours": 1.77,
-   "started_at": "2026-12-14T07:20:18+00:00",
+   "role": "worker",
+   "conversation": "d20ffc26-175f-4770-8aff-689ca8cb35f6",
+   "conversation_status": "running",
+   "live": true,
+   "running_hours": 1.05,
+   "started_at": "2026-12-14T09:08:57+00:00",
    "chats": [
     {
      "role": "planner",
@@ -75,21 +84,15 @@
     },
     {
      "role": "worker",
-     "conversation": "a30db655-79b1-4c37-ab4c-5791ad90ca94",
-     "status": "finished",
-     "started_at": "2026-12-08T20:54:25+00:00"
-    },
-    {
-     "role": "reviewer",
-     "conversation": "e3043986-be7f-432f-a8f7-7da6aad2a972",
-     "status": "finished",
-     "started_at": "2026-12-14T07:20:18+00:00"
+     "conversation": "d20ffc26-175f-4770-8aff-689ca8cb35f6",
+     "status": "running",
+     "started_at": "2026-12-14T09:08:57+00:00"
     }
    ],
-   "cost_usd": 49.1,
-   "requests": 7652,
-   "active_hours": 40.19,
-   "last_action": "2026-12-14T07:20:18+00:00 started reviewer e3043986-be7f-432f-a8f7-7da6aad2a972",
+   "cost_usd": 49.84,
+   "requests": 7818,
+   "active_hours": 41.24,
+   "last_action": "2026-12-14T09:08:58+00:00 worker exceeded 720m; interrupted; fresh worker started",
    "blocker": "",
    "attention": "",
    "progress_note": "CMi is in the reviewing stage: enabled by operator; will run while the supervisor is ON. Usage so far: measured: $35.45/$120.00, 5630/30000 requests.",
@@ -105,7 +108,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 183.48,
+   "running_hours": 184.56,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -381,7 +384,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1223.33,
+   "running_hours": 1224.42,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -818,7 +821,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1901.67,
+   "running_hours": 1902.75,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
