@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T07:32:54+00:00",
+ "generated_at": "2026-12-14T08:32:54+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -14,9 +14,9 @@
   "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 277.48,
-  "total_active_hours": 417.1,
-  "live_hours": 0.21
+  "total_cost_usd": 278.62,
+  "total_active_hours": 418.1,
+  "live_hours": 1.21
  },
  "night": {
   "running": 1,
@@ -50,7 +50,7 @@
    {
     "project": "ctt_invoice_automation",
     "role": "reviewer",
-    "running_hours": 0.21,
+    "running_hours": 1.21,
     "conversation": "e3043986-be7f-432f-a8f7-7da6aad2a972"
    }
   ],
@@ -67,7 +67,7 @@
    "conversation": "e3043986-be7f-432f-a8f7-7da6aad2a972",
    "conversation_status": "running",
    "live": true,
-   "running_hours": 0.21,
+   "running_hours": 1.21,
    "started_at": "2026-12-14T07:20:18+00:00",
    "chats": [
     {
@@ -95,9 +95,9 @@
      "started_at": "2026-12-14T07:20:18+00:00"
     }
    ],
-   "cost_usd": 47.14,
-   "requests": 7345,
-   "active_hours": 38.66,
+   "cost_usd": 48.28,
+   "requests": 7517,
+   "active_hours": 39.66,
    "last_action": "2026-12-14T07:20:18+00:00 started reviewer e3043986-be7f-432f-a8f7-7da6aad2a972",
    "blocker": "",
    "attention": "",
@@ -114,7 +114,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 181.91,
+   "running_hours": 182.91,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -390,7 +390,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1221.77,
+   "running_hours": 1222.77,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -827,7 +827,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1900.11,
+   "running_hours": 1901.11,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
