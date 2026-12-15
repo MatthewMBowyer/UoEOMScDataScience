@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-14T18:28:36Z",
+ "recorded_at": "2026-12-15T22:36:46Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -167,7 +167,7 @@
     "sport": "Motorsport",
     "source": "ESPN Formula 1 calendar",
     "auto": true,
-    "total": 8,
+    "total": 9,
     "error": "",
     "items": [
      {
@@ -224,7 +224,7 @@
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "auto": true,
-    "total": 33,
+    "total": 34,
     "error": "",
     "items": [
      {
@@ -269,9 +269,9 @@
      },
      {
       "name": "Open Occitanie",
-      "start": "2027-01-30",
+      "start": "2027-02-01",
       "end": "2027-02-08",
-      "display": "Sat 30 Jan",
+      "display": "Mon 01 Feb",
       "display_end": "Mon 08 Feb",
       "source": "ESPN Tennis calendar"
      }
@@ -349,21 +349,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Toronto Raptors at Charlotte Hornets",
-   "start": "2026-12-15",
-   "display": "Tue 15 Dec",
+   "next": "San Antonio Spurs at Cleveland Cavaliers",
+   "start": "2026-12-16",
+   "display": "Wed 16 Dec",
    "display_end": "",
-   "count": 11,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Buffalo Bills at Green Bay Packers",
-   "start": "2026-12-14",
-   "display": "Mon 14 Dec",
+   "next": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "start": "2026-12-15",
+   "display": "Tue 15 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 1,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -2515,7 +2515,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 4,536",
+     "pretty": "R 4,343",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -2646,7 +2646,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,499",
+     "pretty": "R 3,459",
      "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
      "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
      "condition": "new",
@@ -2655,7 +2655,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 5,338",
+     "pretty": "R 5,999",
      "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
      "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
@@ -2669,15 +2669,15 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 38,
+     "pct": 45,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
     },
     {
      "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "price": 3499,
-     "pretty": "R 3,499",
+     "price": 3459,
+     "pretty": "R 3,459",
      "retailer": "Takealot",
-     "pct": 34,
+     "pct": 42,
      "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
     }
    ],
@@ -2785,12 +2785,12 @@
      "on_special": true
     },
     {
-     "title": "ASICS Women's TRABUCO 14 Trail Running Shoes",
-     "pretty": "R 2,299",
-     "was": "R 3,299",
-     "pct": 30,
-     "saving": 1000,
-     "url": "https://www.takealot.com/asics-women-s-trabuco-14-trail-running-shoes/PLID102867902",
+     "title": "Mens casual Takkies - Urban art brand",
+     "pretty": "R 1,028",
+     "was": "R 1,542",
+     "pct": 33,
+     "saving": 514,
+     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand/PLID100748419",
      "on_special": true
     },
     {
@@ -2818,15 +2818,6 @@
      "pct": 72,
      "saving": 2151,
      "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear/PLID97992794",
-     "on_special": true
-    },
-    {
-     "title": "Ladies Buttery Soft Leggings 12 Pack - Assorted Clearance Special Offer",
-     "pretty": "R 1,539",
-     "was": "R 2,770",
-     "pct": 44,
-     "saving": 1231,
-     "url": "https://www.takealot.com/ladies-buttery-soft-leggings-12-pack-assorted-clearance-special-/PLID100499813",
      "on_special": true
     },
     {
@@ -2900,42 +2891,41 @@
      "saving": 500,
      "url": "https://www.vans.co.za/products/classic-vans-crew-b-vn0a7y3u-blk",
      "on_special": true
+    },
+    {
+     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
+     "pretty": "R 1,099",
+     "was": "R 1,599",
+     "pct": 31,
+     "saving": 500,
+     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
+     "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 11s",
-  "elapsed_seconds": 71.300878001,
+  "elapsed": "1m 12s",
+  "elapsed_seconds": 72.288947537,
   "recent": [
    {
-    "seconds": 4.0,
-    "at": "2026-12-14T18:27:17Z",
+    "seconds": 8.0,
+    "at": "2026-12-15T22:35:26Z",
     "conclusion": ""
    },
    {
-    "seconds": 66.0,
-    "at": "2026-12-13T19:46:17Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 80.0,
-    "at": "2026-12-13T16:59:02Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 64.0,
-    "at": "2026-12-12T17:41:24Z",
+    "seconds": 83.0,
+    "at": "2026-12-14T18:27:17Z",
     "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "30m 19s",
-  "basis": "average of the last 4 measured digest runs",
+  "monthly": "25m 47s",
+  "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 17.1,
-  "minutes_left": 1982.9,
-  "runs_measured": 4
+  "minutes_used": 15.2,
+  "minutes_left": 1984.8,
+  "runs_measured": 2
  },
  "suggestions": {
   "groups": [
@@ -2968,7 +2958,7 @@
       "why": "from ESPN Formula 1 calendar"
      }
     ],
-    "total": 8
+    "total": 9
    },
    {
     "sport": "Tennis",
@@ -2999,7 +2989,7 @@
       "why": "from ESPN Tennis calendar"
      }
     ],
-    "total": 33
+    "total": 34
    },
    {
     "sport": "Football",
@@ -3055,6 +3045,19 @@
     "months": 3,
     "source": "Daddy's Deals + Hyperli",
     "items": [
+     {
+      "title": "Couples Spa Package with Full Body Massage and Facial for 2",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,800",
+      "pct": 82,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/couples-spa-package-with-full-body-massage-and-facial-for-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
+     },
      {
       "title": "Ultimate 90-Minute Total Wellness Pamper Package for 1 Person with Pool Access",
       "price": "R 399",
@@ -3171,22 +3174,9 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
-     },
-     {
-      "title": "90-Minute Couples Pamper Experience with Luxury Spa Treatments",
-      "price": "R 499",
-      "price_value": 499,
-      "was": "R 2,000",
-      "pct": 75,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-couples-pamper-experience-with-luxury-spa-treatments/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 67,
+    "two_person_found": 69,
     "two_person_label": "For two / couples"
    },
    {
@@ -3229,6 +3219,19 @@
       "venue": "",
       "source": "Daddy's Deals",
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-in-studio-photoshoot-for-up-to-6-people/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "30-Minute On-Location Photoshoot for up to 5 People",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 1,400",
+      "pct": 57,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-on-location-photoshoot-for-up-to-5-people/",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
@@ -3309,19 +3312,6 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/relaxing-magaliesburg-retreat-for-2-with-overnight-accommodation-and-breakfast/",
       "headline_only": false,
       "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "Activity Package for 4 People",
-      "price": "R 849",
-      "price_value": 849,
-      "was": "R 1,640",
-      "pct": 48,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-4-people/",
-      "headline_only": false,
-      "two_person": false,
       "two_person_label": ""
      }
     ],
@@ -3469,6 +3459,6 @@
    }
   ],
   "error": "",
-  "note": "361 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "367 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
