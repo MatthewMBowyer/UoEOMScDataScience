@@ -1,0 +1,17 @@
+{
+  "note": "Every wording suggestion and photo change for Cute.html. Read before suggesting anything; never repeat an entry.",
+  "entries": [
+    {
+      "date": "2026-12-14",
+      "kind": "photo-batch",
+      "detail": "3 photos dropped in photos-in (WhatsApp 14.11.10, 14.12.02, 14.12.44) -> images/cute/47fc2b3006c7.webp, 208de6e98e72.webp, 04a3d7d8e266.webp",
+      "verdict": "accepted"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "bugfix",
+      "detail": "June20261.jpeg reference lowercased to june20261.jpeg (was 404). Added noindex meta to Cute.html and robots Disallow for /Cute.html and /images/cute/",
+      "verdict": "applied"
+    }
+  ]
+}
