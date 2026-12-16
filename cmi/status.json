@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T21:06:45+00:00",
+ "generated_at": "2026-12-16T21:26:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -10,11 +10,11 @@
   "base_url": "http://localhost:8000"
  },
  "summary": {
-  "projects": 30,
+  "projects": 31,
   "live": 0,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 176.5,
+  "total_cost_usd": 176.51,
   "total_active_hours": 436.9,
   "live_hours": 0
  },
@@ -293,7 +293,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1283.33,
+   "running_hours": 1283.67,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -777,7 +777,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1961.67,
+   "running_hours": 1962.0,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
@@ -824,7 +824,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 243.48,
+   "running_hours": 243.81,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -999,6 +999,41 @@
    "blocker": "",
    "attention": "",
    "progress_note": "Stage finished and moving on: final contract gate PASS; project complete. CMi is in the complete stage: final contract gate PASS; project complete. Usage so far: measured: $0.06/$4.00, 16/900 requests.",
+   "generation": 1
+  },
+  {
+   "name": "week2_probe",
+   "status": "complete",
+   "enabled": false,
+   "driven": false,
+   "kind": "generic",
+   "role": null,
+   "conversation": null,
+   "conversation_status": null,
+   "live": false,
+   "running_hours": null,
+   "started_at": null,
+   "chats": [
+    {
+     "role": "worker",
+     "conversation": "20f0aa0e-2de5-4aac-aabb-b164a7ead0d9",
+     "status": "finished",
+     "started_at": "2026-12-16T21:21:55+00:00"
+    },
+    {
+     "role": "reviewer",
+     "conversation": "6abc54ad-6f21-4e59-a239-f1ec605dd5d4",
+     "status": "finished",
+     "started_at": "2026-12-16T21:24:03+00:00"
+    }
+   ],
+   "cost_usd": 0.01,
+   "requests": 13,
+   "active_hours": 0.01,
+   "last_action": "2026-12-16T21:24:42+00:00 contract completion gate PASS; project complete",
+   "blocker": "",
+   "attention": "",
+   "progress_note": "Stage finished and moving on: final contract gate PASS; project complete. CMi is in the complete stage: final contract gate PASS; project complete. Usage so far: measured: 13/30000 requests, 492,030/20,000,000 tokens (est. $0.01 for displa\u2026",
    "generation": 1
   },
   {
