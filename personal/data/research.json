@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-15T22:36:46Z",
+ "recorded_at": "2026-12-16T13:57:15Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -91,7 +91,7 @@
   },
   {
    "sport": "Football",
-   "window_count": 20,
+   "window_count": 11,
    "next_up": {},
    "upcoming": [
     {
@@ -105,33 +105,33 @@
    "calendar_error": "",
    "events": [
     {
-     "name": "Viking FK 3 vs Feyenoord Rotterdam 2",
-     "when": "Tue 08 Dec 19:45",
+     "name": "Real Betis 0 vs Como 0",
+     "when": "Wed 09 Dec 19:45",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Villarreal 4 vs Sabah FK 2",
-     "when": "Tue 08 Dec 19:45",
+     "name": "Slovan Bratislava 0 vs Shakhtar Donetsk 3",
+     "when": "Wed 09 Dec 19:45",
      "series": "UEFA Champions League"
     },
     {
-     "name": "AEK Athens 3 vs Galatasaray 3",
-     "when": "Tue 08 Dec 22:00",
+     "name": "Arsenal 2 vs Real Madrid 4",
+     "when": "Wed 09 Dec 22:00",
      "series": "UEFA Champions League"
     },
     {
-     "name": "AS Roma 0 vs Sporting CP 0",
-     "when": "Tue 08 Dec 22:00",
+     "name": "Borussia Dortmund 2 vs Internazionale 1",
+     "when": "Wed 09 Dec 22:00",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Aston Villa 1 vs Paris Saint-Germain 1",
-     "when": "Tue 08 Dec 22:00",
+     "name": "LASK Linz 2 vs Fenerbahce 2",
+     "when": "Wed 09 Dec 22:00",
      "series": "UEFA Champions League"
     },
     {
-     "name": "Barcelona 2 vs Manchester City 1",
-     "when": "Tue 08 Dec 22:00",
+     "name": "Lens 4 vs Bodo/Glimt 0",
+     "when": "Wed 09 Dec 22:00",
      "series": "UEFA Champions League"
     }
    ]
@@ -224,7 +224,7 @@
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "auto": true,
-    "total": 34,
+    "total": 35,
     "error": "",
     "items": [
      {
@@ -359,11 +359,11 @@
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Pittsburgh Steelers at Jacksonville Jaguars",
-   "start": "2026-12-15",
-   "display": "Tue 15 Dec",
+   "next": "San Francisco 49ers at Los Angeles Chargers",
+   "start": "2026-12-18",
+   "display": "Fri 18 Dec",
    "display_end": "",
-   "count": 1,
+   "count": 16,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -544,168 +544,6 @@
        "name": "Lille",
        "score": "1",
        "winner": true
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T17:45Z",
-     "display": "Tue 08 Dec 19:45",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Viking FK",
-       "score": "3",
-       "winner": true
-      },
-      {
-       "name": "Feyenoord Rotterdam",
-       "score": "2",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T17:45Z",
-     "display": "Tue 08 Dec 19:45",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Villarreal",
-       "score": "4",
-       "winner": true
-      },
-      {
-       "name": "Sabah FK",
-       "score": "2",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "AEK Athens",
-       "score": "3",
-       "winner": false
-      },
-      {
-       "name": "Galatasaray",
-       "score": "3",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "AS Roma",
-       "score": "0",
-       "winner": false
-      },
-      {
-       "name": "Sporting CP",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Aston Villa",
-       "score": "1",
-       "winner": false
-      },
-      {
-       "name": "Paris Saint-Germain",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Barcelona",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Manchester City",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Bayern Munich",
-       "score": "3",
-       "winner": false
-      },
-      {
-       "name": "Slavia Prague",
-       "score": "5",
-       "winner": true
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Manchester United",
-       "score": "1",
-       "winner": false
-      },
-      {
-       "name": "RB Leipzig",
-       "score": "1",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-08T20:00Z",
-     "display": "Tue 08 Dec 22:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Napoli",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Club Brugge",
-       "score": "1",
-       "winner": false
       }
      ]
     }
@@ -2785,12 +2623,12 @@
      "on_special": true
     },
     {
-     "title": "Mens casual Takkies - Urban art brand",
-     "pretty": "R 1,028",
-     "was": "R 1,542",
-     "pct": 33,
-     "saving": 514,
-     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand/PLID100748419",
+     "title": "Under Armour Women's Ascend Road Running Shoes",
+     "pretty": "R 999",
+     "was": "R 1,599",
+     "pct": 38,
+     "saving": 600,
+     "url": "https://www.takealot.com/under-armour-women-s-ascend-road-running-shoes/PLID101012146",
      "on_special": true
     },
     {
@@ -2905,26 +2743,26 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 12s",
-  "elapsed_seconds": 72.288947537,
+  "elapsed": "47s",
+  "elapsed_seconds": 46.52571520599997,
   "recent": [
    {
-    "seconds": 8.0,
-    "at": "2026-12-15T22:35:26Z",
+    "seconds": 20.0,
+    "at": "2026-12-16T13:56:00Z",
     "conclusion": ""
    },
    {
-    "seconds": 83.0,
-    "at": "2026-12-14T18:27:17Z",
+    "seconds": 91.0,
+    "at": "2026-12-15T22:35:26Z",
     "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "25m 47s",
+  "monthly": "31m 27s",
   "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 15.2,
-  "minutes_left": 1984.8,
+  "minutes_used": 15.0,
+  "minutes_left": 1985.0,
   "runs_measured": 2
  },
  "suggestions": {
@@ -2989,7 +2827,7 @@
       "why": "from ESPN Tennis calendar"
      }
     ],
-    "total": 34
+    "total": 35
    },
    {
     "sport": "Football",
