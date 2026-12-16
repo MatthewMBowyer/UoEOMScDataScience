@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T22:56:45+00:00",
+ "generated_at": "2026-12-16T23:41:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -11,18 +11,16 @@
  },
  "summary": {
   "projects": 1,
-  "live": 1,
+  "live": 0,
   "enabled": 1,
   "blocked": 0,
-  "total_cost_usd": 0.06,
-  "total_active_hours": 0.1,
-  "live_hours": 0.07
+  "total_cost_usd": 0.53,
+  "total_active_hours": 0.6,
+  "live_hours": 0
  },
  "night": {
-  "running": 1,
-  "running_names": [
-   "p1"
-  ],
+  "running": 0,
+  "running_names": [],
   "parked": 0,
   "parked_names": [],
   "runs_recorded": 6,
@@ -40,45 +38,38 @@
   "last_run_started": "2026-08-24T07:37:01+00:00"
  },
  "queue": {
-  "blocked": true,
-  "blockers": [
-   {
-    "project": "p1",
-    "role": "planner",
-    "running_hours": 0.07,
-    "conversation": "ac875f2a-36b6-4613-9033-4aca372562f3"
-   }
-  ],
-  "driven_count": 1
+  "blocked": false,
+  "blockers": [],
+  "driven_count": 0
  },
  "projects": [
   {
    "name": "p1",
-   "status": "planning",
+   "status": "waiting_for_budget",
    "enabled": true,
-   "driven": true,
+   "driven": false,
    "kind": "generic",
-   "role": "planner",
-   "conversation": "ac875f2a-36b6-4613-9033-4aca372562f3",
-   "conversation_status": "running",
-   "live": true,
-   "running_hours": 0.07,
-   "started_at": "2026-12-16T22:52:47+00:00",
+   "role": null,
+   "conversation": null,
+   "conversation_status": null,
+   "live": false,
+   "running_hours": null,
+   "started_at": null,
    "chats": [
     {
      "role": "planner",
-     "conversation": "ac875f2a-36b6-4613-9033-4aca372562f3",
-     "status": "running",
-     "started_at": "2026-12-16T22:52:47+00:00"
+     "conversation": "50f75ab0-7e99-4bf4-9e06-8eb31efe65ae",
+     "status": "finished",
+     "started_at": "2026-12-16T23:17:10+00:00"
     }
    ],
-   "cost_usd": 0.06,
-   "requests": 24,
-   "active_hours": 0.06,
-   "last_action": "2026-12-16T22:52:47+00:00 started planner ac875f2a-36b6-4613-9033-4aca372562f3",
+   "cost_usd": 0.53,
+   "requests": 238,
+   "active_hours": 0.62,
+   "last_action": "2026-12-16T23:34:23+00:00 parked waiting_for_budget: tokens",
    "blocker": "",
    "attention": "",
-   "progress_note": "",
+   "progress_note": "CMi is in the waiting_for_budget stage: Project budget reached (tokens). requests: 238/900; tokens: 19,891,626/20,000,000; active work: 0.62h (limit 0.00h; not binding under measured usage).. Current blocker: Project budget reached (tokens\u2026",
    "generation": 1
   }
  ],
