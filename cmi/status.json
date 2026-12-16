@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T18:46:46+00:00",
+ "generated_at": "2026-12-16T19:06:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -11,18 +11,16 @@
  },
  "summary": {
   "projects": 30,
-  "live": 1,
-  "enabled": 2,
+  "live": 0,
+  "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 301.38,
+  "total_cost_usd": 301.39,
   "total_active_hours": 436.9,
-  "live_hours": 0.02
+  "live_hours": 0
  },
  "night": {
-  "running": 1,
-  "running_names": [
-   "week1_probe"
-  ],
+  "running": 0,
+  "running_names": [],
   "parked": 4,
   "parked_names": [
    "am_smashers_batch3",
@@ -45,59 +43,11 @@
   "last_run_started": "2026-08-24T07:37:01+00:00"
  },
  "queue": {
-  "blocked": true,
-  "blockers": [
-   {
-    "project": "week1_probe",
-    "role": "worker",
-    "running_hours": 0.02,
-    "conversation": "9eb3708b-5f39-487b-99a7-32dce0f9aef8"
-   }
-  ],
-  "driven_count": 1
+  "blocked": false,
+  "blockers": [],
+  "driven_count": 0
  },
  "projects": [
-  {
-   "name": "week1_probe",
-   "status": "working",
-   "enabled": true,
-   "driven": true,
-   "kind": "generic",
-   "role": "worker",
-   "conversation": "9eb3708b-5f39-487b-99a7-32dce0f9aef8",
-   "conversation_status": "running",
-   "live": true,
-   "running_hours": 0.02,
-   "started_at": "2026-12-16T18:45:42+00:00",
-   "chats": [
-    {
-     "role": "planner",
-     "conversation": "80fd6bcd-e9d4-48e5-9e06-7bbb74ac0149",
-     "status": "finished",
-     "started_at": "2026-12-16T18:40:55+00:00"
-    },
-    {
-     "role": "contract reviewer",
-     "conversation": "ae0c4347-eaf2-4a4c-b121-4694d4298d55",
-     "status": "finished",
-     "started_at": "2026-12-16T18:43:16+00:00"
-    },
-    {
-     "role": "worker",
-     "conversation": "9eb3708b-5f39-487b-99a7-32dce0f9aef8",
-     "status": "running",
-     "started_at": "2026-12-16T18:45:42+00:00"
-    }
-   ],
-   "cost_usd": 0.06,
-   "requests": 36,
-   "active_hours": 0.05,
-   "last_action": "2026-12-16T18:45:42+00:00 started worker 9eb3708b-5f39-487b-99a7-32dce0f9aef8",
-   "blocker": "",
-   "attention": "",
-   "progress_note": "Stage finished and moving on: contract approved; worker execution starts. CMi is in the working stage: contract approved; worker execution starts. Usage so far: measured: 23/30800 requests, 1,578,261/24,000,000 tokens (est. $0.05 for displ\u2026",
-   "generation": 1
-  },
   {
    "name": "ctt_invoice_automation",
    "status": "waiting_for_budget",
@@ -155,7 +105,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 241.14,
+   "running_hours": 241.48,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -431,7 +381,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1281.0,
+   "running_hours": 1281.33,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -868,7 +818,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1959.34,
+   "running_hours": 1959.67,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
@@ -967,6 +917,53 @@
    "blocker": "",
    "attention": "",
    "progress_note": "Stage finished and moving on: final contract gate PASS; project complete. CMi is in the complete stage: final contract gate PASS; project complete. Usage so far: measured: $0.10/$4.00, 16/900 requests.",
+   "generation": 1
+  },
+  {
+   "name": "week1_probe",
+   "status": "complete",
+   "enabled": false,
+   "driven": false,
+   "kind": "generic",
+   "role": null,
+   "conversation": null,
+   "conversation_status": null,
+   "live": false,
+   "running_hours": null,
+   "started_at": null,
+   "chats": [
+    {
+     "role": "planner",
+     "conversation": "80fd6bcd-e9d4-48e5-9e06-7bbb74ac0149",
+     "status": "finished",
+     "started_at": "2026-12-16T18:40:55+00:00"
+    },
+    {
+     "role": "contract reviewer",
+     "conversation": "ae0c4347-eaf2-4a4c-b121-4694d4298d55",
+     "status": "finished",
+     "started_at": "2026-12-16T18:43:16+00:00"
+    },
+    {
+     "role": "worker",
+     "conversation": "9eb3708b-5f39-487b-99a7-32dce0f9aef8",
+     "status": "finished",
+     "started_at": "2026-12-16T18:45:42+00:00"
+    },
+    {
+     "role": "reviewer",
+     "conversation": "e411e817-3a02-4d18-80d1-73bf69e279ec",
+     "status": "finished",
+     "started_at": "2026-12-16T18:49:05+00:00"
+    }
+   ],
+   "cost_usd": 0.07,
+   "requests": 51,
+   "active_hours": 0.08,
+   "last_action": "2026-12-16T18:49:49+00:00 contract completion gate PASS; project complete",
+   "blocker": "",
+   "attention": "",
+   "progress_note": "Stage finished and moving on: final contract gate PASS; project complete. CMi is in the complete stage: final contract gate PASS; project complete. Usage so far: measured: 51/30800 requests, 3,344,637/24,000,000 tokens (est. $0.07 for disp\u2026",
    "generation": 1
   },
   {
