@@ -101,7 +101,7 @@
 <div class="cmi-wrap">
   <div class="cmi-head">
     <h1>CMi project status</h1>
-    <span class="cmi-stamp">Updated 16 Dec 2026, 18:16 UTC &middot; refreshes every 15 minutes while the engine runs &middot;
+    <span class="cmi-stamp">Updated 16 Dec 2026, 18:46 UTC &middot; refreshes every 15 minutes while the engine runs &middot;
       <a href="cmi-now.html">phone view &rarr;</a></span>
   </div>
   <p class="cmi-lede">
@@ -112,41 +112,41 @@
   </p>
 
   
-  <div class="cmi-banner cmi-banner--ok"><span class="cmi-banner__dot"></span><span class="cmi-banner__text"><strong>Queue free</strong> &mdash; no managed conversation is running. Any enabled project can start on the next tick.</span></div>
+  <div class="cmi-banner cmi-banner--warn"><span class="cmi-banner__dot"></span><span class="cmi-banner__text"><strong>Queue busy</strong> &mdash; <code>week1_probe</code> worker has been running for 1 min. Only one managed conversation may run at a time, so nothing else starts until it ends.</span></div>
 
-  <p class="cmi-night"><strong>Nothing running</strong> &middot; 4 parked for you (am_smashers_batch3, next_role_hunt, am_contract_audit, sim6) &middot; last unattended run 24 Aug 2026, 07:37 UTC, 30 min &mdash; ENVIRONMENTAL_BLOCKER</p>
+  <p class="cmi-night"><strong>1 running now</strong> (week1_probe) &middot; 4 parked for you (am_smashers_batch3, next_role_hunt, am_contract_audit, sim6) &middot; last unattended run 24 Aug 2026, 07:37 UTC, 30 min &mdash; ENVIRONMENTAL_BLOCKER</p>
 
   <div class="cmi-stats">
-    <div class="cmi-stat"><div class="cmi-stat__k">Live now</div><div class="cmi-stat__v">0 <small>of 30</small></div></div>
+    <div class="cmi-stat"><div class="cmi-stat__k">Live now</div><div class="cmi-stat__v">1 <small>of 30</small></div></div>
     <div class="cmi-stat"><div class="cmi-stat__k">Enabled</div><div class="cmi-stat__v">2</div></div>
-    <div class="cmi-stat"><div class="cmi-stat__k">Live run time</div><div class="cmi-stat__v">0 min</div></div>
+    <div class="cmi-stat"><div class="cmi-stat__k">Live run time</div><div class="cmi-stat__v">1 min</div></div>
     <div class="cmi-stat"><div class="cmi-stat__k">Total work</div><div class="cmi-stat__v">437 <small>h</small></div></div>
-    <div class="cmi-stat"><div class="cmi-stat__k">Total spend</div><div class="cmi-stat__v">$300.67</div></div>
+    <div class="cmi-stat"><div class="cmi-stat__k">Total spend</div><div class="cmi-stat__v">$301.38</div></div>
   </div>
 
   <h2 class="cmi-section-title">Projects</h2>
   <div class="cmi-grid">
-    <div class="cmi-card cmi-card--idle">
+    <div class="cmi-card cmi-card--live">
       <div class="cmi-card__top">
-        <p class="cmi-card__name">ctt_invoice_automation</p>
-        <span class="cmi-chip cmi-chip--stage">reviewing</span>
+        <p class="cmi-card__name">week1_probe</p>
+        <span class="cmi-chip cmi-chip--live">running</span><span class="cmi-chip cmi-chip--stage">working</span>
       </div>
       <dl class="cmi-rows">
-        <dt>Role</dt><dd>reviewer (finished)</dd><dt>Cost</dt><dd>$70.33</dd><dt>Work</dt><dd>58.4 h</dd><dt>Requests</dt><dd>10,500</dd>
+        <dt>Running</dt><dd><strong>1 min</strong> as worker</dd><dt>Cost</dt><dd>$0.06</dd><dt>Work</dt><dd>0.1 h</dd><dt>Requests</dt><dd>36</dd>
       </dl>
-      <p class="cmi-note">15 Dec, 14:49 — resumed reviewer f6345211-2848-4b3e-9341-e14c229ef081</p>
-      <div class="cmi-chats"><p class="cmi-chats__title">Agent chats</p><div class="cmi-chat-row"><span class="cmi-chat__role">planner</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">08 Dec, 14:54</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">contract reviewer</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">08 Dec, 15:31</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">worker</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">15 Dec, 03:31</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">reviewer</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">15 Dec, 05:40</span></div></div>
+      <p class="cmi-note">16 Dec, 18:45 — started worker 9eb3708b-5f39-487b-99a7-32dce0f9aef8</p>
+      <div class="cmi-chats"><p class="cmi-chats__title">Agent chats</p><div class="cmi-chat-row"><span class="cmi-chat__role">planner</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">16 Dec, 18:40</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">contract reviewer</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">16 Dec, 18:43</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">worker</span><span class="cmi-chat cmi-chat--live">running</span> <span class="cmi-chat__when">16 Dec, 18:45</span></div></div>
     </div>
 <div class="cmi-card cmi-card--idle">
       <div class="cmi-card__top">
-        <p class="cmi-card__name">week1_probe</p>
-        <span class="cmi-chip cmi-chip--stage">intake</span>
+        <p class="cmi-card__name">ctt_invoice_automation</p>
+        <span class="cmi-chip cmi-chip--stage">waiting_for_budget</span>
       </div>
       <dl class="cmi-rows">
-        <dt>Cost</dt><dd>$0.00</dd><dt>Work</dt><dd>0.0 h</dd><dt>Requests</dt><dd>0</dd>
+        <dt>Cost</dt><dd>$70.98</dd><dt>Work</dt><dd>58.4 h</dd><dt>Requests</dt><dd>10,807</dd>
       </dl>
-      
-      
+      <p class="cmi-note">16 Dec, 18:33 — parked waiting_for_budget: tokens</p>
+      <div class="cmi-chats"><p class="cmi-chats__title">Agent chats</p><div class="cmi-chat-row"><span class="cmi-chat__role">planner</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">08 Dec, 14:54</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">contract reviewer</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">08 Dec, 15:31</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">worker</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">15 Dec, 03:31</span></div><div class="cmi-chat-row"><span class="cmi-chat__role">reviewer</span><span class="cmi-chat cmi-chat--done">done</span> <span class="cmi-chat__when">15 Dec, 05:40</span></div></div>
     </div>
 <div class="cmi-card cmi-card--idle">
       <div class="cmi-card__top">
@@ -475,7 +475,7 @@
 
   <div class="cmi-foot">
     <p>
-      Generated 16 Dec 2026, 18:16 UTC by <span class="cmi-code">cmi_status_page.py</span> &mdash;
+      Generated 16 Dec 2026, 18:46 UTC by <span class="cmi-code">cmi_status_page.py</span> &mdash;
       no secrets, no keys and no transcripts are published here, only project names, stages, run times and cost.
     </p>
     <p>
