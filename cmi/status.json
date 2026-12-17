@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T13:06:46+00:00",
+ "generated_at": "2026-12-17T14:11:45+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -14,9 +14,9 @@
   "live": 1,
   "enabled": 1,
   "blocked": 4,
-  "total_cost_usd": 177.74,
-  "total_active_hours": 439.4,
-  "live_hours": 0.79
+  "total_cost_usd": 178.54,
+  "total_active_hours": 440.3,
+  "live_hours": 1.01
  },
  "night": {
   "running": 1,
@@ -50,8 +50,8 @@
    {
     "project": "ctt_invoice_automation",
     "role": "reviewer",
-    "running_hours": 0.79,
-    "conversation": "e1485506-de80-46e9-a4b2-a9ae2e3d3227"
+    "running_hours": 1.01,
+    "conversation": "e5321158-1bf2-4db9-af55-7bd616ae321f"
    }
   ],
   "driven_count": 1
@@ -64,11 +64,11 @@
    "driven": true,
    "kind": "generic",
    "role": "reviewer",
-   "conversation": "e1485506-de80-46e9-a4b2-a9ae2e3d3227",
+   "conversation": "e5321158-1bf2-4db9-af55-7bd616ae321f",
    "conversation_status": "running",
    "live": true,
-   "running_hours": 0.79,
-   "started_at": "2026-12-17T12:19:31+00:00",
+   "running_hours": 1.01,
+   "started_at": "2026-12-17T13:11:18+00:00",
    "chats": [
     {
      "role": "planner",
@@ -90,18 +90,18 @@
     },
     {
      "role": "reviewer",
-     "conversation": "e1485506-de80-46e9-a4b2-a9ae2e3d3227",
+     "conversation": "e5321158-1bf2-4db9-af55-7bd616ae321f",
      "status": "running",
-     "started_at": "2026-12-17T12:19:31+00:00"
+     "started_at": "2026-12-17T13:11:18+00:00"
     }
    ],
-   "cost_usd": 3.82,
-   "requests": 1278,
-   "active_hours": 60.85,
-   "last_action": "2026-12-17T12:19:31+00:00 started reviewer e1485506-de80-46e9-a4b2-a9ae2e3d3227",
+   "cost_usd": 4.62,
+   "requests": 1578,
+   "active_hours": 61.79,
+   "last_action": "2026-12-17T14:05:54+00:00 resumed reviewer e5321158-1bf2-4db9-af55-7bd616ae321f",
    "blocker": "",
    "attention": "",
-   "progress_note": "CMi is in the reviewing stage: enabled by operator; will run while the supervisor is ON. Usage so far: measured: 1015/52700 requests, 79,113,463/120,000,000 tokens (est. $3.16 for display only).",
+   "progress_note": "CMi is in the reviewing stage: enabled by operator; will run while the supervisor is ON. Usage so far: measured: 1546/105400 requests, 118,802,839/320,000,000 tokens (est. $4.52 for display only).",
    "generation": 1
   },
   {
@@ -349,7 +349,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1299.33,
+   "running_hours": 1300.42,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -786,7 +786,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1977.67,
+   "running_hours": 1978.75,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
@@ -833,7 +833,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 259.48,
+   "running_hours": 260.56,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
