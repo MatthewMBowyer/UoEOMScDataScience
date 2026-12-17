@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T07:16:45+00:00",
+ "generated_at": "2026-12-17T07:31:49+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -12,7 +12,7 @@
  "summary": {
   "projects": 32,
   "live": 0,
-  "enabled": 2,
+  "enabled": 1,
   "blocked": 4,
   "total_cost_usd": 176.52,
   "total_active_hours": 436.9,
@@ -45,38 +45,9 @@
  "queue": {
   "blocked": false,
   "blockers": [],
-  "driven_count": 1
+  "driven_count": 0
  },
  "projects": [
-  {
-   "name": "week3_probe",
-   "status": "working",
-   "enabled": true,
-   "driven": true,
-   "kind": "generic",
-   "role": "worker",
-   "conversation": "9b6abe4d-bb79-4cae-b7b1-14360c50ef4a",
-   "conversation_status": "finished",
-   "live": false,
-   "running_hours": 0.01,
-   "started_at": "2026-12-17T07:15:59+00:00",
-   "chats": [
-    {
-     "role": "worker",
-     "conversation": "9b6abe4d-bb79-4cae-b7b1-14360c50ef4a",
-     "status": "finished",
-     "started_at": "2026-12-17T07:15:59+00:00"
-    }
-   ],
-   "cost_usd": 0.01,
-   "requests": 6,
-   "active_hours": 0.01,
-   "last_action": "2026-12-17T07:15:59+00:00 started worker 9b6abe4d-bb79-4cae-b7b1-14360c50ef4a",
-   "blocker": "",
-   "attention": "",
-   "progress_note": "Stage finished and moving on: Utility preparation completed deterministically with no LLM call; one worker conversation is next. CMi is in the working stage: Utility preparation completed deterministically with no LLM call; one worker conv\u2026",
-   "generation": 1
-  },
   {
    "name": "amsmashers_website",
    "status": "complete",
@@ -322,7 +293,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1293.5,
+   "running_hours": 1293.75,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -806,7 +777,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1971.84,
+   "running_hours": 1972.09,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
@@ -853,7 +824,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 253.64,
+   "running_hours": 253.9,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
@@ -1063,6 +1034,41 @@
    "blocker": "",
    "attention": "",
    "progress_note": "Stage finished and moving on: final contract gate PASS; project complete. CMi is in the complete stage: final contract gate PASS; project complete. Usage so far: measured: 13/30000 requests, 492,030/20,000,000 tokens (est. $0.01 for displa\u2026",
+   "generation": 1
+  },
+  {
+   "name": "week3_probe",
+   "status": "complete",
+   "enabled": false,
+   "driven": false,
+   "kind": "generic",
+   "role": null,
+   "conversation": null,
+   "conversation_status": null,
+   "live": false,
+   "running_hours": null,
+   "started_at": null,
+   "chats": [
+    {
+     "role": "worker",
+     "conversation": "9b6abe4d-bb79-4cae-b7b1-14360c50ef4a",
+     "status": "finished",
+     "started_at": "2026-12-17T07:15:59+00:00"
+    },
+    {
+     "role": "reviewer",
+     "conversation": "fc1512ef-a0a3-4d7a-b5db-9ac8e28551f8",
+     "status": "finished",
+     "started_at": "2026-12-17T07:18:18+00:00"
+    }
+   ],
+   "cost_usd": 0.01,
+   "requests": 11,
+   "active_hours": 0.02,
+   "last_action": "2026-12-17T07:19:06+00:00 contract completion gate PASS; project complete",
+   "blocker": "",
+   "attention": "",
+   "progress_note": "Stage finished and moving on: final contract gate PASS; project complete. CMi is in the complete stage: final contract gate PASS; project complete. Usage so far: measured: 11/30000 requests, 378,410/20,000,000 tokens (est. $0.01 for displa\u2026",
    "generation": 1
   },
   {
