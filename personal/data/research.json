@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-17T09:14:47Z",
+ "recorded_at": "2026-12-19T08:53:44Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -79,10 +79,10 @@
      "auto": true
     },
     {
-     "name": "Australian Open",
-     "start": "2027-01-10",
-     "display": "Sun 10 Jan",
-     "display_end": "Mon 01 Feb",
+     "name": "Adelaide International",
+     "start": "2027-01-11",
+     "display": "Mon 11 Jan",
+     "display_end": "Sun 17 Jan",
      "auto": true
     }
    ],
@@ -100,6 +100,13 @@
      "display": "Tue 19 Jan 19:45",
      "display_end": "",
      "auto": true
+    },
+    {
+     "name": "Inter Miami CF vs FC Cincinnati",
+     "start": "2027-02-20",
+     "display": "Sat 20 Feb 03:00",
+     "display_end": "",
+     "auto": true
     }
    ],
    "calendar_error": "",
@@ -110,7 +117,7 @@
      "series": "MLS (Messi)"
     },
     {
-     "name": "Vancouver Whitecaps vs New England Revolution",
+     "name": "Vancouver Whitecaps 1 vs New England Revolution 0",
      "when": "Sat 19 Dec 04:00",
      "series": "MLS (Messi)"
     }
@@ -232,19 +239,19 @@
       "source": "ESPN Tennis calendar"
      },
      {
-      "name": "Australian Open",
-      "start": "2027-01-10",
-      "end": "2027-02-01",
-      "display": "Sun 10 Jan",
-      "display_end": "Mon 01 Feb",
-      "source": "ESPN Tennis calendar"
-     },
-     {
       "name": "Adelaide International",
       "start": "2027-01-11",
       "end": "2027-01-17",
       "display": "Mon 11 Jan",
       "display_end": "Sun 17 Jan",
+      "source": "ESPN Tennis calendar"
+     },
+     {
+      "name": "Australian Open",
+      "start": "2027-01-17",
+      "end": "2027-02-01",
+      "display": "Sun 17 Jan",
+      "display_end": "Mon 01 Feb",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -261,7 +268,7 @@
     "sport": "Football",
     "source": "ESPN football competitions",
     "auto": true,
-    "total": 1,
+    "total": 2,
     "error": "",
     "items": [
      {
@@ -269,6 +276,14 @@
       "start": "2027-01-19",
       "end": "2027-01-19",
       "display": "Tue 19 Jan 19:45",
+      "display_end": "",
+      "source": "from the competition's next round - the first date after this window"
+     },
+     {
+      "name": "Inter Miami CF vs FC Cincinnati",
+      "start": "2027-02-20",
+      "end": "2027-02-20",
+      "display": "Sat 20 Feb 03:00",
       "display_end": "",
       "source": "from the competition's next round - the first date after this window"
      }
@@ -323,27 +338,27 @@
    "start": "2027-01-16",
    "display": "Sat 16 Jan",
    "display_end": "",
-   "count": 8,
+   "count": 9,
    "add_with": "MANAGE_SPORTS.bat add MMA"
   },
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Washington Wizards at Boston Celtics",
-   "start": "2026-12-17",
-   "display": "Thu 17 Dec",
+   "next": "Oklahoma City Thunder at Charlotte Hornets",
+   "start": "2026-12-19",
+   "display": "Sat 19 Dec",
    "display_end": "",
-   "count": 13,
+   "count": 12,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "San Francisco 49ers at Los Angeles Chargers",
-   "start": "2026-12-18",
-   "display": "Fri 18 Dec",
+   "next": "Seattle Seahawks at Philadelphia Eagles",
+   "start": "2026-12-19",
+   "display": "Sat 19 Dec",
    "display_end": "",
-   "count": 16,
+   "count": 15,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -370,20 +385,20 @@
   {
    "label": "MLS (Messi)",
    "error": "",
-   "note": "",
+   "note": "next after this window: Sat 20 Feb 03:00 - Inter Miami CF vs FC Cincinnati. Nothing else is published yet.",
    "filtered": true,
    "scope": "top 5 in the table plus Inter Miami CF",
    "rows": [
     {
      "when": "2026-12-19T02:00Z",
      "display": "Sat 19 Dec 04:00",
-     "state": "pre",
-     "detail": "Scheduled",
+     "state": "post",
+     "detail": "FT",
      "teams": [
       {
        "name": "Vancouver Whitecaps",
-       "score": "0",
-       "winner": false
+       "score": "1",
+       "winner": true
       },
       {
        "name": "New England Revolution",
@@ -1615,8 +1630,8 @@
     {
      "retailer": "Takealot",
      "pretty": "R 5,479",
-     "title": "[CC Supplied] AMD RYZEN 5 9600X 6-Core 3.9GHz AM5 CPU",
-     "url": "https://www.takealot.com/cc-supplied-amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID98954719",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
      "condition": "new",
      "note": "",
      "save": ""
@@ -1659,7 +1674,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "From R 5,548",
+     "pretty": "R 5,549",
      "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
      "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
      "condition": "new",
@@ -1762,18 +1777,18 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 3,459",
-     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
+     "pretty": "R 8,005",
+     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,999",
-     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
+     "pretty": "R 8,309",
+     "title": "CAD TUF Gaming B850M-Plus WIFI AMD AM5 M-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/cad-tuf-gaming-b850m-plus-wifi-amd-am5-m-atx-gaming-motherboard/PLID105093947",
      "condition": "new",
      "note": "",
      "save": ""
@@ -1785,19 +1800,11 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 45,
+     "pct": 59,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
-    },
-    {
-     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
-     "price": 3459,
-     "pretty": "R 3,459",
-     "retailer": "Takealot",
-     "pct": 42,
-     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839"
     }
    ],
-   "count": 5,
+   "count": 3,
    "error": ""
   },
   {
@@ -1847,12 +1854,12 @@
      "on_special": true
     },
     {
-     "title": "Premier Road Ultra LTD Shoes",
-     "pretty": "R 1,980",
-     "was": "R 4,299",
+     "title": "Legacy Lifter III Weightlifting Shoes",
+     "pretty": "R 2,020",
+     "was": "R 4,399",
      "pct": 54,
-     "saving": 2319,
-     "url": "https://www.reebok.co.za/products/premier-road-ultra-ltd-shoes",
+     "saving": 2379,
+     "url": "https://www.reebok.co.za/products/legacy-lifter-iii-weightlifting-shoes-2",
      "on_special": true
     },
     {
@@ -1892,21 +1899,21 @@
      "on_special": true
     },
     {
-     "title": "Under Armour Women's Ascend Road Running Shoes",
-     "pretty": "R 999",
-     "was": "R 1,599",
-     "pct": 38,
-     "saving": 600,
-     "url": "https://www.takealot.com/under-armour-women-s-ascend-road-running-shoes/PLID101012146",
+     "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
+     "pretty": "R 2,199",
+     "was": "R 3,299",
+     "pct": 33,
+     "saving": 1100,
+     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
      "on_special": true
     },
     {
-     "title": "Puma Unisex Skyrocket Lite 2 Road Running Shoes - PUMA White/Vibrant Silver",
-     "pretty": "R 849",
-     "was": "R 1,199",
-     "pct": 29,
-     "saving": 350,
-     "url": "https://www.takealot.com/puma-unisex-skyrocket-lite-2-road-running-shoes-puma-white-vibra/PLID100790820",
+     "title": "Saucony Men's Ride 19 Road Running Shoes",
+     "pretty": "R 2,299",
+     "was": "R 3,299",
+     "pct": 30,
+     "saving": 1000,
+     "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
      "on_special": true
     },
     {
@@ -1927,6 +1934,15 @@
    "error": "",
    "special_count": 10,
    "items": [
+    {
+     "title": "Smalldog High End Top Quality Active Wear",
+     "pretty": "R 829",
+     "was": "R 2,980",
+     "pct": 72,
+     "saving": 2151,
+     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear/PLID97992794",
+     "on_special": true
+    },
     {
      "title": "Street Sport Vector Icon Track Jacket",
      "pretty": "R 540",
@@ -1964,6 +1980,24 @@
      "on_special": true
     },
     {
+     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
+     "pretty": "R 359",
+     "was": "R 1,249",
+     "pct": 71,
+     "saving": 890,
+     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
+     "on_special": true
+    },
+    {
+     "title": "Breathable Sexy Backless Long-Sleeve Sports Top for Women",
+     "pretty": "R 411",
+     "was": "R 1,017",
+     "pct": 60,
+     "saving": 606,
+     "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women/PLID100161916",
+     "on_special": true
+    },
+    {
      "title": "Classic V Crew Sweatshirt",
      "pretty": "R 349",
      "was": "R 899",
@@ -1989,54 +2023,32 @@
      "saving": 500,
      "url": "https://www.vans.co.za/products/classic-vans-crew-b-vn0a7y3u-blk",
      "on_special": true
-    },
-    {
-     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
-     "pretty": "R 1,099",
-     "was": "R 1,599",
-     "pct": 31,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
-     "on_special": true
-    },
-    {
-     "title": "Asics Limited Series Metarun Split Shorts Women's - Birch",
-     "pretty": "R 1,199",
-     "was": "R 1,699",
-     "pct": 29,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-limited-series-metarun-split-shorts-womens-birch-copy",
-     "on_special": true
-    },
-    {
-     "title": "Asics Metarun 5IN Shorts Men's - Oasis Green",
-     "pretty": "R 1,299",
-     "was": "R 1,799",
-     "pct": 28,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-metarun-5in-shorts-mens-oasis-green",
-     "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 14s",
-  "elapsed_seconds": 74.22925566800001,
+  "elapsed": "58s",
+  "elapsed_seconds": 58.050591503999996,
   "recent": [
    {
-    "seconds": 3.0,
-    "at": "2026-12-17T09:13:25Z",
+    "seconds": 8.0,
+    "at": "2026-12-19T08:52:32Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 79.0,
+    "at": "2026-12-18T09:07:00Z",
+    "conclusion": "failure"
    }
   ],
   "recent_error": "",
-  "monthly": "1m 42s",
-  "basis": "average of the last 1 measured digest runs",
+  "monthly": "24m 39s",
+  "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 15.8,
-  "minutes_left": 1984.2,
-  "runs_measured": 1
+  "minutes_used": 17.8,
+  "minutes_left": 1982.2,
+  "runs_measured": 2
  },
  "suggestions": {
   "groups": [
@@ -2088,11 +2100,11 @@
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "Australian Open",
+      "name": "Adelaide International",
       "why": "from ESPN Tennis calendar"
      },
      {
-      "name": "Adelaide International",
+      "name": "Australian Open",
       "why": "from ESPN Tennis calendar"
      },
      {
@@ -2109,9 +2121,13 @@
      {
       "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
       "why": "from ESPN football competitions"
+     },
+     {
+      "name": "Inter Miami CF vs FC Cincinnati",
+      "why": "from ESPN football competitions"
      }
     ],
-    "total": 1
+    "total": 2
    }
   ],
   "errors": [],
@@ -2570,6 +2586,6 @@
    }
   ],
   "error": "",
-  "note": "367 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "375 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
