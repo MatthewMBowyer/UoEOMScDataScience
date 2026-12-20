@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-19T08:53:44Z",
+ "recorded_at": "2026-12-20T08:59:24Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -91,7 +91,7 @@
   },
   {
    "sport": "Football",
-   "window_count": 2,
+   "window_count": 1,
    "next_up": {},
    "upcoming": [
     {
@@ -111,11 +111,6 @@
    ],
    "calendar_error": "",
    "events": [
-    {
-     "name": "New England Revolution 2 vs Charlotte FC 0",
-     "when": "Sun 13 Dec 01:30",
-     "series": "MLS (Messi)"
-    },
     {
      "name": "Vancouver Whitecaps 1 vs New England Revolution 0",
      "when": "Sat 19 Dec 04:00",
@@ -328,7 +323,7 @@
    "start": "2027-01-21",
    "display": "Thu 21 Jan",
    "display_end": "Sun 24 Jan",
-   "count": 24,
+   "count": 25,
    "add_with": "MANAGE_SPORTS.bat add Golf"
   },
   {
@@ -344,21 +339,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Oklahoma City Thunder at Charlotte Hornets",
-   "start": "2026-12-19",
-   "display": "Sat 19 Dec",
+   "next": "Orlando Magic at Atlanta Hawks",
+   "start": "2026-12-20",
+   "display": "Sun 20 Dec",
    "display_end": "",
-   "count": 12,
+   "count": 3,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Seattle Seahawks at Philadelphia Eagles",
-   "start": "2026-12-19",
-   "display": "Sat 19 Dec",
+   "next": "Miami Dolphins at Green Bay Packers",
+   "start": "2026-12-20",
+   "display": "Sun 20 Dec",
    "display_end": "",
-   "count": 15,
+   "count": 14,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -368,7 +363,7 @@
    "start": "2027-02-04",
    "display": "Thu 04 Feb",
    "display_end": "Sun 07 Feb",
-   "count": 16,
+   "count": 17,
    "add_with": "MANAGE_SPORTS.bat add LPGA Golf"
   }
  ],
@@ -402,24 +397,6 @@
       },
       {
        "name": "New England Revolution",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    },
-    {
-     "when": "2026-12-12T23:30Z",
-     "display": "Sun 13 Dec 01:30",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "New England Revolution",
-       "score": "2",
-       "winner": true
-      },
-      {
-       "name": "Charlotte FC",
        "score": "0",
        "winner": false
       }
@@ -1777,18 +1754,18 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,005",
-     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
+     "pretty": "R 5,199",
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,309",
-     "title": "CAD TUF Gaming B850M-Plus WIFI AMD AM5 M-ATX Gaming Motherboard",
-     "url": "https://www.takealot.com/cad-tuf-gaming-b850m-plus-wifi-amd-am5-m-atx-gaming-motherboard/PLID105093947",
+     "pretty": "R 8,026",
+     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
      "condition": "new",
      "note": "",
      "save": ""
@@ -1800,11 +1777,19 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 59,
+     "pct": 50,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
+    },
+    {
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "price": 5199,
+     "pretty": "R 5,199",
+     "retailer": "Takealot",
+     "pct": 21,
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683"
     }
    ],
-   "count": 3,
+   "count": 4,
    "error": ""
   },
   {
@@ -2028,27 +2013,22 @@
   }
  ],
  "timing": {
-  "elapsed": "58s",
-  "elapsed_seconds": 58.050591503999996,
+  "elapsed": "1m 07s",
+  "elapsed_seconds": 67.237193021,
   "recent": [
    {
-    "seconds": 8.0,
-    "at": "2026-12-19T08:52:32Z",
+    "seconds": 6.0,
+    "at": "2026-12-20T08:58:07Z",
     "conclusion": ""
-   },
-   {
-    "seconds": 79.0,
-    "at": "2026-12-18T09:07:00Z",
-    "conclusion": "failure"
    }
   ],
   "recent_error": "",
-  "monthly": "24m 39s",
-  "basis": "average of the last 2 measured digest runs",
+  "monthly": "3m 24s",
+  "basis": "average of the last 1 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 17.8,
-  "minutes_left": 1982.2,
-  "runs_measured": 2
+  "minutes_used": 17.5,
+  "minutes_left": 1982.5,
+  "runs_measured": 1
  },
  "suggestions": {
   "groups": [
@@ -2586,6 +2566,6 @@
    }
   ],
   "error": "",
-  "note": "375 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "374 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
