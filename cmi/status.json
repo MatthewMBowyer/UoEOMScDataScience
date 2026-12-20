@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T10:11:43+00:00",
+ "generated_at": "2026-12-20T11:11:44+00:00",
  "freshness": {
   "state": "fresh",
   "age_minutes": 0,
@@ -340,7 +340,7 @@
    "conversation": "a95ce3e9-cc81-464a-b477-c15e7b9199a0",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 1368.42,
+   "running_hours": 1369.42,
    "started_at": "2026-10-24T09:46:49+00:00",
    "chats": [
     {
@@ -777,7 +777,7 @@
    "conversation": "693943c3-e2c9-447f-b6ae-eb904a8532dd",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 2046.75,
+   "running_hours": 2047.75,
    "started_at": "2026-09-26T03:26:29+00:00",
    "chats": [
     {
@@ -824,7 +824,7 @@
    "conversation": "417a3e83-21d5-4e53-9392-85cddfd3b40d",
    "conversation_status": "paused",
    "live": false,
-   "running_hours": 328.56,
+   "running_hours": 329.56,
    "started_at": "2026-12-06T17:38:06+00:00",
    "chats": [
     {
