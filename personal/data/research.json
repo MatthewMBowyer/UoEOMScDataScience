@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-20T08:59:24Z",
+ "recorded_at": "2026-12-21T10:02:59Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -339,21 +339,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Orlando Magic at Atlanta Hawks",
-   "start": "2026-12-20",
-   "display": "Sun 20 Dec",
+   "next": "Oklahoma City Thunder at Atlanta Hawks",
+   "start": "2026-12-21",
+   "display": "Mon 21 Dec",
    "display_end": "",
-   "count": 3,
+   "count": 5,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Miami Dolphins at Green Bay Packers",
-   "start": "2026-12-20",
-   "display": "Sun 20 Dec",
+   "next": "Detroit Lions at Minnesota Vikings",
+   "start": "2026-12-21",
+   "display": "Mon 21 Dec",
    "display_end": "",
-   "count": 14,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -1554,6 +1554,11 @@
       "line": "1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula"
      },
      {
+      "kind": "summary",
+      "label": "How the top 5 are doing",
+      "line": "Open BLS de Limoges: still in - none; out - none; not placed yet - 1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula"
+     },
+     {
       "kind": "note",
       "text": "No top-5 match for this tour in the event(s) on now (Open BLS de Limoges). They are not entered for these, rather than missing from the feed."
      }
@@ -1657,19 +1662,10 @@
      "condition": "new",
      "note": "",
      "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 9,409",
-     "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
-     "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
-     "condition": "new",
-     "note": "",
-     "save": ""
     }
    ],
    "below_market": [],
-   "count": 3,
+   "count": 2,
    "error": ""
   },
   {
@@ -1763,7 +1759,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,026",
+     "pretty": "R 8,027",
      "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
      "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
      "condition": "new",
@@ -1894,10 +1890,10 @@
     },
     {
      "title": "Saucony Men's Ride 19 Road Running Shoes",
-     "pretty": "R 2,299",
+     "pretty": "R 2,499",
      "was": "R 3,299",
-     "pct": 30,
-     "saving": 1000,
+     "pct": 24,
+     "saving": 800,
      "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
      "on_special": true
     },
@@ -2013,21 +2009,21 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 07s",
-  "elapsed_seconds": 67.237193021,
+  "elapsed": "1m 13s",
+  "elapsed_seconds": 72.675466216,
   "recent": [
    {
-    "seconds": 6.0,
-    "at": "2026-12-20T08:58:07Z",
+    "seconds": 7.0,
+    "at": "2026-12-21T10:01:35Z",
     "conclusion": ""
    }
   ],
   "recent_error": "",
-  "monthly": "3m 24s",
+  "monthly": "3m 58s",
   "basis": "average of the last 1 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 17.5,
-  "minutes_left": 1982.5,
+  "minutes_used": 17.8,
+  "minutes_left": 1982.2,
   "runs_measured": 1
  },
  "suggestions": {
@@ -2383,19 +2379,6 @@
       "two_person_label": ""
      },
      {
-      "title": "30-Minute Christmas Photoshoot for up to 6 People",
-      "price": "R 299",
-      "price_value": 299,
-      "was": "R 600",
-      "pct": 50,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-christmas-photoshoot-for-up-to-6-people/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
       "title": "15-Minute Birthday Photoshoot for 1 Person",
       "price": "R 399",
       "price_value": 399,
@@ -2420,6 +2403,19 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": ""
+     },
+     {
+      "title": "Activity Package for 4 People",
+      "price": "R 849",
+      "price_value": 849,
+      "was": "R 1,640",
+      "pct": 48,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-4-people/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
      }
     ],
     "two_person_found": null,
@@ -2439,6 +2435,19 @@
       "venue": "",
       "source": "Hyperli",
       "link": "https://www.hyperli.com/products/brain-map-assessment-for-1-or-2-at-brain-harmonics",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "5-Session Body or Face Treatment with Cavitation & Radiofrequency at Holistic Healing Spa, Roodepoort",
+      "price": "R 699",
+      "price_value": 699,
+      "was": "R 1,750",
+      "pct": 60,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/5-session-body-or-facial-therapy-package-at-holistic-healing-spa-at-eagles-view-roodepoort",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
@@ -2543,19 +2552,6 @@
       "venue": "",
       "source": "Hyperli",
       "link": "https://www.hyperli.com/products/maze-forest-puzzle-walk-combo-for-adults-or-kids-at-puzzle-park-olifantsfontein",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "1-Hour Horse Riding with Archery & Cheeseburgers for 4 at Horse Riding Adventure, Cullinan",
-      "price": "R 1,499",
-      "price_value": 1499,
-      "was": "R 2,600",
-      "pct": 42,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/1-hour-horse-riding-with-archery-cheeseburgers-for-4-at-horse-riding-adventure-cullinan",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
