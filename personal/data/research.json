@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-21T10:02:59Z",
+ "recorded_at": "2026-12-22T09:49:38Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -339,21 +339,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Oklahoma City Thunder at Atlanta Hawks",
-   "start": "2026-12-21",
-   "display": "Mon 21 Dec",
+   "next": "Philadelphia 76ers at Charlotte Hornets",
+   "start": "2026-12-22",
+   "display": "Tue 22 Dec",
    "display_end": "",
-   "count": 5,
+   "count": 10,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Detroit Lions at Minnesota Vikings",
-   "start": "2026-12-21",
-   "display": "Mon 21 Dec",
+   "next": "New England Patriots at Kansas City Chiefs",
+   "start": "2026-12-22",
+   "display": "Tue 22 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 1,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -1608,36 +1608,10 @@
      "condition": "new",
      "note": "",
      "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 5,479",
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU for Gaming & Overclocking",
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu-for-gaming-overclocking/PLID101501213",
-     "condition": "new",
-     "note": "",
-     "save": ""
     }
    ],
-   "below_market": [
-    {
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz (5.4GHz Boost) CPU | Evetech",
-     "price": 4299,
-     "pretty": "R 4,299",
-     "retailer": "evetech.co.za",
-     "pct": 22,
-     "url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993"
-    },
-    {
-     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
-     "price": 4343,
-     "pretty": "R 4,343",
-     "retailer": "Takealot",
-     "pct": 21,
-     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438"
-    }
-   ],
-   "count": 5,
+   "below_market": [],
+   "count": 2,
    "error": ""
   },
   {
@@ -1750,18 +1724,18 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,199",
-     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
+     "pretty": "R 4,999",
+     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
      "condition": "new",
      "note": "",
      "save": ""
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 8,027",
-     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
+     "pretty": "R 8,309",
+     "title": "CAD TUF Gaming B850M-Plus WIFI AMD AM5 M-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/cad-tuf-gaming-b850m-plus-wifi-amd-am5-m-atx-gaming-motherboard/PLID105093947",
      "condition": "new",
      "note": "",
      "save": ""
@@ -1773,19 +1747,11 @@
      "price": 3299,
      "pretty": "R 3,299",
      "retailer": "evetech.co.za",
-     "pct": 50,
+     "pct": 34,
      "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
-    },
-    {
-     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
-     "price": 5199,
-     "pretty": "R 5,199",
-     "retailer": "Takealot",
-     "pct": 21,
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683"
     }
    ],
-   "count": 4,
+   "count": 3,
    "error": ""
   },
   {
@@ -1844,24 +1810,6 @@
      "on_special": true
     },
     {
-     "title": "Premium Authentic Shoe",
-     "pretty": "R 1,099",
-     "was": "R 2,699",
-     "pct": 59,
-     "saving": 1600,
-     "url": "https://www.vans.co.za/products/lx-authentic-44-vn000db8-mcg",
-     "on_special": true
-    },
-    {
-     "title": "UltraRange Neo 2.0 Shoe",
-     "pretty": "R 999",
-     "was": "R 2,499",
-     "pct": 60,
-     "saving": 1500,
-     "url": "https://www.vans.co.za/products/ultrarange-neo-2-0-vn000ej8-g6p",
-     "on_special": true
-    },
-    {
      "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
      "pretty": "R 2,399",
      "was": "R 3,799",
@@ -1880,6 +1828,24 @@
      "on_special": true
     },
     {
+     "title": "Upland Mule Shoe",
+     "pretty": "R 799",
+     "was": "R 1,999",
+     "pct": 60,
+     "saving": 1200,
+     "url": "https://www.vans.co.za/products/upland-mule-shoe-vn000d7a-pnk",
+     "on_special": true
+    },
+    {
+     "title": "Half Cab Decon Shoe",
+     "pretty": "R 749",
+     "was": "R 1,899",
+     "pct": 61,
+     "saving": 1150,
+     "url": "https://www.vans.co.za/products/half-cab-decon-shoe-vn000eat-6bt",
+     "on_special": true
+    },
+    {
      "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
      "pretty": "R 2,199",
      "was": "R 3,299",
@@ -1890,20 +1856,20 @@
     },
     {
      "title": "Saucony Men's Ride 19 Road Running Shoes",
-     "pretty": "R 2,499",
+     "pretty": "R 2,299",
      "was": "R 3,299",
-     "pct": 24,
-     "saving": 800,
+     "pct": 30,
+     "saving": 1000,
      "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
      "on_special": true
     },
     {
-     "title": "Hi-Tec Ladies Salema Beach Sandal",
-     "pretty": "R 549",
-     "was": "R 649",
-     "pct": 15,
-     "saving": 100,
-     "url": "https://www.trappers.co.za/products/hi-tec-l-shoe-salema-beach-l016143",
+     "title": "Crocs Ladies InMotion Pacer Sneaker",
+     "pretty": "R 699",
+     "was": "R 1,599",
+     "pct": 56,
+     "saving": 900,
+     "url": "https://www.trappers.co.za/products/fp-crocs-inmotion-pacer-sneaker",
      "on_special": true
     }
    ]
@@ -1952,15 +1918,6 @@
      "on_special": true
     },
     {
-     "title": "MTE Everride Scalloped Boardshorts",
-     "pretty": "R 399",
-     "was": "R 1,299",
-     "pct": 69,
-     "saving": 900,
-     "url": "https://www.vans.co.za/products/mte-everride-scalloped-solid-boardshort-vn000m8h-zbf",
-     "on_special": true
-    },
-    {
      "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
      "pretty": "R 359",
      "was": "R 1,249",
@@ -1970,12 +1927,12 @@
      "on_special": true
     },
     {
-     "title": "Breathable Sexy Backless Long-Sleeve Sports Top for Women",
-     "pretty": "R 411",
-     "was": "R 1,017",
-     "pct": 60,
-     "saving": 606,
-     "url": "https://www.takealot.com/breathable-sexy-backless-long-sleeve-sports-top-for-women/PLID100161916",
+     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
+     "pretty": "R 296",
+     "was": "R 972",
+     "pct": 70,
+     "saving": 676,
+     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
      "on_special": true
     },
     {
@@ -1997,34 +1954,48 @@
      "on_special": true
     },
     {
-     "title": "Classic Vans Crew Sweatshirt",
-     "pretty": "R 399",
-     "was": "R 899",
-     "pct": 56,
+     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
+     "pretty": "R 1,099",
+     "was": "R 1,599",
+     "pct": 31,
      "saving": 500,
-     "url": "https://www.vans.co.za/products/classic-vans-crew-b-vn0a7y3u-blk",
+     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
+     "on_special": true
+    },
+    {
+     "title": "Asics Limited Series Metarun Split Shorts Women's - Birch",
+     "pretty": "R 1,199",
+     "was": "R 1,699",
+     "pct": 29,
+     "saving": 500,
+     "url": "https://www.thesweatshop.co.za/products/asics-limited-series-metarun-split-shorts-womens-birch-copy",
      "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 13s",
-  "elapsed_seconds": 72.675466216,
+  "elapsed": "55s",
+  "elapsed_seconds": 55.49964889500001,
   "recent": [
    {
-    "seconds": 7.0,
-    "at": "2026-12-21T10:01:35Z",
+    "seconds": 15.0,
+    "at": "2026-12-22T09:48:20Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 88.0,
+    "at": "2026-12-21T10:01:35Z",
+    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "3m 58s",
-  "basis": "average of the last 1 measured digest runs",
+  "monthly": "29m 11s",
+  "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 17.8,
-  "minutes_left": 1982.2,
-  "runs_measured": 1
+  "minutes_used": 19.9,
+  "minutes_left": 1980.1,
+  "runs_measured": 2
  },
  "suggestions": {
   "groups": [
@@ -2279,7 +2250,7 @@
       "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 68,
+    "two_person_found": 67,
     "two_person_label": "For two / couples"
    },
    {
@@ -2562,6 +2533,6 @@
    }
   ],
   "error": "",
-  "note": "374 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "378 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
