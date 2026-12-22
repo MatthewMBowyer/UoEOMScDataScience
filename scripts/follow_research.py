@@ -4566,9 +4566,12 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
             out.append(head)
             for it in g["items"]:
                 was = f"  (was {it['was']})" if it.get("was") else ""
-                age = (f"  [{it['age_label']}]" if it.get("age_label") else "")
+                age = (f"  [{it['age_label']}]" if it.get("age_label")
+                       else "  [sale age not published]")
+                stock = (f"  [{it['stock_label']}]"
+                         if it.get("stock_label") else "")
                 gender = (f"  {it['gender']}" if it.get("gender") else "")
-                out.append(f"    {it['pretty']:<10} {it['offline']} {it['headline'][:88]}{was}{age}{gender}")
+                out.append(f"    {it['pretty']:<10} {it['offline']} {it['headline'][:88]}{was}{age}{stock}{gender}")
                 if it.get("url"):
                     out.append(f"              {it['url']}")
             if g.get("note"):
