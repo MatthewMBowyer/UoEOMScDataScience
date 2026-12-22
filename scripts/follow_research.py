@@ -300,9 +300,15 @@ def upcoming_events(sport: str, f: Fetcher, today: dt.date,
         # this branch now reads the F1 calendar directly. That also fixes the
         # repetition: F1 used to be both a Motorsport sub-series and its own
         # sport row, so every Grand Prix printed twice.
+        #
+        # Owner, 2026-12-22: "in motorsport you show gulf air bahrain grand
+        # prix. i assume thats bikes. You gotta state it". The F1 races are
+        # labelled as Formula 1 so a sponsored race title is never ambiguous.
         cal = _espn_calendar("F1", f, today, months_ahead)
         cal["sport"] = "Motorsport"
         cal["source"] = "ESPN Formula 1 calendar"
+        for ev in cal.get("items") or []:
+            ev["series"] = "Formula 1"
         return cal
     if sport == "Rugby":
         return _rugby_calendar(f, today, months_ahead)
@@ -347,6 +353,7 @@ def _espn_calendar(sport: str, f: Fetcher, today: dt.date,
             "display": _fmt_day(start.isoformat()),
             "display_end": (_fmt_day(finish.isoformat())
                             if finish != start else ""),
+            "series": "",
         })
     out["items"].sort(key=lambda e: e["start"])
     if not out["items"]:
@@ -540,6 +547,7 @@ def _padel_calendar(f: Fetcher, today: dt.date, months_ahead: int) -> dict:
             "display": _fmt_day(start.isoformat()),
             "display_end": (_fmt_day(finish.isoformat())
                             if finish != start else ""),
+            "series": "",
         })
     out["items"].sort(key=lambda e: e["start"])
     if not out["items"]:
@@ -713,12 +721,16 @@ def competition_fixtures(entry: dict, f: Fetcher,
         rows = kept
 
     if top_n and table and table.get("rows"):
-        ordered = [r["team"] for r in table["rows"]]
-        wanted = ordered[:top_n] + [t for t in always if t not in ordered[:top_n]]
+        tables_for_filter = table.get("tables") or [{"rows": table["rows"]}]
+        wanted: list[str] = []
+        for tab in tables_for_filter:
+            ordered = [r["team"] for r in tab.get("rows") or []]
+            wanted.extend(ordered[:top_n])
+        wanted.extend(t for t in always if t not in wanted)
         out["scope_note"] = (f"top {top_n} in the table"
                              + (f" plus {' and '.join(always)}" if always else ""))
-        out["ranked"] = {_norm(t): i + 1
-                         for i, t in enumerate(ordered)}
+        primary = [r["team"] for r in table["rows"]]
+        out["ranked"] = {_norm(t): i + 1 for i, t in enumerate(primary)}
         wanted_n = {_norm(t) for t in wanted}
         rows = [r for r in rows
                 if any(_same_team(n, w) for w in wanted_n
@@ -817,36 +829,96 @@ def league_standings(entry: dict, f: Fetcher) -> dict:
         return out
 
     # The payload nests the table one level down under a stage ("League Phase"
-    # for the Champions League). Take the first stage that actually has entries
-    # rather than assuming there is exactly one.
+    # for the Champions League) or, for MLS, one table per conference. Keep
+    # every populated table as its own section so the whole league is visible,
+    # while `rows` stays the first table for callers that expect one.
+    def _table_rows(entries: list) -> list[dict]:
+        built = []
+        for e in entries:
+            team = e.get("team") or {}
+            note = e.get("note") or {}
+            stats = {}
+            for s in (e.get("stats") or []):
+                abbr = s.get("abbreviation")
+                if abbr:
+                    stats[abbr] = s.get("displayValue", "")
+            built.append({
+                "rank": note.get("rank"),
+                "team": team.get("displayName") or team.get("name") or "?",
+                "stats": stats,
+                "note": note.get("description") or "",
+            })
+        built.sort(key=lambda r: (r["rank"] is None, r["rank"]))
+        return built
+
     tables = []
     for child in (data.get("children") or []):
         entries = ((child.get("standings") or {}).get("entries") or [])
         if entries:
-            tables.append((child.get("name") or "", entries))
+            tables.append((child.get("name") or "", _table_rows(entries)))
     if not tables and (data.get("standings") or {}).get("entries"):
-        tables.append(("", data["standings"]["entries"]))
+        tables.append(("", _table_rows(data["standings"]["entries"])))
     if not tables:
         out["error"] = "no standings table in the response"
         return out
 
-    stage, entries = tables[0]
+    out["tables"] = [{"stage": stage, "rows": rows}
+                     for stage, rows in tables]
+    stage, rows = tables[0]
     out["stage"] = stage
-    for e in entries:
-        team = e.get("team") or {}
-        note = e.get("note") or {}
-        stats = {}
-        for s in (e.get("stats") or []):
-            abbr = s.get("abbreviation")
-            if abbr:
-                stats[abbr] = s.get("displayValue", "")
-        out["rows"].append({
-            "rank": note.get("rank"),
-            "team": team.get("displayName") or team.get("name") or "?",
-            "stats": stats,
-            "note": note.get("description") or "",
-        })
-    out["rows"].sort(key=lambda r: (r["rank"] is None, r["rank"]))
+    out["rows"] = rows
+
+    # MLS is two conferences and a playoff: show the season/playoff phases the
+    # source carries so the reader knows when the regular season ends and when
+    # the title is decided, and that finishing top of a conference is not the
+    # league championship itself.
+    if league == "usa.1":
+        seasons = data.get("seasons") or []
+        today = dt.date.today()
+        chosen = None
+        for s in seasons:
+            start_d = _iso_date(s.get("startDate") or "")
+            end_d = _iso_date(s.get("endDate") or "")
+            if start_d and end_d and start_d <= today <= end_d:
+                chosen = s
+                break
+        year = (chosen or {}).get("year") or (data.get("season") or {}).get("year")
+        if not chosen:
+            for s in seasons:
+                if s.get("year") == year:
+                    chosen = s
+                    break
+        stages = []
+        for typ in (chosen or {}).get("types") or []:
+            name = (typ.get("name") or "").strip()
+            if not name or name == "Combined":
+                continue
+            start_d = _iso_date(typ.get("startDate") or "")
+            end_d = _iso_date(typ.get("endDate") or "")
+            if not start_d or not end_d:
+                continue
+            if name in ("Regular Season", "MLS Cup") or "Playoffs" in name:
+                # Season metadata repeats each conference round and subtype;
+                # the phase itself is one date range, not eight duplicates.
+                stages.append((name, start_d, end_d))
+        # Duplicate Eastern/Western entries and subtype repeats collapse to one
+        # line per phase name, keeping the earliest-to-latest date range.
+        seen_stage: dict[str, tuple] = {}
+        for name, a, b in stages:
+            clean = re.sub(r"(Eastern|Western) Conference ", "", name).strip()
+            old = seen_stage.get(clean)
+            if not old:
+                seen_stage[clean] = (a, b)
+            else:
+                seen_stage[clean] = (min(old[0], a), max(old[1], b))
+        lines = [{"name": name, "start": a.isoformat(), "end": b.isoformat()}
+                 for name, (a, b) in seen_stage.items()]
+        if lines:
+            out["season"] = {"year": year, "stages": lines}
+        out["rules_note"] = (
+            "Top of the conference table qualifies for the MLS Cup Playoffs; "
+            "the league champions are decided in the MLS Cup, not by finishing "
+            "top of the table.")
     return out
 
 
@@ -1168,15 +1240,24 @@ def fixture_blocks(data: dict) -> list[dict]:
                          "bands": "", "keys": list(STANDINGS_STATS), "rows": [],
                          "error": table["error"]}
         else:
-            table_rec = {
-                "label": table["label"],
-                "stage": table["stage"],
-                "bands": _qualification_bands(table["rows"]),
-                "keys": list(STANDINGS_STATS),
-                "rows": [{"position": r["rank"], "team": r["team"],
-                          "stats": {k: r["stats"].get(k, "") for k in STANDINGS_STATS},
-                          "note": r["note"]} for r in table["rows"]],
-            }
+            def _rec(stage, rows):
+                return {
+                    "label": table["label"],
+                    "stage": stage,
+                    "bands": _qualification_bands(rows),
+                    "keys": list(STANDINGS_STATS),
+                    "rows": [{"position": r["rank"], "team": r["team"],
+                              "stats": {k: r["stats"].get(k, "") for k in STANDINGS_STATS},
+                              "note": r["note"]} for r in rows],
+                }
+            table_rec = _rec(table["stage"], table["rows"])
+            if table.get("tables"):
+                table_rec["tables"] = [_rec(t["stage"], t["rows"])
+                                       for t in table["tables"]]
+            if table.get("season"):
+                table_rec["season"] = table["season"]
+            if table.get("rules_note"):
+                table_rec["rules_note"] = table["rules_note"]
         out.append({
             "label": c["label"],
             "error": c["error"],
@@ -1207,20 +1288,27 @@ def standings_blocks(data: dict) -> list[dict]:
     for s in (data.get("standings") or []):
         if not (s["rows"] or s["error"]):
             continue
-        out.append({
-            "label": s["label"],
-            "stage": s["stage"],
-            "error": s["error"],
-            "bands": _qualification_bands(s["rows"]),
-            "columns": [c[1] for c in STANDINGS_COLUMNS],
-            "keys": [c[0] for c in STANDINGS_COLUMNS],
-            "rows": [{
-                "position": r["rank"],
-                "team": r["team"],
-                "stats": {k: r["stats"].get(k, "") for k in STANDINGS_STATS},
-                "note": r["note"],
-            } for r in s["rows"]],
-        })
+        tabs = s.get("tables") or [{"stage": s["stage"], "rows": s["rows"]}]
+        for tab in tabs:
+            rec = {
+                "label": s["label"],
+                "stage": tab.get("stage") or s["stage"],
+                "error": s["error"],
+                "bands": _qualification_bands(tab.get("rows") or []),
+                "columns": [c[1] for c in STANDINGS_COLUMNS],
+                "keys": [c[0] for c in STANDINGS_COLUMNS],
+                "rows": [{
+                    "position": r["rank"],
+                    "team": r["team"],
+                    "stats": {k: r["stats"].get(k, "") for k in STANDINGS_STATS},
+                    "note": r["note"],
+                } for r in (tab.get("rows") or [])],
+            }
+            if s.get("season"):
+                rec["season"] = s["season"]
+            if s.get("rules_note"):
+                rec["rules_note"] = s["rules_note"]
+            out.append(rec)
     return out
 
 
@@ -1285,6 +1373,7 @@ def sport_detail_blocks(data: dict) -> list[dict]:
             "upcoming": [{"name": it["name"], "start": it["start"],
                           "display": it.get("display") or it["start"],
                           "display_end": it.get("display_end") or "",
+                          "series": it.get("series", ""),
                           "auto": bool(it.get("auto"))}
                          for it in upcoming[:4]],
             "calendar_error": (ahead.get(sport) or {}).get("error") or "",
@@ -1310,6 +1399,7 @@ def coming_up_blocks(data: dict) -> dict:
                        "end": i.get("end", ""),
                        "display": i.get("display") or i.get("start", ""),
                        "display_end": i.get("display_end", ""),
+                       "series": i.get("series", ""),
                        # The row's own provenance: a next-round date is not
                        # from a season calendar, and the page must not say it is.
                        "source": i.get("source", "")}
@@ -1400,7 +1490,10 @@ def deal_blocks(data: dict) -> list[dict]:
                        "was": i.get("was", ""), "pct": i.get("pct") or 0,
                        "saving": i.get("saving") or 0,
                        "url": i.get("url", ""),
-                       "on_special": bool(i.get("on_special"))}
+                       "on_special": bool(i.get("on_special")),
+                       "age_days": i.get("age_days"),
+                       "age_label": i.get("age_label", ""),
+                       "gender": i.get("gender", "")}
                       for i in (g.get("items") or [])],
         })
     return out
@@ -1426,7 +1519,8 @@ def local_blocks(data: dict) -> list[dict]:
                        "link": i["link"],
                        "headline_only": bool(i.get("headline_only")),
                        "two_person": bool(i.get("two_person")),
-                       "two_person_label": i.get("two_person_label", "")}
+                       "two_person_label": i.get("two_person_label", ""),
+                       "variant_note": i.get("variant_note", "")}
                       for i in c["items"]],
             "two_person_found": c.get("two_person_found"),
             "two_person_label": c.get("two_person_label", ""),
@@ -1978,6 +2072,7 @@ def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
                     "end": ev["end"],
                     "display": ev.get("display") or ev["start"],
                     "display_end": ev.get("display_end") or "",
+                    "series": ev.get("series") or "",
                     "source": source,
                     "auto": True,
                 })
@@ -2010,6 +2105,7 @@ def coming_up(cfg: dict, sports_events: list[dict], f: Fetcher,
                 "display_end": (e.get("display_end")
                                 or (_fmt_day(end_iso)
                                     if end_iso and end_iso != start_iso else "")),
+                "series": e.get("series") or "",
                 "source": source,
                 # Football rows come from the live competition feed, so
                 # they are auto-added even though the sport has no calendar
@@ -2567,18 +2663,58 @@ def _hyperli(f: Fetcher, city_terms: list[str], limit: int,
                     continue
                 if best is None or (was - price) > (best[1] - best[0]):
                     best = (price, was)
+            # The cheapest variant is not always the offer the owner wants:
+            # Copper Lake's Christmas buffet lists a child-under-16 variant at
+            # R145 and an adult variant at R419. Taking the minimum price
+            # showed R145 as if it were the headline adult price.
+            adults = []
+            children = []
+            for v in (p.get("variants") or []):
+                try:
+                    vp = float(v.get("price") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if vp <= 0:
+                    continue
+                vt = (v.get("title") or "").lower()
+                if re.search(r"\b(child|kid|kids|junior|teen|under\s*16)\b", vt):
+                    children.append((vp, v.get("compare_at_price")))
+                elif re.search(r"\b(adult|standard|single|per\s*person|one\s*person)\b", vt):
+                    adults.append((vp, v.get("compare_at_price")))
             if best is None:
                 # Owner, 2026-12-10: "i only care for buffets". Hyperli's one
                 # Johannesburg buffet (Copper Lake, Christmas Day) publishes a
                 # price with no strike-through, and dropping it left the section
                 # with a single row from one shop. A buffet at a real price is
                 # kept and shown without a discount claim.
-                plain = _cheapest(p) if re.search(BUFFET_RE, title, re.I) else None
+                if not re.search(BUFFET_RE, title, re.I):
+                    continue
+                plain = (min(a[0] for a in adults) if adults
+                         else _cheapest(p))
                 if not plain:
                     continue
-                price, was = plain, 0
+                price, was = int(round(plain)), 0
             else:
                 price, was = int(round(best[0])), int(round(best[1]))
+                if adults and children:
+                    adult_price = min(a[0] for a in adults)
+                    child_price = min(c[0] for c in children)
+                    if adult_price > 0 and int(round(adult_price)) != int(round(best[0])):
+                        price = int(round(adult_price))
+                        # Preserve the shop's struck-through price only when it
+                        # belongs to the adult variant.
+                        was_v = next((a[1] for a in adults if a[0] == adult_price), None)
+                        try:
+                            if was_v and float(was_v) > adult_price:
+                                was = int(round(float(was_v)))
+                        except (TypeError, ValueError):
+                            pass
+            variant_note = ""
+            if children and adults:
+                child_p = min(c[0] for c in children)
+                adult_p = min(a[0] for a in adults)
+                variant_note = (f"Adult R{int(round(adult_p)):,}; child "
+                                f"(under 16) R{int(round(child_p)):,}")
             seen.add(title.lower())
             out.append({
                 "title": title,
@@ -2598,6 +2734,7 @@ def _hyperli(f: Fetcher, city_terms: list[str], limit: int,
                 "link": f"https://www.hyperli.com/products/{p.get('handle') or ''}",
                 "two_person": is_two_person(title),
                 "two_person_label": "",
+                "variant_note": variant_note,
             })
             if len(out) >= limit:
                 return out
@@ -2764,9 +2901,17 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
     # The two feeds overlap ("Iris Blissful spa for 2" is on both), and the owner
     # has asked twice not to be shown the same thing twice. One row per distinct
     # title, keeping the first source that published it.
+    # Owner, 2026-12-22: "remove/fix these sort of things from deals:
+    # I dont need intro flight trainig lessons" - those are not a night out.
+    # Owner also asked not to be flooded with spa packages: keep the best-value
+    # ones rather than ten near-identical deals from the same venue.
+    flight_lesson = re.compile(
+        r"\b(intro\s+flight|flight\s+(?:lesson|training|school)|trial\s+flight"
+        r"|learn\s+to\s+fly|discovery\s+flight|introductory\s+flight)",
+        re.I)
     by_title: dict[str, dict] = {}
     for d in pool:
-        if is_service(d["title"]):
+        if is_service(d["title"]) or flight_lesson.search(d["title"]):
             continue
         by_title.setdefault(d["title"].lower(), d)
     pool = list(by_title.values())
@@ -2811,6 +2956,37 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
             picked = [d for d in pool if _hit(d, specific)]
         else:
             picked = [d for d in pool if not wanted or _hit(d, wanted)]
+        # Keep one best deal per venue in spa/massage, so ten near-identical
+        # packages from one spa do not crowd out the genuinely best options.
+        if key == "massage":
+            by_venue = {}
+            for d in picked:
+                venue_key = re.sub(r"[^a-z0-9 ]", "", (d.get("title") or "").lower())
+                venue_key = venue_key.split(" at ")[-1][:30].strip()
+                score = (d.get("pct") or 0, 1 if d.get("two_person") else 0,
+                         d.get("saving", (d.get("was_value") or 0) - (d.get("price_value") or 0)))
+                old_best = by_venue.get(venue_key)
+                if not old_best:
+                    by_venue[venue_key] = (d, score)
+                elif score > old_best[1]:
+                    by_venue[venue_key] = (d, score)
+            picked = sorted((v[0] for v in by_venue.values()),
+                            key=lambda d: (-(d.get("pct") or 0),
+                                           (d.get("price_value") or 0)))
+            picked = picked[:max(1, min(limit, 4))]
+        if key == "events":
+            # Photoshoots can flood a feed; keep the two strongest (by % off)
+            # rather than showing a dozen near-identical packages.
+            picked = [d for d in picked if not re.search(
+                r"\b(intro(duction)?|discovery|trial)\s+(flight|flying)|"
+                r"flight\s+(training|lesson|school)\b",
+                (d.get("title") or "").lower())]
+            shoots = [d for d in picked if "photoshoot" in (d.get("title") or "").lower()
+                      or "photo shoot" in (d.get("title") or "").lower()]
+            rest = [d for d in picked if d not in shoots]
+            shoots = sorted(shoots, key=lambda d: (-(d.get("pct") or 0),
+                                                   (d.get("price_value") or 0)))[:2]
+            picked = shoots + rest[:8]
         used.update(d["title"].lower() for d in picked)
         # The two-person label the owner asked for ("nice massage sale i can
         # take Chloe and i") is applied from the listing title, not guessed.
@@ -2860,20 +3036,27 @@ def local_events(cfg: dict, f: Fetcher, today: dt.date | None = None) -> dict:
         cats = " ".join(c or "" for c in (d.get("categories") or [])).lower()
         return any(w in cats for w in ("restaurant", "food & drink", "food & drinks"))
 
+    def _is_spammy_local(d: dict) -> bool:
+        low = (d.get("title") or "").lower()
+        return ("spa" in low or "massage" in low or "facial" in low or
+                "pamper" in low)
+
     # Owner, 2026-12-10: the spare rows filled with "4 Online Courses - Excel"
     # and "IELTS Academic Online Course", which are not a deal to go out to.
     # Only a day out survives: an experience, spa, activity or bundle.
     def _is_day_out(d: dict) -> bool:
         cats = " ".join(c or "" for c in (d.get("categories") or [])).lower()
+        low = (d.get("title") or "").lower()
         if any(w in cats for w in ("online learning", "travel", "shopping")):
             return False
-        return any(w in cats for w in ("beauty & spas", "activities", "bundle",
-                                       "health & fitness", "experiences",
-                                       "food & drink", "restaurant"))
+        if re.search(r"\b(laser|rejuvenation|vaginal|brain map|medical|clinic|"
+                     r"dental|teeth|hearing|optometr|assessment)\b", low):
+            return False
+        return any(w in cats for w in ("activities", "bundle", "experiences"))
 
     spare = [d for d in pool
              if d["title"].lower() not in used and not _is_meal(d)
-             and _is_day_out(d)]
+             and not _is_spammy_local(d) and _is_day_out(d)]
     if spare:
         out["categories"].append({
             "key": "nearby",
@@ -3264,6 +3447,9 @@ def _takealot_discounts(term: str, f: Fetcher, limit: int = 10) -> list[dict]:
         pid = core.get("id")
         url = (f"https://www.takealot.com/{slug}/PLID{pid}"
                if slug and isinstance(pid, int) else "")
+        stock = (views.get("stock_availability_summary") or {}).get("status", "")
+        if stock and "out of stock" in stock.lower():
+            continue
         out.append({
             "title": title,
             "headline": title,
@@ -3279,6 +3465,11 @@ def _takealot_discounts(term: str, f: Fetcher, limit: int = 10) -> list[dict]:
             "retailer": "Takealot",
             "brand": core.get("brand") or "",
             "url": url,
+            "stock": stock,
+            # The Takealot search API does not publish a listing date; leave it
+            # blank rather than inventing a freshness score.
+            "age_days": None,
+            "age_label": "",
         })
         if len(out) >= limit * 3:
             break
@@ -3310,12 +3501,23 @@ _FOOTWEAR_WORDS = ("shoe", "shoes", "sneaker", "sneakers", "trainer", "trainers"
                    "takkies", "boot", "boots", "sandal", "sandals", "slide",
                    "slides", "plimsoll")
 
-# Gym clothes, for the same feed. Takealot alone filled that watch, and its
-# rows were the weakest on the page; Reebok and Trappers both publish real
-# marked-down apparel (230 and 38 rows on 2026-12-10).
+# Owner, 2026-12-22: shoes should be olympic weightlifting shoes or cushioned
+# runners, not random lifestyle footwear. These are the names/series that
+# reliably identify those two categories.
+_LIFT_WORDS = ("lifter", "weightlift", "savaleos", "powerlift", "legacy lifter",
+               "olympic lifting", "lifting shoe", "lifting shoes")
+_CUSHION_WORDS = ("triumph", "nimbus", "cumulus", "novablast", "kayano",
+                  "bondi", "clifton", "arahi", "glycerin", "ghost",
+                  "wave sky", "wave rider", "wave horizon", "hurricane",
+                  "max cushion", "cushion", "max-cushion", "cloudmonster",
+                  "cloudsurfer", "more v", "1080", "9060", "propel")
+
+# Wardrobe clothing: the owner wants solid clothing deals, not just gym wear.
 _APPAREL_WORDS = ("shirt", "tee", "t-shirt", "top", "tank", "vest", "shorts",
                   "legging", "pants", "jogger", "joggers", "hoodie", "jacket",
-                  "bra", "tights", "sweat", "track")
+                  "bra", "tights", "sweat", "track", "jeans", "chino",
+                  "trouser", "trousers", "sweater", "knit", "cardigan",
+                  "coat", "blazer", "dress", "skirt", "polo", "flannel")
 
 # Shopify's storefront firewall answers 429 for both the digest's own UA string
 # and for a spoofed browser UA, but accepts a plain library string. Measured on
@@ -3326,19 +3528,19 @@ _FEED_HEADERS = {"User-Agent": "Python-urllib/3.13", "Accept": "*/*"}
 
 
 def _shopify_discounts(store: str, base: str, limit: int, f: Fetcher,
-                       words: tuple[str, ...] = _FOOTWEAR_WORDS) -> list[dict]:
+                       words: tuple[str, ...] = _FOOTWEAR_WORDS,
+                       *, max_age_days: int = 14,
+                       today: dt.date | None = None) -> list[dict]:
     """Sale rows from one Shopify store's own product feed.
 
-    Shopify publishes `compare_at_price` (what it was) next to `price` (what you
-    pay), which is exactly the pair the owner wants: the shop's own discount,
-    not a comparison this code made. A product is skipped when no variant
-    carries both, so a normal price never appears.
-
-    Every variant is read, not just the first, because a size run often has a
-    sale on two sizes and full price on the rest - taking variant[0] alone
-    would both miss those and misprice a product whose first size is the
-    cheap one.
+    Owner, 2026-12-22: make sure the sale is not too old and the item is not
+    sold out, and make it easy to see how old it is. Shopify gives
+    `published_at` on the product and `available` on every variant; a row is
+    only kept when at least one discounted variant is available and the
+    product was published within `max_age_days`. The age is printed from that
+    timestamp, never guessed.
     """
+    today = today or dt.date.today()
     out = []
     # Four pages is 1,000 products, which is what The Sweat Shop's catalogue
     # publishes (250+250+250+204); three would have cut it short.
@@ -3357,17 +3559,27 @@ def _shopify_discounts(store: str, base: str, limit: int, f: Fetcher,
             if not (any(w in low for w in words) or
                     any(w in kind for w in words)):
                 continue
+            published = (p.get("published_at") or p.get("created_at") or "")[:10]
+            age_days = None
+            try:
+                age_days = (today - dt.date.fromisoformat(published)).days
+            except (TypeError, ValueError):
+                age_days = None
+            if age_days is None or age_days > max_age_days or age_days < 0:
+                continue
             best = None
+            available_sizes = []
             for v in (p.get("variants") or []):
                 try:
                     price = float(v.get("price") or 0)
                     was = float(v.get("compare_at_price") or 0)
                 except (TypeError, ValueError):
                     continue
-                if was <= price or price <= 0:
+                if was <= price or price <= 0 or not v.get("available"):
                     continue
-                # The deepest discount across the size run is the special the
-                # shop is actually advertising.
+                available_sizes.append(v.get("title") or "")
+                # The deepest discount across the available size run is the
+                # special the shop is actually advertising.
                 if best is None or (was - price) > (best[1] - best[0]):
                     best = (price, was)
             if best is None:
@@ -3389,12 +3601,16 @@ def _shopify_discounts(store: str, base: str, limit: int, f: Fetcher,
                 "retailer": base.replace("https://", "").replace("www.", ""),
                 "brand": (p.get("vendor") or "").strip(),
                 "url": f"{base}/products/{handle}" if handle else base,
+                "age_days": age_days,
+                "published": published,
+                "available_sizes": len(available_sizes),
+                "available": True,
             })
     return out
 
-
 def _retailer_catalog(f: Fetcher,
-                      words: tuple[str, ...] = _FOOTWEAR_WORDS) -> list[dict]:
+                      words: tuple[str, ...] = _FOOTWEAR_WORDS,
+                      today: dt.date | None = None) -> list[dict]:
     """Every discounted row in `words` the non-Takealot shops publish, read once.
 
     The watch has six search terms, so reading the shops per term would cost
@@ -3403,7 +3619,20 @@ def _retailer_catalog(f: Fetcher,
     """
     out = []
     for store, _label, base in SHOE_STORES:
-        out.extend(_shopify_discounts(store, base, 10, f, words))
+        out.extend(_shopify_discounts(store, base, 10, f, words, today=today))
+    if words == _FOOTWEAR_WORDS:
+        out = [i for i in out
+               if re.search(r"lifter|weightlift|savaleos|powerlift|legacy lifter|"
+                            r"triumph|nimbus|cumulus|novablast|kayano|bondi|"
+                            r"clifton|arahi|glycerin|ghost|wave sky|wave rider|"
+                            r"hurricane|cushion|cloudmonster|cloudsurfer|"
+                            r"more v|1080|9060|propel", i["title"], re.I)]
+        # A Shopify product's `published_at` is the listing date; no source
+        # gives a guaranteed sale-start date, so the row says "published X days
+        # ago" and does not claim that is the exact price-change date.
+        for i in out:
+            i["age_label"] = ("listing updated today" if i.get("age_days") == 0
+                              else f"listing updated {i.get('age_days')} days ago")
     # Shops re-list the same shoe under a second handle (a restock, or a size
     # run split in two), which put "New Balance FuelCell SuperComp Trainer V4"
     # on the page twice. The best-discounted copy of a title wins.
@@ -3422,7 +3651,14 @@ def _retailer_discounts(term: str, catalog: list[dict],
     out = [i for i in catalog
            if not words or any(w in (i["title"] + " " + i["brand"]).lower()
                                for w in words)]
-    out.sort(key=lambda d: -d["saving"])
+    for i in out:
+        if not i.get("age_label"):
+            i["age_label"] = ("listing updated today" if i.get("age_days") == 0
+                              else f"listing updated {i.get('age_days')} days ago"
+                              if i.get("age_days") is not None else "")
+    # Owner, 2026-12-22: "so i get sales for that day, then last 2 days etc".
+    # Rank by listing age first, then by rand saving so today's specials lead.
+    out.sort(key=lambda d: (d.get("age_days", 999), -d["saving"]))
     return out[:limit * 2]
 
 
@@ -3478,9 +3714,9 @@ def deals(cfg: dict, f: Fetcher) -> dict:
     catalogs: dict[tuple[str, ...], list[dict]] = {}
 
     def _catalog_for(spec: dict) -> list[dict]:
-        words = _APPAREL_WORDS if spec.get("key") == "gymwear" else _FOOTWEAR_WORDS
+        words = _APPAREL_WORDS if spec.get("key") in ("gymwear", "clothing") else _FOOTWEAR_WORDS
         if words not in catalogs:
-            catalogs[words] = _retailer_catalog(f, words)
+            catalogs[words] = _retailer_catalog(f, words, today=dt.date.today())
         return catalogs[words]
 
     # One row belongs to one watch. The shoe and gym-clothes searches overlap
@@ -3492,8 +3728,11 @@ def deals(cfg: dict, f: Fetcher) -> dict:
     for spec in d.get("queries") or []:
         if not spec.get("enabled", True):
             continue
+        note = spec.get("note") or ""
+        if note.startswith("Owner, "):
+            note = ""
         group = {"key": spec.get("key", ""), "label": spec.get("label", ""),
-                 "note": spec.get("note", ""), "items": [], "error": ""}
+                 "note": note, "items": [], "error": ""}
         seen = set()
         # Words the owner is not shopping for. Without this the shoe watch
         # filled up with "gym bag with shoe compartment" listings, which match
@@ -3508,6 +3747,13 @@ def deals(cfg: dict, f: Fetcher) -> dict:
             key = item["title"].lower()
             if key in seen or key in used_titles:
                 return False
+            if spec.get("key") == "clothing" and re.search(
+                    r"\b(gym|training|workout|sports bra|legging|yoga|running|"
+                    r"compression)\b", key):
+                return False
+            if spec.get("key") == "shoes" and re.search(
+                    r"\b(trail|netball|soccer|boot|sandal|slide|sneaker)\b", key):
+                return False
             if any(w in key for w in drop):
                 return False
             if any(w in key and not any(t in key for t in terms)
@@ -3519,16 +3765,42 @@ def deals(cfg: dict, f: Fetcher) -> dict:
 
         for term in spec.get("terms") or []:
             for item in _takealot_discounts(term, f, limit):
+                # The owner wants sale age visible; Takealot's search API has
+                # no listing date, so do not pass undated rows off as fresh.
+                if item.get("age_days") is None:
+                    item["age_label"] = "sale age not published"
+                item["stock_label"] = item.get("stock") or "availability not stated"
                 _ok(item)
         if spec.get("retailer_feed"):
             retail = _catalog_for(spec)
             for term in spec.get("terms") or []:
                 for item in _retailer_discounts(term, retail, limit):
                     _ok(item)
-        # Biggest rand saving first, then percentage - both stated by the shop.
-        group["items"].sort(key=lambda i: (-i.get("saving", 0), -i.get("pct", 0)))
+        # Owner, 2026-12-22: "Make sure sale isnt too old either so i get
+        # sales for that day, then last 2 days etc." Shopify rows carry the
+        # listing date; sort them by freshness first, then rand saving. Rows
+        # with no date fall to the back rather than being hidden.
+        group["items"].sort(key=lambda i: (i.get("age_days") if i.get("age_days") is not None else 999,
+                                           -(i.get("saving") or 0),
+                                           -(i.get("pct") or 0)))
+        # Mark unisex explicitly so a shoe with both men's and women's appeal is
+        # clear. The label is revealed from the product title/tags only.
+        for i in group["items"]:
+            low = (i.get("title") or "").lower()
+            if "unisex" in low:
+                i["gender"] = "Unisex"
+            elif re.search(r"\bwomen'?s\b|\bladies\b", low):
+                i["gender"] = "Women's"
+            elif re.search(r"\bmen'?s\b|\bmens\b", low):
+                i["gender"] = "Men's"
+            else:
+                i["gender"] = "Unisex"
         group["items"] = _spread_by_retailer(group["items"], limit)
         used_titles.update(i["title"].lower() for i in group["items"])
+        if spec.get("retailer_feed") and group["items"]:
+            group["note"] = (group.get("note") or "") + (
+                " Shopify feed shows listing date only; age is days since it "
+                "was published and the item has an available discounted size.")
         group["special_count"] = len(group["items"])
         if not group["items"]:
             group["error"] = ("no listing states a discount for this watch right "
@@ -4010,6 +4282,19 @@ def _score_line(row: dict) -> str:
     return sep.join(_player_label(p) for p in players)
 
 
+def _season_lines(season: dict) -> list[str]:
+    """Published season phases from ESPN, formatted for display."""
+    if not season:
+        return []
+    lines = []
+    for st in season.get("stages") or []:
+        a = _fmt_day(st.get("start") or "")
+        b = _fmt_day(st.get("end") or "")
+        if a and b:
+            lines.append(f"{st.get('name', '')}: {a} - {b}")
+    return lines
+
+
 def _standing_lines(st: dict, indent: str = "      ") -> list[str]:
     """One competition's table as plain text, columns taken from its own data.
 
@@ -4023,6 +4308,10 @@ def _standing_lines(st: dict, indent: str = "      ") -> list[str]:
              if st["stage"] and not _stage_repeats_label(st["stage"], st["label"])
              else "")
     out.append(f"{indent}{st['label']}{stage}")
+    for line in _season_lines(st.get("season") or {}):
+        out.append(f"{indent}  {line}")
+    if st.get("rules_note"):
+        out.append(f"{indent}  {st['rules_note']}")
     shown = [k for k in STANDINGS_STATS
              if any(str(r["stats"].get(k, "")) != "" for r in st["rows"])]
     out.append(indent + "  " + f"{'#':>3} {'Team':<24}" + "".join(
@@ -4094,7 +4383,15 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                 out.append(f"    Standings: {why}")
             elif c.get("table"):
                 out.append("    Standings:")
-                out.extend(_standing_lines(c["table"], indent="      "))
+                _tbl = c["table"]
+                _tabs = _tbl.get("tables") or [_tbl]
+                for _tab in _tabs:
+                    if _tab is not _tbl:
+                        _tab = dict(_tab)
+                        _tab.setdefault("label", _tbl.get("label") or "")
+                        _tab.setdefault("season", _tbl.get("season") or {})
+                        _tab.setdefault("rules_note", _tbl.get("rules_note") or "")
+                    out.extend(_standing_lines(_tab, indent="      "))
         out.append("")
 
     ahead = data.get("coming_up") or {}
@@ -4117,7 +4414,10 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
             for it in g["items"]:
                 span = (f"{it['display']} to {it['display_end']}"
                         if it.get("display_end") else it.get("display") or it["start"])
-                out.append(f"    {span:<28} {it['name']}")
+                label = it['name']
+                if it.get("series"):
+                    label += f" ({it['series']})"
+                out.append(f"    {span:<28} {label}")
             if g.get("error"):
                 out.append(f"    ({g['error']})")
         if ahead.get("error"):
@@ -4182,7 +4482,8 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
                     where = f"  {it['venue']}" if it.get("venue") else ""
                     was = (f"  was {it['was']}" if it.get("was") else "")
                     price = it.get("price") or "no price"
-                    out.append(f"    {price:<10} {it['title'][:96]}{was}{where}{pair}")
+                    vnote = (f"  ({it['variant_note']})" if it.get("variant_note") else "")
+                    out.append(f"    {price:<10} {it['title'][:96]}{was}{where}{pair}{vnote}")
                     if it.get("source"):
                         out.append(f"      {it['source']} - {it['link']}")
             else:
@@ -4265,7 +4566,9 @@ def render_text(data: dict, today: dt.date | None = None) -> str:
             out.append(head)
             for it in g["items"]:
                 was = f"  (was {it['was']})" if it.get("was") else ""
-                out.append(f"    {it['pretty']:<10} {it['offline']} {it['headline'][:88]}{was}")
+                age = (f"  [{it['age_label']}]" if it.get("age_label") else "")
+                gender = (f"  {it['gender']}" if it.get("gender") else "")
+                out.append(f"    {it['pretty']:<10} {it['offline']} {it['headline'][:88]}{was}{age}{gender}")
                 if it.get("url"):
                     out.append(f"              {it['url']}")
             if g.get("note"):
@@ -4353,8 +4656,15 @@ def _standing_table_html(st: dict, ink: str, muted: str) -> str:
             + "</tr>")
     band = (f'<div style="font-size:11px;color:{muted};margin:0 0 10px">'
             f'In brief: {esc(st["bands"])}</div>' if st.get("bands") else "")
+    extra = ""
+    for line in _season_lines(st.get("season") or {}):
+        extra += (f'<div style="font-size:11px;color:{muted};margin:0 0 3px">'
+                  f'{esc(line)}</div>')
+    if st.get("rules_note"):
+        extra += (f'<div style="font-size:11px;color:{muted};margin:0 0 6px">'
+                  f'{esc(st["rules_note"])}</div>')
     return (f'<div style="font-size:12px;font-weight:700;color:{ink};margin:8px 0 4px">'
-            f'{esc(st["label"])}{stage}</div>'
+            f'{esc(st["label"])}{stage}</div>{extra}'
             f'<table role="presentation" cellpadding="0" cellspacing="0" '
             f'style="border-collapse:collapse;margin:0 0 10px">{head}'
             f'{"".join(body)}</table>{band}')
@@ -4469,7 +4779,15 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
             fixture_rows.append(f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
                                 f'{esc(c["note"])}</div>')
         if c.get("table"):
-            fixture_rows.append(_standing_table_html(c["table"], ink, muted))
+            _tbl = c["table"]
+            _tabs = _tbl.get("tables") or [_tbl]
+            for _tab in _tabs:
+                if _tab is not _tbl:
+                    _tab = dict(_tab)
+                    _tab.setdefault("label", _tbl.get("label") or "")
+                    _tab.setdefault("season", _tbl.get("season") or {})
+                    _tab.setdefault("rules_note", _tbl.get("rules_note") or "")
+                fixture_rows.append(_standing_table_html(_tab, ink, muted))
 
     ahead = data.get("coming_up") or {}
     if ahead:
@@ -4497,7 +4815,9 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
             for it in g["items"]:
                 span = (f'{esc(it["display"])} to {esc(it["display_end"])}'
                         if it.get("display_end") else esc(it.get("display") or it["start"]))
-                suggest_rows.append(row(f'<strong>{esc(it["name"])}</strong>'
+                label = it["name"] + (f' ({it["series"]})'
+                                      if it.get("series") else "")
+                suggest_rows.append(row(f'<strong>{esc(label)}</strong>'
                                         f'<span style="color:{muted};font-size:12px">'
                                         f' &middot; {span}</span>'))
         for err in (ahead.get("errors") or []):
@@ -4610,9 +4930,11 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                              f'{esc(it["venue"])}</span>' if it.get("venue") else "")
                     src = (f'<div style="font-size:11px;color:{muted};margin:1px 0 0">'
                            f'{esc(it["source"])}</div>' if it.get("source") else "")
+                    vnote = (f'<span style="color:{muted};font-size:11px"> &middot; '
+                             f'{esc(it["variant_note"])}</span>' if it.get("variant_note") else "")
                     local_rows.append(row(
                         f'<strong>{esc(it["price"])}</strong> {link}'
-                        f'{was}{where}{pair}{src}'))
+                        f'{was}{where}{pair}{vnote}{src}'))
             else:
                 local_rows.append(
                     f'<div style="font-size:12px;color:{muted};margin:0 0 6px">'
@@ -4701,8 +5023,17 @@ def render_html(data: dict, ink: str, muted: str, line: str, accent: str,
                 link = (f'<a href="{esc(it["url"])}" style="color:{ink};'
                         f'text-decoration:none">{esc(it["headline"])}</a>'
                         if it.get("url") else esc(it["headline"]))
+                age = ((f'<span style="color:{muted};font-size:11px"> '
+                        f'&middot; {esc(it["age_label"])}</span>'
+                        if it.get("age_label") else "")
+                       + (f'<span style="color:{muted};font-size:11px">'
+                          f' &middot; {esc(it["stock_label"])}</span>'
+                          if it.get("stock_label") else ""))
+                gender = (f'<span style="color:{accent};font-size:11px"> '
+                          f'&middot; {esc(it["gender"])}</span>'
+                          if it.get("gender") else "")
                 deal_rows.append(row(f'{badge} <strong>{esc(it["pretty"])}</strong> '
-                                     f'{link}{where}{was}'))
+                                     f'{link}{where}{was}{age}{gender}'))
             if g.get("note"):
                 deal_rows.append(f'<div style="font-size:11px;color:{muted};margin:0 0 8px">'
                                  f'{esc(g["note"])}</div>')

@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-22T09:49:38Z",
+ "recorded_at": "2026-12-22T16:55:33Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -25,6 +25,7 @@
      "start": "2027-03-12",
      "display": "Fri 12 Mar",
      "display_end": "Sun 14 Mar",
+     "series": "Formula 1",
      "auto": true
     },
     {
@@ -32,6 +33,7 @@
      "start": "2027-03-19",
      "display": "Fri 19 Mar",
      "display_end": "Sun 21 Mar",
+     "series": "Formula 1",
      "auto": true
     },
     {
@@ -39,6 +41,7 @@
      "start": "2027-04-02",
      "display": "Fri 02 Apr",
      "display_end": "Sun 04 Apr",
+     "series": "Formula 1",
      "auto": true
     },
     {
@@ -46,6 +49,7 @@
      "start": "2027-04-09",
      "display": "Fri 09 Apr",
      "display_end": "Sun 11 Apr",
+     "series": "Formula 1",
      "auto": true
     }
    ],
@@ -62,6 +66,7 @@
      "start": "2027-01-03",
      "display": "Sun 03 Jan",
      "display_end": "Mon 11 Jan",
+     "series": "",
      "auto": true
     },
     {
@@ -69,6 +74,7 @@
      "start": "2027-01-04",
      "display": "Mon 04 Jan",
      "display_end": "Sun 17 Jan",
+     "series": "",
      "auto": true
     },
     {
@@ -76,6 +82,7 @@
      "start": "2027-01-04",
      "display": "Mon 04 Jan",
      "display_end": "Mon 11 Jan",
+     "series": "",
      "auto": true
     },
     {
@@ -83,6 +90,7 @@
      "start": "2027-01-11",
      "display": "Mon 11 Jan",
      "display_end": "Sun 17 Jan",
+     "series": "",
      "auto": true
     }
    ],
@@ -99,6 +107,7 @@
      "start": "2027-01-19",
      "display": "Tue 19 Jan 19:45",
      "display_end": "",
+     "series": "",
      "auto": true
     },
     {
@@ -106,6 +115,7 @@
      "start": "2027-02-20",
      "display": "Sat 20 Feb 03:00",
      "display_end": "",
+     "series": "",
      "auto": true
     }
    ],
@@ -130,8 +140,17 @@
    "sport": "Padel",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [],
-   "calendar_error": "the Premier Padel calendar lists nothing inside the next 6 months",
+   "upcoming": [
+    {
+     "name": "ABU DHABI P1",
+     "start": "2027-02-15",
+     "display": "Mon 15 Feb",
+     "display_end": "Sun 21 Feb",
+     "series": "",
+     "auto": true
+    }
+   ],
+   "calendar_error": "",
    "events": []
   },
   {
@@ -158,6 +177,7 @@
       "end": "2027-03-14",
       "display": "Fri 12 Mar",
       "display_end": "Sun 14 Mar",
+      "series": "Formula 1",
       "source": "ESPN Formula 1 calendar"
      },
      {
@@ -166,6 +186,7 @@
       "end": "2027-03-21",
       "display": "Fri 19 Mar",
       "display_end": "Sun 21 Mar",
+      "series": "Formula 1",
       "source": "ESPN Formula 1 calendar"
      },
      {
@@ -174,6 +195,7 @@
       "end": "2027-04-04",
       "display": "Fri 02 Apr",
       "display_end": "Sun 04 Apr",
+      "series": "Formula 1",
       "source": "ESPN Formula 1 calendar"
      },
      {
@@ -182,6 +204,7 @@
       "end": "2027-04-11",
       "display": "Fri 09 Apr",
       "display_end": "Sun 11 Apr",
+      "series": "Formula 1",
       "source": "ESPN Formula 1 calendar"
      },
      {
@@ -190,6 +213,7 @@
       "end": "2027-04-18",
       "display": "Fri 16 Apr",
       "display_end": "Sun 18 Apr",
+      "series": "Formula 1",
       "source": "ESPN Formula 1 calendar"
      },
      {
@@ -198,6 +222,7 @@
       "end": "2027-05-02",
       "display": "Fri 30 Apr",
       "display_end": "Sun 02 May",
+      "series": "Formula 1",
       "source": "ESPN Formula 1 calendar"
      }
     ]
@@ -215,6 +240,7 @@
       "end": "2027-01-11",
       "display": "Sun 03 Jan",
       "display_end": "Mon 11 Jan",
+      "series": "",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -223,6 +249,7 @@
       "end": "2027-01-17",
       "display": "Mon 04 Jan",
       "display_end": "Sun 17 Jan",
+      "series": "",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -231,6 +258,7 @@
       "end": "2027-01-11",
       "display": "Mon 04 Jan",
       "display_end": "Mon 11 Jan",
+      "series": "",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -239,6 +267,7 @@
       "end": "2027-01-17",
       "display": "Mon 11 Jan",
       "display_end": "Sun 17 Jan",
+      "series": "",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -247,6 +276,7 @@
       "end": "2027-02-01",
       "display": "Sun 17 Jan",
       "display_end": "Mon 01 Feb",
+      "series": "",
       "source": "ESPN Tennis calendar"
      },
      {
@@ -255,6 +285,7 @@
       "end": "2027-02-08",
       "display": "Mon 01 Feb",
       "display_end": "Mon 08 Feb",
+      "series": "",
       "source": "ESPN Tennis calendar"
      }
     ]
@@ -272,6 +303,7 @@
       "end": "2027-01-19",
       "display": "Tue 19 Jan 19:45",
       "display_end": "",
+      "series": "",
       "source": "from the competition's next round - the first date after this window"
      },
      {
@@ -280,6 +312,7 @@
       "end": "2027-02-20",
       "display": "Sat 20 Feb 03:00",
       "display_end": "",
+      "series": "",
       "source": "from the competition's next round - the first date after this window"
      }
     ]
@@ -295,10 +328,20 @@
    {
     "sport": "Padel",
     "source": "Premier Padel calendar",
-    "auto": false,
-    "total": 0,
-    "error": "the Premier Padel calendar lists nothing inside the next 6 months",
-    "items": []
+    "auto": true,
+    "total": 1,
+    "error": "",
+    "items": [
+     {
+      "name": "ABU DHABI P1",
+      "start": "2027-02-15",
+      "end": "2027-02-21",
+      "display": "Mon 15 Feb",
+      "display_end": "Sun 21 Feb",
+      "series": "",
+      "source": "Premier Padel calendar"
+     }
+    ]
    },
    {
     "sport": "Rugby",
@@ -339,11 +382,11 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Philadelphia 76ers at Charlotte Hornets",
-   "start": "2026-12-22",
-   "display": "Tue 22 Dec",
+   "next": "Toronto Raptors at Washington Wizards",
+   "start": "2026-12-23",
+   "display": "Wed 23 Dec",
    "display_end": "",
-   "count": 10,
+   "count": 3,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
@@ -643,7 +686,549 @@
       },
       "note": ""
      }
-    ]
+    ],
+    "tables": [
+     {
+      "label": "MLS (Messi)",
+      "stage": "Eastern Conference",
+      "bands": "1-7 qualifies for MLS Cup Playoffs - Round One Best-of-3 series; 8-9 qualifies for MLS Cup Playoffs - Wild Card Matches",
+      "keys": [
+       "GP",
+       "W",
+       "D",
+       "L",
+       "F",
+       "A",
+       "GD",
+       "P"
+      ],
+      "rows": [
+       {
+        "position": 1,
+        "team": "Nashville SC",
+        "stats": {
+         "GP": "34",
+         "W": "23",
+         "D": "8",
+         "L": "3",
+         "F": "71",
+         "A": "25",
+         "GD": "+46",
+         "P": "77"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 2,
+        "team": "Inter Miami CF",
+        "stats": {
+         "GP": "34",
+         "W": "16",
+         "D": "12",
+         "L": "6",
+         "F": "80",
+         "A": "59",
+         "GD": "+21",
+         "P": "60"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 3,
+        "team": "New England Revolution",
+        "stats": {
+         "GP": "34",
+         "W": "18",
+         "D": "4",
+         "L": "12",
+         "F": "55",
+         "A": "47",
+         "GD": "+8",
+         "P": "58"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 4,
+        "team": "Chicago Fire FC",
+        "stats": {
+         "GP": "34",
+         "W": "16",
+         "D": "7",
+         "L": "11",
+         "F": "64",
+         "A": "54",
+         "GD": "+10",
+         "P": "55"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 5,
+        "team": "Charlotte FC",
+        "stats": {
+         "GP": "34",
+         "W": "15",
+         "D": "9",
+         "L": "10",
+         "F": "66",
+         "A": "51",
+         "GD": "+15",
+         "P": "54"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 6,
+        "team": "Philadelphia Union",
+        "stats": {
+         "GP": "34",
+         "W": "14",
+         "D": "8",
+         "L": "12",
+         "F": "66",
+         "A": "52",
+         "GD": "+14",
+         "P": "50"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 7,
+        "team": "Columbus Crew",
+        "stats": {
+         "GP": "34",
+         "W": "14",
+         "D": "5",
+         "L": "15",
+         "F": "59",
+         "A": "52",
+         "GD": "+7",
+         "P": "47"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 8,
+        "team": "Orlando City SC",
+        "stats": {
+         "GP": "34",
+         "W": "13",
+         "D": "7",
+         "L": "14",
+         "F": "63",
+         "A": "78",
+         "GD": "-15",
+         "P": "46"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+       },
+       {
+        "position": 9,
+        "team": "FC Cincinnati",
+        "stats": {
+         "GP": "34",
+         "W": "12",
+         "D": "10",
+         "L": "12",
+         "F": "67",
+         "A": "75",
+         "GD": "-8",
+         "P": "46"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+       },
+       {
+        "position": null,
+        "team": "Red Bull New York",
+        "stats": {
+         "GP": "34",
+         "W": "12",
+         "D": "6",
+         "L": "16",
+         "F": "48",
+         "A": "62",
+         "GD": "-14",
+         "P": "42"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "D.C. United",
+        "stats": {
+         "GP": "34",
+         "W": "7",
+         "D": "12",
+         "L": "15",
+         "F": "39",
+         "A": "61",
+         "GD": "-22",
+         "P": "33"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "Toronto FC",
+        "stats": {
+         "GP": "34",
+         "W": "9",
+         "D": "12",
+         "L": "13",
+         "F": "52",
+         "A": "67",
+         "GD": "-15",
+         "P": "39"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "CF Montr\u00e9al",
+        "stats": {
+         "GP": "34",
+         "W": "6",
+         "D": "8",
+         "L": "20",
+         "F": "37",
+         "A": "69",
+         "GD": "-32",
+         "P": "26"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "New York City FC",
+        "stats": {
+         "GP": "34",
+         "W": "10",
+         "D": "12",
+         "L": "12",
+         "F": "49",
+         "A": "45",
+         "GD": "+4",
+         "P": "42"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "Atlanta United FC",
+        "stats": {
+         "GP": "34",
+         "W": "9",
+         "D": "6",
+         "L": "19",
+         "F": "43",
+         "A": "60",
+         "GD": "-17",
+         "P": "33"
+        },
+        "note": ""
+       }
+      ]
+     },
+     {
+      "label": "MLS (Messi)",
+      "stage": "Western Conference",
+      "bands": "1-7 qualifies for MLS Cup Playoffs - Round One Best-of-3 series; 8-9 qualifies for MLS Cup Playoffs - Wild Card Matches",
+      "keys": [
+       "GP",
+       "W",
+       "D",
+       "L",
+       "F",
+       "A",
+       "GD",
+       "P"
+      ],
+      "rows": [
+       {
+        "position": 1,
+        "team": "Vancouver Whitecaps",
+        "stats": {
+         "GP": "34",
+         "W": "19",
+         "D": "7",
+         "L": "8",
+         "F": "74",
+         "A": "34",
+         "GD": "+40",
+         "P": "64"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 2,
+        "team": "FC Dallas",
+        "stats": {
+         "GP": "34",
+         "W": "16",
+         "D": "10",
+         "L": "8",
+         "F": "62",
+         "A": "51",
+         "GD": "+11",
+         "P": "58"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 3,
+        "team": "St. Louis CITY SC",
+        "stats": {
+         "GP": "34",
+         "W": "15",
+         "D": "9",
+         "L": "10",
+         "F": "59",
+         "A": "48",
+         "GD": "+11",
+         "P": "54"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 4,
+        "team": "San Jose Earthquakes",
+        "stats": {
+         "GP": "34",
+         "W": "14",
+         "D": "10",
+         "L": "10",
+         "F": "57",
+         "A": "51",
+         "GD": "+6",
+         "P": "52"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 5,
+        "team": "Houston Dynamo FC",
+        "stats": {
+         "GP": "34",
+         "W": "14",
+         "D": "9",
+         "L": "11",
+         "F": "43",
+         "A": "43",
+         "GD": "0",
+         "P": "51"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 6,
+        "team": "LAFC",
+        "stats": {
+         "GP": "34",
+         "W": "12",
+         "D": "11",
+         "L": "11",
+         "F": "52",
+         "A": "40",
+         "GD": "+12",
+         "P": "47"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 7,
+        "team": "Portland Timbers",
+        "stats": {
+         "GP": "34",
+         "W": "13",
+         "D": "7",
+         "L": "14",
+         "F": "62",
+         "A": "61",
+         "GD": "+1",
+         "P": "46"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+       },
+       {
+        "position": 8,
+        "team": "Seattle Sounders FC",
+        "stats": {
+         "GP": "34",
+         "W": "12",
+         "D": "10",
+         "L": "12",
+         "F": "44",
+         "A": "46",
+         "GD": "-2",
+         "P": "46"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+       },
+       {
+        "position": 9,
+        "team": "Real Salt Lake",
+        "stats": {
+         "GP": "34",
+         "W": "13",
+         "D": "6",
+         "L": "15",
+         "F": "53",
+         "A": "52",
+         "GD": "+1",
+         "P": "45"
+        },
+        "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+       },
+       {
+        "position": null,
+        "team": "Colorado Rapids",
+        "stats": {
+         "GP": "34",
+         "W": "12",
+         "D": "7",
+         "L": "15",
+         "F": "47",
+         "A": "50",
+         "GD": "-3",
+         "P": "43"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "Sporting Kansas City",
+        "stats": {
+         "GP": "34",
+         "W": "7",
+         "D": "5",
+         "L": "22",
+         "F": "40",
+         "A": "81",
+         "GD": "-41",
+         "P": "26"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "LA Galaxy",
+        "stats": {
+         "GP": "34",
+         "W": "11",
+         "D": "11",
+         "L": "12",
+         "F": "50",
+         "A": "57",
+         "GD": "-7",
+         "P": "44"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "Minnesota United FC",
+        "stats": {
+         "GP": "34",
+         "W": "11",
+         "D": "11",
+         "L": "12",
+         "F": "56",
+         "A": "58",
+         "GD": "-2",
+         "P": "44"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "Austin FC",
+        "stats": {
+         "GP": "34",
+         "W": "8",
+         "D": "10",
+         "L": "16",
+         "F": "42",
+         "A": "65",
+         "GD": "-23",
+         "P": "34"
+        },
+        "note": ""
+       },
+       {
+        "position": null,
+        "team": "San Diego FC",
+        "stats": {
+         "GP": "34",
+         "W": "9",
+         "D": "11",
+         "L": "14",
+         "F": "57",
+         "A": "63",
+         "GD": "-6",
+         "P": "38"
+        },
+        "note": ""
+       }
+      ]
+     }
+    ],
+    "season": {
+     "year": 2026,
+     "stages": [
+      {
+       "name": "Regular Season",
+       "start": "2026-01-01",
+       "end": "2026-11-09"
+      },
+      {
+       "name": "Eastern Conference Playoffs - Wild Card",
+       "start": "2026-11-09",
+       "end": "2026-11-20"
+      },
+      {
+       "name": "Western Conference Playoffs - Wild Card",
+       "start": "2026-11-09",
+       "end": "2026-11-20"
+      },
+      {
+       "name": "Eastern Conference Playoffs - Round One",
+       "start": "2026-11-20",
+       "end": "2026-12-05"
+      },
+      {
+       "name": "Western Conference Playoffs - Round One",
+       "start": "2026-11-20",
+       "end": "2026-12-05"
+      },
+      {
+       "name": "Eastern Conference Playoffs - Semifinals",
+       "start": "2026-12-05",
+       "end": "2026-12-11"
+      },
+      {
+       "name": "Western Conference Playoffs - Semifinals",
+       "start": "2026-12-05",
+       "end": "2026-12-11"
+      },
+      {
+       "name": "Eastern Conference Playoffs - Final",
+       "start": "2026-12-11",
+       "end": "2026-12-18"
+      },
+      {
+       "name": "Western Conference Playoffs - Final",
+       "start": "2026-12-10",
+       "end": "2026-12-18"
+      },
+      {
+       "name": "MLS Cup",
+       "start": "2026-12-18",
+       "end": "2027-01-01"
+      }
+     ]
+    },
+    "rules_note": "Top of the conference table qualifies for the MLS Cup Playoffs; the league champions are decided in the MLS Cup, not by finishing top of the table."
    }
   }
  ],
@@ -1475,7 +2060,376 @@
      },
      "note": ""
     }
-   ]
+   ],
+   "season": {
+    "year": 2026,
+    "stages": [
+     {
+      "name": "Regular Season",
+      "start": "2026-01-01",
+      "end": "2026-11-09"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Wild Card",
+      "start": "2026-11-09",
+      "end": "2026-11-20"
+     },
+     {
+      "name": "Western Conference Playoffs - Wild Card",
+      "start": "2026-11-09",
+      "end": "2026-11-20"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Round One",
+      "start": "2026-11-20",
+      "end": "2026-12-05"
+     },
+     {
+      "name": "Western Conference Playoffs - Round One",
+      "start": "2026-11-20",
+      "end": "2026-12-05"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Semifinals",
+      "start": "2026-12-05",
+      "end": "2026-12-11"
+     },
+     {
+      "name": "Western Conference Playoffs - Semifinals",
+      "start": "2026-12-05",
+      "end": "2026-12-11"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Final",
+      "start": "2026-12-11",
+      "end": "2026-12-18"
+     },
+     {
+      "name": "Western Conference Playoffs - Final",
+      "start": "2026-12-10",
+      "end": "2026-12-18"
+     },
+     {
+      "name": "MLS Cup",
+      "start": "2026-12-18",
+      "end": "2027-01-01"
+     }
+    ]
+   },
+   "rules_note": "Top of the conference table qualifies for the MLS Cup Playoffs; the league champions are decided in the MLS Cup, not by finishing top of the table."
+  },
+  {
+   "label": "MLS (Messi)",
+   "stage": "Western Conference",
+   "error": "",
+   "bands": "1-7 qualifies for MLS Cup Playoffs - Round One Best-of-3 series; 8-9 qualifies for MLS Cup Playoffs - Wild Card Matches",
+   "columns": [
+    "#",
+    "Team",
+    "P",
+    "W",
+    "D",
+    "L",
+    "F",
+    "A",
+    "GD",
+    "Pts"
+   ],
+   "keys": [
+    "rank",
+    "team",
+    "GP",
+    "W",
+    "D",
+    "L",
+    "F",
+    "A",
+    "GD",
+    "P"
+   ],
+   "rows": [
+    {
+     "position": 1,
+     "team": "Vancouver Whitecaps",
+     "stats": {
+      "GP": "34",
+      "W": "19",
+      "D": "7",
+      "L": "8",
+      "F": "74",
+      "A": "34",
+      "GD": "+40",
+      "P": "64"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 2,
+     "team": "FC Dallas",
+     "stats": {
+      "GP": "34",
+      "W": "16",
+      "D": "10",
+      "L": "8",
+      "F": "62",
+      "A": "51",
+      "GD": "+11",
+      "P": "58"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 3,
+     "team": "St. Louis CITY SC",
+     "stats": {
+      "GP": "34",
+      "W": "15",
+      "D": "9",
+      "L": "10",
+      "F": "59",
+      "A": "48",
+      "GD": "+11",
+      "P": "54"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 4,
+     "team": "San Jose Earthquakes",
+     "stats": {
+      "GP": "34",
+      "W": "14",
+      "D": "10",
+      "L": "10",
+      "F": "57",
+      "A": "51",
+      "GD": "+6",
+      "P": "52"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 5,
+     "team": "Houston Dynamo FC",
+     "stats": {
+      "GP": "34",
+      "W": "14",
+      "D": "9",
+      "L": "11",
+      "F": "43",
+      "A": "43",
+      "GD": "0",
+      "P": "51"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 6,
+     "team": "LAFC",
+     "stats": {
+      "GP": "34",
+      "W": "12",
+      "D": "11",
+      "L": "11",
+      "F": "52",
+      "A": "40",
+      "GD": "+12",
+      "P": "47"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 7,
+     "team": "Portland Timbers",
+     "stats": {
+      "GP": "34",
+      "W": "13",
+      "D": "7",
+      "L": "14",
+      "F": "62",
+      "A": "61",
+      "GD": "+1",
+      "P": "46"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
+    },
+    {
+     "position": 8,
+     "team": "Seattle Sounders FC",
+     "stats": {
+      "GP": "34",
+      "W": "12",
+      "D": "10",
+      "L": "12",
+      "F": "44",
+      "A": "46",
+      "GD": "-2",
+      "P": "46"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+    },
+    {
+     "position": 9,
+     "team": "Real Salt Lake",
+     "stats": {
+      "GP": "34",
+      "W": "13",
+      "D": "6",
+      "L": "15",
+      "F": "53",
+      "A": "52",
+      "GD": "+1",
+      "P": "45"
+     },
+     "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
+    },
+    {
+     "position": null,
+     "team": "Colorado Rapids",
+     "stats": {
+      "GP": "34",
+      "W": "12",
+      "D": "7",
+      "L": "15",
+      "F": "47",
+      "A": "50",
+      "GD": "-3",
+      "P": "43"
+     },
+     "note": ""
+    },
+    {
+     "position": null,
+     "team": "Sporting Kansas City",
+     "stats": {
+      "GP": "34",
+      "W": "7",
+      "D": "5",
+      "L": "22",
+      "F": "40",
+      "A": "81",
+      "GD": "-41",
+      "P": "26"
+     },
+     "note": ""
+    },
+    {
+     "position": null,
+     "team": "LA Galaxy",
+     "stats": {
+      "GP": "34",
+      "W": "11",
+      "D": "11",
+      "L": "12",
+      "F": "50",
+      "A": "57",
+      "GD": "-7",
+      "P": "44"
+     },
+     "note": ""
+    },
+    {
+     "position": null,
+     "team": "Minnesota United FC",
+     "stats": {
+      "GP": "34",
+      "W": "11",
+      "D": "11",
+      "L": "12",
+      "F": "56",
+      "A": "58",
+      "GD": "-2",
+      "P": "44"
+     },
+     "note": ""
+    },
+    {
+     "position": null,
+     "team": "Austin FC",
+     "stats": {
+      "GP": "34",
+      "W": "8",
+      "D": "10",
+      "L": "16",
+      "F": "42",
+      "A": "65",
+      "GD": "-23",
+      "P": "34"
+     },
+     "note": ""
+    },
+    {
+     "position": null,
+     "team": "San Diego FC",
+     "stats": {
+      "GP": "34",
+      "W": "9",
+      "D": "11",
+      "L": "14",
+      "F": "57",
+      "A": "63",
+      "GD": "-6",
+      "P": "38"
+     },
+     "note": ""
+    }
+   ],
+   "season": {
+    "year": 2026,
+    "stages": [
+     {
+      "name": "Regular Season",
+      "start": "2026-01-01",
+      "end": "2026-11-09"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Wild Card",
+      "start": "2026-11-09",
+      "end": "2026-11-20"
+     },
+     {
+      "name": "Western Conference Playoffs - Wild Card",
+      "start": "2026-11-09",
+      "end": "2026-11-20"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Round One",
+      "start": "2026-11-20",
+      "end": "2026-12-05"
+     },
+     {
+      "name": "Western Conference Playoffs - Round One",
+      "start": "2026-11-20",
+      "end": "2026-12-05"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Semifinals",
+      "start": "2026-12-05",
+      "end": "2026-12-11"
+     },
+     {
+      "name": "Western Conference Playoffs - Semifinals",
+      "start": "2026-12-05",
+      "end": "2026-12-11"
+     },
+     {
+      "name": "Eastern Conference Playoffs - Final",
+      "start": "2026-12-11",
+      "end": "2026-12-18"
+     },
+     {
+      "name": "Western Conference Playoffs - Final",
+      "start": "2026-12-10",
+      "end": "2026-12-18"
+     },
+     {
+      "name": "MLS Cup",
+      "start": "2026-12-18",
+      "end": "2027-01-01"
+     }
+    ]
+   },
+   "rules_note": "Top of the conference table qualifies for the MLS Cup Playoffs; the league champions are decided in the MLS Cup, not by finishing top of the table."
   }
  ],
  "tennis": {
@@ -1620,20 +2574,20 @@
    "featured": true,
    "offers": [
     {
+     "retailer": "Takealot",
+     "pretty": "R 1,245",
+     "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
+     "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
      "retailer": "evetech.co.za",
      "pretty": "R 5,299",
      "title": "Kingston Fury Beast 16GB 5600MHz DDR5 CL40 Desktop Memory | Evetech",
      "url": "https://www.evetech.co.za/kingston-fury-beast-16gb-5600mhz-ddr5-cl40-memory/best-deal/18012",
      "condition": "",
-     "note": "",
-     "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 5,549",
-     "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
-     "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
-     "condition": "new",
      "note": "",
      "save": ""
     }
@@ -1777,28 +2731,22 @@
  "deals": [
   {
    "key": "shoes",
-   "label": "Running / gym / takkies (men + women)",
-   "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'. Retailer feed added 2026-12-10 after 'None of your takelot links ever work. Please look on other sites than takelot too'",
+   "label": "Weightlifting & cushioned shoes (men + women)",
+   "note": "Owner, 2026-12-22: focus on olympic weightlifting shoes and shoes with lots of cushion; sale must be fresh, in stock, age visible, unisex clear.",
    "error": "",
-   "special_count": 10,
+   "special_count": 6,
    "items": [
     {
-     "title": "Instapump Fury 94 Sneakers",
-     "pretty": "R 1,050",
-     "was": "R 3,499",
-     "pct": 70,
-     "saving": 2449,
-     "url": "https://www.reebok.co.za/products/instapump-fury-94-sneakers-4",
-     "on_special": true
-    },
-    {
-     "title": "FloatZig X1 Shoes",
-     "pretty": "R 1,600",
+     "title": "Women's Legacy Lifter IV Training Shoes",
+     "pretty": "R 2,350",
      "was": "R 3,999",
-     "pct": 60,
-     "saving": 2399,
-     "url": "https://www.reebok.co.za/products/floatzig-x1-shoes-2",
-     "on_special": true
+     "pct": 41,
+     "saving": 1649,
+     "url": "https://www.reebok.co.za/products/womens-legacy-lifter-iv-training-shoes",
+     "on_special": true,
+     "age_days": 0,
+     "age_label": "today",
+     "gender": "Women's"
     },
     {
      "title": "Legacy Lifter III Weightlifting Shoes",
@@ -1807,7 +2755,22 @@
      "pct": 54,
      "saving": 2379,
      "url": "https://www.reebok.co.za/products/legacy-lifter-iii-weightlifting-shoes-2",
-     "on_special": true
+     "on_special": true,
+     "age_days": 5,
+     "age_label": "5 days ago",
+     "gender": "Unisex"
+    },
+    {
+     "title": "Men's Legacy Lifter IV Shoes",
+     "pretty": "R 2,340",
+     "was": "R 3,999",
+     "pct": 41,
+     "saving": 1659,
+     "url": "https://www.reebok.co.za/products/mens-legacy-lifter-iv-shoes",
+     "on_special": true,
+     "age_days": 5,
+     "age_label": "5 days ago",
+     "gender": "Men's"
     },
     {
      "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
@@ -1816,186 +2779,130 @@
      "pct": 37,
      "saving": 1400,
      "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel/PLID101105934",
-     "on_special": true
+     "on_special": true,
+     "age_days": null,
+     "age_label": "",
+     "gender": "Men's"
     },
     {
-     "title": "Ryland Ls Shoe",
-     "pretty": "R 649",
-     "was": "R 1,899",
-     "pct": 66,
-     "saving": 1250,
-     "url": "https://www.vans.co.za/products/ryland-ls-shoe-vn000d4a-ba2",
-     "on_special": true
+     "title": "Womens Trail Running Shoes-Black, Cushioned, Breathable, High-Traction Grip",
+     "pretty": "R 1,026",
+     "was": "R 2,246",
+     "pct": 54,
+     "saving": 1220,
+     "url": "https://www.takealot.com/womens-trail-running-shoes-black-cushioned-breathable-high-tract/PLID97132600",
+     "on_special": true,
+     "age_days": null,
+     "age_label": "",
+     "gender": "Women's"
     },
     {
-     "title": "Upland Mule Shoe",
-     "pretty": "R 799",
-     "was": "R 1,999",
-     "pct": 60,
+     "title": "Under Armour Women's Tribase Reign 6 Training Shoes - Distant Grey",
+     "pretty": "R 1,699",
+     "was": "R 2,899",
+     "pct": 41,
      "saving": 1200,
-     "url": "https://www.vans.co.za/products/upland-mule-shoe-vn000d7a-pnk",
-     "on_special": true
-    },
-    {
-     "title": "Half Cab Decon Shoe",
-     "pretty": "R 749",
-     "was": "R 1,899",
-     "pct": 61,
-     "saving": 1150,
-     "url": "https://www.vans.co.za/products/half-cab-decon-shoe-vn000eat-6bt",
-     "on_special": true
-    },
-    {
-     "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
-     "pretty": "R 2,199",
-     "was": "R 3,299",
-     "pct": 33,
-     "saving": 1100,
-     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
-     "on_special": true
-    },
-    {
-     "title": "Saucony Men's Ride 19 Road Running Shoes",
-     "pretty": "R 2,299",
-     "was": "R 3,299",
-     "pct": 30,
-     "saving": 1000,
-     "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
-     "on_special": true
-    },
-    {
-     "title": "Crocs Ladies InMotion Pacer Sneaker",
-     "pretty": "R 699",
-     "was": "R 1,599",
-     "pct": 56,
-     "saving": 900,
-     "url": "https://www.trappers.co.za/products/fp-crocs-inmotion-pacer-sneaker",
-     "on_special": true
+     "url": "https://www.takealot.com/under-armour-women-s-tribase-reign-6-training-shoes-distant-grey/PLID101012132",
+     "on_special": true,
+     "age_days": null,
+     "age_label": "",
+     "gender": "Women's"
     }
    ]
   },
   {
-   "key": "gymwear",
-   "label": "Gym clothes",
-   "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
+   "key": "clothing",
+   "label": "Clothing deals (wardrobe upgrade)",
+   "note": "Owner, 2026-12-22: remove gym clothes; give solid clothing deals so I can upgrade wardrobe. Any items, not just gym wear.",
    "error": "",
-   "special_count": 10,
+   "special_count": 6,
    "items": [
     {
-     "title": "Smalldog High End Top Quality Active Wear",
-     "pretty": "R 829",
-     "was": "R 2,980",
-     "pct": 72,
-     "saving": 2151,
-     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear/PLID97992794",
-     "on_special": true
+     "title": "Reebok Read Graphic T-Shirt",
+     "pretty": "R 140",
+     "was": "R 999",
+     "pct": 86,
+     "saving": 859,
+     "url": "https://www.reebok.co.za/products/reebok-read-graphic-t-shirt",
+     "on_special": true,
+     "age_days": 0,
+     "age_label": "today",
+     "gender": "Unisex"
     },
     {
-     "title": "Street Sport Vector Icon Track Jacket",
-     "pretty": "R 540",
-     "was": "R 1,999",
-     "pct": 73,
-     "saving": 1459,
-     "url": "https://www.reebok.co.za/products/street-sport-vector-icon-track-jacket-1",
-     "on_special": true
+     "title": "Reebok x Angel Reese Hoop Hoodie",
+     "pretty": "R 520",
+     "was": "R 1,299",
+     "pct": 60,
+     "saving": 779,
+     "url": "https://www.reebok.co.za/products/reebok-x-angel-reese-hoop-hoodie",
+     "on_special": true,
+     "age_days": 0,
+     "age_label": "today",
+     "gender": "Unisex"
     },
     {
-     "title": "Elevated Athletic Pinstripe Track Top",
-     "pretty": "R 490",
-     "was": "R 1,799",
-     "pct": 73,
-     "saving": 1309,
-     "url": "https://www.reebok.co.za/products/elevated-athletic-pinstripe-track-top",
-     "on_special": true
+     "title": "Brooklyn Cropped Flight Jacket",
+     "pretty": "R 550",
+     "was": "R 1,199",
+     "pct": 54,
+     "saving": 649,
+     "url": "https://www.reebok.co.za/products/brooklyn-cropped-flight-jacket-1",
+     "on_special": true,
+     "age_days": 0,
+     "age_label": "today",
+     "gender": "Unisex"
     },
     {
-     "title": "Rbk.B Shooting Shirt",
-     "pretty": "R 1,170",
-     "was": "R 2,399",
-     "pct": 51,
-     "saving": 1229,
-     "url": "https://www.reebok.co.za/products/rbk-b-shooting-shirt",
-     "on_special": true
+     "title": "Aliexpress New Sweater 2022 Winter Ol - Light Blue Pullover",
+     "pretty": "R 645",
+     "was": "R 1,290",
+     "pct": 50,
+     "saving": 645,
+     "url": "https://www.takealot.com/aliexpress-new-sweater-2022-winter-ol-light-blue-pullover/PLID104192856",
+     "on_special": true,
+     "age_days": null,
+     "age_label": "",
+     "gender": "Unisex"
     },
     {
-     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
-     "pretty": "R 359",
-     "was": "R 1,249",
-     "pct": 71,
-     "saving": 890,
-     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
-     "on_special": true
+     "title": "Men's Fleece-Lined Camouflage Zip-Up Hoodie",
+     "pretty": "R 499",
+     "was": "R 1,100",
+     "pct": 55,
+     "saving": 601,
+     "url": "https://www.takealot.com/men-s-fleece-lined-camouflage-zip-up-hoodie/PLID101508509",
+     "on_special": true,
+     "age_days": null,
+     "age_label": "",
+     "gender": "Men's"
     },
     {
-     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
-     "pretty": "R 296",
-     "was": "R 972",
-     "pct": 70,
-     "saving": 676,
-     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
-     "on_special": true
-    },
-    {
-     "title": "Classic V Crew Sweatshirt",
-     "pretty": "R 349",
-     "was": "R 899",
-     "pct": 61,
-     "saving": 550,
-     "url": "https://www.vans.co.za/products/classic-v-bff-crew-vn000a5q-blk",
-     "on_special": true
-    },
-    {
-     "title": "NNormal Trail Crop Top",
-     "pretty": "R 2,079",
-     "was": "R 2,599",
-     "pct": 20,
-     "saving": 520,
-     "url": "https://www.runstore.co.za/products/nnormal-trail-crop-top",
-     "on_special": true
-    },
-    {
-     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
-     "pretty": "R 1,099",
-     "was": "R 1,599",
-     "pct": 31,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
-     "on_special": true
-    },
-    {
-     "title": "Asics Limited Series Metarun Split Shorts Women's - Birch",
-     "pretty": "R 1,199",
-     "was": "R 1,699",
-     "pct": 29,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-limited-series-metarun-split-shorts-womens-birch-copy",
-     "on_special": true
+     "title": "Unisex Pullover Hoodie Light Grey - Warm Cotton Blend S-2XL",
+     "pretty": "R 399",
+     "was": "R 999",
+     "pct": 60,
+     "saving": 600,
+     "url": "https://www.takealot.com/unisex-pullover-hoodie-light-grey-warm-cotton-blend-s-2xl/PLID101030926",
+     "on_special": true,
+     "age_days": null,
+     "age_label": "",
+     "gender": "Unisex"
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "55s",
-  "elapsed_seconds": 55.49964889500001,
-  "recent": [
-   {
-    "seconds": 15.0,
-    "at": "2026-12-22T09:48:20Z",
-    "conclusion": ""
-   },
-   {
-    "seconds": 88.0,
-    "at": "2026-12-21T10:01:35Z",
-    "conclusion": "success"
-   }
-  ],
-  "recent_error": "",
-  "monthly": "29m 11s",
-  "basis": "average of the last 2 measured digest runs",
-  "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 19.9,
-  "minutes_left": 1980.1,
-  "runs_measured": 2
+  "elapsed": "2m 03s",
+  "elapsed_seconds": 123.19942177499979,
+  "recent": [],
+  "recent_error": "no repository configured, so recent runs were not measured",
+  "monthly": "1h 09m",
+  "basis": "this run only (no run history available)",
+  "remaining": "could not be determined (GitHub did not answer), so no quota figure is given",
+  "minutes_used": null,
+  "minutes_left": null,
+  "runs_measured": 0
  },
  "suggestions": {
   "groups": [
@@ -2075,6 +2982,17 @@
      }
     ],
     "total": 2
+   },
+   {
+    "sport": "Padel",
+    "source": "Premier Padel calendar",
+    "items": [
+     {
+      "name": "ABU DHABI P1",
+      "why": "from Premier Padel calendar"
+     }
+    ],
+    "total": 1
    }
   ],
   "errors": [],
@@ -2099,8 +3017,8 @@
     "items": [
      {
       "title": "Christmas Day 3-Course Buffet at Copper Lake Breweries, Lanseria",
-      "price": "R 145",
-      "price_value": 145,
+      "price": "R 419",
+      "price_value": 419,
       "was": "",
       "pct": 0,
       "venue": "",
@@ -2108,7 +3026,8 @@
       "link": "https://www.hyperli.com/products/christmas-day-3-course-buffet-at-copper-lake-breweries-lanseria",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": "Adult R419; child (under 16) R145"
      }
     ],
     "two_person_found": 0,
@@ -2130,7 +3049,8 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/couples-spa-package-with-full-body-massage-and-facial-for-2/",
       "headline_only": false,
       "two_person": true,
-      "two_person_label": "For two / couples"
+      "two_person_label": "For two / couples",
+      "variant_note": ""
      },
      {
       "title": "Ultimate 90-Minute Total Wellness Pamper Package for 1 Person with Pool Access",
@@ -2143,7 +3063,8 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/ultimate-90-minute-total-wellness-pamper-package-for-1-person-with-pool-access/",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
       "title": "60-Min Hot Stone Massage & Spa Pamper for 2 at Iris On 4 Hill Road, Morningside",
@@ -2156,101 +3077,11 @@
       "link": "https://www.hyperli.com/products/60-min-hot-stone-massage-spa-pamper-for-2-at-iris-on-4-hill-road-morningside",
       "headline_only": false,
       "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Indulgent 90-Minute Spa Package for 2 People",
-      "price": "R 549",
-      "price_value": 549,
-      "was": "R 2,600",
-      "pct": 79,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indulgent-90-minute-spa-package-for-2-people/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Unwind Together with a 90-Minute Spa Experience",
-      "price": "R 579",
-      "price_value": 579,
-      "was": "R 2,800",
-      "pct": 79,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-90-minute-spa-experience/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Calming Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
-      "price": "R 599",
-      "price_value": 599,
-      "was": "R 2,800",
-      "pct": 79,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/calming-spa-treatment-facial-for-2-at-iris-on-4-hill-road-morningside",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Non-Invasive Lipo Suction Treatment Package for 1 Person",
-      "price": "R 399",
-      "price_value": 399,
-      "was": "R 1,700",
-      "pct": 77,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/non-invasive-lipo-suction-treatment-package-for-1-person/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "2-Hour Couples Pamper Experience with Relaxing Spa Treatments",
-      "price": "R 649",
-      "price_value": 649,
-      "was": "R 2,840",
-      "pct": 77,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/2-hour-couples-pamper-experience-with-relaxing-spa-treatments/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "Hot Stone Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
-      "price": "R 649",
-      "price_value": 649,
-      "was": "R 2,850",
-      "pct": 77,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/hot-stone-spa-treatment-facial-for-2-at-iris-on-4-hill-road-morningside",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
-     },
-     {
-      "title": "60-Min Swedish Massage & Facial for 2 at Iris Blissful Day Spa, Morningside",
-      "price": "R 529",
-      "price_value": 529,
-      "was": "R 2,200",
-      "pct": 76,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/60-min-swedish-massage-facial-for-2-at-iris-blissful-day-spa-morningside",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": "For two / couples"
+      "two_person_label": "For two / couples",
+      "variant_note": ""
      }
     ],
-    "two_person_found": 67,
+    "two_person_found": 2,
     "two_person_label": "For two / couples"
    },
    {
@@ -2258,19 +3089,6 @@
     "months": 12,
     "source": "Daddy's Deals + Hyperli",
     "items": [
-     {
-      "title": "Introductory Flight Training Lesson for 1 Person",
-      "price": "R 1,999",
-      "price_value": 1999,
-      "was": "R 5,200",
-      "pct": 62,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/introductory-flight-training-lesson-for-1-person/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
      {
       "title": "Classic Christmas Photoshoot for 4: 30-Minute Studio Session with Digital Images",
       "price": "R 499",
@@ -2282,7 +3100,8 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/classic-christmas-photoshoot-for-4-30-minute-studio-session-with-digital-images/",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
       "title": "60-Minute In-Studio Photoshoot for up to 6 People",
@@ -2295,72 +3114,8 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-in-studio-photoshoot-for-up-to-6-people/",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "30-Minute On-Location Photoshoot for up to 5 People",
-      "price": "R 599",
-      "price_value": 599,
-      "was": "R 1,400",
-      "pct": 57,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-on-location-photoshoot-for-up-to-5-people/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Indoor Beach Photoshoot for 2: 30-Minute Studio Session with 10 Digital Images",
-      "price": "R 599",
-      "price_value": 599,
-      "was": "R 1,347",
-      "pct": 56,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/indoor-beach-photoshoot-for-2-30-minute-studio-session-with-10-digital-images/",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "30-Minute On-Location Christmas Photoshoot for up to 5 People",
-      "price": "R 649",
-      "price_value": 649,
-      "was": "R 1,400",
-      "pct": 54,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-on-location-christmas-photoshoot-for-up-to-5-people/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "30-Minute Family Photoshoot for up to 3 People",
-      "price": "R 699",
-      "price_value": 699,
-      "was": "R 1,447",
-      "pct": 52,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/30-minute-family-photoshoot-for-up-to-3-people/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "15-Minute Birthday Photoshoot for 1 Person",
-      "price": "R 399",
-      "price_value": 399,
-      "was": "R 797",
-      "pct": 50,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/15-minute-birthday-photoshoot-for-1-person/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
       "title": "Relaxing Magaliesburg Retreat for 2 with Overnight Accommodation and Breakfast",
@@ -2373,7 +3128,8 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/relaxing-magaliesburg-retreat-for-2-with-overnight-accommodation-and-breakfast/",
       "headline_only": false,
       "two_person": true,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
       "title": "Activity Package for 4 People",
@@ -2386,7 +3142,92 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-4-people/",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "1 Night Luxury Stay with 30-Minute Back, Neck & Shoulder Massage for 2 People",
+      "price": "R 1,199",
+      "price_value": 1199,
+      "was": "R 2,200",
+      "pct": 46,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-luxury-stay-with-30-minute-back-neck-shoulder-massage-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "1 Hour Horse Riding Outride for 2 People",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 900",
+      "pct": 45,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-hour-horse-riding-outride-for-2-people-2/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "Secure Airport Parking in Johannesburg \u2013 Includes Complimentary Car Wash & Valet",
+      "price": "R 199",
+      "price_value": 199,
+      "was": "R 355",
+      "pct": 44,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/secure-airport-parking-in-johannesburg-includes-complimentary-car-wash-valet/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "Activity Package for 2 People",
+      "price": "R 459",
+      "price_value": 459,
+      "was": "R 820",
+      "pct": 44,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "Venue Hire for Up to 20 People (Perfect for Showers, Meetings & Intimate Events)",
+      "price": "R 1,499",
+      "price_value": 1499,
+      "was": "R 2,700",
+      "pct": 44,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/venue-hire-for-up-to-20-people-perfect-for-showers-meetings-intimate-events-2/",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "1-Night Nature Retreat for 2 at Zebra Nature Reserve",
+      "price": "R 1,849",
+      "price_value": 1849,
+      "was": "R 3,300",
+      "pct": 44,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-nature-retreat-for-2-at-zebra-nature-reserve/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
      }
     ],
     "two_person_found": null,
@@ -2398,134 +3239,144 @@
     "source": "Daddy's Deals + Hyperli",
     "items": [
      {
-      "title": "1-Hour Brain Map Assessment for 1 or 2 at Brain Harmonics, Multiple Locations",
-      "price": "R 449",
-      "price_value": 449,
-      "was": "R 1,500",
-      "pct": 70,
+      "title": "Calming Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 2,800",
+      "pct": 79,
       "venue": "",
       "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/brain-map-assessment-for-1-or-2-at-brain-harmonics",
+      "link": "https://www.hyperli.com/products/calming-spa-treatment-facial-for-2-at-iris-on-4-hill-road-morningside",
       "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
-      "title": "5-Session Body or Face Treatment with Cavitation & Radiofrequency at Holistic Healing Spa, Roodepoort",
-      "price": "R 699",
-      "price_value": 699,
-      "was": "R 1,750",
-      "pct": 60,
+      "title": "Calming Spa Treatment & Facial for 2 at Iris Blissful Day Spa, Morningside",
+      "price": "R 599",
+      "price_value": 599,
+      "was": "R 2,800",
+      "pct": 79,
       "venue": "",
       "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/5-session-body-or-facial-therapy-package-at-holistic-healing-spa-at-eagles-view-roodepoort",
+      "link": "https://www.hyperli.com/products/calming-spa-treatment-facial-for-2-at-iris-blissful-day-spa-morningside",
       "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
-      "title": "Quad Biking with Archery & Air Rifle for 4 at Horse Riding Adventure, Cullinan",
-      "price": "R 1,749",
-      "price_value": 1749,
+      "title": "Hot Stone Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
+      "price": "R 649",
+      "price_value": 649,
+      "was": "R 2,850",
+      "pct": 77,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/hot-stone-spa-treatment-facial-for-2-at-iris-on-4-hill-road-morningside",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "Hot Stone Spa Treatment & Facial for 2 at Iris Blissful Day Spa, Morningside",
+      "price": "R 649",
+      "price_value": 649,
+      "was": "R 2,850",
+      "pct": 77,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/hot-stone-spa-treatment-facial-for-2-at-iris-blissful-day-spa-morningside",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "60-Min Swedish Massage & Facial for 2 at Iris Blissful Day Spa, Morningside",
+      "price": "R 529",
+      "price_value": 529,
+      "was": "R 2,200",
+      "pct": 76,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/60-min-swedish-massage-facial-for-2-at-iris-blissful-day-spa-morningside",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "60-Min Swedish Massage & Facial for 2 at Iris On 4 Hill Road, Morningside",
+      "price": "R 529",
+      "price_value": 529,
+      "was": "R 2,200",
+      "pct": 76,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/60-min-swedish-massage-facial-for-2-at-iris-on-4-hill-road-morningside",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "Choice of 90-Minute Full Body Massage at Leilani Day Spa, Fourways",
+      "price": "R 249",
+      "price_value": 249,
+      "was": "R 970",
+      "pct": 74,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/choice-of-90-minute-full-body-massage-at-leilani-day-spa-fourways",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "150-Minute Head to Toe Pamper Package for 1 or 2 at Bodyframe Beauty Clinic, Randburg",
+      "price": "R 749",
+      "price_value": 749,
+      "was": "R 2,900",
+      "pct": 74,
+      "venue": "",
+      "source": "Hyperli",
+      "link": "https://www.hyperli.com/products/head-to-toe-pamper-package-for-1-or-2-at-bodyframe-beauty-clinic-randburg",
+      "headline_only": false,
+      "two_person": false,
+      "two_person_label": "",
+      "variant_note": ""
+     },
+     {
+      "title": "Half-Day Spa Package for 2 with Lunch at Pamensky Bush Lodge & Spa, Hartbeespoort",
+      "price": "R 999",
+      "price_value": 999,
       "was": "R 3,800",
-      "pct": 54,
+      "pct": 74,
       "venue": "",
       "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/quad-biking-with-archery-air-rifle-for-4-at-horse-riding-adventure-cullinan",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Quad Biking & Paintball with Braai Lunch for 6 at Horse Riding Adventure, Cullinan",
-      "price": "R 3,389",
-      "price_value": 3389,
-      "was": "R 6,960",
-      "pct": 51,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/quad-biking-paintball-with-braai-lunch-for-6-at-horse-riding-adventure-cullinan",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Kids Indoor Play Passes for 1, 2, 3 or 4 Children at Playroom Caf\u00e9, Fourways",
-      "price": "R 209",
-      "price_value": 209,
-      "was": "R 420",
-      "pct": 50,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/kids-indoor-play-passes-for-1-2-3-or-4-children-at-playroom-cafe-fourways",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "Cullinan Diamond Mine Tour for 2 or 4 with Fundani Tours, Pretoria",
-      "price": "R 399",
-      "price_value": 399,
-      "was": "R 800",
-      "pct": 50,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/cullinan-diamond-mine-tour-for-2-or-4-with-fundani-tours-pretoria",
+      "link": "https://www.hyperli.com/products/half-day-spa-package-for-2-with-lunch-at-pamensky-bush-lodge-spa-hartbeespoort",
       "headline_only": false,
       "two_person": true,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
      },
      {
-      "title": "Quad Biking with Braai Lunch for 2 or 4 at Horse Riding Adventure",
-      "price": "R 1,999",
-      "price_value": 1999,
-      "was": "R 3,760",
-      "pct": 47,
+      "title": "Choice of 60-Minute Full Body Massage for 1 or 2 at Leilani Day Spa, Fourways",
+      "price": "R 389",
+      "price_value": 389,
+      "was": "R 1,400",
+      "pct": 72,
       "venue": "",
       "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/quad-biking-with-braai-lunch-for-2-or-4-at-horse-riding-adventure",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "Roller Skating Experience for 2 or 4 at Da Rolly Skating Rink, Roodepoort",
-      "price": "R 219",
-      "price_value": 219,
-      "was": "R 400",
-      "pct": 45,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/roller-skating-experience-for-2-or-4-at-da-rolly-skating-rink-roodepoort",
-      "headline_only": false,
-      "two_person": true,
-      "two_person_label": ""
-     },
-     {
-      "title": "Horse Riding & Go-Karts with Braai Lunch for 4 at Horse Riding Adventure, Cullinan",
-      "price": "R 1,979",
-      "price_value": 1979,
-      "was": "R 3,520",
-      "pct": 44,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/horse-riding-go-karts-with-braai-lunch-for-4-at-horse-riding-adventure-cullinan",
+      "link": "https://www.hyperli.com/products/choice-of-60-minute-full-body-massage-for-1-or-2-at-leilani-day-spa-fourways",
       "headline_only": false,
       "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "3D Maze & Forest Puzzle Walk Combo for Adults or Kids at Puzzle Park, Johannesburg",
-      "price": "R 199",
-      "price_value": 199,
-      "was": "R 345",
-      "pct": 42,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/maze-forest-puzzle-walk-combo-for-adults-or-kids-at-puzzle-park-olifantsfontein",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
+      "two_person_label": "",
+      "variant_note": ""
      }
     ],
     "two_person_found": null,
@@ -2533,6 +3384,6 @@
    }
   ],
   "error": "",
-  "note": "378 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "376 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }

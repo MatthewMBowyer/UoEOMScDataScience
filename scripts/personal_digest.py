@@ -154,6 +154,33 @@ def render(sports: dict, hubby: dict, today: dt.date, days: int,
         "",
     ]
 
+    # Owner, 2026-12-22: "Special days should be first on the list so i can
+    # see the main part of the email first. Check in should be 2nd". The main
+    # reminder blocks lead; sport and research follow underneath.
+    out.append("SPECIAL DAYS")
+    if milestones:
+        for when, label, years in milestones:
+            out.append(f"  {nice(when.isoformat()):<28} {label} - {years} years  << anniversary")
+    for when, name, note in holidays:
+        out.append(f"  {nice(when.isoformat()):<28} {name} ({note})")
+    if not milestones and not holidays:
+        out.append("  Nothing in this window.")
+    out.append("")
+
+    # Event-anchored check-in reminders: the next one inside the window, if any.
+    ck = hubby.get("checkins")
+    if ck:
+        out.append(ck["name"].upper())
+        checkins = [w for w in next_checkin_dates(today, ck["anchor"]["day_of_month"], n=4)
+                    if today <= w <= horizon]
+        if checkins:
+            prompt = ck["prompts"][0]["text"]
+            for when in checkins:
+                out.append(f"  {nice(when.isoformat()):<28} {prompt}")
+        else:
+            out.append("  Nothing in this window.")
+        out.append("")
+
     out.append("SPORT")
     if events:
         for start, end, e, watch in events:
@@ -178,30 +205,6 @@ def render(sports: dict, hubby: dict, today: dt.date, days: int,
         if block.strip():
             out.append(block.rstrip())
             out.append("")
-
-    out.append("SPECIAL DAYS")
-    if milestones:
-        for when, label, years in milestones:
-            out.append(f"  {nice(when.isoformat()):<28} {label} - {years} years  << anniversary")
-    for when, name, note in holidays:
-        out.append(f"  {nice(when.isoformat()):<28} {name} ({note})")
-    if not milestones and not holidays:
-        out.append("  Nothing in this window.")
-    out.append("")
-
-    # Event-anchored check-in reminders: the next one inside the window, if any.
-    ck = hubby.get("checkins")
-    if ck:
-        out.append(ck["name"].upper())
-        checkins = [w for w in next_checkin_dates(today, ck["anchor"]["day_of_month"], n=4)
-                    if today <= w <= horizon]
-        if checkins:
-            prompt = ck["prompts"][0]["text"]
-            for when in checkins:
-                out.append(f"  {nice(when.isoformat()):<28} {prompt}")
-        else:
-            out.append("  Nothing in this window.")
-        out.append("")
 
     out.append("--")
     out.append(TOOL_POINTER_TEXT)
@@ -385,10 +388,10 @@ def render_html(sports: dict, hubby: dict, today: dt.date, days: int,
         <div style="font-size:13px;color:{SURFACE};margin-top:12px">
           <strong>{n}</strong> thing{'s' if n != 1 else ''} coming up</div>
       </td></tr>
-      {sport}
-      {follow}
       {special}
       {checkin}
+      {sport}
+      {follow}
       <tr><td style="padding:26px 28px 24px">
         <div style="border-top:1px solid {LINE};padding-top:14px;
                     font-size:12px;color:{MUTED};line-height:1.5">

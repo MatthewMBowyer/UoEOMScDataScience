@@ -830,6 +830,8 @@ def _deals_html(groups: list[dict]) -> str:
                 + f'<span class="good">{_esc(str(it["pct"]))}% off</span> '
                 + (f'<a href="{_esc(it["url"])}" target="_blank" rel="noopener noreferrer">'
                    f'{_esc(it["title"])}</a>' if it.get("url") else _esc(it["title"]))
+                + (f' <span class="small muted">({_esc(it["gender"])})</span>' if it.get("gender") else "")
+                + (f' <span class="small muted">&middot; {_esc(it["age_label"])}</span>' if it.get("age_label") else "")
                 + "</li>")
         cards.append(
             f'<div class="price res"><h4>{_esc(g["label"])}'
@@ -901,7 +903,9 @@ def _local_html(loc: dict) -> str:
                          if i.get("venue") else "")
                 src = (f' <span class="small muted">&middot; {_esc(i["source"])}</span>'
                        if i.get("source") and priced else "")
-                body.append(f'<li>{price}{title}{was}{where}{pair}{src}</li>')
+                vnote = (f' <span class="small muted">&middot; {_esc(i["variant_note"])}</span>'
+                         if i.get("variant_note") else "")
+                body.append(f'<li>{price}{title}{was}{where}{pair}{vnote}{src}</li>')
             body.append("</ul>")
         else:
             body.append(f'<p class="note">{_esc(c["label"])}: '
@@ -1077,6 +1081,12 @@ def build_sports(data: dict, today: dt.date | None = None,
     sports_detail_html = (_sport_detail_html(detail_blocks)
                           + _quiet_sports(detail_blocks))
     fixtures_html = _fixtures_html(research.get("fixtures") or [])
+    # The delivered snapshot also carries a top-level standings list; render
+    # that table block too, since a league with no fixture in the window has no
+    # nested table. The fixture cards still render their own table beneath the
+    # match list.
+    if research.get("standings"):
+        fixtures_html += _standings_html(research.get("standings") or [])
     coming_up_html = _coming_up_html(research.get("coming_up") or {},
                                      research.get("suggest_more") or [])
     tennis_html = _tennis_html(research.get("tennis") or {})

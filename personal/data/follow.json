@@ -1,470 +1,473 @@
 {
-  "_note": "WHO AND WHAT YOU FOLLOW, for the research section of the daily email. This is the one file to edit. Every entry is a thing YOU named - nothing here was inferred or invented. Edit it by hand, or double-click MANAGE_SPORTS.bat for a menu (on other systems: python3 scripts/follow_edit.py --show, then add-team / add-competition). Removing an entry removes it from the email. See docs/SPORTS_RESEARCH.md.",
-  "_rule": "Nothing is added here that the owner did not name. An empty list is correct and stays empty; the digest says so rather than guessing.",
-  "sports": [
-    {
-      "sport": "Motorsport",
-      "enabled": true,
-      "source": "Owner, 2026-12-10: Motorsport is F1, F1 esports and Trackmania only. Nothing else."
-    },
-    {
-      "sport": "Tennis",
-      "enabled": true,
-      "source": "Owner, 2026-10-12: 'For tennis, only give me results of top 5.'"
-    },
-    {
-      "sport": "Football",
-      "enabled": true,
-      "source": "Owner, 2026-10-12: 'UEFA CHAMOPIONS LEAGEU - Search'."
-    },
-    {
-      "sport": "Cycling",
-      "enabled": false,
-      "source": "Owner, 2026-11-05: 'I never wanna see cycling and gymnastics.'"
-    },
-    {
-      "sport": "Gymnastics",
-      "enabled": false,
-      "source": "Owner, 2026-11-05: 'I never wanna see cycling and gymnastics.'"
-    },
-    {
-      "sport": "Weightlifting",
-      "enabled": true,
-      "source": "Owner, 2026-10-05: 1 of the 16 supplied events is Weightlifting."
-    },
-    {
-      "sport": "Padel",
-      "enabled": true,
-      "source": "Owner, 2026-10-05: 1 of the 16 supplied events is Padel."
-    },
-    {
-      "sport": "Rugby",
-      "enabled": true,
-      "source": "Owner, 2026-11-05: 'Please add rugby to it. I want to follow that.'"
-    }
+ "_note": "WHO AND WHAT YOU FOLLOW, for the research section of the daily email. This is the one file to edit. Every entry is a thing YOU named - nothing here was inferred or invented. Edit it by hand, or double-click MANAGE_SPORTS.bat for a menu (on other systems: python3 scripts/follow_edit.py --show, then add-team / add-competition). Removing an entry removes it from the email. See docs/SPORTS_RESEARCH.md.",
+ "_rule": "Nothing is added here that the owner did not name. An empty list is correct and stays empty; the digest says so rather than guessing.",
+ "sports": [
+  {
+   "sport": "Motorsport",
+   "enabled": true,
+   "source": "Owner, 2026-12-10: Motorsport is F1, F1 esports and Trackmania only. Nothing else."
+  },
+  {
+   "sport": "Tennis",
+   "enabled": true,
+   "source": "Owner, 2026-10-12: 'For tennis, only give me results of top 5.'"
+  },
+  {
+   "sport": "Football",
+   "enabled": true,
+   "source": "Owner, 2026-10-12: 'UEFA CHAMOPIONS LEAGEU - Search'."
+  },
+  {
+   "sport": "Cycling",
+   "enabled": false,
+   "source": "Owner, 2026-11-05: 'I never wanna see cycling and gymnastics.'"
+  },
+  {
+   "sport": "Gymnastics",
+   "enabled": false,
+   "source": "Owner, 2026-11-05: 'I never wanna see cycling and gymnastics.'"
+  },
+  {
+   "sport": "Weightlifting",
+   "enabled": true,
+   "source": "Owner, 2026-10-05: 1 of the 16 supplied events is Weightlifting."
+  },
+  {
+   "sport": "Padel",
+   "enabled": true,
+   "source": "Owner, 2026-10-05: 1 of the 16 supplied events is Padel."
+  },
+  {
+   "sport": "Rugby",
+   "enabled": true,
+   "source": "Owner, 2026-11-05: 'Please add rugby to it. I want to follow that.'"
+  }
+ ],
+ "_sports_note": "THE ONE LIST THAT ADDS OR REMOVES A SPORT. Set enabled=false to mute a sport: it then disappears from the event list, the per-sport block, suggestions and the local-events matching. Muting is a switch, not a delete - the row stays so you can turn it back on. Edit it here, or double-click MANAGE_SPORTS.bat (menu items 1 and 2).",
+ "competitions": [
+  {
+   "label": "UEFA Champions League",
+   "league": "uefa.champions",
+   "teams": [],
+   "_teams_note": "EMPTY ON PURPOSE. The owner said 'UEFA i only want specific teams' but did not name them, so none are invented. Add them here, or run `python3 scripts/follow_edit.py add-team uefa.champions \"Arsenal\"` (option 3 on MANAGE_SPORTS.bat). While the list is empty the digest shows every fixture in the competition and says so. Run `python3 scripts/follow_edit.py --list-teams uefa.champions` to see the teams currently in it.",
+   "source": "Owner, 2026-10-12: 'UEFA i only want specific teams'."
+  },
+  {
+   "label": "MLS (Messi)",
+   "league": "usa.1",
+   "teams": [],
+   "standings": true,
+   "_teams_note": "Owner, 2026-11-06: 'MLS fixtures: only top 5 teams + Inter Miami if outside top 5'. top_n keeps the five clubs at the top of the fetched standings; `always` keeps Inter Miami in view even when it sits lower.",
+   "source": "Owner, 2026-11-05: 'give me all football. I want to follow messie league, international football big tournaments and then Series A. Mainly show top 5 there and just some general info as that can get very big.'",
+   "top_n": 5,
+   "always": [
+    "Inter Miami CF"
+   ]
+  }
+ ],
+ "tennis": {
+  "enabled": true,
+  "tours": [
+   "atp",
+   "wta"
   ],
-  "_sports_note": "THE ONE LIST THAT ADDS OR REMOVES A SPORT. Set enabled=false to mute a sport: it then disappears from the event list, the per-sport block, suggestions and the local-events matching. Muting is a switch, not a delete - the row stays so you can turn it back on. Edit it here, or double-click MANAGE_SPORTS.bat (menu items 1 and 2).",
-  "competitions": [
-    {
-      "label": "UEFA Champions League",
-      "league": "uefa.champions",
-      "teams": [],
-      "_teams_note": "EMPTY ON PURPOSE. The owner said 'UEFA i only want specific teams' but did not name them, so none are invented. Add them here, or run `python3 scripts/follow_edit.py add-team uefa.champions \"Arsenal\"` (option 3 on MANAGE_SPORTS.bat). While the list is empty the digest shows every fixture in the competition and says so. Run `python3 scripts/follow_edit.py --list-teams uefa.champions` to see the teams currently in it.",
-      "source": "Owner, 2026-10-12: 'UEFA i only want specific teams'."
-    },
-    {
-      "label": "MLS (Messi)",
-      "league": "usa.1",
-      "teams": [],
-      "standings": true,
-      "_teams_note": "Owner, 2026-11-06: 'MLS fixtures: only top 5 teams + Inter Miami if outside top 5'. top_n keeps the five clubs at the top of the fetched standings; `always` keeps Inter Miami in view even when it sits lower.",
-      "source": "Owner, 2026-11-05: 'give me all football. I want to follow messie league, international football big tournaments and then Series A. Mainly show top 5 there and just some general info as that can get very big.'",
-      "top_n": 5,
-      "always": [
-        "Inter Miami CF"
-      ]
-    }
-  ],
-  "tennis": {
-    "enabled": true,
-    "tours": [
-      "atp",
-      "wta"
-    ],
-    "top_n": 5,
-    "max_matches": 10,
-    "_note": "Owner, 2026-10-12: 'For tennis, only give me results of top 5. Make sure we follow any tennis the top 5 are in.' The top N is read live from the tour rankings, so it follows whoever is actually in the top 5 - it is not a fixed list of names. Only matches involving a top-N player are reported, and they are reported for whichever tournament those players are in, so a top-5 player is never missed.",
-    "source": "Owner, 2026-10-12."
-  },
-  "settings": {
-    "request_timeout_seconds": 12,
-    "total_budget_seconds": 90,
-    "_note": "total_budget_seconds stops the whole research step if the network is slow, so the email always goes out on time. The news age settings were removed with the news section on 2026-11-21."
-  },
-  "local": {
-    "city": "Wilgeheuwel, Roodepoort",
-    "enabled": true,
-    "months_ahead": 3,
-    "annual_months_ahead": 12,
-    "categories": [
-      {
-        "key": "buffet",
-        "label": "Buffets & all-you-can-eat",
-        "enabled": true,
-        "queries": [
-          "all you can eat buffet Johannesburg",
-          "buffet special Johannesburg restaurants",
-          "best buffet restaurants Joburg",
-          "Sunday buffet Johannesburg"
-        ],
-        "require_any": [
-          "buffet",
-          "all you can eat",
-          "all-you-can-eat",
-          "carvery",
-          "smorgasbord"
-        ],
-        "priority": 1,
-        "annual": false,
-        "followed_terms": [
-          "buffet",
-          "all you can eat",
-          "all-you-can-eat",
-          "carvery",
-          "smorgasbord",
-          "eat as much as you like"
-        ],
-        "two_person": {
-          "label": "For two / couples",
-          "queries": [
-            "buffet for two Johannesburg",
-            "couples all you can eat Johannesburg"
-          ]
-        },
-        "feed_categories": [],
-        "_buffer_note": "Owner, 2026-12-10: 'Restaurants & eating out is great. But i only care for buffets'. The section now keeps only buffet/all-you-can-eat/carvery listings; burgers, ribs and pizza were the previous content and are gone."
-      },
-      {
-        "key": "massage",
-        "label": "Massages & spa specials",
-        "enabled": true,
-        "queries": [
-          "massage special Johannesburg",
-          "spa special deal Johannesburg couples",
-          "couples spa Johannesburg",
-          "spa day special Joburg"
-        ],
-        "require_any": [
-          "massage",
-          "spa",
-          "pamper",
-          "wellness",
-          "beauty",
-          "treatment"
-        ],
-        "priority": 2,
-        "annual": false,
-        "followed_terms": [
-          "spa",
-          "massage"
-        ],
-        "two_person": {
-          "label": "For two / couples",
-          "queries": [
-            "couples spa Johannesburg",
-            "spa for two Johannesburg",
-            "massage for two Johannesburg"
-          ]
-        },
-        "feed_categories": [
-          "Massages",
-          "Pamper Packages",
-          "Beauty & Spa",
-          "Face & Skin",
-          "Health & Wellness",
-          "Holistic"
-        ]
-      },
-      {
-        "key": "events",
-        "label": "Great events",
-        "enabled": true,
-        "queries": [
-          "events Johannesburg upcoming",
-          "what's on Johannesburg",
-          "festivals Johannesburg 2026",
-          "things to do Johannesburg this month"
-        ],
-        "require_any": [
-          "event",
-          "festival",
-          "concert",
-          "show",
-          "market",
-          "what's on",
-          "whats on",
-          "expo",
-          "fair",
-          "race"
-        ],
-        "priority": 3,
-        "annual": true,
-        "followed_terms": [
-          "festival",
-          "concert",
-          "gig"
-        ],
-        "feed_categories": [
-          "Experiences",
-          "Lifestyle & Entertainment",
-          "Events",
-          "Family Friendly"
-        ]
-      }
-    ],
-    "_note": "What to look for near you. Set a category's enabled=false to mute it - the same switch the sport list uses. `priority` is the owner's own preference order (lower first) and is the order the digest renders; absent means configured order. `annual` marks a category whose events come round once a year: those are judged against annual_months_ahead, everything else against months_ahead. `two_person` adds the couples / for-two search the owner asked for ('nice massage sale i can take Chloe and i, same with buffets'); it is additive and never suppresses the solo results. An empty category says so rather than inventing something.",
-    "source": "Owner, 2026-11-05: 'I am in Wilgeheuwel.' and 'you should be reading pages for me and giving me best names of places to go for buffets and if they are limited etc. Also nice date night specials around me.'",
-    "place_terms": [
-      "wilgeheuwel",
-      "roodepoort",
-      "little falls",
-      "ruimsig",
-      "honeydew",
-      "northgate",
-      "randburg",
-      "fourways",
-      "krugersdorp",
-      "johannesburg",
-      "joburg",
-      "soweto",
-      "sandton",
-      "gauteng",
-      "online",
-      "nationwide",
-      "morningside",
-      "bryanston"
-    ],
-    "_read_pages_note": "The owner rejected headline-only output ('lazy to just give news headlines'). Each item now carries the venue/place name where one can be read from the page, plus any limits or conditions found on it. Where nothing can be read the item says so rather than dressing a headline up as a recommendation.",
-    "max_deals": 10,
-    "_priced_note": "Owner, 2026-11-21: 'This still expects me to parse the websites myself and not instead go through them all and find me actual real good deals!!! For now give me up to 10.' So each row now carries a real price read from Daddy's Deals / WikiDeals, its struck-through 'was' price, the venue and the link. The categories still decide which deals count. If both sites refuse the fetch the section falls back to headlines and says, in the section, that nothing in it has a price.",
-    "_online_note": "Added 2026-11-21: 'online' and 'nationwide', because a handful of the priced listings on these pages are buyable from Roodepoort and say so on the card ('Available online', 'Available Nationwide') - TEFL course, school pack. Dropping them left the section with three rows against a limit of ten. Every such row still shows the venue the page states, so nothing is presented as local when it is not.",
-    "_note_feed_categories": "Owner, 2026-11-21: 'go through them all and find me actual real good deals'. Daddy's Deals publishes 540 Johannesburg listings with a price, so each category is selected by the site's own category names rather than by words in a title. A category falls back to title matching only if no listing carries the feed category.",
-    "_note_rename": "'Buffets & all-you-can-eat' renamed to 'Restaurants & eating out' 2026-11-21: the site publishes one buffet in Johannesburg, so the old label promised a section it could not fill. The buffets that do exist still match, and real meal deals now fill it."
-  },
-  "price_watch": {
-    "enabled": true,
-    "items": [
-      {
-        "key": "xfx-swift-rx-9060-xt",
-        "label": "XFX Swift RX 9060 XT OC 16GB",
-        "enabled": true,
-        "query": "XFX Swift RX 9060 XT OC 16GB",
-        "must_match": [
-          "xfx",
-          "9060"
-        ],
-        "ref_url": "https://www.evetech.co.za/xfx-swift-rx-9060-xt-oc-16gb/best-deal/23117",
-        "must_not_match": [
-          "8gb",
-          "rx 9060 (non",
-          "9060 non"
-        ]
-      },
-      {
-        "key": "ryzen-5-9600x",
-        "label": "AMD Ryzen 5 9600X",
-        "enabled": true,
-        "query": "AMD Ryzen 5 9600X",
-        "must_match": [
-          "9600x"
-        ],
-        "ref_url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993",
-        "must_not_match": [
-          "9600 non",
-          "7600",
-          "9600x3d"
-        ]
-      },
-      {
-        "key": "kingston-fury-beast-16gb",
-        "label": "Kingston Fury Beast 16GB DDR5 5600 CL40",
-        "enabled": true,
-        "query": "Kingston Fury Beast 16GB DDR5 5600 CL40",
-        "must_match": [
-          "kingston",
-          "fury",
-          "beast",
-          "16gb"
-        ],
-        "ref_url": "https://www.evetech.co.za/kingston-fury-beast-16gb-5600mhz-ddr5-cl40-memory/best-deal/18012",
-        "capacity_gb": 16,
-        "ddr": "ddr5",
-        "speed": "5600",
-        "must_not_match": [
-          "rgb",
-          "ddr4",
-          "2x8gb",
-          "2x16gb",
-          "32gb"
-        ],
-        "featured": true
-      },
-      {
-        "key": "msi-mag-a650bn",
-        "label": "MSI MAG A650BN 650W 80+ Bronze",
-        "enabled": true,
-        "query": "MSI MAG A650BN 650W 80+ Bronze",
-        "must_match": [
-          "a650bn"
-        ],
-        "ref_url": "https://www.wootware.co.za/msi-mag-a650bn-650w-80-plus-bronze-non-modular-black-desktop-power-supply.html",
-        "must_not_match": [
-          "750w",
-          "850w",
-          "1000w"
-        ]
-      },
-      {
-        "key": "wd-blue-sn5000-1tb",
-        "label": "WD Blue SN5000 1TB NVMe",
-        "enabled": true,
-        "query": "WD Blue SN5000 1TB NVMe",
-        "must_match": [
-          "sn5000"
-        ],
-        "ref_url": "https://www.evetech.co.za/wd-blue-sn5000-1tb-m2-nvme-ssd/best-deal/22563",
-        "must_not_match": [
-          "2tb",
-          "4tb",
-          "500gb"
-        ]
-      },
-      {
-        "key": "einarex-glide-g100",
-        "label": "Einarex Glide G100 CPU Cooler",
-        "enabled": true,
-        "query": "Einarex Glide G100 CPU Cooler",
-        "must_match": [
-          "glide",
-          "g100"
-        ],
-        "ref_url": "https://www.evetech.co.za/einarex-glide-g100-white-cpu-cooler/best-deal/24589",
-        "must_not_match": [
-          "black",
-          "240mm",
-          "360mm"
-        ]
-      },
-      {
-        "key": "asus-prime-b850m-f-wifi",
-        "label": "ASUS Prime B850M-F WiFi AM5",
-        "enabled": true,
-        "query": "ASUS Prime B850M-F WiFi AM5",
-        "must_match": [
-          "b850m"
-        ],
-        "ref_url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543",
-        "must_not_match": [
-          "gigabyte",
-          "msi",
-          "asrock",
-          "biostar"
-        ]
-      },
-      {
-        "key": "cooler-master-td300-mesh",
-        "label": "Cooler Master TD300 Mesh Case",
-        "enabled": true,
-        "query": "Cooler Master TD300 Mesh Case",
-        "must_match": [
-          "td300"
-        ],
-        "ref_url": "https://www.evetech.co.za/cooler-master-td300-mesh-gaming-case/best-deal/19587",
-        "must_not_match": [
-          "td500",
-          "atx mid tower rgb"
-        ]
-      }
-    ],
-    "top_n": 3,
-    "include_used": true,
-    "_note": "Exactly the items the owner listed, with the reference page he gave for each. `ref_url` is the page he considers the product: it is fetched directly for his own cheapest-known price, and Takealot's search supplies competing offers. `top_n` is how many cheapest to show. `include_used` asks the sources for second-hand listings too. A saving is only ever the difference between two REAL listed prices, never an estimate.",
-    "source": "Owner, 2026-11-05: 'Show me top 3 cheapest you can find of exact things i need as well as highlight if any below market price. Look for new and 2nd hand please. Black friday specials would be apprecaited.'",
-    "_strict_note": "`must_not_match` and `ddr` exist because a loose match reported a cheaper DIFFERENT product as 'below market': a DDR4 3600 kit showed as 59% under a DDR5 5600 watch, and three other motherboard brands matched 'b850m'. A wrong-product price is worse than no price."
-  },
-  "removed_series": [
-    "NASCAR Cup Series",
-    "WRC",
-    "FIA WEC",
-    "IMSA WeatherTech SportsCar Championship",
-    "MotoGP"
-  ],
-  "_removed_series_note": "Series the owner does not want. Matched case-insensitively against an event's `series`. This exists because the three he removed all sit under Motorsport, which he still wants for MotoGP and F1 - a sport-level mute would have taken those with it.",
-  "no_team_suggestions": true,
-  "_no_team_suggestions_note": "Owner, 2026-11-05: 'Dont suggest football teams to follow. Weird, mainly leagues.' Suppresses the per-team football suggestion loop in follow_research.suggest().",
-  "deals": {
+  "top_n": 5,
+  "max_matches": 10,
+  "_note": "Owner, 2026-10-12: 'For tennis, only give me results of top 5. Make sure we follow any tennis the top 5 are in.' The top N is read live from the tour rankings, so it follows whoever is actually in the top 5 - it is not a fixed list of names. Only matches involving a top-N player are reported, and they are reported for whichever tournament those players are in, so a top-5 player is never missed.",
+  "source": "Owner, 2026-10-12."
+ },
+ "settings": {
+  "request_timeout_seconds": 12,
+  "total_budget_seconds": 90,
+  "_note": "total_budget_seconds stops the whole research step if the network is slow, so the email always goes out on time. The news age settings were removed with the news section on 2026-11-21."
+ },
+ "local": {
+  "city": "Wilgeheuwel, Roodepoort",
+  "enabled": true,
+  "months_ahead": 3,
+  "annual_months_ahead": 12,
+  "categories": [
+   {
+    "key": "buffet",
+    "label": "Buffets & all-you-can-eat",
     "enabled": true,
     "queries": [
-      {
-        "key": "shoes",
-        "label": "Running / gym / takkies (men + women)",
-        "terms": [
-          "running shoes sale",
-          "gym shoes sale",
-          "sneaker sale South Africa",
-          "takkies sale",
-          "netball shoes sale",
-          "trail running shoes sale"
-        ],
-        "note": "Owner, 2026-11-05: 'I gym alot, dont need best of best but would be nice to find specials'. Retailer feed added 2026-12-10 after 'None of your takelot links ever work. Please look on other sites than takelot too'",
-        "exclude": [
-          "bag",
-          "backpack",
-          "duffel",
-          "pouch",
-          "case",
-          "cover",
-          "socks",
-          "laces",
-          "insole",
-          "cleaner",
-          "shoe rack",
-          "shoe tree",
-          "kid",
-          "ball"
-        ],
-        "exclude_unless": {
-          "ball": [
-            "shoe",
-            "shoes",
-            "sneaker",
-            "sneakers",
-            "boot",
-            "boots",
-            "takkies",
-            "trainer",
-            "trainers"
-          ]
-        },
-        "_exclude_note": "'ball' is dropped unless the title also names footwear: the netball-shoe search returned a netball ball at R 420 as a 'running/gym/takkies' special.",
-        "retailer_feed": true
-      },
-      {
-        "key": "gymwear",
-        "label": "Gym clothes",
-        "terms": [
-          "training top",
-          "gym wear",
-          "running shorts",
-          "track pants",
-          "leggings sale",
-          "gym shirt"
-        ],
-        "note": "Owner, 2026-11-05: 'Nothing fancy, anything will do.'",
-        "_note": "Owner, 2026-11-21: 'The same thing with running shoes etc!!! Do better' - the old terms ('gym clothing sale South Africa') returned zero priced specials on Takealot. These six each return real discounted listings; a term that returns nothing is replaced, not left in to look busy.",
-        "retailer_feed": true
-      }
+     "all you can eat buffet Johannesburg",
+     "buffet special Johannesburg restaurants",
+     "best buffet restaurants Joburg",
+     "Sunday buffet Johannesburg"
     ],
-    "_note": "Sale watches. Owner, 2026-11-21: 'go through them all and find me actual real good deals!!! For now give me up to 10.' Each watch searches real listings and keeps only those carrying a struck-through 'was' price, so a row is always a discount the shop itself states. Biggest rand saving first. max_per_watch caps each watch.",
-    "source": "Owner, 2026-11-05: 'i want to know black Friday specials on Gta 6 ... Shoe sales ... Anywhere doing big sales ... and Monitors'.",
-    "max_per_watch": 10,
-    "_removed_note": "Removed 2026-11-21: 'gta6' and 'monitors'. Owner: 'Rmove all on gta6 plz' and 'Remove monitors please'. Every remaining watch now reports only listings that state a discount, up to ten per watch.",
-    "_retailer_note": "Owner, 2026-12-10: 'None of your takelot links ever work. Please look on other sites than takelot too'. Takealot links now carry the PLID the site routes on. The shoe watch also reads two SA running shops (runstore.co.za, thesweatshop.co.za) whose Shopify feeds publish a real was/now pair. Only shops verified to return products are listed; the ones that answered HTML or 429 were dropped rather than left in as a failure note.",
-    "_dedupe_note": "Owner, 2026-12-10: 'Dont repeat things.' A title shown under one watch is not repeated under another."
-  },
-  "no_suggest_series": [
-    "MotoGP"
-  ],
-  "_no_suggest_series_note": "Owner, 2026-11-05: 'Dont give me anything on motoGP in suggested.' These series stay in the digest (he still follows them) but are never offered as a suggestion.",
-  "_removed_competitions_note": "Removed 2026-11-21: FIFA World Cup and UEFA Euro. Owner: 'Why is international fifa world cup group A there??? How old is that? Whats the point?' Both ESPN endpoints only return the 2026 World Cup / 2024 Euro - months old - so they can never show a fixture in the window. Removed, not muted: they are not coming round inside this page's horizon. Removed now: International - FIFA World Cup, International - UEFA Euro.",
-  "_removed_note": "Removed 2026-11-21: owner said 'Just remove news'. Nothing in the digest prints a headline any more, so there is no news list to keep.",
-  "series_only": {
-    "Motorsport": [
-      "F1",
-      "F1 esports",
-      "Trackmania"
+    "require_any": [
+     "buffet",
+     "all you can eat",
+     "all-you-can-eat",
+     "carvery",
+     "smorgasbord"
+    ],
+    "priority": 1,
+    "annual": false,
+    "followed_terms": [
+     "buffet",
+     "all you can eat",
+     "all-you-can-eat",
+     "carvery",
+     "smorgasbord",
+     "eat as much as you like"
+    ],
+    "two_person": {
+     "label": "For two / couples",
+     "queries": [
+      "buffet for two Johannesburg",
+      "couples all you can eat Johannesburg"
+     ]
+    },
+    "feed_categories": [],
+    "_buffer_note": "Owner, 2026-12-10: 'Restaurants & eating out is great. But i only care for buffets'. The section now keeps only buffet/all-you-can-eat/carvery listings; burgers, ribs and pizza were the previous content and are gone."
+   },
+   {
+    "key": "massage",
+    "label": "Massages & spa specials",
+    "enabled": true,
+    "queries": [
+     "massage special Johannesburg",
+     "spa special deal Johannesburg couples",
+     "couples spa Johannesburg",
+     "spa day special Joburg"
+    ],
+    "require_any": [
+     "massage",
+     "spa",
+     "pamper",
+     "wellness",
+     "beauty",
+     "treatment"
+    ],
+    "priority": 2,
+    "annual": false,
+    "followed_terms": [
+     "spa",
+     "massage"
+    ],
+    "two_person": {
+     "label": "For two / couples",
+     "queries": [
+      "couples spa Johannesburg",
+      "spa for two Johannesburg",
+      "massage for two Johannesburg"
+     ]
+    },
+    "feed_categories": [
+     "Massages",
+     "Pamper Packages",
+     "Beauty & Spa",
+     "Face & Skin",
+     "Health & Wellness",
+     "Holistic"
     ]
-  },
-  "_series_only_note": "Owner, 2026-12-10: 'Motorsport only ever include F1 and F1 esports, trackmania. Nothing else'. An allow list, so a series nobody has thought of yet cannot slip in. MotoGP is removed with it; the MotoGP calendar is no longer read.",
-  "_f1_note": "Owner, 2026-12-10: 'Dont repeat things.' F1 races were printed twice - once by the Motorsport calendar and once by the F1 calendar - because F1 was both a Motorsport series and its own sport row. F1 now appears only under Motorsport, restricted by series_only."
+   },
+   {
+    "key": "events",
+    "label": "Great events",
+    "enabled": true,
+    "queries": [
+     "events Johannesburg upcoming",
+     "what's on Johannesburg",
+     "festivals Johannesburg 2026",
+     "things to do Johannesburg this month"
+    ],
+    "require_any": [
+     "event",
+     "festival",
+     "concert",
+     "show",
+     "market",
+     "what's on",
+     "whats on",
+     "expo",
+     "fair",
+     "race"
+    ],
+    "priority": 3,
+    "annual": true,
+    "followed_terms": [
+     "festival",
+     "concert",
+     "gig"
+    ],
+    "feed_categories": [
+     "Experiences",
+     "Lifestyle & Entertainment",
+     "Events",
+     "Family Friendly"
+    ]
+   }
+  ],
+  "_note": "What to look for near you. Set a category's enabled=false to mute it - the same switch the sport list uses. `priority` is the owner's own preference order (lower first) and is the order the digest renders; absent means configured order. `annual` marks a category whose events come round once a year: those are judged against annual_months_ahead, everything else against months_ahead. `two_person` adds the couples / for-two search the owner asked for ('nice massage sale i can take Chloe and i, same with buffets'); it is additive and never suppresses the solo results. An empty category says so rather than inventing something.",
+  "source": "Owner, 2026-11-05: 'I am in Wilgeheuwel.' and 'you should be reading pages for me and giving me best names of places to go for buffets and if they are limited etc. Also nice date night specials around me.'",
+  "place_terms": [
+   "wilgeheuwel",
+   "roodepoort",
+   "little falls",
+   "ruimsig",
+   "honeydew",
+   "northgate",
+   "randburg",
+   "fourways",
+   "krugersdorp",
+   "johannesburg",
+   "joburg",
+   "soweto",
+   "sandton",
+   "gauteng",
+   "online",
+   "nationwide",
+   "morningside",
+   "bryanston"
+  ],
+  "_read_pages_note": "The owner rejected headline-only output ('lazy to just give news headlines'). Each item now carries the venue/place name where one can be read from the page, plus any limits or conditions found on it. Where nothing can be read the item says so rather than dressing a headline up as a recommendation.",
+  "max_deals": 10,
+  "_priced_note": "Owner, 2026-11-21: 'This still expects me to parse the websites myself and not instead go through them all and find me actual real good deals!!! For now give me up to 10.' So each row now carries a real price read from Daddy's Deals / WikiDeals, its struck-through 'was' price, the venue and the link. The categories still decide which deals count. If both sites refuse the fetch the section falls back to headlines and says, in the section, that nothing in it has a price.",
+  "_online_note": "Added 2026-11-21: 'online' and 'nationwide', because a handful of the priced listings on these pages are buyable from Roodepoort and say so on the card ('Available online', 'Available Nationwide') - TEFL course, school pack. Dropping them left the section with three rows against a limit of ten. Every such row still shows the venue the page states, so nothing is presented as local when it is not.",
+  "_note_feed_categories": "Owner, 2026-11-21: 'go through them all and find me actual real good deals'. Daddy's Deals publishes 540 Johannesburg listings with a price, so each category is selected by the site's own category names rather than by words in a title. A category falls back to title matching only if no listing carries the feed category.",
+  "_note_rename": "'Buffets & all-you-can-eat' renamed to 'Restaurants & eating out' 2026-11-21: the site publishes one buffet in Johannesburg, so the old label promised a section it could not fill. The buffets that do exist still match, and real meal deals now fill it."
+ },
+ "price_watch": {
+  "enabled": true,
+  "items": [
+   {
+    "key": "xfx-swift-rx-9060-xt",
+    "label": "XFX Swift RX 9060 XT OC 16GB",
+    "enabled": true,
+    "query": "XFX Swift RX 9060 XT OC 16GB",
+    "must_match": [
+     "xfx",
+     "9060"
+    ],
+    "ref_url": "https://www.evetech.co.za/xfx-swift-rx-9060-xt-oc-16gb/best-deal/23117",
+    "must_not_match": [
+     "8gb",
+     "rx 9060 (non",
+     "9060 non"
+    ]
+   },
+   {
+    "key": "ryzen-5-9600x",
+    "label": "AMD Ryzen 5 9600X",
+    "enabled": true,
+    "query": "AMD Ryzen 5 9600X",
+    "must_match": [
+     "9600x"
+    ],
+    "ref_url": "https://www.evetech.co.za/amd-ryzen-5-9600x-processor/best-deal/20993",
+    "must_not_match": [
+     "9600 non",
+     "7600",
+     "9600x3d"
+    ]
+   },
+   {
+    "key": "kingston-fury-beast-16gb",
+    "label": "Kingston Fury Beast 16GB DDR5 5600 CL40",
+    "enabled": true,
+    "query": "Kingston Fury Beast 16GB DDR5 5600 CL40",
+    "must_match": [
+     "kingston",
+     "fury",
+     "beast",
+     "16gb"
+    ],
+    "ref_url": "https://www.evetech.co.za/kingston-fury-beast-16gb-5600mhz-ddr5-cl40-memory/best-deal/18012",
+    "capacity_gb": 16,
+    "ddr": "ddr5",
+    "speed": "5600",
+    "must_not_match": [
+     "rgb",
+     "ddr4",
+     "2x8gb",
+     "2x16gb",
+     "32gb"
+    ],
+    "featured": true
+   },
+   {
+    "key": "msi-mag-a650bn",
+    "label": "MSI MAG A650BN 650W 80+ Bronze",
+    "enabled": true,
+    "query": "MSI MAG A650BN 650W 80+ Bronze",
+    "must_match": [
+     "a650bn"
+    ],
+    "ref_url": "https://www.wootware.co.za/msi-mag-a650bn-650w-80-plus-bronze-non-modular-black-desktop-power-supply.html",
+    "must_not_match": [
+     "750w",
+     "850w",
+     "1000w"
+    ]
+   },
+   {
+    "key": "wd-blue-sn5000-1tb",
+    "label": "WD Blue SN5000 1TB NVMe",
+    "enabled": true,
+    "query": "WD Blue SN5000 1TB NVMe",
+    "must_match": [
+     "sn5000"
+    ],
+    "ref_url": "https://www.evetech.co.za/wd-blue-sn5000-1tb-m2-nvme-ssd/best-deal/22563",
+    "must_not_match": [
+     "2tb",
+     "4tb",
+     "500gb"
+    ]
+   },
+   {
+    "key": "einarex-glide-g100",
+    "label": "Einarex Glide G100 CPU Cooler",
+    "enabled": true,
+    "query": "Einarex Glide G100 CPU Cooler",
+    "must_match": [
+     "glide",
+     "g100"
+    ],
+    "ref_url": "https://www.evetech.co.za/einarex-glide-g100-white-cpu-cooler/best-deal/24589",
+    "must_not_match": [
+     "black",
+     "240mm",
+     "360mm"
+    ]
+   },
+   {
+    "key": "asus-prime-b850m-f-wifi",
+    "label": "ASUS Prime B850M-F WiFi AM5",
+    "enabled": true,
+    "query": "ASUS Prime B850M-F WiFi AM5",
+    "must_match": [
+     "b850m"
+    ],
+    "ref_url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543",
+    "must_not_match": [
+     "gigabyte",
+     "msi",
+     "asrock",
+     "biostar"
+    ]
+   },
+   {
+    "key": "cooler-master-td300-mesh",
+    "label": "Cooler Master TD300 Mesh Case",
+    "enabled": true,
+    "query": "Cooler Master TD300 Mesh Case",
+    "must_match": [
+     "td300"
+    ],
+    "ref_url": "https://www.evetech.co.za/cooler-master-td300-mesh-gaming-case/best-deal/19587",
+    "must_not_match": [
+     "td500",
+     "atx mid tower rgb"
+    ]
+   }
+  ],
+  "top_n": 3,
+  "include_used": true,
+  "_note": "Exactly the items the owner listed, with the reference page he gave for each. `ref_url` is the page he considers the product: it is fetched directly for his own cheapest-known price, and Takealot's search supplies competing offers. `top_n` is how many cheapest to show. `include_used` asks the sources for second-hand listings too. A saving is only ever the difference between two REAL listed prices, never an estimate.",
+  "source": "Owner, 2026-11-05: 'Show me top 3 cheapest you can find of exact things i need as well as highlight if any below market price. Look for new and 2nd hand please. Black friday specials would be apprecaited.'",
+  "_strict_note": "`must_not_match` and `ddr` exist because a loose match reported a cheaper DIFFERENT product as 'below market': a DDR4 3600 kit showed as 59% under a DDR5 5600 watch, and three other motherboard brands matched 'b850m'. A wrong-product price is worse than no price."
+ },
+ "removed_series": [
+  "NASCAR Cup Series",
+  "WRC",
+  "FIA WEC",
+  "IMSA WeatherTech SportsCar Championship",
+  "MotoGP"
+ ],
+ "_removed_series_note": "Series the owner does not want. Matched case-insensitively against an event's `series`. This exists because the three he removed all sit under Motorsport, which he still wants for MotoGP and F1 - a sport-level mute would have taken those with it.",
+ "no_team_suggestions": true,
+ "_no_team_suggestions_note": "Owner, 2026-11-05: 'Dont suggest football teams to follow. Weird, mainly leagues.' Suppresses the per-team football suggestion loop in follow_research.suggest().",
+ "deals": {
+  "enabled": true,
+  "queries": [
+   {
+    "key": "shoes",
+    "label": "Weightlifting & cushioned shoes (men + women)",
+    "terms": [
+     "weightlifting shoes",
+     "olympic weightlifting shoes",
+     "cushioned running shoes",
+     "max cushion running shoes",
+     "sneaker sale South Africa",
+     "running shoes sale"
+    ],
+    "note": "Owner, 2026-12-22: focus on olympic weightlifting shoes and shoes with lots of cushion; sale must be fresh, in stock, age visible, unisex clear.",
+    "exclude": [
+     "bag",
+     "backpack",
+     "duffel",
+     "pouch",
+     "case",
+     "cover",
+     "socks",
+     "laces",
+     "insole",
+     "cleaner",
+     "shoe rack",
+     "shoe tree",
+     "kid",
+     "ball"
+    ],
+    "exclude_unless": {
+     "ball": [
+      "shoe",
+      "shoes",
+      "sneaker",
+      "sneakers",
+      "boot",
+      "boots",
+      "takkies",
+      "trainer",
+      "trainers"
+     ]
+    },
+    "_exclude_note": "'ball' is dropped unless the title also names footwear: the netball-shoe search returned a netball ball at R 420 as a 'running/gym/takkies' special.",
+    "retailer_feed": true
+   },
+   {
+    "key": "clothing",
+    "label": "Clothing deals (wardrobe upgrade)",
+    "terms": [
+     "t-shirt",
+     "hoodie",
+     "jacket",
+     "jeans",
+     "polo",
+     "sweater",
+     "chinos",
+     "coat",
+     "shirt"
+    ],
+    "note": "Owner, 2026-12-22: remove gym clothes; give solid clothing deals so I can upgrade wardrobe. Any items, not just gym wear.",
+    "_note": "Owner, 2026-11-21: 'The same thing with running shoes etc!!! Do better' - the old terms ('gym clothing sale South Africa') returned zero priced specials on Takealot. These six each return real discounted listings; a term that returns nothing is replaced, not left in to look busy.",
+    "retailer_feed": true
+   }
+  ],
+  "_note": "Sale watches. Owner, 2026-11-21: 'go through them all and find me actual real good deals!!! For now give me up to 10.' Each watch searches real listings and keeps only those carrying a struck-through 'was' price, so a row is always a discount the shop itself states. Biggest rand saving first. max_per_watch caps each watch.",
+  "source": "Owner, 2026-11-05: 'i want to know black Friday specials on Gta 6 ... Shoe sales ... Anywhere doing big sales ... and Monitors'.",
+  "max_per_watch": 10,
+  "_removed_note": "Removed 2026-11-21: 'gta6' and 'monitors'. Owner: 'Rmove all on gta6 plz' and 'Remove monitors please'. Every remaining watch now reports only listings that state a discount, up to ten per watch.",
+  "_retailer_note": "Owner, 2026-12-10: 'None of your takelot links ever work. Please look on other sites than takelot too'. Takealot links now carry the PLID the site routes on. The shoe watch also reads two SA running shops (runstore.co.za, thesweatshop.co.za) whose Shopify feeds publish a real was/now pair. Only shops verified to return products are listed; the ones that answered HTML or 429 were dropped rather than left in as a failure note.",
+  "_dedupe_note": "Owner, 2026-12-10: 'Dont repeat things.' A title shown under one watch is not repeated under another."
+ },
+ "no_suggest_series": [
+  "MotoGP"
+ ],
+ "_no_suggest_series_note": "Owner, 2026-11-05: 'Dont give me anything on motoGP in suggested.' These series stay in the digest (he still follows them) but are never offered as a suggestion.",
+ "_removed_competitions_note": "Removed 2026-11-21: FIFA World Cup and UEFA Euro. Owner: 'Why is international fifa world cup group A there??? How old is that? Whats the point?' Both ESPN endpoints only return the 2026 World Cup / 2024 Euro - months old - so they can never show a fixture in the window. Removed, not muted: they are not coming round inside this page's horizon. Removed now: International - FIFA World Cup, International - UEFA Euro.",
+ "_removed_note": "Removed 2026-11-21: owner said 'Just remove news'. Nothing in the digest prints a headline any more, so there is no news list to keep.",
+ "series_only": {
+  "Motorsport": [
+   "F1",
+   "F1 esports",
+   "Trackmania"
+  ]
+ },
+ "_series_only_note": "Owner, 2026-12-10: 'Motorsport only ever include F1 and F1 esports, trackmania. Nothing else'. An allow list, so a series nobody has thought of yet cannot slip in. MotoGP is removed with it; the MotoGP calendar is no longer read.",
+ "_f1_note": "Owner, 2026-12-10: 'Dont repeat things.' F1 races were printed twice - once by the Motorsport calendar and once by the F1 calendar - because F1 was both a Motorsport series and its own sport row. F1 now appears only under Motorsport, restricted by series_only."
 }
