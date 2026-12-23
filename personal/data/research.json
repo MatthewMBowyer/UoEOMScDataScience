@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-22T09:49:38Z",
+ "recorded_at": "2026-12-23T09:32:04Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -130,8 +130,16 @@
    "sport": "Padel",
    "window_count": 0,
    "next_up": {},
-   "upcoming": [],
-   "calendar_error": "the Premier Padel calendar lists nothing inside the next 6 months",
+   "upcoming": [
+    {
+     "name": "ABU DHABI P1",
+     "start": "2027-02-15",
+     "display": "Mon 15 Feb",
+     "display_end": "Sun 21 Feb",
+     "auto": true
+    }
+   ],
+   "calendar_error": "",
    "events": []
   },
   {
@@ -295,10 +303,19 @@
    {
     "sport": "Padel",
     "source": "Premier Padel calendar",
-    "auto": false,
-    "total": 0,
-    "error": "the Premier Padel calendar lists nothing inside the next 6 months",
-    "items": []
+    "auto": true,
+    "total": 1,
+    "error": "",
+    "items": [
+     {
+      "name": "ABU DHABI P1",
+      "start": "2027-02-15",
+      "end": "2027-02-21",
+      "display": "Mon 15 Feb",
+      "display_end": "Sun 21 Feb",
+      "source": "Premier Padel calendar"
+     }
+    ]
    },
    {
     "sport": "Rugby",
@@ -339,21 +356,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Philadelphia 76ers at Charlotte Hornets",
-   "start": "2026-12-22",
-   "display": "Tue 22 Dec",
+   "next": "Toronto Raptors at Washington Wizards",
+   "start": "2026-12-23",
+   "display": "Wed 23 Dec",
    "display_end": "",
-   "count": 10,
+   "count": 3,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "New England Patriots at Kansas City Chiefs",
-   "start": "2026-12-22",
-   "display": "Tue 22 Dec",
+   "next": "Houston Texans at Philadelphia Eagles",
+   "start": "2026-12-25",
+   "display": "Fri 25 Dec",
    "display_end": "",
-   "count": 1,
+   "count": 16,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -1602,7 +1619,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 4,343",
+     "pretty": "R 4,539",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -1627,19 +1644,10 @@
      "condition": "",
      "note": "",
      "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 5,549",
-     "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
-     "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
-     "condition": "new",
-     "note": "",
-     "save": ""
     }
    ],
    "below_market": [],
-   "count": 2,
+   "count": 1,
    "error": ""
   },
   {
@@ -1721,37 +1729,10 @@
      "condition": "",
      "note": "",
      "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 4,999",
-     "title": "ASUS TUF GAMING B850M-PLUS WIFI AMD Socket AM5 ATX MOTHERBOARD",
-     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi-amd-socket-am5-atx-motherboard/PLID96906760",
-     "condition": "new",
-     "note": "",
-     "save": ""
-    },
-    {
-     "retailer": "Takealot",
-     "pretty": "R 8,309",
-     "title": "CAD TUF Gaming B850M-Plus WIFI AMD AM5 M-ATX Gaming Motherboard",
-     "url": "https://www.takealot.com/cad-tuf-gaming-b850m-plus-wifi-amd-am5-m-atx-gaming-motherboard/PLID105093947",
-     "condition": "new",
-     "note": "",
-     "save": ""
     }
    ],
-   "below_market": [
-    {
-     "title": "ASUS PRIME B850M-F WiFi AM5 B850 Micro-ATX Motherboard | Evetech",
-     "price": 3299,
-     "pretty": "R 3,299",
-     "retailer": "evetech.co.za",
-     "pct": 34,
-     "url": "https://www.evetech.co.za/asus-prime-b850m-f-wifi-am5-motherboard/best-deal/25543"
-    }
-   ],
-   "count": 3,
+   "below_market": [],
+   "count": 1,
    "error": ""
   },
   {
@@ -1783,15 +1764,6 @@
    "special_count": 10,
    "items": [
     {
-     "title": "Instapump Fury 94 Sneakers",
-     "pretty": "R 1,050",
-     "was": "R 3,499",
-     "pct": 70,
-     "saving": 2449,
-     "url": "https://www.reebok.co.za/products/instapump-fury-94-sneakers-4",
-     "on_special": true
-    },
-    {
      "title": "FloatZig X1 Shoes",
      "pretty": "R 1,600",
      "was": "R 3,999",
@@ -1807,6 +1779,15 @@
      "pct": 54,
      "saving": 2379,
      "url": "https://www.reebok.co.za/products/legacy-lifter-iii-weightlifting-shoes-2",
+     "on_special": true
+    },
+    {
+     "title": "Premier Road Ultra LTD Shoes",
+     "pretty": "R 1,980",
+     "was": "R 4,299",
+     "pct": 54,
+     "saving": 2319,
+     "url": "https://www.reebok.co.za/products/premier-road-ultra-ltd-shoes",
      "on_special": true
     },
     {
@@ -1837,12 +1818,12 @@
      "on_special": true
     },
     {
-     "title": "Half Cab Decon Shoe",
-     "pretty": "R 749",
-     "was": "R 1,899",
-     "pct": 61,
+     "title": "Hylane Shoe",
+     "pretty": "R 849",
+     "was": "R 1,999",
+     "pct": 58,
      "saving": 1150,
-     "url": "https://www.vans.co.za/products/half-cab-decon-shoe-vn000eat-6bt",
+     "url": "https://www.vans.co.za/products/hylane-shoe-vn000d1j-zbf",
      "on_special": true
     },
     {
@@ -1927,12 +1908,12 @@
      "on_special": true
     },
     {
-     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
-     "pretty": "R 296",
-     "was": "R 972",
-     "pct": 70,
-     "saving": 676,
-     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
+     "title": "FlexMotion Pants - size Small",
+     "pretty": "R 406",
+     "was": "R 1,294",
+     "pct": 69,
+     "saving": 888,
+     "url": "https://www.takealot.com/flexmotion-pants-size-small/PLID102143846",
      "on_special": true
     },
     {
@@ -1975,26 +1956,26 @@
   }
  ],
  "timing": {
-  "elapsed": "55s",
-  "elapsed_seconds": 55.49964889500001,
+  "elapsed": "1m 11s",
+  "elapsed_seconds": 71.071500166,
   "recent": [
    {
-    "seconds": 15.0,
-    "at": "2026-12-22T09:48:20Z",
+    "seconds": 8.0,
+    "at": "2026-12-23T09:30:40Z",
     "conclusion": ""
    },
    {
-    "seconds": 88.0,
-    "at": "2026-12-21T10:01:35Z",
+    "seconds": 87.0,
+    "at": "2026-12-22T09:48:20Z",
     "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "29m 11s",
+  "monthly": "26m 55s",
   "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 19.9,
-  "minutes_left": 1980.1,
+  "minutes_used": 21.2,
+  "minutes_left": 1978.8,
   "runs_measured": 2
  },
  "suggestions": {
@@ -2075,6 +2056,17 @@
      }
     ],
     "total": 2
+   },
+   {
+    "sport": "Padel",
+    "source": "Premier Padel calendar",
+    "items": [
+     {
+      "name": "ABU DHABI P1",
+      "why": "from Premier Padel calendar"
+     }
+    ],
+    "total": 1
    }
   ],
   "errors": [],
@@ -2096,21 +2088,7 @@
     "label": "Buffets & all-you-can-eat",
     "months": 3,
     "source": "Daddy's Deals + Hyperli",
-    "items": [
-     {
-      "title": "Christmas Day 3-Course Buffet at Copper Lake Breweries, Lanseria",
-      "price": "R 145",
-      "price_value": 145,
-      "was": "",
-      "pct": 0,
-      "venue": "",
-      "source": "Hyperli",
-      "link": "https://www.hyperli.com/products/christmas-day-3-course-buffet-at-copper-lake-breweries-lanseria",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     }
-    ],
+    "items": [],
     "two_person_found": 0,
     "two_person_label": "For two / couples"
    },
@@ -2533,6 +2511,6 @@
    }
   ],
   "error": "",
-  "note": "378 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "377 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
