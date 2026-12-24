@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-23T09:32:04Z",
+ "recorded_at": "2026-12-24T09:48:51Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -356,11 +356,11 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Toronto Raptors at Washington Wizards",
-   "start": "2026-12-23",
-   "display": "Wed 23 Dec",
+   "next": "Detroit Pistons at Atlanta Hawks",
+   "start": "2026-12-24",
+   "display": "Thu 24 Dec",
    "display_end": "",
-   "count": 3,
+   "count": 15,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
@@ -1791,39 +1791,39 @@
      "on_special": true
     },
     {
+     "title": "Premium Old Skool Shoes",
+     "pretty": "R 2,399",
+     "was": "R 3,999",
+     "pct": 40,
+     "saving": 1600,
+     "url": "https://www.vans.co.za/products/lx-old-skool-36-shoe-vn000e8v-fsb",
+     "on_special": true
+    },
+    {
+     "title": "Premium Classic Slip-On Shoe",
+     "pretty": "R 1,499",
+     "was": "R 2,999",
+     "pct": 50,
+     "saving": 1500,
+     "url": "https://www.vans.co.za/products/lx-classic-slip-on-98-shoe-vn000d9p-ind",
+     "on_special": true
+    },
+    {
+     "title": "Premium Authentic 44 Shoe",
+     "pretty": "R 1,449",
+     "was": "R 2,899",
+     "pct": 50,
+     "saving": 1450,
+     "url": "https://www.vans.co.za/products/lx-authentic-44-shoe-vn000d9n-wvd",
+     "on_special": true
+    },
+    {
      "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
      "pretty": "R 2,399",
      "was": "R 3,799",
      "pct": 37,
      "saving": 1400,
      "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel/PLID101105934",
-     "on_special": true
-    },
-    {
-     "title": "Ryland Ls Shoe",
-     "pretty": "R 649",
-     "was": "R 1,899",
-     "pct": 66,
-     "saving": 1250,
-     "url": "https://www.vans.co.za/products/ryland-ls-shoe-vn000d4a-ba2",
-     "on_special": true
-    },
-    {
-     "title": "Upland Mule Shoe",
-     "pretty": "R 799",
-     "was": "R 1,999",
-     "pct": 60,
-     "saving": 1200,
-     "url": "https://www.vans.co.za/products/upland-mule-shoe-vn000d7a-pnk",
-     "on_special": true
-    },
-    {
-     "title": "Hylane Shoe",
-     "pretty": "R 849",
-     "was": "R 1,999",
-     "pct": 58,
-     "saving": 1150,
-     "url": "https://www.vans.co.za/products/hylane-shoe-vn000d1j-zbf",
      "on_special": true
     },
     {
@@ -1845,12 +1845,12 @@
      "on_special": true
     },
     {
-     "title": "Crocs Ladies InMotion Pacer Sneaker",
-     "pretty": "R 699",
-     "was": "R 1,599",
-     "pct": 56,
-     "saving": 900,
-     "url": "https://www.trappers.co.za/products/fp-crocs-inmotion-pacer-sneaker",
+     "title": "Hi-Tec Ladies Salema Beach Sandal",
+     "pretty": "R 549",
+     "was": "R 649",
+     "pct": 15,
+     "saving": 100,
+     "url": "https://www.trappers.co.za/products/hi-tec-l-shoe-salema-beach-l016143",
      "on_special": true
     }
    ]
@@ -1908,12 +1908,30 @@
      "on_special": true
     },
     {
-     "title": "FlexMotion Pants - size Small",
-     "pretty": "R 406",
-     "was": "R 1,294",
-     "pct": 69,
-     "saving": 888,
-     "url": "https://www.takealot.com/flexmotion-pants-size-small/PLID102143846",
+     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
+     "pretty": "R 290",
+     "was": "R 972",
+     "pct": 70,
+     "saving": 682,
+     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
+     "on_special": true
+    },
+    {
+     "title": "Ringer Striped Knit Shirt",
+     "pretty": "R 599",
+     "was": "R 1,199",
+     "pct": 50,
+     "saving": 600,
+     "url": "https://www.vans.co.za/products/stripe-ringer-loose-ss-knit-vn000u59-h90",
+     "on_special": true
+    },
+    {
+     "title": "Pismo Knit Shirt",
+     "pretty": "R 599",
+     "was": "R 1,199",
+     "pct": 50,
+     "saving": 600,
+     "url": "https://www.vans.co.za/products/pismo-knit-ss-vn000xfm-dmv",
      "on_special": true
     },
     {
@@ -1933,36 +1951,23 @@
      "saving": 520,
      "url": "https://www.runstore.co.za/products/nnormal-trail-crop-top",
      "on_special": true
-    },
-    {
-     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
-     "pretty": "R 1,099",
-     "was": "R 1,599",
-     "pct": 31,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
-     "on_special": true
-    },
-    {
-     "title": "Asics Limited Series Metarun Split Shorts Women's - Birch",
-     "pretty": "R 1,199",
-     "was": "R 1,699",
-     "pct": 29,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-limited-series-metarun-split-shorts-womens-birch-copy",
-     "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 11s",
-  "elapsed_seconds": 71.071500166,
+  "elapsed": "1m 08s",
+  "elapsed_seconds": 68.082343384,
   "recent": [
    {
     "seconds": 8.0,
-    "at": "2026-12-23T09:30:40Z",
+    "at": "2026-12-24T09:47:32Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 91.0,
+    "at": "2026-12-23T09:30:40Z",
+    "conclusion": "success"
    },
    {
     "seconds": 87.0,
@@ -1971,12 +1976,12 @@
    }
   ],
   "recent_error": "",
-  "monthly": "26m 55s",
-  "basis": "average of the last 2 measured digest runs",
+  "monthly": "35m 08s",
+  "basis": "average of the last 3 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 21.2,
-  "minutes_left": 1978.8,
-  "runs_measured": 2
+  "minutes_used": 21.5,
+  "minutes_left": 1978.5,
+  "runs_measured": 3
  },
  "suggestions": {
   "groups": [
@@ -2228,7 +2233,7 @@
       "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 67,
+    "two_person_found": 68,
     "two_person_label": "For two / couples"
    },
    {
@@ -2511,6 +2516,6 @@
    }
   ],
   "error": "",
-  "note": "377 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "378 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
