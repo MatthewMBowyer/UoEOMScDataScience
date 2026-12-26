@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-25T09:52:19Z",
+ "recorded_at": "2026-12-26T09:24:22Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -350,27 +350,27 @@
    "start": "2027-01-16",
    "display": "Sat 16 Jan",
    "display_end": "",
-   "count": 9,
+   "count": 10,
    "add_with": "MANAGE_SPORTS.bat add MMA"
   },
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "San Antonio Spurs at New York Knicks",
-   "start": "2026-12-25",
-   "display": "Fri 25 Dec",
+   "next": "Oklahoma City Thunder at Minnesota Timberwolves",
+   "start": "2026-12-26",
+   "display": "Sat 26 Dec",
    "display_end": "",
-   "count": 5,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Green Bay Packers at Chicago Bears",
-   "start": "2026-12-25",
-   "display": "Fri 25 Dec",
+   "next": "Cincinnati Bengals at Indianapolis Colts",
+   "start": "2026-12-26",
+   "display": "Sat 26 Dec",
    "display_end": "",
-   "count": 16,
+   "count": 13,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -1827,21 +1827,21 @@
      "on_special": true
     },
     {
+     "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
+     "pretty": "R 2,199",
+     "was": "R 3,299",
+     "pct": 33,
+     "saving": 1100,
+     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
+     "on_special": true
+    },
+    {
      "title": "Saucony Men's Ride 19 Road Running Shoes",
      "pretty": "R 2,299",
      "was": "R 3,299",
      "pct": 30,
      "saving": 1000,
      "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
-     "on_special": true
-    },
-    {
-     "title": "Mens casual Takkies - Urban art brand",
-     "pretty": "R 1,028",
-     "was": "R 1,542",
-     "pct": 33,
-     "saving": 514,
-     "url": "https://www.takealot.com/mens-casual-takkies-urban-art-brand/PLID100748419",
      "on_special": true
     },
     {
@@ -1862,6 +1862,15 @@
    "error": "",
    "special_count": 10,
    "items": [
+    {
+     "title": "Smalldog High End Top Quality Active Wear",
+     "pretty": "R 829",
+     "was": "R 2,980",
+     "pct": 72,
+     "saving": 2151,
+     "url": "https://www.takealot.com/smalldog-high-end-top-quality-active-wear/PLID97992794",
+     "on_special": true
+    },
     {
      "title": "Street Sport Vector Icon Track Jacket",
      "pretty": "R 540",
@@ -1887,6 +1896,24 @@
      "pct": 51,
      "saving": 1229,
      "url": "https://www.reebok.co.za/products/rbk-b-shooting-shirt",
+     "on_special": true
+    },
+    {
+     "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
+     "pretty": "R 359",
+     "was": "R 1,249",
+     "pct": 71,
+     "saving": 890,
+     "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
+     "on_special": true
+    },
+    {
+     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
+     "pretty": "R 284",
+     "was": "R 972",
+     "pct": 71,
+     "saving": 688,
+     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
      "on_special": true
     },
     {
@@ -1924,45 +1951,23 @@
      "saving": 520,
      "url": "https://www.runstore.co.za/products/nnormal-trail-crop-top",
      "on_special": true
-    },
-    {
-     "title": "Asics Metarun Short Sleeve Top Women's - Wave Teal",
-     "pretty": "R 1,099",
-     "was": "R 1,599",
-     "pct": 31,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-metarun-short-sleeve-top-womens-wave-teal",
-     "on_special": true
-    },
-    {
-     "title": "Asics Limited Series Metarun Split Shorts Women's - Birch",
-     "pretty": "R 1,199",
-     "was": "R 1,699",
-     "pct": 29,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-limited-series-metarun-split-shorts-womens-birch-copy",
-     "on_special": true
-    },
-    {
-     "title": "Asics Metarun 5IN Shorts Men's - Oasis Green",
-     "pretty": "R 1,299",
-     "was": "R 1,799",
-     "pct": 28,
-     "saving": 500,
-     "url": "https://www.thesweatshop.co.za/products/asics-metarun-5in-shorts-mens-oasis-green",
-     "on_special": true
     }
    ]
   }
  ],
  "timing": {
-  "elapsed": "1m 13s",
-  "elapsed_seconds": 73.26376169000002,
+  "elapsed": "1m 03s",
+  "elapsed_seconds": 62.935179799,
   "recent": [
    {
     "seconds": 8.0,
-    "at": "2026-12-25T09:50:53Z",
+    "at": "2026-12-26T09:23:07Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 93.0,
+    "at": "2026-12-25T09:50:53Z",
+    "conclusion": "success"
    },
    {
     "seconds": 84.0,
@@ -1981,12 +1986,12 @@
    }
   ],
   "recent_error": "",
-  "monthly": "38m 15s",
-  "basis": "average of the last 4 measured digest runs",
+  "monthly": "41m 08s",
+  "basis": "average of the last 5 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 22.3,
-  "minutes_left": 1977.7,
-  "runs_measured": 4
+  "minutes_used": 22.1,
+  "minutes_left": 1977.9,
+  "runs_measured": 5
  },
  "suggestions": {
   "groups": [
