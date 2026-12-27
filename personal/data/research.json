@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-26T09:24:22Z",
+ "recorded_at": "2026-12-27T09:47:57Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -91,7 +91,7 @@
   },
   {
    "sport": "Football",
-   "window_count": 1,
+   "window_count": 0,
    "next_up": {},
    "upcoming": [
     {
@@ -110,13 +110,7 @@
     }
    ],
    "calendar_error": "",
-   "events": [
-    {
-     "name": "Vancouver Whitecaps 1 vs New England Revolution 0",
-     "when": "Sat 19 Dec 04:00",
-     "series": "MLS (Messi)"
-    }
-   ]
+   "events": []
   },
   {
    "sport": "Weightlifting",
@@ -340,7 +334,7 @@
    "start": "2027-01-21",
    "display": "Thu 21 Jan",
    "display_end": "Sun 24 Jan",
-   "count": 25,
+   "count": 26,
    "add_with": "MANAGE_SPORTS.bat add Golf"
   },
   {
@@ -356,21 +350,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Oklahoma City Thunder at Minnesota Timberwolves",
-   "start": "2026-12-26",
-   "display": "Sat 26 Dec",
+   "next": "Toronto Raptors at Orlando Magic",
+   "start": "2026-12-27",
+   "display": "Sun 27 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 4,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Cincinnati Bengals at Indianapolis Colts",
-   "start": "2026-12-26",
-   "display": "Sat 26 Dec",
+   "next": "Tampa Bay Buccaneers at Atlanta Falcons",
+   "start": "2026-12-27",
+   "display": "Sun 27 Dec",
    "display_end": "",
-   "count": 13,
+   "count": 11,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -400,268 +394,8 @@
    "note": "next after this window: Sat 20 Feb 03:00 - Inter Miami CF vs FC Cincinnati. Nothing else is published yet.",
    "filtered": true,
    "scope": "top 5 in the table plus Inter Miami CF",
-   "rows": [
-    {
-     "when": "2026-12-19T02:00Z",
-     "display": "Sat 19 Dec 04:00",
-     "state": "post",
-     "detail": "FT",
-     "teams": [
-      {
-       "name": "Vancouver Whitecaps",
-       "score": "1",
-       "winner": true
-      },
-      {
-       "name": "New England Revolution",
-       "score": "0",
-       "winner": false
-      }
-     ]
-    }
-   ],
-   "table": {
-    "label": "MLS (Messi)",
-    "stage": "Eastern Conference",
-    "bands": "1-7 qualifies for MLS Cup Playoffs - Round One Best-of-3 series; 8-9 qualifies for MLS Cup Playoffs - Wild Card Matches",
-    "keys": [
-     "GP",
-     "W",
-     "D",
-     "L",
-     "F",
-     "A",
-     "GD",
-     "P"
-    ],
-    "rows": [
-     {
-      "position": 1,
-      "team": "Nashville SC",
-      "stats": {
-       "GP": "34",
-       "W": "23",
-       "D": "8",
-       "L": "3",
-       "F": "71",
-       "A": "25",
-       "GD": "+46",
-       "P": "77"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 2,
-      "team": "Inter Miami CF",
-      "stats": {
-       "GP": "34",
-       "W": "16",
-       "D": "12",
-       "L": "6",
-       "F": "80",
-       "A": "59",
-       "GD": "+21",
-       "P": "60"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 3,
-      "team": "New England Revolution",
-      "stats": {
-       "GP": "34",
-       "W": "18",
-       "D": "4",
-       "L": "12",
-       "F": "55",
-       "A": "47",
-       "GD": "+8",
-       "P": "58"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 4,
-      "team": "Chicago Fire FC",
-      "stats": {
-       "GP": "34",
-       "W": "16",
-       "D": "7",
-       "L": "11",
-       "F": "64",
-       "A": "54",
-       "GD": "+10",
-       "P": "55"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 5,
-      "team": "Charlotte FC",
-      "stats": {
-       "GP": "34",
-       "W": "15",
-       "D": "9",
-       "L": "10",
-       "F": "66",
-       "A": "51",
-       "GD": "+15",
-       "P": "54"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 6,
-      "team": "Philadelphia Union",
-      "stats": {
-       "GP": "34",
-       "W": "14",
-       "D": "8",
-       "L": "12",
-       "F": "66",
-       "A": "52",
-       "GD": "+14",
-       "P": "50"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 7,
-      "team": "Columbus Crew",
-      "stats": {
-       "GP": "34",
-       "W": "14",
-       "D": "5",
-       "L": "15",
-       "F": "59",
-       "A": "52",
-       "GD": "+7",
-       "P": "47"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
-     },
-     {
-      "position": 8,
-      "team": "Orlando City SC",
-      "stats": {
-       "GP": "34",
-       "W": "13",
-       "D": "7",
-       "L": "14",
-       "F": "63",
-       "A": "78",
-       "GD": "-15",
-       "P": "46"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
-     },
-     {
-      "position": 9,
-      "team": "FC Cincinnati",
-      "stats": {
-       "GP": "34",
-       "W": "12",
-       "D": "10",
-       "L": "12",
-       "F": "67",
-       "A": "75",
-       "GD": "-8",
-       "P": "46"
-      },
-      "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
-     },
-     {
-      "position": null,
-      "team": "Red Bull New York",
-      "stats": {
-       "GP": "34",
-       "W": "12",
-       "D": "6",
-       "L": "16",
-       "F": "48",
-       "A": "62",
-       "GD": "-14",
-       "P": "42"
-      },
-      "note": ""
-     },
-     {
-      "position": null,
-      "team": "D.C. United",
-      "stats": {
-       "GP": "34",
-       "W": "7",
-       "D": "12",
-       "L": "15",
-       "F": "39",
-       "A": "61",
-       "GD": "-22",
-       "P": "33"
-      },
-      "note": ""
-     },
-     {
-      "position": null,
-      "team": "Toronto FC",
-      "stats": {
-       "GP": "34",
-       "W": "9",
-       "D": "12",
-       "L": "13",
-       "F": "52",
-       "A": "67",
-       "GD": "-15",
-       "P": "39"
-      },
-      "note": ""
-     },
-     {
-      "position": null,
-      "team": "CF Montr\u00e9al",
-      "stats": {
-       "GP": "34",
-       "W": "6",
-       "D": "8",
-       "L": "20",
-       "F": "37",
-       "A": "69",
-       "GD": "-32",
-       "P": "26"
-      },
-      "note": ""
-     },
-     {
-      "position": null,
-      "team": "New York City FC",
-      "stats": {
-       "GP": "34",
-       "W": "10",
-       "D": "12",
-       "L": "12",
-       "F": "49",
-       "A": "45",
-       "GD": "+4",
-       "P": "42"
-      },
-      "note": ""
-     },
-     {
-      "position": null,
-      "team": "Atlanta United FC",
-      "stats": {
-       "GP": "34",
-       "W": "9",
-       "D": "6",
-       "L": "19",
-       "F": "43",
-       "A": "60",
-       "GD": "-17",
-       "P": "33"
-      },
-      "note": ""
-     }
-    ]
-   }
+   "rows": [],
+   "table": null
   }
  ],
  "standings": [
@@ -1909,10 +1643,10 @@
     },
     {
      "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
-     "pretty": "R 284",
+     "pretty": "R 281",
      "was": "R 972",
      "pct": 71,
-     "saving": 688,
+     "saving": 691,
      "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
      "on_special": true
     },
@@ -1956,13 +1690,18 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 03s",
-  "elapsed_seconds": 62.935179799,
+  "elapsed": "1m 11s",
+  "elapsed_seconds": 71.21034820399996,
   "recent": [
    {
-    "seconds": 8.0,
-    "at": "2026-12-26T09:23:07Z",
+    "seconds": 9.0,
+    "at": "2026-12-27T09:46:34Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 87.0,
+    "at": "2026-12-26T09:23:07Z",
+    "conclusion": "success"
    },
    {
     "seconds": 93.0,
@@ -1978,19 +1717,14 @@
     "seconds": 91.0,
     "at": "2026-12-23T09:30:40Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 87.0,
-    "at": "2026-12-22T09:48:20Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "41m 08s",
+  "monthly": "41m 15s",
   "basis": "average of the last 5 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 22.1,
-  "minutes_left": 1977.9,
+  "minutes_used": 21.9,
+  "minutes_left": 1978.1,
   "runs_measured": 5
  },
  "suggestions": {
