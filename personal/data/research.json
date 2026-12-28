@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-27T09:47:57Z",
+ "recorded_at": "2026-12-28T10:49:49Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -350,21 +350,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Toronto Raptors at Orlando Magic",
-   "start": "2026-12-27",
-   "display": "Sun 27 Dec",
+   "next": "Portland Trail Blazers at Detroit Pistons",
+   "start": "2026-12-28",
+   "display": "Mon 28 Dec",
    "display_end": "",
-   "count": 4,
+   "count": 6,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Tampa Bay Buccaneers at Atlanta Falcons",
-   "start": "2026-12-27",
-   "display": "Sun 27 Dec",
+   "next": "Jacksonville Jaguars at Dallas Cowboys",
+   "start": "2026-12-28",
+   "display": "Mon 28 Dec",
    "display_end": "",
-   "count": 11,
+   "count": 2,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -1525,6 +1525,15 @@
      "on_special": true
     },
     {
+     "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
+     "pretty": "R 2,199",
+     "was": "R 3,799",
+     "pct": 42,
+     "saving": 1600,
+     "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel/PLID101105934",
+     "on_special": true
+    },
+    {
      "title": "Premium Old Skool Shoes",
      "pretty": "R 2,399",
      "was": "R 3,999",
@@ -1552,12 +1561,12 @@
      "on_special": true
     },
     {
-     "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
-     "pretty": "R 2,399",
-     "was": "R 3,799",
-     "pct": 37,
-     "saving": 1400,
-     "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel/PLID101105934",
+     "title": "Saucony Men's Ride 19 Road Running Shoes",
+     "pretty": "R 1,999",
+     "was": "R 3,299",
+     "pct": 39,
+     "saving": 1300,
+     "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
      "on_special": true
     },
     {
@@ -1567,15 +1576,6 @@
      "pct": 33,
      "saving": 1100,
      "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
-     "on_special": true
-    },
-    {
-     "title": "Saucony Men's Ride 19 Road Running Shoes",
-     "pretty": "R 2,299",
-     "was": "R 3,299",
-     "pct": 30,
-     "saving": 1000,
-     "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
      "on_special": true
     },
     {
@@ -1633,21 +1633,21 @@
      "on_special": true
     },
     {
+     "title": "Women High Waist Fleece Lined Leggings Black Stretchy Warm Winter S",
+     "pretty": "R 444",
+     "was": "R 1,575",
+     "pct": 72,
+     "saving": 1131,
+     "url": "https://www.takealot.com/women-high-waist-fleece-lined-leggings-black-stretchy-warm-winte/PLID103584117",
+     "on_special": true
+    },
+    {
      "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
      "pretty": "R 359",
      "was": "R 1,249",
      "pct": 71,
      "saving": 890,
      "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
-     "on_special": true
-    },
-    {
-     "title": "Women Fleece Lined Leggings High Waist Stretchy Dark Grey Size L",
-     "pretty": "R 281",
-     "was": "R 972",
-     "pct": 71,
-     "saving": 691,
-     "url": "https://www.takealot.com/women-fleece-lined-leggings-high-waist-stretchy-dark-grey-size-l/PLID103618050",
      "on_special": true
     },
     {
@@ -1690,13 +1690,23 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 11s",
-  "elapsed_seconds": 71.21034820399996,
+  "elapsed": "1m 04s",
+  "elapsed_seconds": 64.356317291,
   "recent": [
    {
-    "seconds": 9.0,
-    "at": "2026-12-27T09:46:34Z",
+    "seconds": 8.0,
+    "at": "2026-12-28T10:48:34Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 63.0,
+    "at": "2026-12-27T11:38:15Z",
+    "conclusion": "success"
+   },
+   {
+    "seconds": 101.0,
+    "at": "2026-12-27T09:46:34Z",
+    "conclusion": "success"
    },
    {
     "seconds": 87.0,
@@ -1707,25 +1717,15 @@
     "seconds": 93.0,
     "at": "2026-12-25T09:50:53Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 84.0,
-    "at": "2026-12-24T09:47:32Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 91.0,
-    "at": "2026-12-23T09:30:40Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "41m 15s",
-  "basis": "average of the last 5 measured digest runs",
+  "monthly": "42m 40s",
+  "basis": "average of the last 7 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 21.9,
-  "minutes_left": 1978.1,
-  "runs_measured": 5
+  "minutes_used": 22.3,
+  "minutes_left": 1977.7,
+  "runs_measured": 7
  },
  "suggestions": {
   "groups": [
@@ -2260,6 +2260,6 @@
    }
   ],
   "error": "",
-  "note": "378 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "380 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
