@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-28T10:49:49Z",
+ "recorded_at": "2026-12-29T10:24:57Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -95,9 +95,9 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
-     "start": "2027-01-19",
-     "display": "Tue 19 Jan 19:45",
+     "name": "Fenerbahce vs Villarreal",
+     "start": "2027-01-20",
+     "display": "Wed 20 Jan 19:45",
      "display_end": "",
      "auto": true
     },
@@ -151,7 +151,7 @@
     "sport": "Motorsport",
     "source": "ESPN Formula 1 calendar",
     "auto": true,
-    "total": 9,
+    "total": 10,
     "error": "",
     "items": [
      {
@@ -269,10 +269,10 @@
     "error": "",
     "items": [
      {
-      "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
-      "start": "2027-01-19",
-      "end": "2027-01-19",
-      "display": "Tue 19 Jan 19:45",
+      "name": "Fenerbahce vs Villarreal",
+      "start": "2027-01-20",
+      "end": "2027-01-20",
+      "display": "Wed 20 Jan 19:45",
       "display_end": "",
       "source": "from the competition's next round - the first date after this window"
      },
@@ -350,21 +350,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Portland Trail Blazers at Detroit Pistons",
-   "start": "2026-12-28",
-   "display": "Mon 28 Dec",
+   "next": "New Orleans Pelicans at Toronto Raptors",
+   "start": "2026-12-29",
+   "display": "Tue 29 Dec",
    "display_end": "",
-   "count": 6,
+   "count": 4,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Jacksonville Jaguars at Dallas Cowboys",
-   "start": "2026-12-28",
-   "display": "Mon 28 Dec",
+   "next": "New York Giants at Detroit Lions",
+   "start": "2026-12-29",
+   "display": "Tue 29 Dec",
    "display_end": "",
-   "count": 2,
+   "count": 1,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -382,7 +382,7 @@
   {
    "label": "UEFA Champions League",
    "error": "",
-   "note": "next after this window: Tue 19 Jan 19:45 - Bodo/Glimt vs Atl\u00e9tico Madrid. Nothing else is published yet.",
+   "note": "next after this window: Wed 20 Jan 19:45 - Fenerbahce vs Villarreal. Nothing else is published yet.",
    "filtered": false,
    "scope": "",
    "rows": [],
@@ -1373,7 +1373,7 @@
     {
      "retailer": "evetech.co.za",
      "pretty": "R 5,299",
-     "title": "Kingston Fury Beast 16GB 5600MHz DDR5 CL40 Desktop Memory | Evetech",
+     "title": "Kingston Fury Beast 16GB 5600MT/s DDR5 CL40 Desktop Memory | Evetech",
      "url": "https://www.evetech.co.za/kingston-fury-beast-16gb-5600mhz-ddr5-cl40-memory/best-deal/18012",
      "condition": "",
      "note": "",
@@ -1633,21 +1633,21 @@
      "on_special": true
     },
     {
-     "title": "Women High Waist Fleece Lined Leggings Black Stretchy Warm Winter S",
-     "pretty": "R 444",
-     "was": "R 1,575",
-     "pct": 72,
-     "saving": 1131,
-     "url": "https://www.takealot.com/women-high-waist-fleece-lined-leggings-black-stretchy-warm-winte/PLID103584117",
-     "on_special": true
-    },
-    {
      "title": "QYNIAL Seamless Women Workout Jumpsuit Ribbed Yoga One Piece Romper",
      "pretty": "R 359",
      "was": "R 1,249",
      "pct": 71,
      "saving": 890,
      "url": "https://www.takealot.com/qynial-seamless-women-workout-jumpsuit-ribbed-yoga-one-piece-rom/PLID101374357",
+     "on_special": true
+    },
+    {
+     "title": "Nike Men's Windrunner Lined Pants - Vast Grey/Hydrogen Blue",
+     "pretty": "R 849",
+     "was": "R 1,699",
+     "pct": 50,
+     "saving": 850,
+     "url": "https://www.takealot.com/nike-men-s-windrunner-lined-pants-vast-grey-hydrogen-blue/PLID99515671",
      "on_special": true
     },
     {
@@ -1690,13 +1690,18 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 04s",
-  "elapsed_seconds": 64.356317291,
+  "elapsed": "1m 08s",
+  "elapsed_seconds": 68.31863164999999,
   "recent": [
    {
-    "seconds": 8.0,
-    "at": "2026-12-28T10:48:34Z",
+    "seconds": 11.0,
+    "at": "2026-12-29T10:23:37Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 90.0,
+    "at": "2026-12-28T10:48:34Z",
+    "conclusion": "success"
    },
    {
     "seconds": 63.0,
@@ -1712,20 +1717,15 @@
     "seconds": 87.0,
     "at": "2026-12-26T09:23:07Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 93.0,
-    "at": "2026-12-25T09:50:53Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "42m 40s",
-  "basis": "average of the last 7 measured digest runs",
+  "monthly": "43m 55s",
+  "basis": "average of the last 8 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 22.3,
-  "minutes_left": 1977.7,
-  "runs_measured": 7
+  "minutes_used": 29.8,
+  "minutes_left": 1970.2,
+  "runs_measured": 8
  },
  "suggestions": {
   "groups": [
@@ -1758,7 +1758,7 @@
       "why": "from ESPN Formula 1 calendar"
      }
     ],
-    "total": 9
+    "total": 10
    },
    {
     "sport": "Tennis",
@@ -1796,7 +1796,7 @@
     "source": "ESPN football competitions",
     "items": [
      {
-      "name": "Bodo/Glimt vs Atl\u00e9tico Madrid",
+      "name": "Fenerbahce vs Villarreal",
       "why": "from ESPN football competitions"
      },
      {
