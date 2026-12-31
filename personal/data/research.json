@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-30T10:16:22Z",
+ "recorded_at": "2026-12-31T10:10:01Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -59,8 +59,8 @@
    "upcoming": [
     {
      "name": "Brisbane International presented by ANZ",
-     "start": "2027-01-03",
-     "display": "Sun 03 Jan",
+     "start": "2026-12-31",
+     "display": "Thu 31 Dec",
      "display_end": "Mon 11 Jan",
      "auto": true
     },
@@ -237,9 +237,9 @@
     "items": [
      {
       "name": "Brisbane International presented by ANZ",
-      "start": "2027-01-03",
+      "start": "2026-12-31",
       "end": "2027-01-11",
-      "display": "Sun 03 Jan",
+      "display": "Thu 31 Dec",
       "display_end": "Mon 11 Jan",
       "source": "ESPN Tennis calendar"
      },
@@ -366,11 +366,11 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Chicago Bulls at Atlanta Hawks",
-   "start": "2026-12-30",
-   "display": "Wed 30 Dec",
+   "next": "New Orleans Pelicans at Detroit Pistons",
+   "start": "2026-12-31",
+   "display": "Thu 31 Dec",
    "display_end": "",
-   "count": 9,
+   "count": 6,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
@@ -2085,10 +2085,19 @@
      "condition": "",
      "note": "",
      "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 6,808",
+     "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
+     "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
+     "condition": "new",
+     "note": "",
+     "save": ""
     }
    ],
    "below_market": [],
-   "count": 1,
+   "count": 2,
    "error": ""
   },
   {
@@ -2189,10 +2198,19 @@
      "condition": "",
      "note": "",
      "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 5,093",
+     "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
+     "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
+     "condition": "new",
+     "note": "",
+     "save": ""
     }
    ],
    "below_market": [],
-   "count": 1,
+   "count": 2,
    "error": ""
   },
   {
@@ -2278,30 +2296,30 @@
      "on_special": true
     },
     {
+     "title": "New Balance Women Fuelcell Rebel V5 Neutral Road Running - Burgundy",
+     "pretty": "R 1,999",
+     "was": "R 3,499",
+     "pct": 43,
+     "saving": 1500,
+     "url": "https://www.takealot.com/new-balance-women-fuelcell-rebel-v5-neutral-road-running-burgund/PLID102306566",
+     "on_special": true
+    },
+    {
+     "title": "New Balance Women Fuelcell Rebel V5 Road Running Shoes - Digital Mist",
+     "pretty": "R 1,999",
+     "was": "R 3,499",
+     "pct": 43,
+     "saving": 1500,
+     "url": "https://www.takealot.com/new-balance-women-fuelcell-rebel-v5-road-running-shoes-digital-m/PLID102306567",
+     "on_special": true
+    },
+    {
      "title": "Premium Authentic 44 Shoe",
      "pretty": "R 1,449",
      "was": "R 2,899",
      "pct": 50,
      "saving": 1450,
      "url": "https://www.vans.co.za/products/lx-authentic-44-shoe-vn000d9n-wvd",
-     "on_special": true
-    },
-    {
-     "title": "Saucony Men's Ride 19 Road Running Shoes",
-     "pretty": "R 1,999",
-     "was": "R 3,299",
-     "pct": 39,
-     "saving": 1300,
-     "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
-     "on_special": true
-    },
-    {
-     "title": "VIBRAM Mafate Speed 2 Unisex Trail Running Shoes Silver Gray",
-     "pretty": "R 2,199",
-     "was": "R 3,299",
-     "pct": 33,
-     "saving": 1100,
-     "url": "https://www.takealot.com/vibram-mafate-speed-2-unisex-trail-running-shoes-silver-gray/PLID104730420",
      "on_special": true
     },
     {
@@ -2416,13 +2434,18 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 24s",
-  "elapsed_seconds": 84.113122253,
+  "elapsed": "1m 22s",
+  "elapsed_seconds": 81.597551133,
   "recent": [
    {
     "seconds": 8.0,
-    "at": "2026-12-30T10:14:46Z",
+    "at": "2026-12-31T10:08:27Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 100.0,
+    "at": "2026-12-30T10:14:46Z",
+    "conclusion": "success"
    },
    {
     "seconds": 85.0,
@@ -2438,19 +2461,14 @@
     "seconds": 63.0,
     "at": "2026-12-27T11:38:15Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 101.0,
-    "at": "2026-12-27T09:46:34Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "43m 17s",
+  "monthly": "44m 25s",
   "basis": "average of the last 8 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 29.6,
-  "minutes_left": 1970.4,
+  "minutes_used": 29.9,
+  "minutes_left": 1970.1,
   "runs_measured": 8
  },
  "suggestions": {
@@ -2982,6 +3000,6 @@
    }
   ],
   "error": "",
-  "note": "378 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "373 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
