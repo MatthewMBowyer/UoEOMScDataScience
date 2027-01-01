@@ -66,7 +66,7 @@ NON_DELIVERED_PAGES = ["footer.html"]
 # their own nav, no shared footer and no ambient bot, and are excluded from the
 # sitemap. They must be excluded here too, or the completeness guard rejects the
 # shipped tree. Mirrors tests/verify_site.py :: PERSONAL_PAGES.
-PERSONAL_PAGES = ["sports.html", "good_hubby.html"]
+PERSONAL_PAGES = ["sports.html", "good_hubby.html", "2027.html"]
 
 # Pages that are deliberately left with NO fact pool: they carry no evidence a
 # visitor needs a fact for (a generic error stub). Recorded explicitly so the

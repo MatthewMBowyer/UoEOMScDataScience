@@ -27,6 +27,8 @@ secrets.json
 !scripts/build_personal.py
 !scripts/personal_digest.py
 !scripts/send_digest_email.py
+!scripts/tracker_targets.py
+!scripts/tracker_report.py
 !tests/verify_personal.py
 !tests/verify_gen3.py
 
