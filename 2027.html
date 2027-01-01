@@ -203,6 +203,13 @@ const TRACKER = {
     "Water (L)": "water",
     "Notes": "notes"
   },
+  "week_overrides": {
+    "2026-12-28": {
+      "crossfit": {
+        "target": 2
+      }
+    }
+  },
   "weekly": {
     "crossfit": {
       "label": "CrossFit",
@@ -506,13 +513,21 @@ function pill(text,cls){return `<span class="pill ${cls}"><span class="dot"></sp
 
 let ROWS=[];
 
+function weeklyTargets(weekStartIso){
+  const out={};
+  for(const [k,v] of Object.entries(TRACKER.weekly||{})) out[k]=Object.assign({},v);
+  const patch=(TRACKER.week_overrides||{})[weekStartIso]||{};
+  for(const [k,p] of Object.entries(patch)){ if(out[k]) Object.assign(out[k],p); }
+  return out;
+}
+
 function analyse(day){
   const wk=rowsInWeek(ROWS,day).filter(r=>r.date.getFullYear()>=TRACKER.year);
   const start=mondayOf(day); const end=new Date(start); end.setDate(end.getDate()+6);
   const daysLeft=7-((day.getDay()+6)%7);
 
   const weekly={};
-  for(const [key,m] of Object.entries(TRACKER.weekly)){
+  for(const [key,m] of Object.entries(weeklyTargets(isoOf(start)))){
     if(m.average){
       const v=avg(wk,key,m.weekdays_only);
       const n=avgCount(wk,key,m.weekdays_only);

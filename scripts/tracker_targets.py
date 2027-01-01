@@ -63,6 +63,23 @@ WEEKLY = {
               "unit": "hours avg", "average": True, "weekdays_only": True},
 }
 
+# One-off adjustments for a week that contains fewer than the full 7 days of
+# the tracker year (the 2027 sheet starts on Friday 1 Jan). Keyed by the ISO
+# date of the Monday that starts the week. Nothing else is scaled.
+WEEK_OVERRIDES = {
+    "2026-12-28": {"crossfit": {"target": 2}},
+}
+
+
+def weekly_targets(week_start_iso: str) -> dict:
+    """WEEKLY with any per-week override applied. Never mutates WEEKLY."""
+    out = {k: dict(v) for k, v in WEEKLY.items()}
+    for key, patch in WEEK_OVERRIDES.get(week_start_iso, {}).items():
+        if key in out:
+            out[key].update(patch)
+    return out
+
+
 MONTHLY = {
     "hike": {"label": "Hiking", "target": 1, "unit": ""},
     "walk": {"label": "Walking", "target": 2, "unit": ""},
@@ -118,6 +135,7 @@ def config_dict() -> dict:
         "sheet_csv_url": SHEET_CSV_URL,
         "columns": COLUMNS,
         "weekly": WEEKLY,
+        "week_overrides": WEEK_OVERRIDES,
         "monthly": MONTHLY,
         "daily": DAILY,
         "nutrition": NUTRITION,
@@ -230,7 +248,8 @@ def weekly_report(rows: list[dict], day: dt.date) -> dict:
         "days_left": max(0, 6 - day.weekday()),
         "metrics": {},
     }
-    for key, m in WEEKLY.items():
+    wk_targets = weekly_targets(start.isoformat())
+    for key, m in wk_targets.items():
         if m.get("average"):
             val = avg_metric(wk, key, weekdays_only=m.get("weekdays_only", False))
             n = len([r for r in wk if r.get(key) is not None
