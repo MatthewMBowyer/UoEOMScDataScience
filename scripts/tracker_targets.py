@@ -63,20 +63,30 @@ WEEKLY = {
               "unit": "hours avg", "average": True, "weekdays_only": True},
 }
 
-# One-off adjustments for a week that contains fewer than the full 7 days of
-# the tracker year (the 2027 sheet starts on Friday 1 Jan). Keyed by the ISO
-# date of the Monday that starts the week. Nothing else is scaled.
+# A week listed here has its own target set INSTEAD of WEEKLY: the first
+# tracker week starts on Friday 1 Jan, so it is a gentle start (CrossFit 2
+# only — no weightlifting, other activity, technical practice or sleep target).
+# Keyed by the ISO date of the Monday that starts the week.
 WEEK_OVERRIDES = {
     "2026-12-28": {"crossfit": {"target": 2}},
 }
 
 
 def weekly_targets(week_start_iso: str) -> dict:
-    """WEEKLY with any per-week override applied. Never mutates WEEKLY."""
-    out = {k: dict(v) for k, v in WEEKLY.items()}
-    for key, patch in WEEK_OVERRIDES.get(week_start_iso, {}).items():
-        if key in out:
-            out[key].update(patch)
+    """Targets for the week starting on that Monday. Never mutates WEEKLY.
+
+    An overridden week uses only the metrics named in its override entry;
+    every other week uses the full WEEKLY table.
+    """
+    override = WEEK_OVERRIDES.get(week_start_iso)
+    if override is None:
+        return {k: dict(v) for k, v in WEEKLY.items()}
+    out = {}
+    for key, patch in override.items():
+        if key in WEEKLY:
+            merged = dict(WEEKLY[key])
+            merged.update(patch)
+            out[key] = merged
     return out
 
 

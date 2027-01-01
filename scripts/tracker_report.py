@@ -91,15 +91,16 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
             "remaining": max(0, m["target"] - val),
         }
 
-    # Weekday sleep average
-    sm = wk_targets["sleep"]
-    s_val = T.avg_metric(wk, "sleep", weekdays_only=True)
-    s_n = len([r for r in wk if r.get("sleep") is not None and r["weekday"] < 5])
-    metrics["sleep"] = {
-        "label": sm["label"], "value": s_val, "target": sm["target"],
-        "min": sm["min"], "max": sm["max"], "unit": sm["unit"], "n": s_n,
-        "done": s_val is not None and sm["min"] <= s_val <= sm["max"],
-    }
+    # Weekday sleep average (absent from a week whose override drops it)
+    sm = wk_targets.get("sleep")
+    if sm:
+        s_val = T.avg_metric(wk, "sleep", weekdays_only=True)
+        s_n = len([r for r in wk if r.get("sleep") is not None and r["weekday"] < 5])
+        metrics["sleep"] = {
+            "label": sm["label"], "value": s_val, "target": sm["target"],
+            "min": sm["min"], "max": sm["max"], "unit": sm["unit"], "n": s_n,
+            "done": s_val is not None and sm["min"] <= s_val <= sm["max"],
+        }
 
     # Daily goals
     daily = {}
@@ -242,14 +243,18 @@ def render_text(a: dict, slot: str) -> str:
     lines.append("")
     lines.append("THIS WEEK - STILL TO DO")
     for key in ("crossfit", "weightlifting", "other", "technical"):
-        m = a["metrics"][key]
+        m = a["metrics"].get(key)
+        if not m:
+            continue
         if m["done"]:
             lines.append(f"  [DONE] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])}")
         else:
             lines.append(f"  [TODO] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])} "
                          f"- need {_fmt(m['remaining'])} more")
-    sm = a["metrics"]["sleep"]
-    if sm["value"] is None:
+    sm = a["metrics"].get("sleep")
+    if sm is None:
+        pass
+    elif sm["value"] is None:
         lines.append(f"  [TODO] {sm['label']}: no weekday sleep logged yet (target {sm['min']}-{sm['max']}h)")
     else:
         ok = "DONE" if sm["done"] else "TODO"
@@ -392,14 +397,18 @@ def render_html(a: dict, slot: str) -> str:
     # Still to do this week
     rows = []
     for key in ("crossfit", "weightlifting", "other", "technical"):
-        m = a["metrics"][key]
+        m = a["metrics"].get(key)
+        if not m:
+            continue
         if m["done"]:
             rows.append(_row_html(f"{m['label']} (done)", f"{_fmt(m['value'])}/{_fmt(m['target'])}", good))
         else:
             rows.append(_row_html(f"{m['label']}", f"{_fmt(m['value'])}/{_fmt(m['target'])} "
                                   f"&middot; need {_fmt(m['remaining'])}", bad))
-    sm = a["metrics"]["sleep"]
-    if sm["value"] is None:
+    sm = a["metrics"].get("sleep")
+    if sm is None:
+        pass
+    elif sm["value"] is None:
         rows.append(_row_html("Weekday sleep", f"no weekday sleep logged &middot; target {sm['min']}-{sm['max']}h", warn))
     else:
         c = good if sm["done"] else bad
