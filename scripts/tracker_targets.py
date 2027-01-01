@@ -60,12 +60,34 @@ WEEKLY = {
 }
 
 # A week listed here has its own target set INSTEAD of WEEKLY: the first
-# tracker week starts on Friday 1 Jan, so it is a gentle start (CrossFit 2
-# only — no weightlifting, other activity, technical practice or sleep target).
-# Keyed by the ISO date of the Monday that starts the week.
+# tracker week starts on Friday 1 Jan, so it is a gentle start (2 other
+# activities only — no CrossFit, weightlifting, technical practice or sleep
+# target). Keyed by the ISO date of the Monday that starts the week.
 WEEK_OVERRIDES = {
-    "2026-12-28": {"crossfit": {"target": 2}},
+    "2026-12-28": {"other": {"target": 2}},
 }
+
+
+def week_day_count(week_start_iso: str, year: int = YEAR) -> int:
+    """Days of the Mon-Sun week that fall inside the tracker year.
+
+    Week 1 (Mon 2026-12-28) only has Fri 1 to Sun 3 Jan, so 3 not 7. Every
+    other week of the year returns 7.
+    """
+    start = dt.date.fromisoformat(week_start_iso)
+    return sum(1 for i in range(7)
+               if start + dt.timedelta(days=i) >= dt.date(year, 1, 1))
+
+
+def scaled_weekly_total(metric: dict, week_start_iso: str, year: int = YEAR):
+    """A weekly nutrition total prorated to the days the week has in the year."""
+    total = metric.get("weekly_total")
+    if total is None:
+        return None
+    days = week_day_count(week_start_iso, year)
+    if days >= 7:
+        return total
+    return round(total * days / 7)
 
 
 def weekly_targets(week_start_iso: str) -> dict:
@@ -132,6 +154,116 @@ ANNUAL = {
     "grandpa_call": {"label": "Call Grandpa", "target": 24, "unit": ""},
     "gamerscore": {"label": "Gamerscore gained", "target": 15000, "unit": "pts"},
 }
+
+
+def _range_ok(m: dict, value) -> bool:
+    if value is None:
+        return False
+    lo, hi = m.get("min"), m.get("max")
+    if lo is None:
+        return value <= hi
+    return lo <= value <= hi
+
+
+def _weekly_value(wk: list[dict], key: str, m: dict):
+    if m.get("average"):
+        return avg_metric(wk, key, weekdays_only=m.get("weekdays_only", False))
+    return sum_metric(wk, key)
+
+
+def _weekly_hit(wk: list[dict], key: str, m: dict) -> bool:
+    val = _weekly_value(wk, key, m)
+    if val is None:
+        return False
+    if m.get("average"):
+        return _range_ok(m, val)
+    return val >= m["target"]
+
+
+def period_goal_history(rows: list[dict], day: dt.date) -> list[dict]:
+    """Every goal with its week-by-week / month-by-month hit history for the year.
+
+    Only periods that have started by `day` are counted. Week 1 is the 3-day
+    week (Fri 1 to Sun 3 Jan) and uses its override targets and its prorated
+    nutrition targets, so it is not judged as a 7-day week.
+    """
+    yr = year_rows(rows, day.year)
+    first = dt.date(day.year, 1, 1)
+    last = min(day, dt.date(day.year, 12, 31))
+    mondays = []
+    m = monday_of(first)
+    while m <= last:
+        mondays.append(m)
+        m += dt.timedelta(days=7)
+
+    def week_slice(monday):
+        start, end = monday, monday + dt.timedelta(days=6)
+        return [r for r in yr if start <= r["date"] <= end]
+
+    def weekly_series(key, metric, weeks):
+        hist = []
+        for monday, wk in weeks:
+            mm = weekly_targets(monday.isoformat()).get(key)
+            if mm is None:
+                continue  # this week has no target for this metric (week 1 override)
+            val = _weekly_value(wk, key, mm)
+            hist.append({"period": monday.isoformat(), "value": val,
+                         "target": mm.get("target"), "min": mm.get("min"),
+                         "max": mm.get("max"), "unit": mm["unit"],
+                         "days": week_day_count(monday.isoformat(), day.year),
+                         "hit": _weekly_hit(wk, key, mm)})
+        return hist
+
+    weeks = [(mo, week_slice(mo)) for mo in mondays]
+    goals = []
+    for key, m in WEEKLY.items():
+        hist = weekly_series(key, m, weeks)
+        if hist:
+            goals.append({"key": key, "label": m["label"], "kind": "weekly",
+                          "unit": m["unit"], "target": m["target"],
+                          "min": m.get("min"), "max": m.get("max"),
+                          "history": hist})
+    for key, m in DAILY.items():
+        hist = weekly_series(key, m, weeks)
+        if hist:
+            goals.append({"key": key, "label": m["label"], "kind": "daily",
+                          "unit": m["unit"], "target": m["target"],
+                          "history": hist})
+    for key, m in NUTRITION.items():
+        hist = []
+        for monday, wk in weeks:
+            if key == "creatine" and key in DAILY:
+                continue  # already covered by the daily goal
+            avg = avg_metric(wk, key)
+            hist.append({"period": monday.isoformat(), "value": avg,
+                         "target": m["target"], "min": m["min"], "max": m["max"],
+                         "unit": m["unit"],
+                         "days": week_day_count(monday.isoformat(), day.year),
+                         "hit": _range_ok(m, avg)})
+        goals.append({"key": key, "label": m["label"], "kind": "nutrition",
+                      "unit": m["unit"], "target": m["target"],
+                      "min": m["min"], "max": m["max"], "history": hist})
+
+    months = list(range(1, last.month + 1))
+    for key, m in MONTHLY.items():
+        hist = []
+        for mo in months:
+            mr = [r for r in yr if r["date"].month == mo and r["date"] <= last]
+            val = (avg_metric(mr, key) if m.get("average")
+                   else sum_metric(mr, key))
+            hit = val is not None and val >= m["target"]
+            hist.append({"period": f"{day.year}-{mo:02d}", "value": val,
+                         "target": m["target"], "unit": m["unit"], "hit": hit})
+        goals.append({"key": key, "label": m["label"], "kind": "monthly",
+                      "unit": m["unit"], "target": m["target"],
+                      "history": hist})
+
+    for g in goals:
+        hist = g["history"]
+        g["periods"] = len(hist)
+        g["hit"] = sum(1 for h in hist if h["hit"])
+        g["current"] = hist[-1] if hist else None
+    return goals
 
 
 def config_dict() -> dict:

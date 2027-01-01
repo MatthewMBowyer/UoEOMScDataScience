@@ -100,6 +100,9 @@ td.good{color:var(--good)} td.bad{color:var(--bad)} td.warn{color:var(--warn)}
 .banner.bad{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.08);color:#ff8fa3}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .links a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--text);background:rgba(255,255,255,.03)}
+.chartWrap{margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:14px;background:rgba(11,16,32,.5)}
+.chartHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.chart{width:100%;height:auto;display:block}
 footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
 </style>
 </head>
@@ -132,8 +135,8 @@ footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
     <div class="card">
       <h2>Today</h2>
       <div id="todayList"></div>
-      <h2 style="margin-top:14px">Body composition <span class="hint">latest non-blank measurement</span></h2>
-      <div id="bodyList"></div>
+      <h2 style="margin-top:14px">Body composition <span class="hint">this year, with goal lines</span></h2>
+      <div id="bodyCharts"></div>
     </div>
   </div>
 
@@ -143,6 +146,11 @@ footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
     <div class="tableWrap">
       <table id="nutritionTable"></table>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>How the year is going <span class="hint">every goal, hit weekly and monthly</span></h2>
+    <div id="goalOverview"></div>
   </div>
 
   <div class="grid">
@@ -200,13 +208,6 @@ const TRACKER = {
     "Muscle mass %": "muscle_mass",
     "Visceral fat": "visceral_fat"
   },
-  "week_overrides": {
-    "2026-12-28": {
-      "crossfit": {
-        "target": 2
-      }
-    }
-  },
   "weekly": {
     "crossfit": {
       "label": "CrossFit",
@@ -236,6 +237,13 @@ const TRACKER = {
       "unit": "hours avg",
       "average": true,
       "weekdays_only": true
+    }
+  },
+  "week_overrides": {
+    "2026-12-28": {
+      "other": {
+        "target": 2
+      }
     }
   },
   "monthly": {
@@ -502,6 +510,19 @@ function pill(text,cls){return `<span class="pill ${cls}"><span class="dot"></sp
 
 let ROWS=[];
 
+function weekDayCount(weekStartIso){
+  const s=parseISO(weekStartIso), ys=TRACKER.year;
+  let n=0;
+  for(let i=0;i<7;i++){ const d=new Date(s); d.setDate(d.getDate()+i); if(d.getFullYear()>=ys) n++; }
+  return n;
+}
+function scaledWeeklyTotal(m,weekStartIso){
+  const total=m.weekly_total;
+  if(total===null||total===undefined) return null;
+  const days=weekDayCount(weekStartIso);
+  return days>=7?total:Math.round(total*days/7);
+}
+
 function weeklyTargets(weekStartIso){
   const base=TRACKER.weekly||{};
   const patch=(TRACKER.week_overrides||{})[weekStartIso];
@@ -550,10 +571,17 @@ function analyse(day){
     }
     nutToday[key]={label:m.label,value:v,min:m.min,max:m.max,target:m.target,unit:m.unit,status:st};
   }
+  const daysInWeek=weekDayCount(isoOf(start));
   const nutWeek={};
   for(const [key,m] of Object.entries(TRACKER.nutrition)){
-    nutWeek[key]={label:m.label,total:sum(wk,key),avg:avg(wk,key),
-      weekly_total:m.weekly_total,min:m.min,max:m.max,target:m.target,unit:m.unit};
+    const av=avg(wk,key);
+    const wt=scaledWeeklyTotal(m,isoOf(start));
+    nutWeek[key]={label:m.label,total:sum(wk,key),avg:av,
+      weekly_total:wt,full_weekly_total:m.weekly_total,days_in_week:daysInWeek,
+      min:m.min,max:m.max,target:m.target,unit:m.unit,
+      avg_delta:av===null?null:Number((av-m.target).toFixed(1)),
+      avg_status:av===null?"none":((m.min!==null&&m.min!==undefined)
+        ?((av>=m.min&&av<=m.max)?"good":"bad"):(av<=m.max?"good":"bad"))};
   }
 
   const body={};
@@ -600,6 +628,210 @@ function analyse(day){
   return {wk,start,end,daysLeft,weekly,today,nutToday,nutWeek,body,monthly,annual,todayRow};
 }
 
+function deltaText(delta,unit){
+  if(delta===null||delta===undefined) return "-";
+  if(Math.abs(delta)<0.05) return "on target";
+  const d=fmt(Math.abs(delta))+unit;
+  return delta>0?`+${d} ahead of target`:`-${d} behind target`;
+}
+function cmdAvg(w,m){
+  const tgt=`${fmt(m.target)}${m.unit}`;
+  if(w.avg===null) return "nothing logged yet · target "+tgt;
+  return `${fmt(w.avg)}${m.unit} avg vs ${tgt} · ${deltaText(w.avg_delta,m.unit)}`;
+}
+
+function goalOverview(day){
+  const yr=day.getFullYear();
+  const yearRows=ROWS.filter(r=>r.date.getFullYear()===yr);
+  const first=new Date(yr,0,1), last=new Date(Math.min(day.getTime(),new Date(yr,11,31).getTime()));
+
+  // each week that has started, with the Monday that starts it
+  const weeks=[]; let mo=mondayOf(first);
+  while(mo<=last){
+    const st=new Date(mo), en=new Date(mo); en.setDate(en.getDate()+6);
+    weeks.push({start:isoOf(st),month:st.getMonth(),
+      rows:yearRows.filter(r=>r.date>=st&&r.date<=en)});
+    mo=new Date(mo); mo.setDate(mo.getDate()+7);
+  }
+  const months=[]; for(let mm=0;mm<=last.getMonth();mm++){
+    months.push(yearRows.filter(r=>r.date.getMonth()===mm&&r.date<=last)); }
+
+  const rowsOut=[];
+
+  // hit test for a set of rows given a target object
+  function hitOf(rows,m){
+    const vals=rows.filter(r=>r[m.key]!==null&&r[m.key]!==undefined&&(!m.weekdays_only||r.weekday<5)).map(r=>r[m.key]);
+    if(!vals.length) return null;
+    if(m.average){ const v=vals.reduce((a,b)=>a+b,0)/vals.length; return v>=m.min&&v<=m.max; }
+    if(m.rangeHits){ const v=vals.reduce((a,b)=>a+b,0)/vals.length;
+      return (m.min!==null&&m.min!==undefined)?(v>=m.min&&v<=m.max):(v<=m.max); }
+    const v=vals.reduce((a,b)=>a+b,0); return v>=m.target;
+  }
+
+  function monthHitOf(monthIdx,weeksForMetric,test){
+    // months where every elapsed week (or day) in it hit
+    let hit=0,total=0;
+    for(let mm=0;mm<=last.getMonth();mm++){
+      let all=true,any=false;
+      for(const w of weeksForMetric){
+        if(w.month!==mm) continue;
+        const r=test(w.rows);
+        if(r===null) continue;
+        any=true; if(!r) all=false;
+      }
+      if(!any) continue;
+      total++; if(all) hit++;
+    }
+    return [hit,total];
+  }
+
+  // weekly goals
+  for(const [key,m] of Object.entries(TRACKER.weekly)){
+    let hit=0,total=0,latest="-",cur=null;
+    const wkData=[];
+    for(const w of weeks){
+      const t=weeklyTargets(w.start)[key];
+      if(!t) continue;
+      const mm=Object.assign({key},m,{average:m.average,weekdays_only:m.weekdays_only});
+      const h=hitOf(w.rows,mm);
+      if(h===null) continue;
+      const vals=w.rows.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+      if(m.average){
+        const v=vals.reduce((a,b)=>a+b,0)/vals.length;
+        latest=`${fmt(v)}h avg (${t.min}-${t.max}h)`;
+        wkData.push({month:w.month,rows:w.rows}); total++;
+        if(h) hit++; cur=h;
+      } else {
+        const v=vals.reduce((a,b)=>a+b,0);
+        latest=`${fmt(v)}/${fmt(t.target)}`;
+        wkData.push({month:w.month,rows:w.rows}); total++;
+        if(h) hit++; cur=h;
+      }
+    }
+    if(!total) continue;
+    const [mhit,mtotal]=monthHitOf(0,wkData,r=>{
+      const t=weeklyTargets(isoOf(mondayOf(r[0].date)))[key]||m;
+      return hitOf(r,Object.assign({key},m));
+    });
+    rowsOut.push({label:m.label,kind:"Weekly",hit,total,mhit,mtotal,
+      latest:`${latest} · target ${m.average?`${m.min}-${m.max}h avg`:`${fmt(m.target)}${m.unit}`}`,
+      cur});
+  }
+
+  // daily goals: hit weeks = every logged day met target; hit months = every logged day met
+  for(const [key,m] of Object.entries(TRACKER.daily)){
+    let wh=0,wt=0,lhit=0,lt=0,latest="-",cur=null;
+    const wkData=[];
+    for(const w of weeks){
+      const vals=w.rows.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+      if(!vals.length) continue;
+      wt++; const ok=vals.every(v=>v>=m.target); if(ok) wh++; cur=ok;
+      latest=`${fmt(vals[vals.length-1])}${m.unit}/${fmt(m.target)}${m.unit}`;
+      wkData.push({month:w.month,rows:w.rows});
+    }
+    if(!wt) continue;
+    for(const mr of months){
+      const vals=mr.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+      if(!vals.length) continue; lt++; if(vals.every(v=>v>=m.target)) lhit++;
+    }
+    rowsOut.push({label:m.label,kind:"Daily",hit:wh,total:wt,mhit:lhit,mtotal:lt,
+      latest:`${latest} · target ${fmt(m.target)}${m.unit}`,cur});
+  }
+
+  // nutrition (excluding creatine which is already above)
+  for(const [key,m] of Object.entries(TRACKER.nutrition)){
+    if(key==="creatine") continue;
+    let wh=0,wt=0,lhit=0,lt=0,latest="-",cur=null;
+    const wkData=[];
+    for(const w of weeks){
+      const vals=w.rows.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+      if(!vals.length) continue;
+      const v=vals.reduce((a,b)=>a+b,0)/vals.length;
+      const ok=(m.min!==null&&m.min!==undefined)?(v>=m.min&&v<=m.max):(v<=m.max);
+      wt++; if(ok) wh++; cur=ok;
+      latest=`${fmt(v)}${m.unit} avg`;
+      wkData.push({month:w.month,rows:w.rows});
+    }
+    if(!wt) continue;
+    for(const mr of months){
+      const vals=mr.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+      if(!vals.length) continue;
+      const v=vals.reduce((a,b)=>a+b,0)/vals.length;
+      const ok=(m.min!==null&&m.min!==undefined)?(v>=m.min&&v<=m.max):(v<=m.max);
+      lt++; if(ok) lhit++;
+    }
+    rowsOut.push({label:m.label,kind:"Nutrition",hit:wh,total:wt,mhit:lhit,mtotal:lt,
+      latest:`${latest} · target ${fmt(m.target)}${m.unit}`,cur});
+  }
+
+  // monthly goals
+  for(const [key,m] of Object.entries(TRACKER.monthly)){
+    let lhit=0,lt=0,latest="-",cur=null;
+    for(const mr of months){
+      const vals=mr.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+      lt++;
+      if(!vals.length){ continue; }
+      const v=m.average?(vals.reduce((a,b)=>a+b,0)/vals.length):vals.reduce((a,b)=>a+b,0);
+      const ok=v>=m.target; if(ok) lhit++; cur=ok;
+      latest=`${fmt(v)}/${fmt(m.target)}`;
+    }
+    if(!lt) continue;
+    rowsOut.push({label:m.label,kind:"Monthly",mhit:lhit,mtotal:lt,
+      latest:`${latest} · target ${fmt(m.target)}${m.unit}`,cur});
+  }
+
+  const html=rowsOut.map(r=>{
+    const pills=[];
+    if(r.total){ const c=r.hit>=r.total?"good":(r.hit===0?"bad":"warn");
+      pills.push(pill(`weekly ${r.hit}/${r.total}`,c)); }
+    if(r.mtotal){ const c=r.mhit>=r.mtotal?"good":(r.mhit===0?"bad":"warn");
+      pills.push(pill(`monthly ${r.mhit}/${r.mtotal}`,c)); }
+    return `<div class="metric">
+      <div class="lbl">${r.label} <span class="small muted">· ${r.kind}</span>
+        <div class="small muted">latest ${r.latest}</div></div>
+      <div class="r">${pills.join("")}</div></div>`;
+  }).join("");
+  return html;
+}
+
+function lineChart(points,key,goal,year,unit,mode){
+  const W=520,H=150,L=38,R=10,T=10,B=22;
+  const x0=new Date(year,0,1).getTime(), x1=new Date(year,11,31).getTime();
+  const vals=points.map(p=>p[key]);
+  let lo=Math.min(...(vals.length?vals:[]),goal), hi=Math.max(...(vals.length?vals:[]),goal);
+  if(!isFinite(lo)){ lo=goal-10; hi=goal+10; }
+  const pad=(hi-lo)*0.15||5; lo-=pad; hi+=pad;
+  const xs=t=>L+((t-x0)/(x1-x0))*(W-L-R);
+  const ys=v=>T+(1-((v-lo)/(hi-lo)))*(H-T-B);
+  const parts=[];
+  // monatly gridlines
+  for(let m=0;m<12;m++){
+    const gx=xs(new Date(year,m,1).getTime());
+    parts.push(`<line x1="${gx.toFixed(1)}" y1="${T}" x2="${gx.toFixed(1)}" y2="${H-B}" stroke="rgba(255,255,255,.06)"/>`);
+    parts.push(`<text x="${gx.toFixed(1)}" y="${H-6}" fill="#A9B2D6" font-size="9" text-anchor="middle">${"JFMAMJJASOND"[m]}</text>`);
+  }
+  // goal line
+  const gy=ys(goal);
+  parts.push(`<line x1="${L}" y1="${gy.toFixed(1)}" x2="${W-R}" y2="${gy.toFixed(1)}" stroke="#f7c948" stroke-width="1.5" stroke-dasharray="6 4"/>`);
+  parts.push(`<text x="${W-R}" y="${(gy-4).toFixed(1)}" fill="#f7c948" font-size="9" text-anchor="end">goal ${fmt(goal)}${unit}</text>`);
+  // y labels
+  parts.push(`<text x="2" y="${(ys(hi-pad)+3).toFixed(1)}" fill="#A9B2D6" font-size="9">${fmt(hi-pad,1)}</text>`);
+  parts.push(`<text x="2" y="${(ys(lo+pad)+3).toFixed(1)}" fill="#A9B2D6" font-size="9">${fmt(lo+pad,1)}</text>`);
+  // data
+  if(points.length){
+    const d=points.map(p=>`${xs(p.date.getTime()).toFixed(1)},${ys(p[key]).toFixed(1)}`).join(" ");
+    if(points.length>1){
+      parts.push(`<polyline fill="none" stroke="#22d3ee" stroke-width="2" points="${d}"/>`);
+    }
+    for(const p of points){
+      parts.push(`<circle cx="${xs(p.date.getTime()).toFixed(1)}" cy="${ys(p[key]).toFixed(1)}" r="3" fill="#22d3ee"/>`);
+    }
+  } else {
+    parts.push(`<text x="${W/2}" y="${H/2}" fill="#A9B2D6" font-size="11" text-anchor="middle">no measurements yet</text>`);
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${key} over ${year}">${parts.join("")}</svg>`;
+}
+
 function render(){
   const picker=document.getElementById("dayPicker");
   const day=parseISO(picker.value||isoOf(todayLocal()));
@@ -629,12 +861,11 @@ function render(){
     if(d.value===null) alerts.push(`<div class="banner"><b>${d.label}</b> not logged today (target ${fmt(d.target)}${d.unit})</div>`);
     else if(!d.done) alerts.push(`<div class="banner"><b>${d.label}</b> ${fmt(d.value)}${d.unit} is under target ${fmt(d.target)}${d.unit}</div>`);
   }
-  for(const key of Object.keys(a.nutToday)){
-    const n=a.nutToday[key];
-    if(n.value!==null&&n.status==="bad"){
-      const rng=(n.min!==null&&n.min!==undefined)?`${fmt(n.min)}-${fmt(n.max)}`:`<= ${fmt(n.max)}`;
-      alerts.push(`<div class="banner bad"><b>${n.label}</b> ${fmt(n.value)}${n.unit} is out of range ${rng}${n.unit}</div>`);
-    }
+  // Only protein is nagged daily; the rest lives in the nutrition table.
+  const pn=a.nutToday.protein;
+  if(pn&&pn.value!==null&&pn.status==="bad"){
+    const rng=(pn.min!==null&&pn.min!==undefined)?`${fmt(pn.min)}-${fmt(pn.max)}`:`<= ${fmt(pn.max)}`;
+    alerts.push(`<div class="banner bad"><b>Protein</b> ${fmt(pn.value)}${pn.unit} is out of range ${rng}${pn.unit}</div>`);
   }
   document.getElementById("alerts").innerHTML=alerts.join("");
 
@@ -699,36 +930,48 @@ function render(){
   }
   document.getElementById("todayList").innerHTML=tl.join("");
 
-  // Body list
-  const bl=[];
-  for(const key of Object.keys(a.body)){
+  // Body composition: 3 separate line graphs over the year with goal lines
+  const bc=[];
+  for(const key of Object.keys(TRACKER.body)){
+    const m=TRACKER.body[key];
     const b=a.body[key];
-    const goal=(b.min!==null&&b.min!==undefined)?`above ${b.min}${b.unit}`:`below ${b.max}${b.unit}`;
+    const goal=(m.min!==null&&m.min!==undefined)?m.min:m.max;
+    const goalTxt=(m.min!==null&&m.min!==undefined)?`goal above ${m.min}${m.unit}`:`goal below ${m.max}${m.unit}`;
+    const pts=ROWS.filter(r=>r.date.getFullYear()===day.getFullYear()&&r[key]!==null&&r[key]!==undefined);
     const cls=b.value===null?"none":(b.status==="good"?"good":"bad");
-    bl.push(`<div class="metric">
-      <div class="lbl">${b.label}<div class="small muted">${b.value===null?"no measurement yet":fmt(b.value)+b.unit+" on "+b.iso} · goal ${goal}</div></div>
-      <div class="r">${pill(b.value===null?"no data":(b.status==="good"?"good":"out"),cls)}</div></div>`);
+    bc.push(`<div class="chartWrap">
+      <div class="chartHead"><div><b>${m.label}</b>
+        <span class="small muted"> · ${b.value===null?"no measurement yet":fmt(b.value)+m.unit+" on "+b.iso} · ${goalTxt}</span></div>
+        <div class="r">${pill(b.value===null?"no data":(b.status==="good"?"good":"out"),cls)}</div></div>
+      ${lineChart(pts,key,goal,day.getFullYear(),m.unit,b.mode||m.mode)}
+    </div>`);
   }
-  document.getElementById("bodyList").innerHTML=bl.join("");
+  document.getElementById("bodyCharts").innerHTML=bc.join("");
+
+  // Year overview: every goal, weekly + monthly hit rate
+  const ov=goalOverview(day);
+  document.getElementById("goalOverview").innerHTML=ov;
 
   // Nutrition table
   const nt=[];
-  nt.push(`<thead><tr><th>Metric</th><th>Today</th><th>Daily range</th><th>Daily target</th><th>Week total</th><th>Weekly target</th><th>Week avg</th></tr></thead><tbody>`);
+  const wkLabel=a.nutWeek.calories.days_in_week<7?`Weekly target (${a.nutWeek.calories.days_in_week}-day week)`:"Weekly target";
+  nt.push(`<thead><tr><th>Metric</th><th>Today</th><th>Daily range</th><th>Daily target</th><th>Week total</th><th>${wkLabel}</th><th>Week avg</th><th>vs target</th></tr></thead><tbody>`);
   for(const key of Object.keys(TRACKER.nutrition)){
     const m=TRACKER.nutrition[key];
     const t=a.nutToday[key];
     const w=a.nutWeek[key];
     const rng=(m.min!==null&&m.min!==undefined)?`${fmt(m.min)}-${fmt(m.max)}`:`<= ${fmt(m.max)}`;
     const todayCls=t.value===null?"muted":(t.status==="good"?"good":"bad");
-    const weekCls=(w.total===null)?"muted":(w.total>=m.weekly_total?"good":(w.total<w.weekly_total*0.7?"bad":"warn"));
+    const weekCls=w.avg_status==="none"?"muted":(w.avg_status==="good"?"good":"bad");
     nt.push(`<tr>
       <td>${m.label}</td>
       <td class="${todayCls}">${t.value===null?"not logged":fmt(t.value)+m.unit}</td>
       <td>${rng}${m.unit}</td>
       <td>${fmt(m.target)}${m.unit}</td>
       <td class="${weekCls}">${w.total===null?"-":fmt(w.total)+m.unit}</td>
-      <td>${fmt(m.weekly_total)}${m.unit}</td>
-      <td>${w.avg===null?"-":fmt(w.avg)+m.unit}</td>
+      <td>${fmt(w.weekly_total)}${m.unit}</td>
+      <td class="${weekCls}">${w.avg===null?"-":fmt(w.avg)+m.unit}</td>
+      <td class="${weekCls}">${w.avg_delta===null?"-":deltaText(w.avg_delta,m.unit)}</td>
     </tr>`);
   }
   nt.push("</tbody>");
@@ -738,12 +981,12 @@ function render(){
   const statCards=[];
   for(const key of Object.keys(TRACKER.nutrition)){
     const m=TRACKER.nutrition[key]; const w=a.nutWeek[key];
-    const left=w.total===null?m.weekly_total:Math.max(0,m.weekly_total-w.total);
-    const cls=w.total===null?"warn":(left===0?"good":"bad");
-    const p=pct(w.total||0,m.weekly_total);
+    const left=w.total===null?w.weekly_total:Math.max(0,w.weekly_total-w.total);
+    const cls=w.avg_status==="none"?"warn":(w.avg_status==="good"?"good":"bad");
+    const p=pct(w.total||0,w.weekly_total);
     statCards.push(`<div class="stat"><div class="k">${m.label}</div>
-      <div class="v">${w.total===null?"-":fmt(w.total)}<span class="muted small">/${fmt(m.weekly_total)}${m.unit}</span></div>
-      <div class="s">${left===0?"weekly target met":fmt(left)+m.unit+" left this week"}</div>
+      <div class="v">${w.total===null?"-":fmt(w.total)}<span class="muted small">/${fmt(w.weekly_total)}${m.unit}</span></div>
+      <div class="s">${w.avg===null?"nothing logged yet":cmdAvg(w,m)}</div>
       <div class="bar ${cls}"><div style="width:${p}%"></div></div></div>`);
   }
   document.getElementById("nutritionStats").innerHTML=statCards.join("");

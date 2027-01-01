@@ -134,12 +134,28 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
         return out
 
     today_row = next((r for r in rows if r["date"] == day), None)
+    days_in_week = T.week_day_count(start.isoformat(), day.year)
     week_nutrition = {}
     for k, m in T.NUTRITION.items():
         vals_week = [r.get(k) for r in wk if r.get(k) is not None]
+        avg_val = T.avg_metric(wk, k)
+        week_target = T.scaled_weekly_total(m, start.isoformat(), day.year)
+        total = sum(vals_week) if vals_week else None
+        delta = None if avg_val is None else round(avg_val - m["target"], 1)
+        if avg_val is None:
+            status = "none"
+        elif m["min"] is not None:
+            status = "good" if m["min"] <= avg_val <= m["max"] else "bad"
+        else:
+            status = "good" if avg_val <= m["max"] else "bad"
         week_nutrition[k] = {
-            "label": m["label"], "week_total": sum(vals_week) if vals_week else None,
-            "weekly_total": m["weekly_total"], "week_avg": T.avg_metric(wk, k),
+            "label": m["label"], "week_total": total,
+            "weekly_total": week_target,
+            "full_weekly_total": m["weekly_total"],
+            "days_in_week": days_in_week,
+            "week_avg": avg_val,
+            "avg_delta": delta,
+            "avg_status": status,
             "min": m["min"], "max": m["max"], "target": m["target"],
             "unit": m["unit"],
         }
@@ -223,6 +239,8 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
         "today_nutrition": day_nutrition(today_row),
         "week_nutrition": week_nutrition,
         "body": body, "monthly": monthly, "annual": annual,
+        "goals": T.period_goal_history(rows, day),
+        "days_in_week": days_in_week,
         "week_daily": week_daily, "missed_days": missed_days,
     }
 
@@ -230,94 +248,63 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
 # ---------------------------------------------------------------------------
 # Plain text
 # ---------------------------------------------------------------------------
+def _delta_text(delta, unit):
+    if delta is None:
+        return ""
+    if abs(delta) < 0.05:
+        return "on target"
+    return f"{'+' if delta > 0 else '-'}{_fmt(abs(delta))}{unit} {'ahead of' if delta > 0 else 'behind'} target"
+
+
 def render_text(a: dict, slot: str) -> str:
     day = a["day"]
     lines = []
     lines.append(f"2027 GOALS - {DAYS[day.weekday()]} {day.isoformat()} ({slot})")
+    days_in_week = a.get("days_in_week", 7)
+    week_note = f" ({days_in_week}-day week)" if days_in_week < 7 else ""
     lines.append(
-        f"Week {a['week_start'].isoformat()} to {a['week_end'].isoformat()} - "
+        f"Week {a['week_start'].isoformat()} to {a['week_end'].isoformat()}{week_note} - "
         f"{a['days_remaining']} day(s) left including today.")
     lines.append("")
-    lines.append("THIS WEEK - STILL TO DO")
+
+    lines.append("STILL TO DO THIS WEEK")
+    pending = []
     for key in ("crossfit", "weightlifting", "other", "technical"):
         m = a["metrics"].get(key)
-        if not m:
-            continue
-        if m["done"]:
-            lines.append(f"  [DONE] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])}")
-        else:
-            lines.append(f"  [TODO] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])} "
-                         f"- need {_fmt(m['remaining'])} more")
+        if m and not m["done"]:
+            pending.append(f"  [TODO] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])} "
+                           f"- need {_fmt(m['remaining'])} more")
     sm = a["metrics"].get("sleep")
-    if sm is None:
-        pass
-    elif sm["value"] is None:
-        lines.append(f"  [TODO] {sm['label']}: no weekday sleep logged yet (target {sm['min']}-{sm['max']}h)")
-    else:
-        ok = "DONE" if sm["done"] else "TODO"
-        lines.append(f"  [{ok}] {sm['label']}: {_fmt(sm['value'])}h avg "
-                     f"({sm['n']} weekday(s)) - target {sm['min']}-{sm['max']}h")
-    if a["missed_days"]:
-        lines.append(f"  Missing (no entries): {', '.join(a['missed_days'])}")
-    lines.append("")
-
-    lines.append("TODAY")
-    for key in ("creatine",):
-        d = a["daily"][key]
-        val = d["today"]
-        if val is None:
-            lines.append(f"  [TODO] {d['label']}: nothing logged yet - target {_fmt(d['target'])}{d['unit']}")
+    if sm and not sm["done"]:
+        if sm["value"] is None:
+            pending.append(f"  [TODO] {sm['label']}: no weekday sleep logged yet "
+                           f"(target {sm['min']}-{sm['max']}h)")
         else:
-            ok = "DONE" if d["done_today"] else "TODO"
-            lines.append(f"  [{ok}] {d['label']}: {_fmt(val)}{d['unit']} "
-                         f"(target {_fmt(d['target'])}{d['unit']})")
+            pending.append(f"  [TODO] {sm['label']}: {_fmt(sm['value'])}h avg "
+                           f"({sm['n']} weekday(s)) - target {sm['min']}-{sm['max']}h")
+    for key, d in a["daily"].items():
+        if d["today"] is None:
+            pending.append(f"  [TODO] {d['label']} today: not logged yet "
+                           f"- target {_fmt(d['target'])}{d['unit']}")
+        elif not d["done_today"]:
+            pending.append(f"  [TODO] {d['label']} today: {_fmt(d['today'])}{d['unit']} "
+                           f"/ {_fmt(d['target'])}{d['unit']}")
+    lines.extend(pending or ["  Nothing left - all weekly targets met."])
     lines.append("")
 
-    lines.append("NUTRITION TODAY")
-    for k in T.NUTRITION:
-        n = a["today_nutrition"].get(k, {})
-        if not n:
-            continue
-        v = n.get("value")
-        rng = _range(n)
-        if v is None:
-            lines.append(f"  [--] {n['label']}: not logged (range {rng}, target {_fmt(n['target'])}{n['unit']})")
-        else:
-            tag = "OK" if n["status"] == "good" else "OUT"
-            lines.append(f"  [{tag}] {n['label']}: {_fmt(v)}{n['unit']} "
-                         f"(range {rng}, target {_fmt(n['target'])})")
-    lines.append("")
-
-    lines.append("NUTRITION - THIS WEEK")
+    lines.append("NUTRITION - THIS WEEK (average vs daily target)")
     for k, n in a["week_nutrition"].items():
-        if n["week_total"] is None:
-            lines.append(f"  {n['label']}: nothing logged yet (weekly target {_fmt(n['weekly_total'])}{n['unit']})")
+        avg = n["week_avg"]
+        if avg is None:
+            lines.append(f"  [--] {n['label']}: nothing logged yet "
+                         f"(target {_fmt(n['target'])}{n['unit']})")
         else:
-            left = max(0, n["weekly_total"] - n["week_total"])
-            lines.append(f"  {n['label']}: {_fmt(n['week_total'])}/{_fmt(n['weekly_total'])}{n['unit']} vs weekly target"
-                         + (f", {_fmt(left)} to go" if left else ", target met"))
-    lines.append("")
-
-    lines.append("BODY COMPOSITION (latest non-blank)")
-    for k, b in a["body"].items():
-        if b["value"] is None:
-            goal = (f"below {b['max']}{b['unit']}" if b.get("max") is not None
-                    else f"above {b['min']}{b['unit']}")
-            lines.append(f"  [--] {b['label']}: no measurement yet ({goal})")
-        else:
-            goal = (f"below {b['max']}{b['unit']}" if b.get("max") is not None
-                    else f"above {b['min']}{b['unit']}")
-            tag = "OK" if b["status"] == "good" else "OUT"
-            lines.append(f"  [{tag}] {b['label']}: {_fmt(b['value'])}{b['unit']} on {b['iso']} ({goal})")
-    lines.append("")
-
-    lines.append(f"MONTHLY ({day.strftime('%B %Y')})")
-    for k, m in a["monthly"].items():
-        if m["done"]:
-            lines.append(f"  [DONE] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])}")
-        else:
-            lines.append(f"  [TODO] {m['label']}: {_fmt(m['value'])}/{_fmt(m['target'])} "
-                         f"- need {_fmt(m['remaining'])} more")
+            tag = "OK" if n["avg_status"] == "good" else "OUT"
+            total_txt = (f" \u00b7 {_fmt(n['week_total'])}/{_fmt(n['weekly_total'])}{n['unit']} this week"
+                         if n["week_total"] is not None else "")
+            lines.append(f"  [{tag}] {n['label']}: {_fmt(avg)}{n['unit']} avg "
+                         f"vs {_fmt(n['target'])}{n['unit']} "
+                         f"({_delta_text(n['avg_delta'], n['unit'])}){total_txt}")
     lines.append("")
 
     year_start = dt.date(day.year, 1, 1)
@@ -359,7 +346,7 @@ def _row_html(label, right, color):
         '<tr>'
         f'<td style="padding:5px 0;color:#e9eeff;font-size:14px">{html.escape(label)}</td>'
         f'<td style="padding:5px 0;text-align:right;font-size:14px;font-weight:600;'
-        f'color:{color}">{html.escape(right)}</td>'
+        f'color:{color}">{right}</td>'
         '</tr>'
     )
 
@@ -377,6 +364,8 @@ def render_html(a: dict, slot: str) -> str:
     day = a["day"]
     good, bad, warn = "#28d17c", "#ff4d6d", "#f7c948"
     parts = []
+    days_in_week = a.get("days_in_week", 7)
+    week_note = f" ({days_in_week}-day week)" if days_in_week < 7 else ""
     parts.append(
         '<div style="font-family:Segoe UI,Roboto,Arial,sans-serif;max-width:640px;margin:0 auto;'
         'background:#070a12;padding:18px;color:#e9eeff">'
@@ -384,94 +373,47 @@ def render_html(a: dict, slot: str) -> str:
         f'2027 goals &middot; {slot}</div>'
         f'<h1 style="margin:4px 0 2px;font-size:22px">{DAYS[day.weekday()]} {day.isoformat()}</h1>'
         f'<div style="color:#a9b2d6;font-size:13px">Week {a["week_start"].isoformat()} to '
-        f'{a["week_end"].isoformat()} &middot; {a["days_remaining"]} day(s) left including today</div>'
+        f'{a["week_end"].isoformat()}{week_note} &middot; {a["days_remaining"]} day(s) left including today</div>'
     )
 
-    # Still to do this week
+    # Still to do this week: only what is left
     rows = []
     for key in ("crossfit", "weightlifting", "other", "technical"):
         m = a["metrics"].get(key)
-        if not m:
-            continue
-        if m["done"]:
-            rows.append(_row_html(f"{m['label']} (done)", f"{_fmt(m['value'])}/{_fmt(m['target'])}", good))
-        else:
+        if m and not m["done"]:
             rows.append(_row_html(f"{m['label']}", f"{_fmt(m['value'])}/{_fmt(m['target'])} "
-                                  f"&middot; need {_fmt(m['remaining'])}", bad))
+                                  f"&middot; need {_fmt(m['remaining'])} more", bad))
     sm = a["metrics"].get("sleep")
-    if sm is None:
-        pass
-    elif sm["value"] is None:
-        rows.append(_row_html("Weekday sleep", f"no weekday sleep logged &middot; target {sm['min']}-{sm['max']}h", warn))
-    else:
-        c = good if sm["done"] else bad
-        rows.append(_row_html(f"Weekday sleep avg ({sm['n']} weekday(s))",
-                              f"{_fmt(sm['value'])}h &middot; target {sm['min']}-{sm['max']}h", c))
-    if a["missed_days"]:
-        rows.append(_row_html("Missing (no entries)", ", ".join(a["missed_days"]), warn))
-    parts.append(_card("This week - still to do", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
-
-    # Today
-    rows = []
-    for key in ("creatine",):
-        d = a["daily"][key]
-        v = d["today"]
-        if v is None:
-            rows.append(_row_html(d["label"], f"not logged &middot; target {_fmt(d['target'])}{d['unit']}", warn))
+    if sm and not sm["done"]:
+        if sm["value"] is None:
+            rows.append(_row_html("Weekday sleep", f"no weekday sleep logged &middot; target {sm['min']}-{sm['max']}h", warn))
         else:
-            c = good if d["done_today"] else bad
-            rows.append(_row_html(d["label"], f"{_fmt(v)}{d['unit']} / {_fmt(d['target'])}{d['unit']}", c))
-    parts.append(_card("Today", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
+            rows.append(_row_html(f"Weekday sleep avg ({sm['n']} weekday(s))",
+                                  f"{_fmt(sm['value'])}h &middot; target {sm['min']}-{sm['max']}h", bad))
+    d = a["daily"].get("creatine")
+    if d is not None:
+        if d["today"] is None:
+            rows.append(_row_html("Creatine today", f"not logged &middot; target {_fmt(d['target'])}{d['unit']}", warn))
+        elif not d["done_today"]:
+            rows.append(_row_html("Creatine today", f"{_fmt(d['today'])}{d['unit']} / {_fmt(d['target'])}{d['unit']}", bad))
+    if not rows:
+        rows.append(_row_html("All weekly targets met", "&nbsp;", good))
+    parts.append(_card("Still to do this week", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
 
-    # Nutrition today
-    rows = []
-    for k in T.NUTRITION:
-        n = a["today_nutrition"].get(k, {})
-        if not n:
-            continue
-        v = n.get("value")
-        rng = _range(n)
-        if v is None:
-            rows.append(_row_html(n["label"], f"not logged &middot; target {_fmt(n['target'])}, range {rng}", warn))
-        else:
-            c = good if n["status"] == "good" else bad
-            tag = "" if n["status"] == "good" else " (out of range)"
-            rows.append(_row_html(n["label"], f"{_fmt(v)}{n['unit']} / {_fmt(n['target'])}{n['unit']}{tag}", c))
-    parts.append(_card("Nutrition today", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
-
-    # Nutrition week
+    # Nutrition - this week, all of it, green/red and ahead/behind target
     rows = []
     for k, n in a["week_nutrition"].items():
-        if n["week_total"] is None:
-            rows.append(_row_html(n["label"], f"nothing yet &middot; weekly {_fmt(n['weekly_total'])}{n['unit']}", warn))
+        avg = n["week_avg"]
+        if avg is None:
+            rows.append(_row_html(n["label"], f"nothing yet &middot; target {_fmt(n['target'])}{n['unit']}", warn))
         else:
-            left = max(0, n["weekly_total"] - n["week_total"])
-            c = good if left == 0 else "#e9eeff"
-            rows.append(_row_html(n["label"], f"{_fmt(n['week_total'])}/{_fmt(n['weekly_total'])}{n['unit']}"
-                                  + ("" if left == 0 else f" &middot; {_fmt(left)} to go"), c))
+            c = good if n["avg_status"] == "good" else bad
+            total_html = (f" &middot; {_fmt(n['week_total'])}/{_fmt(n['weekly_total'])}{n['unit']} this week"
+                          if n["week_total"] is not None else "")
+            rows.append(_row_html(n["label"],
+                                  f"{_fmt(avg)}{n['unit']} avg &middot; {_delta_text(n['avg_delta'], n['unit'])} "
+                                  f"of {_fmt(n['target'])}{n['unit']}{total_html}", c))
     parts.append(_card("Nutrition - this week", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
-
-    # Body
-    rows = []
-    for k, b in a["body"].items():
-        goal = (f"below {b['max']}{b['unit']}" if b.get("max") is not None
-                else f"above {b['min']}{b['unit']}")
-        if b["value"] is None:
-            rows.append(_row_html(b["label"], f"no measurement &middot; {goal}", warn))
-        else:
-            c = good if b["status"] == "good" else bad
-            rows.append(_row_html(b["label"], f"{_fmt(b['value'])}{b['unit']} on {b['iso']} &middot; {goal}", c))
-    parts.append(_card("Body composition (latest non-blank)", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
-
-    # Monthly
-    rows = []
-    for k, m in a["monthly"].items():
-        if m["done"]:
-            rows.append(_row_html(m["label"], f"{_fmt(m['value'])}/{_fmt(m['target'])} &middot; done", good))
-        else:
-            rows.append(_row_html(m["label"], f"{_fmt(m['value'])}/{_fmt(m['target'])} &middot; need "
-                                  f"{_fmt(m['remaining'])}", bad))
-    parts.append(_card(f"Monthly &middot; {day.strftime('%B %Y')}", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
 
     # Annual with bars
     inner = []
@@ -499,7 +441,7 @@ def render_html(a: dict, slot: str) -> str:
 
     parts.append('<div style="color:#a9b2d6;font-size:12px;line-height:1.5">'
                  'Source: your Google Sheet. Blank cells are ignored, never treated as zero. '
-                 'Weeks run Monday-Sunday. Technical practice and weekday sleep exclude weekends.</div>')
+                 'Weeks run Monday-Sunday.</div>')
     parts.append("</div>")
     return "".join(parts)
 

@@ -231,3 +231,23 @@ Windows. Host path for this repo:
 `C:\Users\matthewbo\Matthew B Python Projects\Masters\openhands-projects\UoEOMScDataScience`.
 A server started in the agent sandbox is not reachable from his browser; hand over
 file paths and `.bat` launchers, never `localhost` URLs.
+
+## 2027 goals tracker (`2027.html` + `scripts/tracker_{targets,report}.py`)
+
+- Weeks run Monday-Sunday. `WEEK_OVERRIDES` in `scripts/tracker_targets.py`
+  overrides the weekly target set for one week, keyed by that week's Monday ISO
+  date. Week 1 (Mon 2026-12-28, only 3 days: Fri 1 - Sun 3 Jan) is `other: 2`
+  ONLY — no CrossFit, weightlifting, technical practice or sleep target.
+- Once a week is shorter than 7 days, weekly nutrition totals are prorated
+  (`scaled_weekly_total` in Python, `scaledWeeklyTotal` in the page) by the
+  days of that week that fall in the tracker year. Week 1 calories = 9600 not
+  22400.
+- The email (twice daily, 06:00 and 21:00 SAST) contains ONLY: still to do
+  this week, all nutrition (green/red + ahead/behind weekly average vs the
+  daily target), and the annual roll-up at the bottom. No body composition.
+- The page shows a single daily protein alert (other nutrition is in the table
+  only), three separate body-composition SVG line graphs with goal lines over
+  the year, and a "How the year is going" overview of every goal's weekly and
+  monthly hit rate.
+- Run `python3 tests/verify_tracker.py` (offline) after any tracker edit; it
+  also asserts the embedded `TRACKER` config equals `tracker_targets.config_dict()`.
