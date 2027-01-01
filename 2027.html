@@ -169,7 +169,7 @@ footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
   <footer>
     Source: the Google Sheet linked from the table. Weeks are Monday to Sunday.
     Technical practice and weekday sleep exclude weekends. Gamerscore entries are points gained.
-    Missing entries are excluded from averages, never treated as zero. Hydration is shown with no target yet.
+    Missing entries are excluded from averages, never treated as zero.
   </footer>
 </div>
 
@@ -184,7 +184,6 @@ const TRACKER = {
     "Hike": "hike",
     "Walk": "walk",
     "Other activity": "other",
-    "Sauna (min)": "sauna",
     "Technical practice": "technical",
     "Mom call": "mom_call",
     "Grandpa call": "grandpa_call",
@@ -199,9 +198,7 @@ const TRACKER = {
     "Fibre (g)": "fibre",
     "Body fat %": "body_fat",
     "Muscle mass %": "muscle_mass",
-    "Visceral fat": "visceral_fat",
-    "Water (L)": "water",
-    "Notes": "notes"
+    "Visceral fat": "visceral_fat"
   },
   "week_overrides": {
     "2026-12-28": {
@@ -269,12 +266,6 @@ const TRACKER = {
     }
   },
   "daily": {
-    "sauna": {
-      "label": "Sauna",
-      "target": 10,
-      "unit": "min",
-      "direction": "at_least"
-    },
     "creatine": {
       "label": "Creatine",
       "target": 5,
@@ -474,8 +465,6 @@ function rowsToObjects(table){
       if(key==="date"){
         const d=parseSheetDate(val);
         if(d){ d.setHours(0,0,0,0); o.date=d; o.iso=isoOf(d); o.weekday=(d.getDay()+6)%7; }
-      } else if(key==="notes"){
-        o[key]=val;
       } else {
         o[key]=num(val);
       }
@@ -658,7 +647,7 @@ function render(){
     const isFuture=dd>day, isToday=isoOf(dd)===isoOf(day);
     const preYear=dd.getFullYear()<TRACKER.year;
     const logged=r&&Object.keys(TRACKER.columns).some(c=>{
-      const k=TRACKER.columns[c]; return k!=="date"&&k!=="notes"&&r[k]!==null&&r[k]!==undefined;
+      const k=TRACKER.columns[c]; return k!=="date"&&r[k]!==null&&r[k]!==undefined;
     });
     const chips=[];
     if(r){
@@ -719,9 +708,6 @@ function render(){
     bl.push(`<div class="metric">
       <div class="lbl">${b.label}<div class="small muted">${b.value===null?"no measurement yet":fmt(b.value)+b.unit+" on "+b.iso} · goal ${goal}</div></div>
       <div class="r">${pill(b.value===null?"no data":(b.status==="good"?"good":"out"),cls)}</div></div>`);
-  }
-  if(a.todayRow&&(a.todayRow.water!==null&&a.todayRow.water!==undefined)){
-    bl.push(`<div class="metric"><div class="lbl">Hydration<div class="small muted">${fmt(a.todayRow.water)} L today · no target set</div></div><div class="r">${pill("tracked","none")}</div></div>`);
   }
   document.getElementById("bodyList").innerHTML=bl.join("");
 
@@ -790,17 +776,17 @@ function render(){
   const logRows=ROWS.filter(r=>r.date.getFullYear()===day.getFullYear());
   document.getElementById("rangeHint").textContent=`${logRows.length} dated rows in ${day.getFullYear()}`;
   const lt=[];
-  lt.push(`<thead><tr><th>Date</th><th>CF</th><th>WL</th><th>Other</th><th>Tech</th><th>Sleep</th><th>Sauna</th><th>Creatine</th><th>Cals</th><th>Prot</th><th>Carbs</th><th>Fat</th><th>Sugar</th><th>Fibre</th><th>Water</th></tr></thead><tbody>`);
+  lt.push(`<thead><tr><th>Date</th><th>CF</th><th>WL</th><th>Other</th><th>Tech</th><th>Sleep</th><th>Creatine</th><th>Cals</th><th>Prot</th><th>Carbs</th><th>Fat</th><th>Sugar</th><th>Fibre</th></tr></thead><tbody>`);
   for(const r of logRows){
-    const has=Object.keys(TRACKER.columns).some(c=>{const k=TRACKER.columns[c];return k!=="date"&&k!=="notes"&&r[k]!==null&&r[k]!==undefined;});
+    const has=Object.keys(TRACKER.columns).some(c=>{const k=TRACKER.columns[c];return k!=="date"&&r[k]!==null&&r[k]!==undefined;});
     lt.push(`<tr>
       <td>${r.iso}</td>
       <td>${fmt(r.crossfit)}</td><td>${fmt(r.weightlifting)}</td><td>${fmt(r.other)}</td>
       <td>${fmt(r.technical)}</td>
       <td class="${r.sleep===null?"muted":(r.sleep>=8&&r.sleep<=9?"good":"bad")}">${fmt(r.sleep)}</td>
-      <td>${fmt(r.sauna)}</td><td>${fmt(r.creatine)}</td>
+      <td>${fmt(r.creatine)}</td>
       <td>${fmt(r.calories)}</td><td>${fmt(r.protein)}</td><td>${fmt(r.carbs)}</td><td>${fmt(r.fat)}</td>
-      <td>${fmt(r.sugar)}</td><td>${fmt(r.fibre)}</td><td>${fmt(r.water)}</td>
+      <td>${fmt(r.sugar)}</td><td>${fmt(r.fibre)}</td>
     </tr>`);
   }
   lt.push("</tbody>");

@@ -10,7 +10,6 @@ Rules (owner, 2027-01-01):
   * Body composition uses the latest non-blank measurement.
   * Gamerscore entries are points GAINED, not a lifetime total.
   * Missing entries are NOT zero: they are excluded from averages and counts.
-  * Hydration is tracked with no target yet.
 """
 from __future__ import annotations
 
@@ -34,7 +33,6 @@ COLUMNS = {
     "Hike": "hike",
     "Walk": "walk",
     "Other activity": "other",
-    "Sauna (min)": "sauna",
     "Technical practice": "technical",
     "Mom call": "mom_call",
     "Grandpa call": "grandpa_call",
@@ -50,8 +48,6 @@ COLUMNS = {
     "Body fat %": "body_fat",
     "Muscle mass %": "muscle_mass",
     "Visceral fat": "visceral_fat",
-    "Water (L)": "water",
-    "Notes": "notes",
 }
 
 WEEKLY = {
@@ -99,7 +95,6 @@ MONTHLY = {
 }
 
 DAILY = {
-    "sauna": {"label": "Sauna", "target": 10, "unit": "min", "direction": "at_least"},
     "creatine": {"label": "Creatine", "target": 5, "unit": "g", "direction": "at_least"},
 }
 
@@ -202,10 +197,7 @@ def parse_csv(text: str) -> list[dict]:
         for col, key in COLUMNS.items():
             if key == "date":
                 continue
-            if key == "notes":
-                row[key] = (raw.get(col) or "").strip()
-            else:
-                row[key] = _num(raw.get(col))
+            row[key] = _num(raw.get(col))
         rows.append(row)
     rows.sort(key=lambda r: r["date"])
     return rows
