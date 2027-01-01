@@ -514,10 +514,13 @@ function pill(text,cls){return `<span class="pill ${cls}"><span class="dot"></sp
 let ROWS=[];
 
 function weeklyTargets(weekStartIso){
+  const base=TRACKER.weekly||{};
+  const patch=(TRACKER.week_overrides||{})[weekStartIso];
+  if(!patch) { const o={}; for(const [k,v] of Object.entries(base)) o[k]=Object.assign({},v); return o; }
   const out={};
-  for(const [k,v] of Object.entries(TRACKER.weekly||{})) out[k]=Object.assign({},v);
-  const patch=(TRACKER.week_overrides||{})[weekStartIso]||{};
-  for(const [k,p] of Object.entries(patch)){ if(out[k]) Object.assign(out[k],p); }
+  for(const [k,p] of Object.entries(patch)){
+    if(base[k]) out[k]=Object.assign({},base[k],p);
+  }
   return out;
 }
 
@@ -623,11 +626,13 @@ function render(){
   const left=[];
   for(const key of ["crossfit","weightlifting","other","technical"]){
     const m=a.weekly[key];
-    if(!m.done) left.push(`${m.label} needs ${fmt(m.remaining)} more`);
+    if(m && !m.done) left.push(`${m.label} needs ${fmt(m.remaining)} more`);
   }
   const sl=a.weekly.sleep;
-  if(sl.value===null) left.push("no weekday sleep logged yet");
-  else if(!sl.done) left.push(`weekday sleep avg ${fmt(sl.value)}h is outside ${sl.min}-${sl.max}h`);
+  if(sl){
+    if(sl.value===null) left.push("no weekday sleep logged yet");
+    else if(!sl.done) left.push(`weekday sleep avg ${fmt(sl.value)}h is outside ${sl.min}-${sl.max}h`);
+  }
   if(left.length) alerts.push(`<div class="banner bad"><b>Still to do this week:</b> ${left.join(" · ")}</div>`);
 
   for(const key of Object.keys(a.today)){
@@ -677,13 +682,14 @@ function render(){
   const wl=[];
   for(const key of ["crossfit","weightlifting","other","technical"]){
     const m=a.weekly[key];
+    if(!m) continue;
     const p=pct(m.value||0,m.target);
     wl.push(`<div class="metric">
       <div class="lbl">${m.label}<div class="small muted">${fmt(m.value||0)} / ${fmt(m.target)} ${m.unit}${m.done?"":" · need "+fmt(m.remaining)+" more"}</div>
       <div class="bar ${m.done?"good":"bad"}"><div style="width:${p}%"></div></div></div>
       <div class="r">${pill(m.done?"done":"TODO",m.done?"good":"bad")}</div></div>`);
   }
-  {
+  if(a.weekly.sleep){
     const m=a.weekly.sleep;
     const cls=m.done?"good":(m.value===null?"warn":"bad");
     wl.push(`<div class="metric">

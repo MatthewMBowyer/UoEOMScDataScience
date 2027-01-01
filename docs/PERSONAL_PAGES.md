@@ -343,10 +343,12 @@ Sheet `gid=914778520` (one dated row per day, 365 rows for 2027).
 | `.github/workflows/tracker-reminder.yml` | 04:00 UTC (06:00 SAST) and 19:00 UTC (21:00 SAST), plus manual dispatch with `date` / `slot`. |
 
 One-off week override: the first tracker week (Mon 2026-12-28 to Sun 2027-01-03)
-only has Fri-Sun in the 2027 sheet, so CrossFit is 2 sessions that week instead of
-4. It lives in WEEK_OVERRIDES in scripts/tracker_targets.py (keyed by the week's
-Monday ISO date) and is applied by weekly_targets(), used by the page and the
-report. Every other week keeps the full targets.
+is a gentle start — its target set is CrossFit 2 sessions ONLY, with no
+weightlifting, other-activity, technical-practice or weekday-sleep target that
+week. It lives in WEEK_OVERRIDES in scripts/tracker_targets.py, keyed by the
+week's Monday ISO date; weekly_targets() returns the override set in place of
+WEEKLY for that week and the full table for every other week. The page and the
+email report both go through it.
 
 Rules: weeks Monday-Sunday; technical practice and weekday sleep exclude
 weekends; body composition uses the latest non-blank measurement; gamerscore
