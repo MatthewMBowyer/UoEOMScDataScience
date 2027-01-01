@@ -337,15 +337,16 @@ Sheet `gid=914778520` (one dated row per day, 365 rows for 2027).
 
 | Piece | What it does |
 |---|---|
-| `2027.html` | Dashboard: weekly strip, weekly/monthly/annual targets, nutrition daily range + weekly totals, body composition, daily log. Fetches the sheet CSV in the browser. |
+| `2027.html` | Dashboard: weekly strip, weekly/monthly/annual targets, nutrition daily range + weekly totals, three body-composition line graphs with goal lines, a yearly goal-hit overview, daily log. Protein is the only daily nutrition alert. Fetches the sheet CSV in the browser. |
 | `scripts/tracker_targets.py` | Single source of truth for every target and for reading the sheet; the page config is embedded from it and the email imports it. |
 | `scripts/tracker_report.py` | Builds the text + HTML report and emails it via Gmail SMTP (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO`). |
 | `.github/workflows/tracker-reminder.yml` | 04:00 UTC (06:00 SAST) and 19:00 UTC (21:00 SAST), plus manual dispatch with `date` / `slot`. |
 
 One-off week override: the first tracker week (Mon 2026-12-28 to Sun 2027-01-03)
-is a gentle start — its target set is CrossFit 2 sessions ONLY, with no
-weightlifting, other-activity, technical-practice or weekday-sleep target that
-week. It lives in WEEK_OVERRIDES in scripts/tracker_targets.py, keyed by the
+is a 3-day start (Fri 1 - Sun 3 Jan) — its target set is 2 Other physical
+activities ONLY, with no CrossFit, weightlifting, technical-practice or
+weekday-sleep target that week. Weekly nutrition totals are prorated to the 3
+days the week has in the year (e.g. calories 9600 not 22400). It lives in WEEK_OVERRIDES in scripts/tracker_targets.py, keyed by the
 week's Monday ISO date; weekly_targets() returns the override set in place of
 WEEKLY for that week and the full table for every other week. The page and the
 email report both go through it.
