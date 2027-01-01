@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-31T10:10:01Z",
+ "recorded_at": "2027-01-01T10:40:19Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -58,20 +58,6 @@
    "next_up": {},
    "upcoming": [
     {
-     "name": "Brisbane International presented by ANZ",
-     "start": "2026-12-31",
-     "display": "Thu 31 Dec",
-     "display_end": "Mon 11 Jan",
-     "auto": true
-    },
-    {
-     "name": "ASB Classic",
-     "start": "2027-01-04",
-     "display": "Mon 04 Jan",
-     "display_end": "Sun 17 Jan",
-     "auto": true
-    },
-    {
      "name": "Bank of China Hong Kong Tennis Open",
      "start": "2027-01-04",
      "display": "Mon 04 Jan",
@@ -84,6 +70,20 @@
      "display": "Mon 11 Jan",
      "display_end": "Sun 17 Jan",
      "auto": true
+    },
+    {
+     "name": "Australian Open",
+     "start": "2027-01-17",
+     "display": "Sun 17 Jan",
+     "display_end": "Mon 01 Feb",
+     "auto": true
+    },
+    {
+     "name": "Open Occitanie",
+     "start": "2027-02-01",
+     "display": "Mon 01 Feb",
+     "display_end": "Mon 08 Feb",
+     "auto": true
     }
    ],
    "calendar_error": "",
@@ -91,7 +91,7 @@
   },
   {
    "sport": "Football",
-   "window_count": 9,
+   "window_count": 18,
    "next_up": {},
    "upcoming": [
     {
@@ -232,25 +232,9 @@
     "sport": "Tennis",
     "source": "ESPN Tennis calendar",
     "auto": true,
-    "total": 35,
+    "total": 33,
     "error": "",
     "items": [
-     {
-      "name": "Brisbane International presented by ANZ",
-      "start": "2026-12-31",
-      "end": "2027-01-11",
-      "display": "Thu 31 Dec",
-      "display_end": "Mon 11 Jan",
-      "source": "ESPN Tennis calendar"
-     },
-     {
-      "name": "ASB Classic",
-      "start": "2027-01-04",
-      "end": "2027-01-17",
-      "display": "Mon 04 Jan",
-      "display_end": "Sun 17 Jan",
-      "source": "ESPN Tennis calendar"
-     },
      {
       "name": "Bank of China Hong Kong Tennis Open",
       "start": "2027-01-04",
@@ -281,6 +265,22 @@
       "end": "2027-02-08",
       "display": "Mon 01 Feb",
       "display_end": "Mon 08 Feb",
+      "source": "ESPN Tennis calendar"
+     },
+     {
+      "name": "Nexo Dallas Open",
+      "start": "2027-02-05",
+      "end": "2027-02-15",
+      "display": "Fri 05 Feb",
+      "display_end": "Mon 15 Feb",
+      "source": "ESPN Tennis calendar"
+     },
+     {
+      "name": "ABN Amro Open",
+      "start": "2027-02-06",
+      "end": "2027-02-15",
+      "display": "Sat 06 Feb",
+      "display_end": "Mon 15 Feb",
       "source": "ESPN Tennis calendar"
      }
     ]
@@ -366,11 +366,11 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "New Orleans Pelicans at Detroit Pistons",
-   "start": "2026-12-31",
-   "display": "Thu 31 Dec",
+   "next": "Los Angeles Lakers at New Orleans Pelicans",
+   "start": "2027-01-01",
+   "display": "Fri 01 Jan",
    "display_end": "",
-   "count": 6,
+   "count": 3,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
@@ -559,6 +559,168 @@
       },
       {
        "name": "Club Brugge",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T17:45Z",
+     "display": "Wed 20 Jan 19:45",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Fenerbahce",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Villarreal",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T17:45Z",
+     "display": "Wed 20 Jan 19:45",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Sabah FK",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Napoli",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Como",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Paris Saint-Germain",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Lens",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Manchester City",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Manchester United",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Bayern Munich",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "RB Leipzig",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Shakhtar Donetsk",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Real Betis",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Arsenal",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Sporting CP",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "Barcelona",
+       "score": "0",
+       "winner": false
+      }
+     ]
+    },
+    {
+     "when": "2027-01-20T20:00Z",
+     "display": "Wed 20 Jan 22:00",
+     "state": "pre",
+     "detail": "Scheduled",
+     "teams": [
+      {
+       "name": "Viking FK",
+       "score": "0",
+       "winner": false
+      },
+      {
+       "name": "PSV Eindhoven",
        "score": "0",
        "winner": false
       }
@@ -1738,166 +1900,166 @@
    "rows": [
     {
      "position": 1,
-     "team": "Nashville SC",
+     "team": "Atlanta United FC",
      "stats": {
-      "GP": "34",
-      "W": "23",
-      "D": "8",
-      "L": "3",
-      "F": "71",
-      "A": "25",
-      "GD": "+46",
-      "P": "77"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 2,
-     "team": "Inter Miami CF",
+     "team": "Charlotte FC",
      "stats": {
-      "GP": "34",
-      "W": "16",
-      "D": "12",
-      "L": "6",
-      "F": "80",
-      "A": "59",
-      "GD": "+21",
-      "P": "60"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 3,
-     "team": "New England Revolution",
+     "team": "Chicago Fire FC",
      "stats": {
-      "GP": "34",
-      "W": "18",
-      "D": "4",
-      "L": "12",
-      "F": "55",
-      "A": "47",
-      "GD": "+8",
-      "P": "58"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 4,
-     "team": "Chicago Fire FC",
+     "team": "FC Cincinnati",
      "stats": {
-      "GP": "34",
-      "W": "16",
-      "D": "7",
-      "L": "11",
-      "F": "64",
-      "A": "54",
-      "GD": "+10",
-      "P": "55"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 5,
-     "team": "Charlotte FC",
+     "team": "Columbus Crew",
      "stats": {
-      "GP": "34",
-      "W": "15",
-      "D": "9",
-      "L": "10",
-      "F": "66",
-      "A": "51",
-      "GD": "+15",
-      "P": "54"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 6,
-     "team": "Philadelphia Union",
+     "team": "D.C. United",
      "stats": {
-      "GP": "34",
-      "W": "14",
-      "D": "8",
-      "L": "12",
-      "F": "66",
-      "A": "52",
-      "GD": "+14",
-      "P": "50"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 7,
-     "team": "Columbus Crew",
+     "team": "Inter Miami CF",
      "stats": {
-      "GP": "34",
-      "W": "14",
-      "D": "5",
-      "L": "15",
-      "F": "59",
-      "A": "52",
-      "GD": "+7",
-      "P": "47"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"
     },
     {
      "position": 8,
-     "team": "Orlando City SC",
+     "team": "CF Montr\u00e9al",
      "stats": {
-      "GP": "34",
-      "W": "13",
-      "D": "7",
-      "L": "14",
-      "F": "63",
-      "A": "78",
-      "GD": "-15",
-      "P": "46"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
     },
     {
      "position": 9,
-     "team": "FC Cincinnati",
+     "team": "Nashville SC",
      "stats": {
-      "GP": "34",
-      "W": "12",
-      "D": "10",
-      "L": "12",
-      "F": "67",
-      "A": "75",
-      "GD": "-8",
-      "P": "46"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": "Qualifies for MLS Cup Playoffs - Wild Card Matches"
     },
     {
      "position": null,
-     "team": "Red Bull New York",
+     "team": "New England Revolution",
      "stats": {
-      "GP": "34",
-      "W": "12",
-      "D": "6",
-      "L": "16",
-      "F": "48",
-      "A": "62",
-      "GD": "-14",
-      "P": "42"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": ""
     },
     {
      "position": null,
-     "team": "D.C. United",
+     "team": "Red Bull New York",
      "stats": {
-      "GP": "34",
-      "W": "7",
-      "D": "12",
-      "L": "15",
-      "F": "39",
-      "A": "61",
-      "GD": "-22",
-      "P": "33"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": ""
     },
@@ -1905,29 +2067,44 @@
      "position": null,
      "team": "Toronto FC",
      "stats": {
-      "GP": "34",
-      "W": "9",
-      "D": "12",
-      "L": "13",
-      "F": "52",
-      "A": "67",
-      "GD": "-15",
-      "P": "39"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": ""
     },
     {
      "position": null,
-     "team": "CF Montr\u00e9al",
+     "team": "Philadelphia Union",
      "stats": {
-      "GP": "34",
-      "W": "6",
-      "D": "8",
-      "L": "20",
-      "F": "37",
-      "A": "69",
-      "GD": "-32",
-      "P": "26"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
+     },
+     "note": ""
+    },
+    {
+     "position": null,
+     "team": "Orlando City SC",
+     "stats": {
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": ""
     },
@@ -1935,29 +2112,14 @@
      "position": null,
      "team": "New York City FC",
      "stats": {
-      "GP": "34",
-      "W": "10",
-      "D": "12",
-      "L": "12",
-      "F": "49",
-      "A": "45",
-      "GD": "+4",
-      "P": "42"
-     },
-     "note": ""
-    },
-    {
-     "position": null,
-     "team": "Atlanta United FC",
-     "stats": {
-      "GP": "34",
-      "W": "9",
-      "D": "6",
-      "L": "19",
-      "F": "43",
-      "A": "60",
-      "GD": "-17",
-      "P": "33"
+      "GP": "0",
+      "W": "0",
+      "D": "0",
+      "L": "0",
+      "F": "0",
+      "A": "0",
+      "GD": "0",
+      "P": "0"
      },
      "note": ""
     }
@@ -1972,40 +2134,47 @@
     "tour": "ATP",
     "blocks": [
      {
-      "kind": "ranking",
-      "label": "ATP top 5 - current ranking",
-      "players": [
-       {
-        "position": 1,
-        "name": "Alexander Zverev"
-       },
-       {
-        "position": 2,
-        "name": "Jannik Sinner"
-       },
-       {
-        "position": 3,
-        "name": "Carlos Alcaraz"
-       },
-       {
-        "position": 4,
-        "name": "Ben Shelton"
-       },
-       {
-        "position": 5,
-        "name": "Daniil Medvedev"
-       }
-      ],
-      "line": "1. Alexander Zverev, 2. Jannik Sinner, 3. Carlos Alcaraz, 4. Ben Shelton, 5. Daniil Medvedev"
-     },
-     {
-      "kind": "summary",
-      "label": "How the top 5 are doing",
-      "line": "Next Gen ATP Finals: still in - none; out - none; not placed yet - 1. Alexander Zverev, 2. Jannik Sinner, 3. Carlos Alcaraz, 4. Ben Shelton, 5. Daniil Medvedev"
-     },
-     {
       "kind": "note",
-      "text": "No top-5 match for this tour in the event(s) on now (Next Gen ATP Finals). They are not entered for these, rather than missing from the feed."
+      "text": "current ranking could not be read"
+     },
+     {
+      "kind": "event",
+      "tournament": "Brisbane International presented by ANZ",
+      "stage": "Latest round played: Round 2",
+      "champion": "",
+      "runner_up": "",
+      "final_score": "",
+      "outcome_line": "",
+      "rounds": [
+       "Qualifying 1st Round",
+       "Qualifying Final",
+       "Round 1",
+       "Round 2",
+       "Round 3",
+       "Quarterfinal",
+       "Semifinal",
+       "Final"
+      ],
+      "rows": []
+     },
+     {
+      "kind": "event",
+      "tournament": "ASB Classic",
+      "stage": "Latest round played: Qualifying 1st Round",
+      "champion": "",
+      "runner_up": "",
+      "final_score": "",
+      "outcome_line": "",
+      "rounds": [
+       "Qualifying 1st Round",
+       "Qualifying Final",
+       "Round 1",
+       "Round 2",
+       "Quarterfinal",
+       "Semifinal",
+       "Final"
+      ],
+      "rows": []
      }
     ]
    },
@@ -2013,40 +2182,47 @@
     "tour": "WTA",
     "blocks": [
      {
-      "kind": "ranking",
-      "label": "WTA top 5 - current ranking",
-      "players": [
-       {
-        "position": 1,
-        "name": "Elena Rybakina"
-       },
-       {
-        "position": 2,
-        "name": "Mirra Andreeva"
-       },
-       {
-        "position": 3,
-        "name": "Aryna Sabalenka"
-       },
-       {
-        "position": 4,
-        "name": "Coco Gauff"
-       },
-       {
-        "position": 5,
-        "name": "Jessica Pegula"
-       }
-      ],
-      "line": "1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula"
-     },
-     {
-      "kind": "summary",
-      "label": "How the top 5 are doing",
-      "line": "Open BLS de Limoges: still in - none; out - none; not placed yet - 1. Elena Rybakina, 2. Mirra Andreeva, 3. Aryna Sabalenka, 4. Coco Gauff, 5. Jessica Pegula"
-     },
-     {
       "kind": "note",
-      "text": "No top-5 match for this tour in the event(s) on now (Open BLS de Limoges). They are not entered for these, rather than missing from the feed."
+      "text": "current ranking could not be read"
+     },
+     {
+      "kind": "event",
+      "tournament": "Brisbane International presented by ANZ",
+      "stage": "Latest round played: Round 2",
+      "champion": "",
+      "runner_up": "",
+      "final_score": "",
+      "outcome_line": "",
+      "rounds": [
+       "Qualifying 1st Round",
+       "Qualifying Final",
+       "Round 1",
+       "Round 2",
+       "Round 3",
+       "Quarterfinal",
+       "Semifinal",
+       "Final"
+      ],
+      "rows": []
+     },
+     {
+      "kind": "event",
+      "tournament": "ASB Classic",
+      "stage": "Latest round played: Qualifying 1st Round",
+      "champion": "",
+      "runner_up": "",
+      "final_score": "",
+      "outcome_line": "",
+      "rounds": [
+       "Qualifying 1st Round",
+       "Qualifying Final",
+       "Round 1",
+       "Round 2",
+       "Quarterfinal",
+       "Semifinal",
+       "Final"
+      ],
+      "rows": []
      }
     ]
    }
@@ -2088,7 +2264,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 6,808",
+     "pretty": "R 5,031",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -2113,10 +2289,28 @@
      "condition": "",
      "note": "",
      "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "From R 6,999",
+     "title": "Kingston FURY Beast 16GB 5600MHz DDR5 Single Module Desktop Gaming Memory",
+     "url": "https://www.takealot.com/kingston-fury-beast-16gb-5600mhz-ddr5-single-module-desktop-gami/PLID95960275",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 9,509",
+     "title": "Kingston FURY BEAST 16GB DDR5 Desktop Gaming Memory Kit (2x 8GB)",
+     "url": "https://www.takealot.com/kingston-fury-beast-16gb-ddr5-desktop-gaming-memory-kit-2x-8gb/PLID95960279",
+     "condition": "new",
+     "note": "",
+     "save": ""
     }
    ],
    "below_market": [],
-   "count": 1,
+   "count": 3,
    "error": ""
   },
   {
@@ -2126,7 +2320,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "R 1,299",
+     "pretty": "R 1,295",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -2201,7 +2395,16 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,093",
+     "pretty": "R 3,499",
+     "title": "ASUS Prime B850M-K Micro-ATX Motherboard - DDR5, AM5 Socket",
+     "url": "https://www.takealot.com/asus-prime-b850m-k-micro-atx-motherboard-ddr5-am5-socket/PLID100372839",
+     "condition": "new",
+     "note": "",
+     "save": ""
+    },
+    {
+     "retailer": "Takealot",
+     "pretty": "R 5,999",
      "title": "ASUS TUF Gaming B850M-Plus WiFi7 AM5 DDR5 Micro-ATX Gaming Motherboard",
      "url": "https://www.takealot.com/asus-tuf-gaming-b850m-plus-wifi7-am5-ddr5-micro-atx-gaming-mothe/PLID104657683",
      "condition": "new",
@@ -2210,7 +2413,7 @@
     }
    ],
    "below_market": [],
-   "count": 2,
+   "count": 3,
    "error": ""
   },
   {
@@ -2269,15 +2472,6 @@
      "on_special": true
     },
     {
-     "title": "Saucony Men's Triumph 23 Road Running Shoes - White/Laurel",
-     "pretty": "R 2,199",
-     "was": "R 3,799",
-     "pct": 42,
-     "saving": 1600,
-     "url": "https://www.takealot.com/saucony-men-s-triumph-23-road-running-shoes-white-laurel/PLID101105934",
-     "on_special": true
-    },
-    {
      "title": "Premium Old Skool Shoes",
      "pretty": "R 2,399",
      "was": "R 3,999",
@@ -2320,6 +2514,15 @@
      "pct": 50,
      "saving": 1450,
      "url": "https://www.vans.co.za/products/lx-authentic-44-shoe-vn000d9n-wvd",
+     "on_special": true
+    },
+    {
+     "title": "Saucony Men's Ride 19 Road Running Shoes",
+     "pretty": "R 1,999",
+     "was": "R 3,299",
+     "pct": 39,
+     "saving": 1300,
+     "url": "https://www.takealot.com/saucony-men-s-ride-19-road-running-shoes/PLID100537830",
      "on_special": true
     },
     {
@@ -2434,13 +2637,18 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 22s",
-  "elapsed_seconds": 81.597551133,
+  "elapsed": "1m 28s",
+  "elapsed_seconds": 88.30015116499999,
   "recent": [
    {
-    "seconds": 8.0,
-    "at": "2026-12-31T10:08:27Z",
+    "seconds": 3.0,
+    "at": "2027-01-01T10:38:44Z",
     "conclusion": ""
+   },
+   {
+    "seconds": 99.0,
+    "at": "2026-12-31T10:08:27Z",
+    "conclusion": "success"
    },
    {
     "seconds": 100.0,
@@ -2456,19 +2664,14 @@
     "seconds": 90.0,
     "at": "2026-12-28T10:48:34Z",
     "conclusion": "success"
-   },
-   {
-    "seconds": 63.0,
-    "at": "2026-12-27T11:38:15Z",
-    "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "44m 25s",
+  "monthly": "44m 29s",
   "basis": "average of the last 8 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 29.9,
-  "minutes_left": 1970.1,
+  "minutes_used": 0.1,
+  "minutes_left": 2000.0,
   "runs_measured": 8
  },
  "suggestions": {
@@ -2509,14 +2712,6 @@
     "source": "ESPN Tennis calendar",
     "items": [
      {
-      "name": "Brisbane International presented by ANZ",
-      "why": "from ESPN Tennis calendar"
-     },
-     {
-      "name": "ASB Classic",
-      "why": "from ESPN Tennis calendar"
-     },
-     {
       "name": "Bank of China Hong Kong Tennis Open",
       "why": "from ESPN Tennis calendar"
      },
@@ -2531,9 +2726,17 @@
      {
       "name": "Open Occitanie",
       "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "Nexo Dallas Open",
+      "why": "from ESPN Tennis calendar"
+     },
+     {
+      "name": "ABN Amro Open",
+      "why": "from ESPN Tennis calendar"
      }
     ],
-    "total": 35
+    "total": 33
    },
    {
     "sport": "Football",
@@ -2639,19 +2842,6 @@
       "two_person_label": "For two / couples"
      },
      {
-      "title": "Unwind Together with a 90-Minute Spa Experience",
-      "price": "R 579",
-      "price_value": 579,
-      "was": "R 2,800",
-      "pct": 79,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/unwind-together-with-a-90-minute-spa-experience/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
       "title": "Calming Spa Treatment & Facial for 2 at Iris On 4 Hill Road, Morningside",
       "price": "R 599",
       "price_value": 599,
@@ -2715,9 +2905,22 @@
       "headline_only": false,
       "two_person": true,
       "two_person_label": "For two / couples"
+     },
+     {
+      "title": "90-Minute Couples Pamper Experience with Luxury Spa Treatments",
+      "price": "R 499",
+      "price_value": 499,
+      "was": "R 2,000",
+      "pct": 75,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/90-minute-couples-pamper-experience-with-luxury-spa-treatments/",
+      "headline_only": false,
+      "two_person": true,
+      "two_person_label": "For two / couples"
      }
     ],
-    "two_person_found": 68,
+    "two_person_found": 65,
     "two_person_label": "For two / couples"
    },
    {
@@ -2747,19 +2950,6 @@
       "venue": "",
       "source": "Daddy's Deals",
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/classic-christmas-photoshoot-for-4-30-minute-studio-session-with-digital-images/",
-      "headline_only": false,
-      "two_person": false,
-      "two_person_label": ""
-     },
-     {
-      "title": "60-Minute In-Studio Photoshoot for up to 6 People",
-      "price": "R 299",
-      "price_value": 299,
-      "was": "R 700",
-      "pct": 57,
-      "venue": "",
-      "source": "Daddy's Deals",
-      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/60-minute-in-studio-photoshoot-for-up-to-6-people/",
       "headline_only": false,
       "two_person": false,
       "two_person_label": ""
@@ -2853,6 +3043,19 @@
       "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/activity-package-for-4-people/",
       "headline_only": false,
       "two_person": false,
+      "two_person_label": ""
+     },
+     {
+      "title": "1 Night Luxury Stay with 30-Minute Back, Neck & Shoulder Massage for 2 People",
+      "price": "R 1,199",
+      "price_value": 1199,
+      "was": "R 2,200",
+      "pct": 46,
+      "venue": "",
+      "source": "Daddy's Deals",
+      "link": "https://daddysdeals.co.za/deals/johannesburg/vouchers/1-night-luxury-stay-with-30-minute-back-neck-shoulder-massage-for-2-people/",
+      "headline_only": false,
+      "two_person": true,
       "two_person_label": ""
      }
     ],
@@ -3000,6 +3203,6 @@
    }
   ],
   "error": "",
-  "note": "373 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
+  "note": "341 priced listings were read from Daddy's Deals and Hyperli. A price is what the page states; 'was' is the struck-through price on the same page, so a discount is the site's own claim and not a comparison I made."
  }
 }
