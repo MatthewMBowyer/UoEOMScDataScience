@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 REMOVED_PAGES = [
-    "index01.html", "index1.html", "2026.html", "AMsmash.html", "Americano.html",
+    "index01.html", "index1.html", "AMsmash.html", "Americano.html",
     "Cute.html", "Mattgoals.html", "RobJo.html", "Team_Americano.html",
     "burpeeeeeees.html", "grumpgrump.html", "test.html",
 ]

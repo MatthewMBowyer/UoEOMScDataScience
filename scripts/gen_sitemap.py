@@ -21,7 +21,7 @@ os.chdir(ROOT)
 
 SITE = "https://matthewmbowyer.github.io/UoEOMScDataScience/"
 
-PERSONAL_PAGES = ("sports.html", "good_hubby.html")
+PERSONAL_PAGES = ("sports.html", "good_hubby.html", "2027.html")
 
 
 def main() -> None:

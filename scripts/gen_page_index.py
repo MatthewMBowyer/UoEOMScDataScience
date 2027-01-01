@@ -16,7 +16,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-PERSONAL_PAGES = ("sports.html", "good_hubby.html")
+PERSONAL_PAGES = ("sports.html", "good_hubby.html", "2027.html")
 
 PORTFOLIO = ("index.html", "about.html", "skills.html", "projects.html",
              "evidence.html", "contact.html", "cv.html", "experience.html",
@@ -75,7 +75,7 @@ def main() -> None:
     out += [
         "## Unlisted personal pages",
         "",
-        "These sit at the root like `Cute.html` and `2026.html`, but they are",
+        "These sit at the root like `Cute.html` and `2027.html`, but they are",
         "not part of the professional portfolio and nothing links to them.",
         "",
         "They are **unlisted, not private**: the files are served from a public",

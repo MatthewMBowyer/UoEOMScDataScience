@@ -1,0 +1,67 @@
+# Daily 2027 goals report, emailed twice a day.
+#
+# Reads the same published Google Sheet the tracker page reads, computes the
+# weekly/monthly/annual picture with scripts/tracker_targets.py, and emails it
+# through Gmail SMTP using the SAME repository secrets the personal digest uses:
+#   MAIL_USERNAME, MAIL_PASSWORD, MAIL_TO
+#
+# Schedule (UTC): 04:00 = 06:00 SAST, 19:00 = 21:00 SAST.
+# GitHub's scheduler is best-effort and can run late; the report always uses
+# the date in South Africa time, so a late run still reports the right day.
+#
+# Manual run: Actions tab -> tracker-reminder -> Run workflow.
+
+name: tracker-reminder
+
+on:
+  # A push that touches the tracker code sends one live test email, so a
+  # change is proven end-to-end rather than waiting for the next cron.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tracker-reminder.yml
+      - scripts/tracker_report.py
+      - scripts/tracker_targets.py
+  schedule:
+    - cron: "0 4 * * *"    # 06:00 SAST
+    - cron: "0 19 * * *"   # 21:00 SAST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "YYYY-MM-DD to report (default: today in SAST)"
+        required: false
+        default: ""
+      slot:
+        description: "Morning or Evening (default: derived from the clock)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send the goals report
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          REPORT_DATE: ${{ inputs.date }}
+          REPORT_SLOT: ${{ inputs.slot }}
+        run: |
+          # Actions logs are world-readable on a public repo: the report
+          # body carries private health figures, so it is never printed here.
+          # Only the send result is logged.
+          ARGS="--send"
+          if [ -n "$REPORT_DATE" ]; then ARGS="$ARGS --date $REPORT_DATE"; fi
+          if [ -n "$REPORT_SLOT" ]; then ARGS="$ARGS --slot $REPORT_SLOT"; fi
+          python3 scripts/tracker_report.py $ARGS

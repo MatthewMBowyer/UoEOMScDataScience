@@ -36,7 +36,7 @@ explicitly. Measured 2026-10-05, all twelve return HTTP 200:
 | `grumpgrump.html` | menstrual-cycle guide |
 | `burpeeeeeees.html` | burpee challenge with participant names |
 | `Mattgoals.html` | personal sleep/training/running stats |
-| `2026.html` | personal programme tracker |
+| `2027.html` | 2027 goals tracker (replaced 2026.html, 2027-01-01) |
 | `RobJo.html`, `AMsmash.html`, `Americano.html`, `Team_Americano.html` | scratch pages |
 | `index01.html`, `index1.html`, `test.html` | template leftovers |
 
@@ -329,3 +329,25 @@ Open items the owner may want to decide, all recorded rather than guessed:
 These pages ship with the rest of the site. They are excluded from
 `sitemap.xml` and disallowed in `robots.txt`, so publishing them does not
 advertise them.
+
+## 2027 goals tracker (`2027.html`) — owner request, 2027-01-01
+
+Replaces the old `2026.html` programme tracker. Driven by the published Google
+Sheet `gid=914778520` (one dated row per day, 365 rows for 2027).
+
+| Piece | What it does |
+|---|---|
+| `2027.html` | Dashboard: weekly strip, weekly/monthly/annual targets, nutrition daily range + weekly totals, body composition, daily log. Fetches the sheet CSV in the browser. |
+| `scripts/tracker_targets.py` | Single source of truth for every target and for reading the sheet; the page config is embedded from it and the email imports it. |
+| `scripts/tracker_report.py` | Builds the text + HTML report and emails it via Gmail SMTP (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO`). |
+| `.github/workflows/tracker-reminder.yml` | 04:00 UTC (06:00 SAST) and 19:00 UTC (21:00 SAST), plus manual dispatch with `date` / `slot`. |
+
+Rules: weeks Monday-Sunday; technical practice and weekday sleep exclude
+weekends; body composition uses the latest non-blank measurement; gamerscore
+is points gained; blanks are never zero; hydration has no target yet.
+
+Sheet headers expected: Date, CrossFit, Weightlifting, Hike, Walk, Other
+activity, Sauna (min), Technical practice, Mom call, Grandpa call, Gamerscore
+gained, Sleep (hrs), Creatine (g), Calories, Protein (g), Carbs (g), Fat (g),
+Free sugar (g), Fibre (g), Body fat %, Muscle mass %, Visceral fat, Water (L),
+Notes. Dates may be dd/mm/yyyy or yyyy-mm-dd.

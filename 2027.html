@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>2027 Goals Tracker</title>
+<style>
+:root{
+  --bg:#070A12; --card:#0D1222; --card2:#0B1020; --text:#E9EEFF; --muted:#A9B2D6;
+  --line:rgba(255,255,255,.08); --accent:#7c5cff; --accent2:#22d3ee;
+  --good:#28d17c; --bad:#ff4d6d; --warn:#f7c948; --radius:18px;
+  --shadow:0 14px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1000px 500px at 10% -10%, rgba(124,92,255,.32), transparent 55%),
+    radial-gradient(900px 450px at 110% 10%, rgba(34,211,238,.22), transparent 55%),
+    radial-gradient(900px 450px at 40% 120%, rgba(40,209,124,.16), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+h1{margin:0;font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:.92rem;margin-top:4px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{
+  display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(13,18,34,.75);font-size:13px
+}
+.chip input[type=date]{background:transparent;border:none;color:var(--text);font-size:13px;outline:none;color-scheme:dark}
+button{
+  appearance:none;border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:12px;
+  cursor:pointer;font-weight:650;font-size:13px;
+  background:linear-gradient(135deg, rgba(124,92,255,.30), rgba(34,211,238,.18));
+}
+button:hover{filter:brightness(1.08)}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;margin:14px 0;
+}
+.card h2{margin:0 0 10px;font-size:15px;letter-spacing:.2px}
+.card h2 .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:940px){.grid{grid-template-columns:1.1fr .9fr}}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{
+  flex:1 1 160px;padding:12px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(11,16,32,.65);min-width:150px
+}
+.stat .k{font-size:12px;color:var(--muted);margin-bottom:4px}
+.stat .v{font-size:19px;font-weight:800;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.stat .s{font-size:12px;color:var(--muted);margin-top:6px}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.bar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar.good>div{background:var(--good)}
+.bar.bad>div{background:var(--bad)}
+.bar.warn>div{background:var(--warn)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:12px;font-weight:700;white-space:nowrap}
+.pill.good{color:var(--good);border-color:rgba(40,209,124,.35)}
+.pill.bad{color:var(--bad);border-color:rgba(255,77,109,.35)}
+.pill.warn{color:var(--warn);border-color:rgba(247,201,72,.35)}
+.pill.none{color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:999px;display:inline-block;background:currentColor}
+.metric{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.metric:last-child{border-bottom:none}
+.metric .lbl{font-size:13.5px}
+.metric .r{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tableWrap{border-radius:14px;border:1px solid var(--line);background:rgba(11,16,32,.45);overflow:auto;max-height:520px;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:960px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;font-size:12.5px}
+th{position:sticky;top:0;background:rgba(11,16,32,.97);color:var(--muted);font-weight:800;z-index:2}
+td.good{color:var(--good)} td.bad{color:var(--bad)} td.warn{color:var(--warn)}
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.day{border:1px solid var(--line);border-radius:12px;padding:8px;background:rgba(11,16,32,.5);text-align:center;min-width:0}
+.day.today{border-color:var(--accent);background:rgba(124,92,255,.14)}
+.day.future{opacity:.55}
+.day .d{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.day .n{font-size:16px;font-weight:800;margin:2px 0 4px}
+.day .m{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.mini{font-size:10.5px;padding:1px 5px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.mini.on{color:var(--good);border-color:rgba(40,209,124,.4)}
+.mini.miss{color:var(--bad);border-color:rgba(255,77,109,.4)}
+.banner{
+  border:1px solid rgba(247,201,72,.35);background:rgba(247,201,72,.08);color:#f7c948;
+  border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0
+}
+.banner.bad{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.08);color:#ff8fa3}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--text);background:rgba(255,255,255,.03)}
+footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>2027 Goals Tracker</h1>
+      <div class="sub">Where you are going wrong, at a glance. Weeks run Monday to Sunday. Blank cells are ignored, never counted as zero.</div>
+    </div>
+    <div class="controls">
+      <div class="chip">Date <input id="dayPicker" type="date" /></div>
+      <button id="refreshBtn">Refresh</button>
+      <div class="chip" id="status">Loading…</div>
+    </div>
+  </header>
+
+  <div id="alerts"></div>
+
+  <div class="card">
+    <h2>This week <span class="hint" id="weekHint"></span></h2>
+    <div class="weekstrip" id="weekStrip"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>This week targets</h2>
+      <div id="weeklyList"></div>
+    </div>
+    <div class="card">
+      <h2>Today</h2>
+      <div id="todayList"></div>
+      <h2 style="margin-top:14px">Body composition <span class="hint">latest non-blank measurement</span></h2>
+      <div id="bodyList"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Nutrition <span class="hint">daily range, daily target, weekly total</span></h2>
+    <div class="stats" id="nutritionStats"></div>
+    <div class="tableWrap">
+      <table id="nutritionTable"></table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Monthly <span class="hint" id="monthHint"></span></h2>
+      <div id="monthlyList"></div>
+    </div>
+    <div class="card">
+      <h2>Annual 2027 <span class="hint">green = on track, red = behind</span></h2>
+      <div id="annualList"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Daily log <span class="hint" id="rangeHint"></span></h2>
+    <div class="links">
+      <a href="https://docs.google.com/spreadsheets/d/1p2lairH9uUA8aThmsPxug8tylb-AlE9HELzLmQFjRPw/edit" target="_blank" rel="noopener">Open the sheet to log</a>
+      <a href="sports.html">Sports calendar</a>
+      <a href="good_hubby.html">Reminders</a>
+    </div>
+    <div class="tableWrap"><table id="logTable"></table></div>
+  </div>
+
+  <footer>
+    Source: the Google Sheet linked from the table. Weeks are Monday to Sunday.
+    Technical practice and weekday sleep exclude weekends. Gamerscore entries are points gained.
+    Missing entries are excluded from averages, never treated as zero. Hydration is shown with no target yet.
+  </footer>
+</div>
+
+<script>
+const TRACKER = {
+  "year": 2027,
+  "sheet_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTOU7k_ijGNI538FP5Bo44Ir-r4cUndNvSF2Pl6mZ6tAurTswM3aFYTImhhfaAe6NYqEd5VDmGczyGx/pub?gid=914778520&single=true&output=csv",
+  "columns": {
+    "Date": "date",
+    "CrossFit": "crossfit",
+    "Weightlifting": "weightlifting",
+    "Hike": "hike",
+    "Walk": "walk",
+    "Other activity": "other",
+    "Sauna (min)": "sauna",
+    "Technical practice": "technical",
+    "Mom call": "mom_call",
+    "Grandpa call": "grandpa_call",
+    "Gamerscore gained": "gamerscore",
+    "Sleep (hrs)": "sleep",
+    "Creatine (g)": "creatine",
+    "Calories": "calories",
+    "Protein (g)": "protein",
+    "Carbs (g)": "carbs",
+    "Fat (g)": "fat",
+    "Free sugar (g)": "sugar",
+    "Fibre (g)": "fibre",
+    "Body fat %": "body_fat",
+    "Muscle mass %": "muscle_mass",
+    "Visceral fat": "visceral_fat",
+    "Water (L)": "water",
+    "Notes": "notes"
+  },
+  "weekly": {
+    "crossfit": {
+      "label": "CrossFit",
+      "target": 4,
+      "unit": "sessions"
+    },
+    "weightlifting": {
+      "label": "Weightlifting",
+      "target": 1,
+      "unit": "sessions"
+    },
+    "other": {
+      "label": "Other physical activity",
+      "target": 2,
+      "unit": "sessions"
+    },
+    "technical": {
+      "label": "Technical practice",
+      "target": 5,
+      "unit": "weekdays"
+    },
+    "sleep": {
+      "label": "Weekday sleep",
+      "target": 8.5,
+      "min": 8,
+      "max": 9,
+      "unit": "hours avg",
+      "average": true,
+      "weekdays_only": true
+    }
+  },
+  "monthly": {
+    "hike": {
+      "label": "Hiking",
+      "target": 1,
+      "unit": ""
+    },
+    "walk": {
+      "label": "Walking",
+      "target": 2,
+      "unit": ""
+    },
+    "mom_call": {
+      "label": "Call Mom",
+      "target": 1,
+      "unit": ""
+    },
+    "grandpa_call": {
+      "label": "Call Grandpa",
+      "target": 2,
+      "unit": ""
+    },
+    "gamerscore": {
+      "label": "Gamerscore",
+      "target": 1250,
+      "unit": "avg"
+    }
+  },
+  "daily": {
+    "sauna": {
+      "label": "Sauna",
+      "target": 10,
+      "unit": "min",
+      "direction": "at_least"
+    },
+    "creatine": {
+      "label": "Creatine",
+      "target": 5,
+      "unit": "g",
+      "direction": "at_least"
+    }
+  },
+  "nutrition": {
+    "calories": {
+      "label": "Calories",
+      "min": 3000,
+      "max": 3500,
+      "target": 3200,
+      "weekly_total": 22400,
+      "unit": "kcal"
+    },
+    "protein": {
+      "label": "Protein",
+      "min": 180,
+      "max": 220,
+      "target": 200,
+      "weekly_total": 1400,
+      "unit": "g"
+    },
+    "carbs": {
+      "label": "Carbohydrates",
+      "min": 350,
+      "max": 450,
+      "target": 400,
+      "weekly_total": 2800,
+      "unit": "g"
+    },
+    "fat": {
+      "label": "Fat",
+      "min": 75,
+      "max": 105,
+      "target": 89,
+      "weekly_total": 623,
+      "unit": "g"
+    },
+    "sugar": {
+      "label": "Free sugar",
+      "min": null,
+      "max": 80,
+      "target": 40,
+      "weekly_total": 280,
+      "unit": "g"
+    },
+    "fibre": {
+      "label": "Fibre",
+      "min": 30,
+      "max": 38,
+      "target": 35,
+      "weekly_total": 245,
+      "unit": "g"
+    },
+    "creatine": {
+      "label": "Creatine",
+      "min": 5,
+      "max": 5,
+      "target": 5,
+      "weekly_total": 35,
+      "unit": "g"
+    }
+  },
+  "body": {
+    "body_fat": {
+      "label": "Body fat",
+      "max": 25,
+      "unit": "%",
+      "mode": "below"
+    },
+    "muscle_mass": {
+      "label": "Muscle mass",
+      "min": 65,
+      "unit": "%",
+      "mode": "above"
+    },
+    "visceral_fat": {
+      "label": "Visceral fat",
+      "max": 8,
+      "unit": "",
+      "mode": "below"
+    }
+  },
+  "annual": {
+    "crossfit": {
+      "label": "CrossFit",
+      "target": 208,
+      "unit": "sessions"
+    },
+    "weightlifting": {
+      "label": "Weightlifting",
+      "target": 52,
+      "unit": "sessions"
+    },
+    "other": {
+      "label": "Other physical activity",
+      "target": 104,
+      "unit": "sessions"
+    },
+    "technical": {
+      "label": "Technical practice",
+      "target": 261,
+      "unit": "weekdays"
+    },
+    "hike": {
+      "label": "Hiking",
+      "target": 12,
+      "unit": ""
+    },
+    "walk": {
+      "label": "Walking",
+      "target": 24,
+      "unit": ""
+    },
+    "mom_call": {
+      "label": "Call Mom",
+      "target": 12,
+      "unit": ""
+    },
+    "grandpa_call": {
+      "label": "Call Grandpa",
+      "target": 24,
+      "unit": ""
+    },
+    "gamerscore": {
+      "label": "Gamerscore gained",
+      "target": 15000,
+      "unit": "pts"
+    }
+  }
+};
+
+const WEEKDAY = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+function pad2(n){return String(n).padStart(2,"0");}
+function isoOf(d){return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+function parseISO(s){const p=s.split("-").map(Number);const d=new Date(p[0],p[1]-1,p[2]);d.setHours(0,0,0,0);return d;}
+function todayLocal(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function mondayOf(d){const x=new Date(d);const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);x.setHours(0,0,0,0);return x;}
+function fmt(v,digits=1){
+  if(v===null||v===undefined||Number.isNaN(v)) return "-";
+  if(Number.isInteger(v)) return String(v);
+  return Number(v.toFixed(digits)).toString();
+}
+
+function parseSheetDate(s){
+  if(!s) return null;
+  const t=String(s).trim();
+  let m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m) return new Date(+m[3],+m[2]-1,+m[1]);
+  m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  const d=new Date(t);
+  return isNaN(d)?null:d;
+}
+
+function num(s){
+  if(s===null||s===undefined) return null;
+  const t=String(s).trim().replace(/,/g,"").replace(/%$/,"");
+  if(t==="") return null;
+  const n=Number(t);
+  return Number.isFinite(n)?n:null;
+}
+
+function parseCSV(text){
+  const rows=[];let row=[];let cur="";let inQ=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else inQ=false; }
+      else cur+=c;
+    }else{
+      if(c==='"') inQ=true;
+      else if(c===',') { row.push(cur); cur=""; }
+      else if(c==='\n'){ row.push(cur); cur=""; rows.push(row); row=[]; }
+      else if(c==='\r'){}
+      else cur+=c;
+    }
+  }
+  if(cur.length||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.length && r.some(x=>x.trim()!==""));
+}
+
+function rowsToObjects(table){
+  if(!table.length) return [];
+  const header=table[0].map(h=>h.trim());
+  const cols=TRACKER.columns;
+  const out=[];
+  for(let i=1;i<table.length;i++){
+    const raw=table[i];
+    const o={};
+    header.forEach((h,j)=>{
+      const key=cols[h]||h;
+      const val=raw[j]!==undefined?raw[j]:"";
+      if(key==="date"){
+        const d=parseSheetDate(val);
+        if(d){ d.setHours(0,0,0,0); o.date=d; o.iso=isoOf(d); o.weekday=(d.getDay()+6)%7; }
+      } else if(key==="notes"){
+        o[key]=val;
+      } else {
+        o[key]=num(val);
+      }
+    });
+    if(o.date) out.push(o);
+  }
+  out.sort((a,b)=>a.date-b.date);
+  return out;
+}
+
+function rowsInWeek(rows,day){
+  const s=mondayOf(day); const e=new Date(s); e.setDate(e.getDate()+6);
+  return rows.filter(r=>r.date>=s&&r.date<=e);
+}
+
+function avg(rows,key,weekdayOnly){
+  const vals=rows.filter(r=>r[key]!==null&&r[key]!==undefined&&(!weekdayOnly||r.weekday<5)).map(r=>r[key]);
+  if(!vals.length) return null;
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function avgCount(rows,key,weekdayOnly){
+  return rows.filter(r=>r[key]!==null&&r[key]!==undefined&&(!weekdayOnly||r.weekday<5)).length;
+}
+function sum(rows,key){
+  const vals=rows.filter(r=>r[key]!==null&&r[key]!==undefined).map(r=>r[key]);
+  if(!vals.length) return null;
+  return vals.reduce((a,b)=>a+b,0);
+}
+
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function pct(v,t){return (!t||v===null)?0:clamp((v/t)*100,0,100);}
+
+function statusClass(done){return done?"good":"bad";}
+function pill(text,cls){return `<span class="pill ${cls}"><span class="dot"></span>${text}</span>`;}
+
+let ROWS=[];
+
+function analyse(day){
+  const wk=rowsInWeek(ROWS,day).filter(r=>r.date.getFullYear()>=TRACKER.year);
+  const start=mondayOf(day); const end=new Date(start); end.setDate(end.getDate()+6);
+  const daysLeft=7-((day.getDay()+6)%7);
+
+  const weekly={};
+  for(const [key,m] of Object.entries(TRACKER.weekly)){
+    if(m.average){
+      const v=avg(wk,key,m.weekdays_only);
+      const n=avgCount(wk,key,m.weekdays_only);
+      weekly[key]={label:m.label,value:v,target:m.target,min:m.min,max:m.max,
+        unit:m.unit,n, done:v!==null&&v>=m.min&&v<=m.max};
+    } else {
+      const v=sum(wk,key);
+      const vv=v===null?0:v;
+      weekly[key]={label:m.label,value:v,target:m.target,unit:m.unit,
+        done:vv>=m.target, remaining:Math.max(0,m.target-vv)};
+    }
+  }
+
+  const todayRow=ROWS.find(r=>r.iso===isoOf(day))||null;
+  const today={};
+  for(const [key,m] of Object.entries(TRACKER.daily)){
+    const v=todayRow?todayRow[key]:null;
+    today[key]={label:m.label,value:v,target:m.target,unit:m.unit,
+      done:v!==null&&v>=m.target};
+  }
+
+  const nutToday={};
+  for(const [key,m] of Object.entries(TRACKER.nutrition)){
+    const v=todayRow?todayRow[key]:null;
+    let st="none";
+    if(v!==null){
+      st=(m.min!==null&&m.min!==undefined)?((v>=m.min&&v<=m.max)?"good":"bad"):(v<=m.max?"good":"bad");
+    }
+    nutToday[key]={label:m.label,value:v,min:m.min,max:m.max,target:m.target,unit:m.unit,status:st};
+  }
+  const nutWeek={};
+  for(const [key,m] of Object.entries(TRACKER.nutrition)){
+    nutWeek[key]={label:m.label,total:sum(wk,key),avg:avg(wk,key),
+      weekly_total:m.weekly_total,min:m.min,max:m.max,target:m.target,unit:m.unit};
+  }
+
+  const body={};
+  for(const [key,m] of Object.entries(TRACKER.body)){
+    let latest=null;
+    for(let i=ROWS.length-1;i>=0;i--){
+      if(ROWS[i][key]!==null&&ROWS[i][key]!==undefined){ latest={value:ROWS[i][key],iso:ROWS[i].iso}; break; }
+    }
+    let st="none";
+    if(latest){
+      st=m.mode==="below"?(latest.value<m.max?"good":"bad"):(latest.value>m.min?"good":"bad");
+    }
+    body[key]={label:m.label,value:latest?latest.value:null,iso:latest?latest.iso:null,
+      min:m.min,max:m.max,unit:m.unit,status:st};
+  }
+
+  const monthRows=ROWS.filter(r=>r.date.getFullYear()===day.getFullYear()&&r.date.getMonth()===day.getMonth());
+  const monthly={};
+  for(const [key,m] of Object.entries(TRACKER.monthly)){
+    if(m.average){
+      const v=avg(monthRows,key);
+      monthly[key]={label:m.label,value:v,target:m.target,unit:m.unit,
+        done:v!==null&&v>=m.target,remaining:Math.max(0,m.target-(v||0))};
+    } else {
+      const v=sum(monthRows,key); const vv=v===null?0:v;
+      monthly[key]={label:m.label,value:vv,target:m.target,unit:m.unit,
+        done:vv>=m.target,remaining:Math.max(0,m.target-vv)};
+    }
+  }
+
+  const yearRows=ROWS.filter(r=>r.date.getFullYear()===day.getFullYear());
+  const yearStart=new Date(day.getFullYear(),0,1);
+  const yearEnd=new Date(day.getFullYear(),11,31);
+  const yearElapsed=(day-yearStart+86400000)/(yearEnd-yearStart+86400000);
+  const annual={};
+  for(const [key,m] of Object.entries(TRACKER.annual)){
+    const v=sum(yearRows,key); const vv=v===null?0:v;
+    const progress=m.target?vv/m.target:0;
+    const pace=vv>=m.target?"done":(progress>=yearElapsed-0.01?"on track":"behind");
+    annual[key]={label:m.label,value:vv,target:m.target,unit:m.unit,
+      done:vv>=m.target,remaining:Math.max(0,m.target-vv),pace,progress};
+  }
+
+  return {wk,start,end,daysLeft,weekly,today,nutToday,nutWeek,body,monthly,annual,todayRow};
+}
+
+function render(){
+  const picker=document.getElementById("dayPicker");
+  const day=parseISO(picker.value||isoOf(todayLocal()));
+  const a=analyse(day);
+
+  const weekDaysInYear=new Set(a.wk.map(r=>r.iso)).size;
+  document.getElementById("weekHint").textContent =
+    `Week ${isoOf(a.start)} to ${isoOf(a.end)} · ${a.daysLeft} day(s) left including today`
+    + (a.start.getFullYear()<TRACKER.year?" · week starts in "+a.start.getFullYear()+", only days in "+TRACKER.year+" count":"");
+
+  // Alerts: where you are going wrong
+  const alerts=[];
+  const left=[];
+  for(const key of ["crossfit","weightlifting","other","technical"]){
+    const m=a.weekly[key];
+    if(!m.done) left.push(`${m.label} needs ${fmt(m.remaining)} more`);
+  }
+  const sl=a.weekly.sleep;
+  if(sl.value===null) left.push("no weekday sleep logged yet");
+  else if(!sl.done) left.push(`weekday sleep avg ${fmt(sl.value)}h is outside ${sl.min}-${sl.max}h`);
+  if(left.length) alerts.push(`<div class="banner bad"><b>Still to do this week:</b> ${left.join(" · ")}</div>`);
+
+  for(const key of Object.keys(a.today)){
+    const d=a.today[key];
+    if(d.value===null) alerts.push(`<div class="banner"><b>${d.label}</b> not logged today (target ${fmt(d.target)}${d.unit})</div>`);
+    else if(!d.done) alerts.push(`<div class="banner"><b>${d.label}</b> ${fmt(d.value)}${d.unit} is under target ${fmt(d.target)}${d.unit}</div>`);
+  }
+  for(const key of Object.keys(a.nutToday)){
+    const n=a.nutToday[key];
+    if(n.value!==null&&n.status==="bad"){
+      const rng=(n.min!==null&&n.min!==undefined)?`${fmt(n.min)}-${fmt(n.max)}`:`<= ${fmt(n.max)}`;
+      alerts.push(`<div class="banner bad"><b>${n.label}</b> ${fmt(n.value)}${n.unit} is out of range ${rng}${n.unit}</div>`);
+    }
+  }
+  document.getElementById("alerts").innerHTML=alerts.join("");
+
+  // Week strip
+  const wkEl=document.getElementById("weekStrip");
+  const strip=[];
+  for(let i=0;i<7;i++){
+    const dd=new Date(a.start); dd.setDate(dd.getDate()+i);
+    const r=ROWS.find(x=>x.iso===isoOf(dd));
+    const isFuture=dd>day, isToday=isoOf(dd)===isoOf(day);
+    const preYear=dd.getFullYear()<TRACKER.year;
+    const logged=r&&Object.keys(TRACKER.columns).some(c=>{
+      const k=TRACKER.columns[c]; return k!=="date"&&k!=="notes"&&r[k]!==null&&r[k]!==undefined;
+    });
+    const chips=[];
+    if(r){
+      if(r.crossfit) chips.push(`<span class="mini on">CF ${fmt(r.crossfit)}</span>`);
+      if(r.weightlifting) chips.push(`<span class="mini on">WL ${fmt(r.weightlifting)}</span>`);
+      if(r.other) chips.push(`<span class="mini on">Other ${fmt(r.other)}</span>`);
+      if(r.technical) chips.push(`<span class="mini on">Tech ${fmt(r.technical)}</span>`);
+      if(r.sleep) chips.push(`<span class="mini ${r.sleep>=8&&r.sleep<=9?"on":"miss"}">Sleep ${fmt(r.sleep)}</span>`);
+    }
+    if(preYear) chips.push(`<span class="mini">not in ${TRACKER.year}</span>`);
+    else if(!isFuture&&!isToday&&!logged) chips.push(`<span class="mini miss">missing</span>`);
+    strip.push(`<div class="day ${isToday?"today":""} ${isFuture?"future":""}">
+      <div class="d">${WEEKDAY[i]}</div>
+      <div class="n">${dd.getDate()}</div>
+      <div class="m">${chips.join("")||'<span class="mini">-</span>'}</div>
+    </div>`);
+  }
+  wkEl.innerHTML=strip.join("");
+
+  // Weekly list
+  const wl=[];
+  for(const key of ["crossfit","weightlifting","other","technical"]){
+    const m=a.weekly[key];
+    const p=pct(m.value||0,m.target);
+    wl.push(`<div class="metric">
+      <div class="lbl">${m.label}<div class="small muted">${fmt(m.value||0)} / ${fmt(m.target)} ${m.unit}${m.done?"":" · need "+fmt(m.remaining)+" more"}</div>
+      <div class="bar ${m.done?"good":"bad"}"><div style="width:${p}%"></div></div></div>
+      <div class="r">${pill(m.done?"done":"TODO",m.done?"good":"bad")}</div></div>`);
+  }
+  {
+    const m=a.weekly.sleep;
+    const cls=m.done?"good":(m.value===null?"warn":"bad");
+    wl.push(`<div class="metric">
+      <div class="lbl">${m.label} <span class="small muted">(weekdays only)</span>
+      <div class="small muted">${m.value===null?"no weekday sleep logged":fmt(m.value)+"h avg over "+m.n+" weekday(s)"} · target ${m.min}-${m.max}h</div></div>
+      <div class="r">${pill(m.value===null?"no data":(m.done?"on target":"out of range"),cls)}</div></div>`);
+  }
+  document.getElementById("weeklyList").innerHTML=wl.join("");
+
+  // Today list
+  const tl=[];
+  for(const key of Object.keys(a.today)){
+    const d=a.today[key];
+    const cls=d.value===null?"warn":(d.done?"good":"bad");
+    tl.push(`<div class="metric">
+      <div class="lbl">${d.label}<div class="small muted">${d.value===null?"not logged":fmt(d.value)+d.unit} / target ${fmt(d.target)}${d.unit}</div></div>
+      <div class="r">${pill(d.value===null?"todo":(d.done?"done":"under"),cls)}</div></div>`);
+  }
+  document.getElementById("todayList").innerHTML=tl.join("");
+
+  // Body list
+  const bl=[];
+  for(const key of Object.keys(a.body)){
+    const b=a.body[key];
+    const goal=(b.min!==null&&b.min!==undefined)?`above ${b.min}${b.unit}`:`below ${b.max}${b.unit}`;
+    const cls=b.value===null?"none":(b.status==="good"?"good":"bad");
+    bl.push(`<div class="metric">
+      <div class="lbl">${b.label}<div class="small muted">${b.value===null?"no measurement yet":fmt(b.value)+b.unit+" on "+b.iso} · goal ${goal}</div></div>
+      <div class="r">${pill(b.value===null?"no data":(b.status==="good"?"good":"out"),cls)}</div></div>`);
+  }
+  if(a.todayRow&&(a.todayRow.water!==null&&a.todayRow.water!==undefined)){
+    bl.push(`<div class="metric"><div class="lbl">Hydration<div class="small muted">${fmt(a.todayRow.water)} L today · no target set</div></div><div class="r">${pill("tracked","none")}</div></div>`);
+  }
+  document.getElementById("bodyList").innerHTML=bl.join("");
+
+  // Nutrition table
+  const nt=[];
+  nt.push(`<thead><tr><th>Metric</th><th>Today</th><th>Daily range</th><th>Daily target</th><th>Week total</th><th>Weekly target</th><th>Week avg</th></tr></thead><tbody>`);
+  for(const key of Object.keys(TRACKER.nutrition)){
+    const m=TRACKER.nutrition[key];
+    const t=a.nutToday[key];
+    const w=a.nutWeek[key];
+    const rng=(m.min!==null&&m.min!==undefined)?`${fmt(m.min)}-${fmt(m.max)}`:`<= ${fmt(m.max)}`;
+    const todayCls=t.value===null?"muted":(t.status==="good"?"good":"bad");
+    const weekCls=(w.total===null)?"muted":(w.total>=m.weekly_total?"good":(w.total<w.weekly_total*0.7?"bad":"warn"));
+    nt.push(`<tr>
+      <td>${m.label}</td>
+      <td class="${todayCls}">${t.value===null?"not logged":fmt(t.value)+m.unit}</td>
+      <td>${rng}${m.unit}</td>
+      <td>${fmt(m.target)}${m.unit}</td>
+      <td class="${weekCls}">${w.total===null?"-":fmt(w.total)+m.unit}</td>
+      <td>${fmt(m.weekly_total)}${m.unit}</td>
+      <td>${w.avg===null?"-":fmt(w.avg)+m.unit}</td>
+    </tr>`);
+  }
+  nt.push("</tbody>");
+  document.getElementById("nutritionTable").innerHTML=nt.join("");
+
+  // Nutrition stat cards: biggest gaps this week
+  const statCards=[];
+  for(const key of Object.keys(TRACKER.nutrition)){
+    const m=TRACKER.nutrition[key]; const w=a.nutWeek[key];
+    const left=w.total===null?m.weekly_total:Math.max(0,m.weekly_total-w.total);
+    const cls=w.total===null?"warn":(left===0?"good":"bad");
+    const p=pct(w.total||0,m.weekly_total);
+    statCards.push(`<div class="stat"><div class="k">${m.label}</div>
+      <div class="v">${w.total===null?"-":fmt(w.total)}<span class="muted small">/${fmt(m.weekly_total)}${m.unit}</span></div>
+      <div class="s">${left===0?"weekly target met":fmt(left)+m.unit+" left this week"}</div>
+      <div class="bar ${cls}"><div style="width:${p}%"></div></div></div>`);
+  }
+  document.getElementById("nutritionStats").innerHTML=statCards.join("");
+
+  // Monthly
+  document.getElementById("monthHint").textContent=day.toLocaleString(undefined,{month:"long",year:"numeric"});
+  const ml=[];
+  for(const key of Object.keys(a.monthly)){
+    const m=a.monthly[key];
+    ml.push(`<div class="metric">
+      <div class="lbl">${m.label}<div class="small muted">${fmt(m.value)} / ${fmt(m.target)} ${m.unit}${m.done?"":" · need "+fmt(m.remaining)+" more"}</div></div>
+      <div class="r">${pill(m.done?"done":"TODO",m.done?"good":"bad")}</div></div>`);
+  }
+  document.getElementById("monthlyList").innerHTML=ml.join("");
+
+  // Annual
+  const al=[];
+  for(const key of Object.keys(a.annual)){
+    const m=a.annual[key];
+    const p=Math.round(m.progress*100);
+    const cls=m.done?"good":(m.pace==="on track"?"warn":"bad");
+    al.push(`<div class="metric">
+      <div class="lbl">${m.label}<div class="small muted">${fmt(m.value)} / ${fmt(m.target)} ${m.unit} (${p}%)${m.done?"":" · "+fmt(m.remaining)+" to go"}</div>
+      <div class="bar ${cls}"><div style="width:${p}%"></div></div></div>
+      <div class="r">${pill(m.pace,cls)}</div></div>`);
+  }
+  document.getElementById("annualList").innerHTML=al.join("");
+
+  // Daily log table
+  const logRows=ROWS.filter(r=>r.date.getFullYear()===day.getFullYear());
+  document.getElementById("rangeHint").textContent=`${logRows.length} dated rows in ${day.getFullYear()}`;
+  const lt=[];
+  lt.push(`<thead><tr><th>Date</th><th>CF</th><th>WL</th><th>Other</th><th>Tech</th><th>Sleep</th><th>Sauna</th><th>Creatine</th><th>Cals</th><th>Prot</th><th>Carbs</th><th>Fat</th><th>Sugar</th><th>Fibre</th><th>Water</th></tr></thead><tbody>`);
+  for(const r of logRows){
+    const has=Object.keys(TRACKER.columns).some(c=>{const k=TRACKER.columns[c];return k!=="date"&&k!=="notes"&&r[k]!==null&&r[k]!==undefined;});
+    lt.push(`<tr>
+      <td>${r.iso}</td>
+      <td>${fmt(r.crossfit)}</td><td>${fmt(r.weightlifting)}</td><td>${fmt(r.other)}</td>
+      <td>${fmt(r.technical)}</td>
+      <td class="${r.sleep===null?"muted":(r.sleep>=8&&r.sleep<=9?"good":"bad")}">${fmt(r.sleep)}</td>
+      <td>${fmt(r.sauna)}</td><td>${fmt(r.creatine)}</td>
+      <td>${fmt(r.calories)}</td><td>${fmt(r.protein)}</td><td>${fmt(r.carbs)}</td><td>${fmt(r.fat)}</td>
+      <td>${fmt(r.sugar)}</td><td>${fmt(r.fibre)}</td><td>${fmt(r.water)}</td>
+    </tr>`);
+  }
+  lt.push("</tbody>");
+  document.getElementById("logTable").innerHTML=lt.join("");
+}
+
+async function load(){
+  const status=document.getElementById("status");
+  status.textContent="Loading…";
+  const res=await fetch(TRACKER.sheet_csv_url+"&cache="+Date.now());
+  if(!res.ok) throw new Error("Sheet fetch failed ("+res.status+")");
+  const text=await res.text();
+  ROWS=rowsToObjects(parseCSV(text));
+  render();
+  status.textContent="Updated "+new Date().toLocaleTimeString();
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const picker=document.getElementById("dayPicker");
+  picker.value=isoOf(todayLocal());
+  picker.addEventListener("change",()=>render());
+  document.getElementById("refreshBtn").addEventListener("click",()=>load().catch(e=>{
+    document.getElementById("status").textContent="Error";
+    document.getElementById("alerts").innerHTML=`<div class="banner bad">${e.message}</div>`;
+  }));
+  load().catch(e=>{
+    document.getElementById("status").textContent="Error";
+    document.getElementById("alerts").innerHTML=`<div class="banner bad">Could not load the sheet: ${e.message}</div>`;
+  });
+});
+</script>
+</body>
+</html>

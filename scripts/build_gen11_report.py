@@ -33,7 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 OUT = "output/evidence/gen11_change_report.json"
-PERSONAL_PAGES = ("sports.html", "good_hubby.html")
+PERSONAL_PAGES = ("sports.html", "good_hubby.html", "2027.html")
 PERSONAL_ASSETS = ("sports.html", "good_hubby.html", "sports.ics", "good_hubby.ics")
 SUITES = [
     ("verify_site", [sys.executable, "tests/verify_site.py", "--self-test"]),
