@@ -342,6 +342,12 @@ Sheet `gid=914778520` (one dated row per day, 365 rows for 2027).
 | `scripts/tracker_report.py` | Builds the text + HTML report and emails it via Gmail SMTP (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO`). |
 | `.github/workflows/tracker-reminder.yml` | 04:00 UTC (06:00 SAST) and 19:00 UTC (21:00 SAST), plus manual dispatch with `date` / `slot`. |
 
+One-off week override: the first tracker week (Mon 2026-12-28 to Sun 2027-01-03)
+only has Fri-Sun in the 2027 sheet, so CrossFit is 2 sessions that week instead of
+4. It lives in WEEK_OVERRIDES in scripts/tracker_targets.py (keyed by the week's
+Monday ISO date) and is applied by weekly_targets(), used by the page and the
+report. Every other week keeps the full targets.
+
 Rules: weeks Monday-Sunday; technical practice and weekday sleep exclude
 weekends; body composition uses the latest non-blank measurement; gamerscore
 is points gained; blanks are never zero; hydration has no target yet.

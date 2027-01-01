@@ -78,9 +78,10 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
         return 0 if v is None else v
 
     metrics = {}
+    wk_targets = T.weekly_targets(start.isoformat())
 
     # Weekly count goals
-    for key, m in T.WEEKLY.items():
+    for key, m in wk_targets.items():
         if m.get("average"):
             continue
         val = count(key)
@@ -91,7 +92,7 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
         }
 
     # Weekday sleep average
-    sm = T.WEEKLY["sleep"]
+    sm = wk_targets["sleep"]
     s_val = T.avg_metric(wk, "sleep", weekdays_only=True)
     s_n = len([r for r in wk if r.get("sleep") is not None and r["weekday"] < 5])
     metrics["sleep"] = {
