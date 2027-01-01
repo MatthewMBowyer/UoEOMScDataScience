@@ -197,13 +197,12 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
             "iso": dd.isoformat(), "weekday": DAYS[i][:3],
             "in_future": dd > day, "is_today": dd == day,
             "logged": bool(r and any(r.get(k) is not None for k in T.COLUMNS.values()
-                                     if k not in ("date", "notes"))),
+                                     if k != "date")),
             "crossfit": r.get("crossfit") if r else None,
             "weightlifting": r.get("weightlifting") if r else None,
             "other": r.get("other") if r else None,
             "technical": r.get("technical") if r else None,
             "sleep": r.get("sleep") if r else None,
-            "sauna": r.get("sauna") if r else None,
             "creatine": r.get("creatine") if r else None,
         })
 
@@ -225,8 +224,6 @@ def analyse(rows: list[dict], day: dt.date) -> dict:
         "week_nutrition": week_nutrition,
         "body": body, "monthly": monthly, "annual": annual,
         "week_daily": week_daily, "missed_days": missed_days,
-        "water_today": today_row.get("water") if today_row else None,
-        "water_week": T.avg_metric(wk, "water"),
     }
 
 
@@ -265,7 +262,7 @@ def render_text(a: dict, slot: str) -> str:
     lines.append("")
 
     lines.append("TODAY")
-    for key in ("sauna", "creatine"):
+    for key in ("creatine",):
         d = a["daily"][key]
         val = d["today"]
         if val is None:
@@ -312,10 +309,6 @@ def render_text(a: dict, slot: str) -> str:
                     else f"above {b['min']}{b['unit']}")
             tag = "OK" if b["status"] == "good" else "OUT"
             lines.append(f"  [{tag}] {b['label']}: {_fmt(b['value'])}{b['unit']} on {b['iso']} ({goal})")
-    if a["water_today"] is not None or a["water_week"] is not None:
-        wt = _fmt(a["water_today"]) if a["water_today"] is not None else "-"
-        wa = _fmt(a["water_week"]) if a["water_week"] is not None else "-"
-        lines.append(f"  Hydration: {wt} L today, {wa} L daily avg this week (no target set)")
     lines.append("")
 
     lines.append(f"MONTHLY ({day.strftime('%B %Y')})")
@@ -420,7 +413,7 @@ def render_html(a: dict, slot: str) -> str:
 
     # Today
     rows = []
-    for key in ("sauna", "creatine"):
+    for key in ("creatine",):
         d = a["daily"][key]
         v = d["today"]
         if v is None:
@@ -468,10 +461,6 @@ def render_html(a: dict, slot: str) -> str:
         else:
             c = good if b["status"] == "good" else bad
             rows.append(_row_html(b["label"], f"{_fmt(b['value'])}{b['unit']} on {b['iso']} &middot; {goal}", c))
-    if a["water_today"] is not None or a["water_week"] is not None:
-        wt = _fmt(a["water_today"]) if a["water_today"] is not None else "-"
-        wa = _fmt(a["water_week"]) if a["water_week"] is not None else "-"
-        rows.append(_row_html("Hydration", f"{wt} L today &middot; {wa} L daily avg (no target)", "#a9b2d6"))
     parts.append(_card("Body composition (latest non-blank)", f'<table width="100%" cellspacing="0">{"" .join(rows)}</table>'))
 
     # Monthly

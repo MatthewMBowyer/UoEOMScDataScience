@@ -352,10 +352,14 @@ email report both go through it.
 
 Rules: weeks Monday-Sunday; technical practice and weekday sleep exclude
 weekends; body composition uses the latest non-blank measurement; gamerscore
-is points gained; blanks are never zero; hydration has no target yet.
+is points gained; blanks are never zero.
 
 Sheet headers expected: Date, CrossFit, Weightlifting, Hike, Walk, Other
-activity, Sauna (min), Technical practice, Mom call, Grandpa call, Gamerscore
-gained, Sleep (hrs), Creatine (g), Calories, Protein (g), Carbs (g), Fat (g),
-Free sugar (g), Fibre (g), Body fat %, Muscle mass %, Visceral fat, Water (L),
-Notes. Dates may be dd/mm/yyyy or yyyy-mm-dd.
+activity, Technical practice, Mom call, Grandpa call, Gamerscore gained,
+Sleep (hrs), Creatine (g), Calories, Protein (g), Carbs (g), Fat (g),
+Free sugar (g), Fibre (g), Body fat %, Muscle mass %, Visceral fat.
+Dates may be dd/mm/yyyy or yyyy-mm-dd.
+
+The sheet no longer has Sauna, Water (L) or Notes columns; anything still
+present in the sheet under those headers is ignored by the page and the
+report.
