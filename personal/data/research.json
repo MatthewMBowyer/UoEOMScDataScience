@@ -1,5 +1,5 @@
 {
- "recorded_at": "2027-01-01T10:40:19Z",
+ "recorded_at": "2027-01-02T09:53:35Z",
  "sports": {
   "enabled": [
    "Motorsport",
@@ -366,21 +366,21 @@
   {
    "sport": "Basketball",
    "source": "ESPN Basketball calendar",
-   "next": "Los Angeles Lakers at New Orleans Pelicans",
-   "start": "2027-01-01",
-   "display": "Fri 01 Jan",
+   "next": "Orlando Magic at Detroit Pistons",
+   "start": "2027-01-02",
+   "display": "Sat 02 Jan",
    "display_end": "",
-   "count": 3,
+   "count": 5,
    "add_with": "MANAGE_SPORTS.bat add Basketball"
   },
   {
    "sport": "NFL",
    "source": "ESPN NFL calendar",
-   "next": "Baltimore Ravens at Cincinnati Bengals",
-   "start": "2027-01-01",
-   "display": "Fri 01 Jan",
+   "next": "Washington Commanders at Jacksonville Jaguars",
+   "start": "2027-01-02",
+   "display": "Sat 02 Jan",
    "display_end": "",
-   "count": 16,
+   "count": 15,
    "add_with": "MANAGE_SPORTS.bat add NFL"
   },
   {
@@ -2139,6 +2139,25 @@
      },
      {
       "kind": "event",
+      "tournament": "ASB Classic",
+      "stage": "Latest round played: Round 1",
+      "champion": "",
+      "runner_up": "",
+      "final_score": "",
+      "outcome_line": "",
+      "rounds": [
+       "Qualifying 1st Round",
+       "Qualifying Final",
+       "Round 1",
+       "Round 2",
+       "Quarterfinal",
+       "Semifinal",
+       "Final"
+      ],
+      "rows": []
+     },
+     {
+      "kind": "event",
       "tournament": "Brisbane International presented by ANZ",
       "stage": "Latest round played: Round 2",
       "champion": "",
@@ -2151,25 +2170,6 @@
        "Round 1",
        "Round 2",
        "Round 3",
-       "Quarterfinal",
-       "Semifinal",
-       "Final"
-      ],
-      "rows": []
-     },
-     {
-      "kind": "event",
-      "tournament": "ASB Classic",
-      "stage": "Latest round played: Qualifying 1st Round",
-      "champion": "",
-      "runner_up": "",
-      "final_score": "",
-      "outcome_line": "",
-      "rounds": [
-       "Qualifying 1st Round",
-       "Qualifying Final",
-       "Round 1",
-       "Round 2",
        "Quarterfinal",
        "Semifinal",
        "Final"
@@ -2187,6 +2187,25 @@
      },
      {
       "kind": "event",
+      "tournament": "ASB Classic",
+      "stage": "Latest round played: Round 1",
+      "champion": "",
+      "runner_up": "",
+      "final_score": "",
+      "outcome_line": "",
+      "rounds": [
+       "Qualifying 1st Round",
+       "Qualifying Final",
+       "Round 1",
+       "Round 2",
+       "Quarterfinal",
+       "Semifinal",
+       "Final"
+      ],
+      "rows": []
+     },
+     {
+      "kind": "event",
       "tournament": "Brisbane International presented by ANZ",
       "stage": "Latest round played: Round 2",
       "champion": "",
@@ -2207,7 +2226,7 @@
      },
      {
       "kind": "event",
-      "tournament": "ASB Classic",
+      "tournament": "Workday Canberra International",
       "stage": "Latest round played: Qualifying 1st Round",
       "champion": "",
       "runner_up": "",
@@ -2264,7 +2283,7 @@
     },
     {
      "retailer": "Takealot",
-     "pretty": "R 5,031",
+     "pretty": "R 4,757",
      "title": "AMD Ryzen 5 9600X 6-Core 3.9GHz AM5 CPU",
      "url": "https://www.takealot.com/amd-ryzen-5-9600x-6-core-3-9ghz-am5-cpu/PLID95872438",
      "condition": "new",
@@ -2320,7 +2339,7 @@
    "offers": [
     {
      "retailer": "Takealot",
-     "pretty": "R 1,295",
+     "pretty": "R 1,293",
      "title": "MSI MAG A650BN PCIE5 III 650W 80 Plus Bronze ATX 3.1 PSU with PCIe 5.1 & 12",
      "url": "https://www.takealot.com/msi-mag-a650bn-pcie5-iii-650w-80-plus-bronze-atx-3-1-psu-with-pc/PLID102292894",
      "condition": "new",
@@ -2637,42 +2656,27 @@
   }
  ],
  "timing": {
-  "elapsed": "1m 28s",
-  "elapsed_seconds": 88.30015116499999,
+  "elapsed": "1m 23s",
+  "elapsed_seconds": 83.455664509,
   "recent": [
    {
     "seconds": 3.0,
-    "at": "2027-01-01T10:38:44Z",
+    "at": "2027-01-02T09:52:04Z",
     "conclusion": ""
    },
    {
-    "seconds": 99.0,
-    "at": "2026-12-31T10:08:27Z",
-    "conclusion": "success"
-   },
-   {
     "seconds": 100.0,
-    "at": "2026-12-30T10:14:46Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 85.0,
-    "at": "2026-12-29T10:23:37Z",
-    "conclusion": "success"
-   },
-   {
-    "seconds": 90.0,
-    "at": "2026-12-28T10:48:34Z",
+    "at": "2027-01-01T10:38:44Z",
     "conclusion": "success"
    }
   ],
   "recent_error": "",
-  "monthly": "44m 29s",
-  "basis": "average of the last 8 measured digest runs",
+  "monthly": "29m 11s",
+  "basis": "average of the last 2 measured digest runs",
   "remaining": "unlimited - this repository is public, and GitHub does not bill Actions minutes for public repositories",
-  "minutes_used": 0.1,
-  "minutes_left": 2000.0,
-  "runs_measured": 8
+  "minutes_used": 12.6,
+  "minutes_left": 1987.4,
+  "runs_measured": 2
  },
  "suggestions": {
   "groups": [
